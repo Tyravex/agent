@@ -30,6 +30,7 @@ type Command struct {
 	ID        string
 	ServiceID string
 	Operation Operation
+	Force     bool
 }
 
 // Executor performs service operations.
@@ -48,6 +49,11 @@ type Executor interface {
 // The dispatcher intentionally does not accept an incomplete
 // service.install command. Installation will be connected once
 // its full validated request is available.
+// ForceStopExecutor is optional and must never fall back to a graceful stop.
+type ForceStopExecutor interface {
+	Kill(context.Context, string) error
+}
+
 type InstallExecutor interface {
 	Install(ctx context.Context, command Command) error
 }
@@ -150,6 +156,13 @@ func (d *Dispatcher) Execute(
 				ErrExecutorUnavailable,
 			)
 		}
+		if command.Force {
+			killer, ok := d.executor.(ForceStopExecutor)
+			if !ok {
+				return ErrExecutorUnavailable
+			}
+			return killer.Kill(ctx, command.ServiceID)
+		}
 		return d.executor.Stop(ctx, command.ServiceID)
 
 	case ServiceRestart:
@@ -171,6 +184,9 @@ func (d *Dispatcher) Execute(
 }
 
 func Validate(command Command) error {
+	if command.Force && command.Operation != ServiceStop {
+		return ErrInvalidCommand
+	}
 	if strings.TrimSpace(command.ID) == "" {
 		return fmt.Errorf(
 			"%w: missing command ID",

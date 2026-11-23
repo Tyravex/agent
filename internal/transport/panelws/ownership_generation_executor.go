@@ -37,12 +37,18 @@ type ownershipExecutorBinder struct {
 	nodeID      string
 	syncManager *commands.OwnershipSyncManager
 	runtime     commands.DockerServiceRuntime
+	installer   InstallationExecutor
+}
+
+func (b *ownershipExecutorBinder) ForceStopEnabled() bool {
+	_, ok := b.runtime.(commands.ForceStopExecutor)
+	return ok
 }
 
 func (b *ownershipExecutorBinder) BindOwnershipGeneration(
 	generation uint64,
 ) CommandExecutor {
-	return commands.NewLeasedDispatcher(
+	lifecycle := commands.NewLeasedDispatcher(
 		b.nodeID,
 		generationLeaseStore{
 			syncManager: b.syncManager,
@@ -50,6 +56,10 @@ func (b *ownershipExecutorBinder) BindOwnershipGeneration(
 		},
 		commands.NewDockerExecutor(b.runtime),
 	)
+	if b.installer != nil {
+		return &ownedInstallationExecutor{CommandExecutor: lifecycle, installer: b.installer, syncManager: b.syncManager, nodeID: b.nodeID, generation: generation}
+	}
+	return lifecycle
 }
 
 // Execute fails closed if a binder is used before it is bound

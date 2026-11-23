@@ -242,3 +242,23 @@ func TestServiceLifecycleCommandRejectsInvalidConversion(
 		)
 	}
 }
+
+func TestForceStopParametersAreClosedAndStopOnly(t *testing.T) {
+	raw := []byte(`{"commandId":"command-1","serviceId":"service-1","operation":"service.stop","parameters":{"force":true}}`)
+	command, err := DecodeServiceLifecycleCommand(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	converted, err := command.DispatcherCommand()
+	if err != nil || !converted.Force {
+		t.Fatal("force flag was lost")
+	}
+	for _, replacement := range []string{`{"force":false}`, `{"force":"true"}`, `{"force":true,"signal":"KILL"}`} {
+		if _, err := DecodeServiceLifecycleCommand([]byte(strings.Replace(string(raw), `{"force":true}`, replacement, 1))); err == nil {
+			t.Fatal("invalid force parameters accepted")
+		}
+	}
+	if _, err := DecodeServiceLifecycleCommand([]byte(strings.Replace(string(raw), "service.stop", "service.restart", 1))); err == nil {
+		t.Fatal("force accepted for restart")
+	}
+}

@@ -107,6 +107,12 @@ func (s *Session) handleCommand(
 	}
 
 	if isInstallation {
+		var version struct {
+			FormatVersion int `json:"formatVersion"`
+		}
+		if json.Unmarshal(raw.Parameters, &version) == nil && version.FormatVersion == 2 {
+			return s.handleInstallationV2(ctx, payload)
+		}
 		command, err := protocol.DecodeServiceInstallCommand(payload)
 		if err != nil {
 			return fmt.Errorf(

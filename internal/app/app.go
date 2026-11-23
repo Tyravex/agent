@@ -62,6 +62,10 @@ func Run(ctx context.Context, cfg config.Config) error {
 
 	select {
 	case <-ctx.Done():
+	case <-runnerDone:
+		if ctx.Err() == nil {
+			serverErr = errors.New("Agent connection runner stopped; verify service execution configuration")
+		}
 	case err := <-listenErr:
 		if !errors.Is(err, http.ErrServerClosed) {
 			serverErr = fmt.Errorf("HTTP API server: %w", err)

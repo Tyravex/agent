@@ -77,8 +77,14 @@ type Client struct {
 
 // Session represents one established WebSocket connection.
 type Session struct {
-	conn    *websocket.Conn
-	welcome Welcome
+	workspaceExecutor    WorkspaceExecutor
+	workspaceClient      *Client
+	workspaceSlots       chan struct{}
+	installer            InstallationExecutor
+	environmentProvider  environmentProvider
+	projectFilesProvider projectFilesProvider
+	conn                 *websocket.Conn
+	welcome              Welcome
 
 	cancel context.CancelFunc
 	done   chan struct{}
@@ -223,7 +229,23 @@ func (c *Client) connect(
 
 	conn.SetReadLimit(readLimit)
 
-	welcome, err := c.handshake(ctx, conn)
+	capabilities := protocol.ServiceInstallationCapabilities()
+	if provider, ok := executor.(interface{ InstallationEnabled() bool }); ok && provider.InstallationEnabled() {
+		capabilities = append(capabilities, "service.install.v2", "service.environment-only.v1", "service.lifecycle.v1", "service.environment.secure.v1", "service.disk-monitor.v1", "service.package-manager.pnpm.v1")
+	}
+	if provider, ok := executor.(interface{ FileInstallationEnabled() bool }); ok && provider.FileInstallationEnabled() {
+		capabilities = append(capabilities, "service.project-files.v1")
+	}
+	if provider, ok := executor.(interface{ ForceStopEnabled() bool }); ok && provider.ForceStopEnabled() {
+		capabilities = append(capabilities, "service.kill.v1")
+	}
+	if provider, ok := executor.(interface{ WorkspaceEnabled() bool }); ok && provider.WorkspaceEnabled() {
+		capabilities = append(capabilities, "service.workspace.v1", "service.workspace.files.v2", "service.lifecycle-reconcile.v1")
+		if installer, ok := executor.(interface{ InstallationEnabled() bool }); ok && installer.InstallationEnabled() {
+			capabilities = append(capabilities, "service.minecraft.v1", "service.steamcmd.valheim.v1")
+		}
+	}
+	welcome, err := c.handshake(ctx, conn, capabilities)
 	if err != nil {
 		conn.CloseNow()
 		return nil, err
@@ -289,6 +311,16 @@ func (c *Client) connect(
 		},
 	}
 
+	if installer, ok := executor.(InstallationExecutor); ok {
+		session.installer = installer
+		session.environmentProvider = c.FetchServiceEnvironment
+		session.projectFilesProvider = c.FetchProjectFiles
+	}
+	if workspace, ok := executor.(WorkspaceExecutor); ok {
+		session.workspaceExecutor = workspace
+		session.workspaceClient = c
+		session.workspaceSlots = make(chan struct{}, 2)
+	}
 	c.trackSession(session)
 
 	go session.readLoop(sessionCtx)
@@ -303,6 +335,7 @@ func (c *Client) connect(
 func (c *Client) handshake(
 	ctx context.Context,
 	conn *websocket.Conn,
+	capabilitySets ...[]string,
 ) (Welcome, error) {
 	ctx, cancel := context.WithTimeout(
 		ctx,
@@ -310,6 +343,10 @@ func (c *Client) handshake(
 	)
 	defer cancel()
 
+	capabilities := protocol.ServiceInstallationCapabilities()
+	if len(capabilitySets) > 0 {
+		capabilities = capabilitySets[0]
+	}
 	agentVersion := version.Current().Version
 	if agentVersion == "" {
 		agentVersion = "dev"
@@ -324,7 +361,7 @@ func (c *Client) handshake(
 			Capabilities []string `json:"capabilities"`
 		}{
 			AgentVersion: agentVersion,
-			Capabilities: protocol.ServiceInstallationCapabilities(),
+			Capabilities: capabilities,
 		},
 	)
 	if err != nil {
@@ -480,6 +517,11 @@ func (s *Session) readLoop(ctx context.Context) {
 		}
 
 		switch envelope.Type {
+		case "workspace.request":
+			if err := s.handleWorkspace(ctx, envelope.Payload); err != nil {
+				s.shutdown(err)
+				return
+			}
 		case "command.execute":
 			if s.ownership != nil {
 				if err := s.ownership.checkActive(ctx); err != nil {

@@ -28,7 +28,7 @@ type ServiceLifecycleCommand struct {
 // DecodeServiceLifecycleCommand validates the lifecycle command
 // received from the Panel.
 //
-// Lifecycle operations currently require an empty parameters object.
+// Lifecycle operations require empty parameters; stop also accepts force: true.
 // Unknown fields, malformed JSON and duplicate JSON keys are rejected.
 func DecodeServiceLifecycleCommand(
 	data json.RawMessage,
@@ -105,6 +105,12 @@ func (c ServiceLifecycleCommand) Validate() error {
 		)
 	}
 
+	if c.Operation == commands.ServiceStop && len(parameters) == 1 {
+		var force bool
+		if raw, ok := parameters["force"]; ok && json.Unmarshal(raw, &force) == nil && force {
+			return nil
+		}
+	}
 	if parameters == nil || len(parameters) != 0 {
 		return fmt.Errorf(
 			"%w: lifecycle parameters must be an empty object",
@@ -125,7 +131,12 @@ func (c ServiceLifecycleCommand) DispatcherCommand() (
 		return commands.Command{}, err
 	}
 
+	var parameters struct {
+		Force bool `json:"force"`
+	}
+	_ = json.Unmarshal(c.Parameters, &parameters)
 	return commands.Command{
+		Force:     parameters.Force,
 		ID:        c.CommandID,
 		ServiceID: c.ServiceID,
 		Operation: c.Operation,

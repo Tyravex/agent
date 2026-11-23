@@ -1,0 +1,61 @@
+package installation
+
+import (
+	"context"
+	"errors"
+	"github.com/Tyravex/agent/internal/steamcmd"
+	"github.com/Tyravex/agent/internal/transport/protocol"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+)
+
+func (m *Manager) prepareSteamRuntime(ctx context.Context) error {
+	if runtime.GOARCH != "amd64" {
+		return errors.New("Valheim requires Linux amd64 containers")
+	}
+	platform, err := m.command(ctx, "info", "--format", "{{.OSType}}/{{.Architecture}}")
+	if err != nil || (strings.TrimSpace(platform) != "linux/x86_64" && strings.TrimSpace(platform) != "linux/amd64") {
+		return errors.New("Valheim requires Linux amd64 Docker")
+	}
+	label, err := m.command(ctx, "image", "inspect", "--format", `{{index .Config.Labels "dev.tyravex.runtime"}}`, steamcmd.RuntimeImage)
+	if err == nil && (label == "valheim-v1" || label == "valheim-v1\n") {
+		return nil
+	}
+	directory, err := os.MkdirTemp("", "tyravex-valheim-runtime-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(directory)
+	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), steamcmd.Dockerfile, 0600); err != nil {
+		return err
+	}
+	_, err = m.command(ctx, "build", "--tag", steamcmd.RuntimeImage, "--file", filepath.Join(directory, "Dockerfile"), directory)
+	return err
+}
+
+func validateSteamPayload(value protocol.ServiceInstallPayloadV2, values map[string]string) error {
+	if value.Project.Kind != "steam" {
+		return nil
+	}
+	return steamcmd.ValidateEnvironment(values)
+}
+
+// Installer ownership remains enforced by helper() and the manager's service labels.
+func (m *Manager) installSteam(ctx context.Context, payload protocol.ServiceInstallPayloadV2) error {
+	if err := m.prepareSteamRuntime(ctx); err != nil {
+		return err
+	}
+	if _, err := m.helper(ctx, payload, "steamcmd", steamcmd.RuntimeImage, "/bin/sh", "-c", steamcmd.InstallScript); err != nil {
+		return err
+	}
+	return nil
+}
+
+func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
+	if payload.Project.Kind == "steam" {
+		return steamcmd.RuntimeImage
+	}
+	return payload.Runtime.Image
+}

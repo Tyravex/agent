@@ -64,7 +64,24 @@ func ValidateServiceInstallCatalog(value ServiceInstallCatalog) error {
 	if value.WorkingDirectory != "/app" {
 		return errors.New("unsupported catalog working directory")
 	}
-	node := value.Install.Mode == "nodejs" && value.Install.PackageManager == "npm"
+	if value.Install.Mode == "steamcmd" {
+		if value.Install.PackageManager != "none" || value.Startup.Mode != "valheim" || value.Startup.Entrypoint != nil || value.ProfileID != nil || value.RuntimeVersion != nil {
+			return errors.New("invalid SteamCMD catalog")
+		}
+		return nil
+	}
+	if value.Install.Mode == "minecraft" {
+		if value.Install.PackageManager != "none" || value.Startup.Mode != "java-jar" || value.Startup.Entrypoint == nil || *value.Startup.Entrypoint != "server.jar" || value.ProfileID != nil || value.RuntimeVersion == nil {
+			return errors.New("invalid Minecraft catalog")
+		}
+		switch *value.RuntimeVersion {
+		case "8", "16", "17", "21", "25":
+			return nil
+		default:
+			return errors.New("unsupported Java runtime")
+		}
+	}
+	node := value.Install.Mode == "nodejs" && (value.Install.PackageManager == "npm" || value.Install.PackageManager == "pnpm")
 	python := value.Install.Mode == "python" && value.Install.PackageManager == "pip"
 	if !node && !python {
 		return errors.New("unsupported dependency installer")

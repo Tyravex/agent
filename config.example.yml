@@ -5,6 +5,8 @@
 
 panel:
   url: "https://panel.example.com"
+  # Optional private CA certificate; hostname and chain verification remain enabled.
+  # ca_file: "/path/to/ca.pem"
 
 node:
   id: "YOUR_NODE_ID"
@@ -31,3 +33,11 @@ api:
   # Generate a separate random token (at least 32 characters).
   # Must differ from node.token.
   token: "REPLACE_WITH_A_SEPARATE_RANDOM_API_TOKEN"
+
+# Enable only after the Panel service dispatcher and schema are deployed.
+services:
+  enabled: false
+  # Use a persistent directory accessible only by the Agent account.
+  # Linux example: /var/lib/tyravex/services
+  # Windows example: C:/ProgramData/Tyravex/services
+  state_directory: ""

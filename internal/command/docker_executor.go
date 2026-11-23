@@ -81,6 +81,17 @@ func (e *DockerExecutor) Stop(
 	return nil
 }
 
+func (e *DockerExecutor) Kill(ctx context.Context, serviceID string) error {
+	if err := e.validate(ctx, serviceID); err != nil {
+		return err
+	}
+	killer, ok := e.runtime.(ForceStopExecutor)
+	if !ok {
+		return ErrExecutorUnavailable
+	}
+	return killer.Kill(ctx, serviceID)
+}
+
 func (e *DockerExecutor) Restart(
 	ctx context.Context,
 	serviceID string,

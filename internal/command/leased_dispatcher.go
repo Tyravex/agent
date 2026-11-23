@@ -100,6 +100,13 @@ func (d *LeasedDispatcher) Execute(
 				}
 
 			case ServiceStop:
+				if command.Force {
+					killer, ok := d.executor.(ForceStopExecutor)
+					if !ok {
+						return ErrExecutorUnavailable
+					}
+					return killer.Kill(ctx, command.ServiceID)
+				}
 				if err := d.executor.Stop(
 					ctx,
 					command.ServiceID,

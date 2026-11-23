@@ -25,3 +25,5 @@ config.yaml
 # Operating system
 .DS_Store
 Thumbs.db
+# Persistent local service state and private runtime files
+/local-data/

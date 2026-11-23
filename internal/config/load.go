@@ -12,8 +12,13 @@ import (
 )
 
 type fileConfig struct {
+	Services struct {
+		Enabled        bool   `yaml:"enabled"`
+		StateDirectory string `yaml:"state_directory"`
+	} `yaml:"services"`
 	Panel struct {
-		URL string `yaml:"url"`
+		URL    string `yaml:"url"`
+		CAFile string `yaml:"ca_file"`
 	} `yaml:"panel"`
 
 	Node struct {
@@ -69,6 +74,12 @@ func LoadFile(path string) (Config, error) {
 		return Config{}, err
 	}
 
+	cfg.PanelCAFile = strings.TrimSpace(raw.Panel.CAFile)
+	cfg.ServicesEnabled = raw.Services.Enabled
+	cfg.ServiceStateDirectory = strings.TrimSpace(raw.Services.StateDirectory)
+	if cfg.ServicesEnabled && (!raw.Docker.Enabled || cfg.ServiceStateDirectory == "") {
+		return Config{}, errors.New("services require Docker and a persistent state_directory")
+	}
 	cfg.DockerEnabled = raw.Docker.Enabled
 	cfg.DockerHost = strings.TrimSpace(raw.Docker.Host)
 

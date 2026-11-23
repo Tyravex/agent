@@ -45,10 +45,20 @@ func (r *Runner) Run(ctx context.Context) {
 	log.Printf("Tyravex Agent started, node: %s", r.config.NodeID)
 	defer log.Println("Tyravex Agent stopped")
 
+	if r.config.ServicesEnabled {
+		manager, err := r.prepareServices()
+		if err != nil {
+			log.Print("Service execution initialization failed; agent stopped")
+			return
+		}
+		monitorCtx, cancel := context.WithCancel(ctx)
+		defer cancel()
+		go manager.RunMonitor(monitorCtx)
+	}
 	reconnectDelay := reconnectInitialDelay
 
 	for ctx.Err() == nil {
-		session, err := r.transport.ConnectWithOwnership(ctx, r.ownershipConnections)
+		session, err := r.connectServices(ctx)
 		if err != nil {
 			if ctx.Err() != nil {
 				return
@@ -61,12 +71,6 @@ func (r *Runner) Run(ctx context.Context) {
 				"Panel WebSocket connected, heartbeat interval: %ds",
 				welcome.HeartbeatIntervalSeconds,
 			)
-
-			// Lifecycle command execution is deliberately not enabled
-			// until Docker authorization and service ownership checks
-			// are connected to the executor.
-			//
-			// Do not attach an unrestricted Docker executor here.
 
 			connectedAt := time.Now()
 
