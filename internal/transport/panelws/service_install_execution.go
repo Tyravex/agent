@@ -198,7 +198,7 @@ func (s *Session) handleInstallationV2(ctx context.Context, data json.RawMessage
 		}
 		var result protocol.CommandResult
 		if err != nil {
-			code := "SERVICE_INSTALL_FAILED"
+			code := protocol.InstallationFailureCode(err)
 			if starting {
 				code = "SERVICE_START_FAILED"
 			}

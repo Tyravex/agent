@@ -1,0 +1,33 @@
+package installation
+
+import (
+	"github.com/Tyravex/agent/internal/transport/protocol"
+	"net"
+	"strconv"
+)
+
+func runtimeBindings(payload protocol.ServiceInstallPayloadV2) []protocol.ServicePortBinding {
+	if payload.Project.Kind == "minecraft" {
+		return []protocol.ServicePortBinding{{Name: "game", Protocol: "tcp", ContainerPort: 25565, HostPort: payload.Project.HostPort, HostIP: payload.Project.HostIP}}
+	}
+	if payload.Project.Kind == "steam" {
+		return []protocol.ServicePortBinding{{Name: "game", Protocol: "udp", ContainerPort: 2456, HostPort: payload.Project.HostPort, HostIP: payload.Project.HostIP}, {Name: "query", Protocol: "udp", ContainerPort: 2457, HostPort: payload.Project.HostPort + 1, HostIP: payload.Project.HostIP}}
+	}
+	return payload.Network
+}
+
+func publishBinding(binding protocol.ServicePortBinding) string {
+	host := binding.HostIP
+	if host == "" {
+		host = "0.0.0.0"
+	}
+	return net.JoinHostPort(host, strconv.Itoa(binding.HostPort)) + ":" + strconv.Itoa(binding.ContainerPort) + "/" + binding.Protocol
+}
+
+func bindMatches(expected, actual string) bool {
+	if expected == "" {
+		return actual == "" || actual == "0.0.0.0" || actual == "::"
+	}
+	left, right := net.ParseIP(expected), net.ParseIP(actual)
+	return left != nil && right != nil && left.Equal(right)
+}

@@ -5,6 +5,9 @@ import (
 	"regexp"
 )
 
+const ServiceMetricsCapability = "service.metrics.v1"
+const ServiceRuntimeReadsCapability = "service.runtime.reads.v2"
+
 var workspaceID = regexp.MustCompile(`^[a-f0-9-]{36}$`)
 
 func ValidWorkspaceID(value string) bool { return workspaceID.MatchString(value) }

@@ -22,18 +22,22 @@ import (
 
 type CommandRunner func(context.Context, ...string) (string, error)
 type Manager struct {
-	nodeID          string
-	token           string
-	workspaceRun    CommandRunner
-	workspaceBinary string
-	run             CommandRunner
-	store           *stateStore
-	gitImage        string
-	scannerImage    string
-	mu              sync.Mutex
-	states          map[string]State
-	active          map[string]context.CancelFunc
-	settleInterval  time.Duration
+	nodeID            string
+	token             string
+	workspaceRun      CommandRunner
+	workspaceBinary   string
+	run               CommandRunner
+	store             *stateStore
+	gitImage          string
+	scannerImage      string
+	mu                sync.Mutex
+	states            map[string]State
+	active            map[string]context.CancelFunc
+	settleInterval    time.Duration
+	metricsMu         sync.Mutex
+	sampleMu          sync.Mutex
+	metricSamples     map[string]metricSample
+	metricGenerations map[string]uint64
 }
 
 func NewManager(nodeID, token, directory string, run CommandRunner) (*Manager, error) {
@@ -53,6 +57,8 @@ func NewManager(nodeID, token, directory string, run CommandRunner) (*Manager, e
 func containerName(id string) string { return "tyravex-" + id }
 func volumeName(id string) string    { return "tyravex-data-" + id }
 func (m *Manager) command(ctx context.Context, args ...string) (string, error) {
+	started := time.Now()
+	defer recordDockerTime(ctx, started)
 	output, err := m.run(ctx, args...)
 	if err != nil {
 		return "", errors.New("managed Docker operation failed")
@@ -111,7 +117,7 @@ func (m *Manager) helper(ctx context.Context, payload protocol.ServiceInstallPay
 func (m *Manager) helperWithFiles(ctx context.Context, payload protocol.ServiceInstallPayloadV2, phase, image, entrypoint, staging string, arguments ...string) (string, error) {
 	name := "tyravex-init-" + payload.ServiceID + "-" + phase
 	args := append([]string{"container", "run", "--rm", "--name", name}, m.common(payload.ServiceID, payload.Resources)...)
-	args = append(args, "--label", "dev.tyravex.job="+payload.JobID, "--user", "1000:1000", "--env", "HOME=/tmp", "--env", "GIT_TERMINAL_PROMPT=0", "--env", "GIT_CONFIG_NOSYSTEM=1", "--env", "PROJECT_DIRECTORY="+path.Join("/app/project", payload.Project.Subdirectory), "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app", "--workdir", "/app")
+	args = append(args, "--label", "dev.tyravex.job="+payload.JobID, "--user", "1000:1000", "--env", "HOME=/tmp", "--env", "GIT_TERMINAL_PROMPT=0", "--env", "GIT_CONFIG_NOSYSTEM=1", "--env", "PROJECT_DIRECTORY="+path.Join("/app/project", payload.Project.Subdirectory), "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", "/app")
 	if phase == "prepare" {
 		args = append(args, "--user", "0:0", "--cap-add", "CHOWN")
 	}
@@ -189,15 +195,15 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	previous, known := m.states[payload.ServiceID]
 	m.mu.Unlock()
 	if known && previous.Fingerprint != fingerprint {
-		return errors.New("existing service data belongs to a different installation configuration")
+		return protocol.InstallConfigurationChanged
 	}
 	exists, err := m.command(ctx, "container", "ls", "--all", "--filter", "name=^/"+containerName(payload.ServiceID)+"$", "--format", "{{.Names}}")
 	if err != nil {
-		return err
+		return protocol.InstallDockerUnavailable
 	}
 	if strings.TrimSpace(exists) != "" {
 		if !known || !previous.Ready || m.ownedContainer(ctx, payload.ServiceID) != nil {
-			return errors.New("existing container requires installation reconciliation")
+			return protocol.InstallReconciliationRequired
 		}
 		return nil
 	}
@@ -206,7 +212,9 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 		return err
 	}
 	if strings.TrimSpace(volume) != "" {
-		return errors.New("existing service volume requires explicit reconciliation; data was preserved")
+		if err := m.validateMinecraftRecovery(ctx, payload, previous, known); err != nil {
+			return err
+		}
 	}
 	images := []string{m.scannerImage, payload.Runtime.Image}
 	if payload.Project.Kind == "" {
@@ -214,21 +222,23 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	}
 	for _, image := range images {
 		if _, err := m.command(ctx, "image", "pull", image); err != nil {
-			return err
+			return protocol.InstallImageUnavailable
 		}
 	}
-	args := append([]string{"volume", "create"}, m.labels(payload.ServiceID)...)
-	args = append(args, volumeName(payload.ServiceID))
-	if _, err := m.command(ctx, args...); err != nil {
-		return err
+	if strings.TrimSpace(volume) == "" {
+		args := append([]string{"volume", "create"}, m.labels(payload.ServiceID)...)
+		args = append(args, volumeName(payload.ServiceID))
+		if _, err := m.command(ctx, args...); err != nil {
+			return protocol.InstallPreparationFailed
+		}
 	}
 	state := State{ServiceID: payload.ServiceID, NodeID: m.nodeID, Fingerprint: fingerprint, Image: payload.Runtime.Image, Commit: payload.Project.Commit, DiskMB: payload.Resources.DiskMB, Configuration: &payload}
 	if err := m.setState(state); err != nil {
 		return err
 	}
-	// This fixed initialization command changes only the newly created service volume.
+	// Initialize only a newly created or verified empty, owned service volume.
 	if _, err := m.helper(ctx, payload, "prepare", m.scannerImage, "chown", "1000:1000", "/app"); err != nil {
-		return err
+		return protocol.InstallPreparationFailed
 	}
 	if payload.Project.Kind == "steam" {
 		if err := m.installSteam(ctx, payload); err != nil {
@@ -236,15 +246,21 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 		}
 	} else if payload.Project.Kind == "minecraft" {
 		if _, err := m.helper(ctx, payload, "minecraft-directory", m.scannerImage, "mkdir", "-p", "/app/project"); err != nil {
-			return err
+			return protocol.InstallPreparationFailed
+		}
+		if !m.WorkspaceEnabled() {
+			return protocol.InstallHelperUnavailable
 		}
 		artifact := minecraftArtifact(payload.Project)
 		result, err := m.workspaceHelper(ctx, payload, payload.JobID+"-minecraft", workspacefs.Request{Operation: "minecraft.install", MinecraftArtifact: &artifact, EULAAccepted: payload.Project.EULAAccepted})
 		if err != nil {
-			return err
+			return protocol.InstallPreparationFailed
 		}
 		if !result.OK {
-			return errors.New(result.Error)
+			if result.Error == "MINECRAFT_DOWNLOAD_FAILED" {
+				return protocol.InstallDownloadFailed
+			}
+			return protocol.InstallPreparationFailed
 		}
 	} else if payload.Project.Kind == "files" {
 		if err := m.importProjectFiles(ctx, payload, files); err != nil {
@@ -270,7 +286,7 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 		}
 	}
 	if err := m.createRuntime(ctx, payload, values, fingerprint); err != nil {
-		return err
+		return protocol.InstallRuntimeFailed
 	}
 	if err := m.checkDisk(ctx, payload.ServiceID); err != nil {
 		return err
@@ -284,6 +300,7 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 }
 
 func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceInstallPayloadV2, values map[string]string, fingerprint string) error {
+	m.invalidateMetricSample(payload.ServiceID)
 	directory := path.Join("/app/project", payload.Project.Subdirectory)
 	environment, err := os.CreateTemp("", "tyravex-env-*")
 	if err != nil {
@@ -309,12 +326,16 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		return errors.New("environment staging failed")
 	}
 	create := append([]string{"container", "create", "--name", containerName(payload.ServiceID)}, m.common(payload.ServiceID, payload.Resources)...)
-	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--restart", "unless-stopped", "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
+	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--restart", "unless-stopped", "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
 	if payload.Project.Kind == "minecraft" {
-		create = append(create, "--publish", "0.0.0.0:"+strconv.Itoa(payload.Project.HostPort)+":25565/tcp", "--stop-timeout", "60")
+		create = append(create, "--stop-timeout", "60")
+		create = append(create, minecraftRuntimeMounts(payload)...)
 	}
 	if payload.Project.Kind == "steam" {
-		create = append(create, "--publish", "0.0.0.0:"+strconv.Itoa(payload.Project.HostPort)+":2456/udp", "--publish", "0.0.0.0:"+strconv.Itoa(payload.Project.HostPort+1)+":2457/udp", "--stop-signal", "SIGINT", "--stop-timeout", "120")
+		create = append(create, "--stop-signal", "SIGINT", "--stop-timeout", "120")
+	}
+	for _, binding := range runtimeBindings(payload) {
+		create = append(create, "--publish", publishBinding(binding))
 	}
 	entrypoint := "npm"
 	arguments := []string{"start"}
@@ -328,7 +349,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 	}
 	if payload.Catalog.Startup.Mode == "java-jar" {
 		entrypoint = "java"
-		arguments = []string{"-Xms128M", "-XX:MaxRAMPercentage=75.0", "-jar", "server.jar", "nogui"}
+		arguments = minecraftJavaArguments(payload.Project.JavaMajor)
 	}
 	if payload.Project.Kind == "steam" {
 		entrypoint = "/bin/sh"
@@ -371,6 +392,7 @@ func (m *Manager) observeStart(ctx context.Context, id string) error {
 	return nil
 }
 func (m *Manager) Start(ctx context.Context, id string) error {
+	m.invalidateMetricSample(id)
 	m.mu.Lock()
 	state, known := m.states[id]
 	m.mu.Unlock()
@@ -389,6 +411,7 @@ func (m *Manager) Start(ctx context.Context, id string) error {
 	return nil
 }
 func (m *Manager) Stop(ctx context.Context, id string) error {
+	m.invalidateMetricSample(id)
 	if err := m.ownedContainer(ctx, id); err != nil {
 		return err
 	}
@@ -396,6 +419,7 @@ func (m *Manager) Stop(ctx context.Context, id string) error {
 	return err
 }
 func (m *Manager) Restart(ctx context.Context, id string) error {
+	m.invalidateMetricSample(id)
 	if err := m.ownedContainer(ctx, id); err != nil {
 		return err
 	}

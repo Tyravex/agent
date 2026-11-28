@@ -62,7 +62,7 @@ func TestMinecraftInstallAndConfiguredStart(t *testing.T) {
 		t.Fatal(err)
 	}
 	all := strings.Join(calls, "\n")
-	for _, required := range []string{"--publish 0.0.0.0:25570:25565/tcp", "--entrypoint java eclipse-temurin:21-jre -Xms128M -XX:MaxRAMPercentage=75.0 -jar server.jar nogui", "--network bridge", "stop --time 60", "--read-only", "--cpus 1.00"} {
+	for _, required := range []string{"--publish 0.0.0.0:25570:25565/tcp", "--entrypoint java eclipse-temurin:21-jre -Xms128M -XX:MaxRAMPercentage=75.0 -Djna.tmpdir=/run/tyravex-native -Dio.netty.native.workdir=/run/tyravex-native -jar server.jar nogui", "--network bridge", "stop --time 60", "--read-only", "--cpus 1.00"} {
 		if !strings.Contains(all, required) {
 			t.Fatalf("missing %s", required)
 		}

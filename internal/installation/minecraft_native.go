@@ -1,0 +1,20 @@
+package installation
+
+import "github.com/Tyravex/agent/internal/transport/protocol"
+
+const minecraftNativeDirectory = "/run/tyravex-native"
+
+func minecraftRuntimeMounts(payload protocol.ServiceInstallPayloadV2) []string {
+	if payload.Project.Kind != "minecraft" {
+		return nil
+	}
+	return []string{"--tmpfs", minecraftNativeDirectory + ":rw,exec,nosuid,nodev,size=64m,mode=0700,uid=1000,gid=1000"}
+}
+
+func minecraftJavaArguments(major int) []string {
+	args := []string{"-Xms128M", "-XX:MaxRAMPercentage=75.0", "-Djna.tmpdir=" + minecraftNativeDirectory, "-Dio.netty.native.workdir=" + minecraftNativeDirectory}
+	if major >= 24 {
+		args = append(args, "--enable-native-access=ALL-UNNAMED")
+	}
+	return append(args, "-jar", "server.jar", "nogui")
+}

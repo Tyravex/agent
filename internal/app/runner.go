@@ -54,6 +54,7 @@ func (r *Runner) Run(ctx context.Context) {
 		monitorCtx, cancel := context.WithCancel(ctx)
 		defer cancel()
 		go manager.RunMonitor(monitorCtx)
+		go manager.RunMetricsSampler(monitorCtx)
 	}
 	reconnectDelay := reconnectInitialDelay
 

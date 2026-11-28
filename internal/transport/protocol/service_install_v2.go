@@ -11,6 +11,7 @@ import (
 )
 
 type ServiceGitProject struct {
+	HostIP        string `json:"hostIp,omitempty"`
 	AppID         int    `json:"appId,omitempty"`
 	Version       string `json:"version,omitempty"`
 	URL           string `json:"url,omitempty"`
@@ -43,6 +44,7 @@ type ServiceInstallPayloadV2 struct {
 	Project    ServiceGitProject        `json:"project"`
 	DiskPolicy string                   `json:"diskPolicy"`
 	Variables  []ServiceInstallVariable `json:"variables"`
+	Network    []ServicePortBinding     `json:"network,omitempty"`
 }
 type ServiceInstallCommandV2 struct {
 	CommandID  string                  `json:"commandId"`
@@ -104,6 +106,9 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 	if err := ValidateServiceInstallCatalog(value.Catalog); err != nil {
 		return err
 	}
+	if !ValidHostIP(value.Project.HostIP) || (value.Project.HostIP != "" && value.Project.Kind != "minecraft" && value.Project.Kind != "steam") {
+		return errors.New("invalid project bind address")
+	}
 	if value.Project.Kind != "steam" && (value.Project.AppID != 0 || value.Catalog.Install.Mode == "steamcmd") {
 		return errors.New("unexpected Steam fields")
 	}
@@ -135,6 +140,9 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 				return errors.New("unsafe project subdirectory")
 			}
 		}
+	}
+	if err := ValidateServiceNetwork(value); err != nil {
+		return err
 	}
 	if value.Variables == nil || len(value.Variables) > 64 {
 		return errors.New("invalid variable declarations")

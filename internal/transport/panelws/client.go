@@ -231,7 +231,7 @@ func (c *Client) connect(
 
 	capabilities := protocol.ServiceInstallationCapabilities()
 	if provider, ok := executor.(interface{ InstallationEnabled() bool }); ok && provider.InstallationEnabled() {
-		capabilities = append(capabilities, "service.install.v2", "service.environment-only.v1", "service.lifecycle.v1", "service.environment.secure.v1", "service.disk-monitor.v1", "service.package-manager.pnpm.v1")
+		capabilities = append(capabilities, "service.install.v2", "service.environment-only.v1", "service.lifecycle.v1", "service.environment.secure.v1", "service.disk-monitor.v1", "service.package-manager.pnpm.v1", protocol.ServiceNetworkCapability, protocol.ServiceAddressCapability)
 	}
 	if provider, ok := executor.(interface{ FileInstallationEnabled() bool }); ok && provider.FileInstallationEnabled() {
 		capabilities = append(capabilities, "service.project-files.v1")
@@ -240,7 +240,7 @@ func (c *Client) connect(
 		capabilities = append(capabilities, "service.kill.v1")
 	}
 	if provider, ok := executor.(interface{ WorkspaceEnabled() bool }); ok && provider.WorkspaceEnabled() {
-		capabilities = append(capabilities, "service.workspace.v1", "service.workspace.files.v2", "service.lifecycle-reconcile.v1")
+		capabilities = append(capabilities, "service.workspace.v1", "service.workspace.files.v2", "service.lifecycle-reconcile.v1", protocol.ServiceMetricsCapability, protocol.ServiceNetworkInspectionCapability, protocol.ServiceRuntimeReadsCapability)
 		if installer, ok := executor.(interface{ InstallationEnabled() bool }); ok && installer.InstallationEnabled() {
 			capabilities = append(capabilities, "service.minecraft.v1", "service.steamcmd.valheim.v1")
 		}

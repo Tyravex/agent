@@ -10,7 +10,7 @@ import (
 )
 
 // StartConfigured applies staged source files only while the application is stopped.
-// Runtime allocation and the Egg recipe must still match the installed environment.
+// The Egg recipe remains fixed; validated port bindings are applied when replacing the stopped container.
 func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceInstallPayloadV2, values map[string]string, files *protocol.ProjectFilesBundle) error {
 	if err := protocol.ValidateServiceInstallPayloadV2(payload); err != nil {
 		return err
@@ -31,6 +31,7 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	expected.JobID, actual.JobID = "", ""
 	expected.Project, actual.Project = protocol.ServiceGitProject{}, protocol.ServiceGitProject{}
 	expected.Variables, actual.Variables = nil, nil
+	expected.Network, actual.Network = nil, nil
 	a, _ := json.Marshal(expected)
 	b, _ := json.Marshal(actual)
 	if string(a) != string(b) {
@@ -39,7 +40,12 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	if state.Configuration.Project.Kind != payload.Project.Kind {
 		return errors.New("installed source mode changed")
 	}
-	if payload.Project.Kind != "files" && state.Configuration.Project != payload.Project {
+	previousProject, nextProject := state.Configuration.Project, payload.Project
+	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam" {
+		previousProject.HostPort, nextProject.HostPort = 0, 0
+		previousProject.HostIP, nextProject.HostIP = "", ""
+	}
+	if payload.Project.Kind != "files" && previousProject != nextProject {
 		return errors.New("installed Git source changed")
 	}
 	allowed := map[string]bool{}
@@ -172,7 +178,12 @@ done`
 	if err := m.createRuntime(ctx, payload, values, state.Fingerprint); err != nil {
 		return err
 	}
-	if err := m.updateState(payload.ServiceID, func(s *State) error { s.Prepared = true; s.AppliedSHA = payload.Project.SHA256; return nil }); err != nil {
+	if err := m.updateState(payload.ServiceID, func(s *State) error {
+		s.Prepared = true
+		s.AppliedSHA = payload.Project.SHA256
+		s.Configuration = &payload
+		return nil
+	}); err != nil {
 		return err
 	}
 	return m.observeStart(ctx, payload.ServiceID)

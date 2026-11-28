@@ -9,7 +9,6 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
-	"strconv"
 	"strings"
 	"time"
 )
@@ -42,7 +41,7 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 	if request.Operation == "minecraft.install" {
 		network, image = "bridge", payload.Runtime.Image
 	}
-	args = append(args, "--label", "dev.tyravex.job="+requestID, "--network", network, "--user", "0:0", "--cap-add", "CHOWN", "--cap-add", "DAC_OVERRIDE", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/data", "--mount", "type=bind,source="+directory+",target=/request,readonly", "--mount", "type=bind,source="+m.workspaceBinary+",target=/tyravex-helper,readonly")
+	args = append(args, "--label", "dev.tyravex.job="+requestID, "--network", network, "--user", "0:0", "--cap-add", "CHOWN", "--cap-add", "DAC_OVERRIDE", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/data,volume-nocopy", "--mount", "type=bind,source="+directory+",target=/request,readonly", "--mount", "type=bind,source="+m.workspaceBinary+",target=/tyravex-helper,readonly")
 	if strings.HasPrefix(request.Operation, "backup.") {
 		backupVolume := "tyravex-backups-" + payload.ServiceID
 		labels, err := m.command(ctx, "volume", "inspect", "--format", "{{json .Labels}}", backupVolume)
@@ -75,7 +74,7 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 			_, _ = m.command(cleanup, "container", "rm", "--force", name)
 		}
 	}()
-	output, err := m.workspaceRun(ctx, args...)
+	output, err := m.workspaceCommand(ctx, args...)
 	if err != nil {
 		return result, errors.New("WORKSPACE_HELPER_FAILED")
 	}
@@ -86,13 +85,20 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 }
 func workspaceRead(operation string) bool {
 	switch operation {
-	case "files.list", "files.read", "files.readChunk", "files.tree", "runtime.status", "backup.list", "backup.read":
+	case "files.list", "files.read", "files.readChunk", "files.tree", "runtime.status", "runtime.metrics", "runtime.logs", "runtime.preflight", "runtime.network", "backup.list", "backup.read":
 		return true
 	}
 	return false
 }
-func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceRequest) (protocol.WorkspaceResult, error) {
-	var result protocol.WorkspaceResult
+func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceRequest) (result protocol.WorkspaceResult, err error) {
+	started := time.Now()
+	timing := &workspaceTiming{}
+	ctx = context.WithValue(ctx, workspaceTimingKey{}, timing)
+	defer func() {
+		if result.OK && result.Data != nil {
+			result.Data["diagnostics"] = map[string]any{"dockerMs": float64(timing.dockerNanos.Load()) / 1e6, "agentExecutionMs": float64(time.Since(started)) / 1e6}
+		}
+	}()
 	if request.NodeID != m.nodeID || !safeServiceID.MatchString(request.ServiceID) || !protocol.ValidWorkspaceID(request.RequestID) {
 		return result, errors.New("INVALID_WORKSPACE_BINDING")
 	}
@@ -102,7 +108,11 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 	if !known || !state.Ready || state.Configuration == nil {
 		return result, errors.New("SERVICE_NOT_INSTALLED")
 	}
-	ctx, cancel := context.WithTimeout(ctx, 120*time.Second)
+	timeout := 120 * time.Second
+	if strings.HasPrefix(request.Operation, "runtime.") {
+		timeout = 10 * time.Second
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	if !workspaceRead(request.Operation) {
 		m.mu.Lock()
@@ -124,6 +134,19 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 	if (request.Operation == "backup.create" || request.Operation == "backup.restore") && strings.TrimSpace(running) == "true" {
 		return result, errors.New("STOP_SERVICE_FOR_BACKUP")
 	}
+	if request.Operation == "runtime.metrics" {
+		return protocol.WorkspaceResult{OK: true, Data: m.runtimeMetrics(ctx, state, strings.TrimSpace(running) == "true")}, nil
+	}
+	if request.Operation == "runtime.logs" {
+		return m.readRuntimeLogs(ctx, request.ServiceID)
+	}
+	if request.Operation == "runtime.preflight" {
+		return m.readRuntimePreflight(ctx, state, request.RequestID, strings.TrimSpace(running) == "true")
+	}
+	if request.Operation == "runtime.network" {
+		ports, verified := m.publishedPorts(ctx, request.ServiceID)
+		return protocol.WorkspaceResult{OK: true, Data: map[string]any{"publishedPorts": ports, "portsVerified": verified, "measuredAt": time.Now().UTC().Format(time.RFC3339)}}, nil
+	}
 	helper := workspacefs.Request{Operation: request.Operation, Args: request.Args, MaxBytes: state.DiskMB * 1048576, ProjectDirectory: state.Configuration.Project.Subdirectory, StartupMode: state.Configuration.Catalog.Startup.Mode, PackageManager: state.Configuration.Catalog.Install.PackageManager}
 	if helper.MaxBytes > 2*1024*1024*1024 {
 		helper.MaxBytes = 2 * 1024 * 1024 * 1024
@@ -140,26 +163,9 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 		if !preflight.OK {
 			return preflight, nil
 		}
-		data := map[string]any{"running": strings.TrimSpace(running) == "true", "measuredAt": time.Now().UTC().Format(time.RFC3339), "diskBytes": state.UsedDiskBytes, "startBlockers": preflight.Data["startBlockers"]}
-		if data["running"] == true {
-			stats, e := m.command(ctx, "container", "stats", "--no-stream", "--format", "{{json .}}", containerName(request.ServiceID))
-			if e == nil {
-				var usage struct {
-					CPU    string `json:"CPUPerc"`
-					Memory string `json:"MemUsage"`
-				}
-				if json.Unmarshal([]byte(stats), &usage) == nil {
-					if value, e := strconv.ParseFloat(strings.TrimSuffix(usage.CPU, "%"), 64); e == nil {
-						data["cpuPercent"] = value
-					}
-					data["memoryBytes"] = parseMemoryBytes(strings.Split(usage.Memory, "/")[0])
-				}
-			}
-		} else {
-			data["cpuPercent"] = 0
-			data["memoryBytes"] = 0
-		}
-		logs, e := m.workspaceRun(ctx, "container", "logs", "--tail", "200", "--timestamps", containerName(request.ServiceID))
+		data := m.runtimeMetrics(ctx, state, strings.TrimSpace(running) == "true")
+		data["startBlockers"] = preflight.Data["startBlockers"]
+		logs, e := m.workspaceCommand(ctx, "container", "logs", "--tail", "200", "--timestamps", containerName(request.ServiceID))
 		if e == nil {
 			if len(logs) > 65536 {
 				logs = logs[len(logs)-65536:]
@@ -169,6 +175,7 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 		return protocol.WorkspaceResult{OK: true, Data: data}, nil
 	}
 	if !workspaceRead(request.Operation) && (!strings.HasPrefix(request.Operation, "backup.") || request.Operation == "backup.restore") {
+		m.invalidateMetricSample(request.ServiceID)
 		_ = m.updateState(request.ServiceID, func(s *State) error { s.RuntimeEdited = true; s.Prepared = false; return nil })
 	}
 	result, err = m.workspaceHelper(ctx, *state.Configuration, request.RequestID, helper)
@@ -176,22 +183,6 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 		_ = m.updateState(request.ServiceID, func(s *State) error { s.RuntimeEdited = true; s.Prepared = false; return nil })
 	}
 	return result, err
-}
-func parseMemoryBytes(value string) any {
-	value = strings.TrimSpace(value)
-	units := []struct {
-		suffix string
-		factor float64
-	}{{"GiB", 1073741824}, {"MiB", 1048576}, {"KiB", 1024}, {"GB", 1e9}, {"MB", 1e6}, {"kB", 1e3}, {"B", 1}}
-	for _, unit := range units {
-		if strings.HasSuffix(value, unit.suffix) {
-			number, err := strconv.ParseFloat(strings.TrimSpace(strings.TrimSuffix(value, unit.suffix)), 64)
-			if err == nil && number >= 0 {
-				return int64(number * unit.factor)
-			}
-		}
-	}
-	return nil
 }
 func defaultWorkspaceBinary() string {
 	binary, err := os.Executable()
