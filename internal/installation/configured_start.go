@@ -2,7 +2,6 @@ package installation
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"github.com/Tyravex/agent/internal/workspacefs"
@@ -27,14 +26,17 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	if !known || !state.Ready || state.Configuration == nil {
 		return errors.New("installed environment configuration unavailable")
 	}
+	if state.SoftwarePending != "" {
+		return errors.New("SOFTWARE_RECOVERY_REQUIRED")
+	}
+	if state.MinecraftPending != "" {
+		return errors.New("MC_RECOVERY_REQUIRED")
+	}
 	expected, actual := *state.Configuration, payload
-	expected.JobID, actual.JobID = "", ""
 	expected.Project, actual.Project = protocol.ServiceGitProject{}, protocol.ServiceGitProject{}
 	expected.Variables, actual.Variables = nil, nil
 	expected.Network, actual.Network = nil, nil
-	a, _ := json.Marshal(expected)
-	b, _ := json.Marshal(actual)
-	if string(a) != string(b) {
+	if !sameRecipeExceptEggRevision(expected, actual) {
 		return errors.New("installed environment configuration changed")
 	}
 	if state.Configuration.Project.Kind != payload.Project.Kind {
@@ -158,18 +160,6 @@ done`
 	}
 	if err := m.checkDisk(ctx, payload.ServiceID); err != nil {
 		return err
-	}
-	if payload.Project.Kind == "minecraft" {
-		result, err := m.workspaceHelper(ctx, payload, payload.JobID+"-java-preflight", workspacefs.Request{Operation: "runtime.preflight", StartupMode: "java-jar", Entrypoint: "server.jar", PackageManager: "none"})
-		if err != nil {
-			return err
-		}
-		if !result.OK {
-			return errors.New(result.Error)
-		}
-		if blockers, ok := result.Data["startBlockers"].([]any); !ok || len(blockers) > 0 {
-			return errors.New("MINECRAFT_PREFLIGHT_FAILED")
-		}
 	}
 	// Only replace the verified, stopped container; its persistent volume is retained.
 	if _, err := m.command(ctx, "container", "rm", containerName(payload.ServiceID)); err != nil {

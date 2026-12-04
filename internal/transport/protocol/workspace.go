@@ -5,8 +5,13 @@ import (
 	"regexp"
 )
 
+const ServiceConsoleCapability = "service.console.input.v1"
+const ServiceOperationsCapability = "service.operations.v1"
+const ServiceSftpCapability = "service.sftp.v1"
+const ServiceMinecraftExtensionsCapability = "service.minecraft.extensions.v1"
 const ServiceMetricsCapability = "service.metrics.v1"
 const ServiceRuntimeReadsCapability = "service.runtime.reads.v2"
+const ServiceSoftwareCapability = "service.software.v1"
 
 var workspaceID = regexp.MustCompile(`^[a-f0-9-]{36}$`)
 

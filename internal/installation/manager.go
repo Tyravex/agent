@@ -22,22 +22,24 @@ import (
 
 type CommandRunner func(context.Context, ...string) (string, error)
 type Manager struct {
-	nodeID            string
-	token             string
-	workspaceRun      CommandRunner
-	workspaceBinary   string
-	run               CommandRunner
-	store             *stateStore
-	gitImage          string
-	scannerImage      string
-	mu                sync.Mutex
-	states            map[string]State
-	active            map[string]context.CancelFunc
-	settleInterval    time.Duration
-	metricsMu         sync.Mutex
-	sampleMu          sync.Mutex
-	metricSamples     map[string]metricSample
-	metricGenerations map[string]uint64
+	nodeID                string
+	token                 string
+	workspaceRun          CommandRunner
+	consoleInput          func(context.Context, string, string) error
+	workspaceBinary       string
+	run                   CommandRunner
+	store                 *stateStore
+	gitImage              string
+	scannerImage          string
+	mu                    sync.Mutex
+	states                map[string]State
+	active                map[string]context.CancelFunc
+	settleInterval        time.Duration
+	metricsMu             sync.Mutex
+	sampleMu              sync.Mutex
+	metricSamples         map[string]metricSample
+	metricGenerations     map[string]uint64
+	minecraftPresentation minecraftPublicStatusCache
 }
 
 func NewManager(nodeID, token, directory string, run CommandRunner) (*Manager, error) {
@@ -326,7 +328,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		return errors.New("environment staging failed")
 	}
 	create := append([]string{"container", "create", "--name", containerName(payload.ServiceID)}, m.common(payload.ServiceID, payload.Resources)...)
-	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--restart", "unless-stopped", "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
+	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", "unless-stopped", "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
 	if payload.Project.Kind == "minecraft" {
 		create = append(create, "--stop-timeout", "60")
 		create = append(create, minecraftRuntimeMounts(payload)...)
@@ -362,6 +364,10 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 }
 
 func (m *Manager) observeStart(ctx context.Context, id string) error {
+	return m.observeStartWithSoftware(ctx, id, "")
+}
+
+func (m *Manager) observeStartWithSoftware(ctx context.Context, id, softwarePlanID string) error {
 	completed := false
 	defer func() {
 		if !completed {
@@ -370,7 +376,7 @@ func (m *Manager) observeStart(ctx context.Context, id string) error {
 			_ = m.Stop(cleanup, id)
 		}
 	}()
-	if err := m.Start(ctx, id); err != nil {
+	if err := m.start(ctx, id, softwarePlanID); err != nil {
 		return err
 	}
 	for attempt := 0; attempt < 3; attempt++ {
@@ -392,10 +398,21 @@ func (m *Manager) observeStart(ctx context.Context, id string) error {
 	return nil
 }
 func (m *Manager) Start(ctx context.Context, id string) error {
+	return m.start(ctx, id, "")
+}
+
+func (m *Manager) start(ctx context.Context, id, softwarePlanID string) error {
 	m.invalidateMetricSample(id)
 	m.mu.Lock()
 	state, known := m.states[id]
 	m.mu.Unlock()
+	// Only the internal start of the owning software operation can retain this gate.
+	if state.SoftwarePending != "" && (softwarePlanID == "" || state.SoftwarePending != softwarePlanID) {
+		return errors.New("SOFTWARE_RECOVERY_REQUIRED")
+	}
+	if state.MinecraftPending != "" {
+		return errors.New("MC_RECOVERY_REQUIRED")
+	}
 	if known && state.Configuration != nil && !state.Prepared {
 		return errors.New("PROJECT_FILES_REQUIRED")
 	}
@@ -404,6 +421,18 @@ func (m *Manager) Start(ctx context.Context, id string) error {
 	}
 	if err := m.checkDisk(ctx, id); err != nil {
 		return err
+	}
+	if state.Configuration != nil && state.Configuration.Project.Kind == "minecraft" {
+		running, err := m.command(ctx, "container", "inspect", "--format", "{{.State.Running}}", containerName(id))
+		if err != nil {
+			return err
+		}
+		if strings.TrimSpace(running) == "true" {
+			return nil
+		}
+		if err = m.prepareMinecraftStart(ctx, *state.Configuration); err != nil {
+			return err
+		}
 	}
 	if _, err := m.command(ctx, "container", "start", containerName(id)); err != nil {
 		return err
@@ -419,12 +448,27 @@ func (m *Manager) Stop(ctx context.Context, id string) error {
 	return err
 }
 func (m *Manager) Restart(ctx context.Context, id string) error {
+	m.mu.Lock()
+	state := m.states[id]
+	m.mu.Unlock()
+	if state.MinecraftPending != "" {
+		return errors.New("MC_RECOVERY_REQUIRED")
+	}
+	if state.SoftwarePending != "" {
+		return errors.New("SOFTWARE_RECOVERY_REQUIRED")
+	}
 	m.invalidateMetricSample(id)
 	if err := m.ownedContainer(ctx, id); err != nil {
 		return err
 	}
 	if err := m.checkDisk(ctx, id); err != nil {
 		return err
+	}
+	if state.Configuration != nil && state.Configuration.Project.Kind == "minecraft" {
+		if err := m.Stop(ctx, id); err != nil {
+			return err
+		}
+		return m.Start(ctx, id)
 	}
 	_, err := m.command(ctx, "container", "restart", "--time", m.stopTimeout(id), containerName(id))
 	return err

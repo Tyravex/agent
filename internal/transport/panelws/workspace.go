@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/Tyravex/agent/internal/software"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"io"
 	"mime/multipart"
@@ -98,70 +99,77 @@ func (c *Client) workspaceHTTP(ctx context.Context, nodeID, sessionID, requestID
 	}
 	return &value, nil
 }
+
+type workspaceBinding struct {
+	RequestID string `json:"requestId"`
+	ServiceID string `json:"serviceId"`
+}
+
 func (s *Session) handleWorkspace(ctx context.Context, raw json.RawMessage) error {
-	var binding struct {
-		RequestID string `json:"requestId"`
-		ServiceID string `json:"serviceId"`
-	}
+	var binding workspaceBinding
 	if protocol.RejectDuplicateJSONKeys(raw) != nil || decodeStrict(raw, &binding) != nil || !protocol.ValidWorkspaceID(binding.RequestID) || binding.ServiceID == "" || len(binding.ServiceID) > 64 {
 		return errors.New("invalid workspace request")
 	}
-	if s.workspaceExecutor == nil || s.workspaceClient == nil || s.ownership == nil {
+	if s.workspaceExecutor == nil || s.workspaceClient == nil || s.ownership == nil || s.workspaceQueue == nil {
 		return ErrCommandExecutorUnavailable
 	}
 	if err := s.ownership.checkActive(ctx); err != nil {
 		return err
 	}
-	select {
-	case s.workspaceSlots <- struct{}{}:
-	default:
-		go func() {
-			_, _ = s.workspaceClient.workspaceHTTP(ctx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "result", &protocol.WorkspaceResult{OK: false, Error: "WORKSPACE_BUSY"})
-		}()
-		return nil
+	reject := func() {
+		_, _ = s.workspaceClient.workspaceHTTP(ctx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "result", &protocol.WorkspaceResult{OK: false, Error: "WORKSPACE_BUSY"})
 	}
-	go func() {
-		defer func() { <-s.workspaceSlots }()
-		operationCtx, cancel := context.WithTimeout(ctx, 140*time.Second)
-		defer cancel()
-		request, err := s.workspaceClient.workspaceHTTP(operationCtx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "request", nil)
-		if err != nil {
-			return
-		}
-		if request.ServiceID != binding.ServiceID {
-			return
-		}
-		var result protocol.WorkspaceResult
-		if request.Operation == "runtime.command-status" {
-			result = protocol.WorkspaceResult{OK: true, Data: map[string]any{"lifecycleIdle": s.workspaceClient.lifecycleIdle()}}
-		} else {
-			result, err = s.workspaceExecutor.Workspace(operationCtx, *request)
-		}
-		if err != nil {
-			code := "WORKSPACE_OPERATION_FAILED"
-			candidate := err.Error()
-			valid := len(candidate) > 0 && len(candidate) < 64
-			for _, r := range candidate {
-				if !(r >= 'A' && r <= 'Z') && r != '_' {
-					valid = false
-				}
-			}
-			if valid {
-				code = candidate
-			}
-			result = protocol.WorkspaceResult{OK: false, Error: code}
-		}
-		// Delivery retries never re-execute the filesystem operation.
-		for attempt := 0; attempt < 3 && operationCtx.Err() == nil; attempt++ {
-			if _, err = s.workspaceClient.workspaceHTTP(operationCtx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "result", &result); err == nil {
-				return
-			}
-			select {
-			case <-operationCtx.Done():
-				return
-			case <-time.After(time.Second):
-			}
-		}
-	}()
+	if !s.workspaceQueue.submit(ctx, func() { s.runWorkspace(ctx, binding) }, reject) {
+		go reject()
+	}
 	return nil
+}
+func (s *Session) runWorkspace(ctx context.Context, binding workspaceBinding) {
+	operationCtx, cancel := context.WithTimeout(ctx, 960*time.Second)
+	defer cancel()
+	request, err := s.workspaceClient.workspaceHTTP(operationCtx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "request", nil)
+	if err != nil {
+		return
+	}
+	if request.ServiceID != binding.ServiceID {
+		return
+	}
+	var result protocol.WorkspaceResult
+	if request.Operation == "software.apply" {
+		operationCtx = software.WithProgress(operationCtx, func(phase string, progress int) {
+			update, cancel := context.WithTimeout(operationCtx, 2*time.Second)
+			defer cancel()
+			_, _ = s.workspaceClient.workspaceHTTP(update, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "progress", &protocol.WorkspaceResult{OK: true, Data: map[string]any{"phase": phase, "progress": progress}})
+		})
+	}
+	if request.Operation == "runtime.command-status" {
+		result = protocol.WorkspaceResult{OK: true, Data: map[string]any{"lifecycleIdle": s.workspaceClient.lifecycleIdle()}}
+	} else {
+		result, err = s.workspaceExecutor.Workspace(operationCtx, *request)
+	}
+	if err != nil {
+		code := "WORKSPACE_OPERATION_FAILED"
+		candidate := err.Error()
+		valid := len(candidate) > 0 && len(candidate) < 64
+		for _, r := range candidate {
+			if !(r >= 'A' && r <= 'Z') && r != '_' {
+				valid = false
+			}
+		}
+		if valid {
+			code = candidate
+		}
+		result = protocol.WorkspaceResult{OK: false, Error: code}
+	}
+	// Delivery retries never re-execute the filesystem operation.
+	for attempt := 0; attempt < 3 && operationCtx.Err() == nil; attempt++ {
+		if _, err = s.workspaceClient.workspaceHTTP(operationCtx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "result", &result); err == nil {
+			return
+		}
+		select {
+		case <-operationCtx.Done():
+			return
+		case <-time.After(time.Second):
+		}
+	}
 }

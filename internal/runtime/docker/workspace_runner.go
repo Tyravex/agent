@@ -26,7 +26,8 @@ func (w *boundedWorkspaceOutput) Write(data []byte) (int, error) {
 	return size, nil
 }
 func (r *Runtime) RunWorkspaceCommand(ctx context.Context, args ...string) (string, error) {
-	ctx, cancel := context.WithTimeout(ctx, 125*time.Second)
+	// Callers retain their shorter read deadlines; software operations can verify full snapshots.
+	ctx, cancel := context.WithTimeout(ctx, 15*time.Minute)
 	defer cancel()
 	command := r.newCommand(ctx, args...)
 	output := &boundedWorkspaceOutput{limit: 12 * 1024 * 1024}

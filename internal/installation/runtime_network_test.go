@@ -24,7 +24,7 @@ func TestPublishedPortsAreBoundedAndExcludePrivateInspectFields(t *testing.T) {
 		{`not-json`, false, 0},
 	} {
 		manager, err := NewManager("node-1", "fixture-token", t.TempDir(), func(_ context.Context, args ...string) (string, error) {
-			if strings.Join(args, " ") != "container inspect --format {{json .HostConfig.PortBindings}} tyravex-service-1" {
+			if strings.Join(args, " ") != "container inspect --format {{json .HostConfig.PortBindings}}|{{.State.StartedAt}}|{{if .State.Running}}true{{else}}false{{end}} tyravex-service-1" {
 				t.Fatal("unexpected inspect fields", args)
 			}
 			return fixture.raw, nil

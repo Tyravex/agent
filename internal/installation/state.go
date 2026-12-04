@@ -13,20 +13,27 @@ import (
 var safeServiceID = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$`)
 
 type State struct {
-	RuntimeEdited bool                              `json:"runtimeEdited,omitempty"`
-	UsedDiskBytes *int64                            `json:"usedDiskBytes,omitempty"`
-	Configuration *protocol.ServiceInstallPayloadV2 `json:"configuration,omitempty"`
-	Prepared      bool                              `json:"prepared,omitempty"`
-	AppliedSHA    string                            `json:"appliedSha,omitempty"`
-	UploadedPaths []string                          `json:"uploadedPaths,omitempty"`
-	ServiceID     string                            `json:"serviceId"`
-	NodeID        string                            `json:"nodeId"`
-	Fingerprint   string                            `json:"fingerprint"`
-	Image         string                            `json:"image"`
-	Commit        string                            `json:"commit"`
-	DiskMB        int64                             `json:"diskMb"`
-	Ready         bool                              `json:"ready"`
-	DiskExceeded  bool                              `json:"diskExceeded"`
+	MinecraftPending         string                            `json:"minecraftPending,omitempty"`
+	MinecraftLast            string                            `json:"minecraftLast,omitempty"`
+	SoftwarePending          string                            `json:"softwarePending,omitempty"`
+	SoftwareLast             string                            `json:"softwareLast,omitempty"`
+	SoftwareIdentity         map[string]any                    `json:"softwareIdentity,omitempty"`
+	SoftwareSourceRevision   uint64                            `json:"softwareSourceRevision,omitempty"`
+	SoftwareIdentityRevision uint64                            `json:"softwareIdentityRevision,omitempty"`
+	RuntimeEdited            bool                              `json:"runtimeEdited,omitempty"`
+	UsedDiskBytes            *int64                            `json:"usedDiskBytes,omitempty"`
+	Configuration            *protocol.ServiceInstallPayloadV2 `json:"configuration,omitempty"`
+	Prepared                 bool                              `json:"prepared,omitempty"`
+	AppliedSHA               string                            `json:"appliedSha,omitempty"`
+	UploadedPaths            []string                          `json:"uploadedPaths,omitempty"`
+	ServiceID                string                            `json:"serviceId"`
+	NodeID                   string                            `json:"nodeId"`
+	Fingerprint              string                            `json:"fingerprint"`
+	Image                    string                            `json:"image"`
+	Commit                   string                            `json:"commit"`
+	DiskMB                   int64                             `json:"diskMb"`
+	Ready                    bool                              `json:"ready"`
+	DiskExceeded             bool                              `json:"diskExceeded"`
 }
 type stateStore struct {
 	directory string

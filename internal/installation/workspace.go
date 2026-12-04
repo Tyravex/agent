@@ -20,6 +20,8 @@ func (m *Manager) WorkspaceEnabled() bool {
 func (m *Manager) ConfigureWorkspaceRunner(run CommandRunner) { m.workspaceRun = run }
 func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceInstallPayloadV2, requestID string, request workspacefs.Request) (protocol.WorkspaceResult, error) {
 	var result protocol.WorkspaceResult
+	// Derive this policy only from agent-owned installation state, never file arguments.
+	request.ManagedMinecraft = payload.Project.Kind == "minecraft"
 	if !m.WorkspaceEnabled() {
 		return result, errors.New("WORKSPACE_HELPER_UNAVAILABLE")
 	}
@@ -38,8 +40,14 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 	name := "tyravex-workspace-" + requestID
 	args := append([]string{"container", "run", "--rm", "--name", name}, m.common(payload.ServiceID, payload.Resources)...)
 	network, image := "none", m.scannerImage
-	if request.Operation == "minecraft.install" {
+	if request.Operation == "minecraft.extensions.apply" {
+		network = "bridge"
+	}
+	if request.Operation == "minecraft.install" || request.Operation == "software.stage" {
 		network, image = "bridge", payload.Runtime.Image
+	}
+	if strings.HasPrefix(request.Operation, "minecraft.") && request.Operation != "minecraft.install" && request.MinecraftLive {
+		network = "container:" + containerName(payload.ServiceID)
 	}
 	args = append(args, "--label", "dev.tyravex.job="+requestID, "--network", network, "--user", "0:0", "--cap-add", "CHOWN", "--cap-add", "DAC_OVERRIDE", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/data,volume-nocopy", "--mount", "type=bind,source="+directory+",target=/request,readonly", "--mount", "type=bind,source="+m.workspaceBinary+",target=/tyravex-helper,readonly")
 	if strings.HasPrefix(request.Operation, "backup.") {
@@ -84,8 +92,11 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 	return result, nil
 }
 func workspaceRead(operation string) bool {
+	if strings.HasPrefix(operation, "minecraft.") && strings.HasSuffix(operation, ".read") {
+		return true
+	}
 	switch operation {
-	case "files.list", "files.read", "files.readChunk", "files.tree", "runtime.status", "runtime.metrics", "runtime.logs", "runtime.preflight", "runtime.network", "backup.list", "backup.read":
+	case "files.list", "files.read", "files.readChunk", "files.tree", "runtime.status", "runtime.metrics", "runtime.logs", "runtime.preflight", "runtime.network", "runtime.console", "software.detect", "backup.list", "backup.read":
 		return true
 	}
 	return false
@@ -105,15 +116,22 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 	m.mu.Lock()
 	state, known := m.states[request.ServiceID]
 	m.mu.Unlock()
-	if !known || !state.Ready || state.Configuration == nil {
+	if !known || (!state.Ready && !strings.HasPrefix(request.Operation, "software.")) || state.Configuration == nil {
 		return result, errors.New("SERVICE_NOT_INSTALLED")
 	}
 	timeout := 120 * time.Second
+	if request.Operation == "software.apply" {
+		timeout = 900 * time.Second
+	}
 	if strings.HasPrefix(request.Operation, "runtime.") {
 		timeout = 10 * time.Second
 	}
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
+	if request.Operation == "backup.restore" || strings.HasPrefix(request.Operation, "files.") && !workspaceRead(request.Operation) {
+		m.invalidateMinecraftPublicStatus(request.ServiceID)
+		defer m.invalidateMinecraftPublicStatus(request.ServiceID)
+	}
 	if !workspaceRead(request.Operation) {
 		m.mu.Lock()
 		if _, busy := m.active[request.ServiceID]; busy {
@@ -124,6 +142,18 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 		m.mu.Unlock()
 		defer func() { m.mu.Lock(); delete(m.active, request.ServiceID); m.mu.Unlock() }()
 	}
+	if request.Operation == "software.apply" {
+		return m.applySoftware(ctx, state, request)
+	}
+	if request.Operation == "software.detect" {
+		return m.detectSoftware(ctx, state, request.RequestID, request.Args.Force)
+	}
+	if state.SoftwarePending != "" && !workspaceRead(request.Operation) {
+		return result, errors.New("SOFTWARE_RECOVERY_REQUIRED")
+	}
+	if state.MinecraftPending != "" && !workspaceRead(request.Operation) && request.Operation != "minecraft.recovery.acknowledge" {
+		return result, errors.New("MC_RECOVERY_REQUIRED")
+	}
 	if err := m.ownedContainer(ctx, request.ServiceID); err != nil {
 		return result, err
 	}
@@ -131,8 +161,14 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 	if err != nil {
 		return result, err
 	}
+	if strings.HasPrefix(request.Operation, "minecraft.") {
+		return m.minecraftTools(ctx, state, request, strings.TrimSpace(running) == "true")
+	}
 	if (request.Operation == "backup.create" || request.Operation == "backup.restore") && strings.TrimSpace(running) == "true" {
 		return result, errors.New("STOP_SERVICE_FOR_BACKUP")
+	}
+	if request.Operation == "runtime.console" || request.Operation == "runtime.input" {
+		return m.runtimeConsole(ctx, state, request, strings.TrimSpace(running) == "true")
 	}
 	if request.Operation == "runtime.metrics" {
 		return protocol.WorkspaceResult{OK: true, Data: m.runtimeMetrics(ctx, state, strings.TrimSpace(running) == "true")}, nil
@@ -176,11 +212,21 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 	}
 	if !workspaceRead(request.Operation) && (!strings.HasPrefix(request.Operation, "backup.") || request.Operation == "backup.restore") {
 		m.invalidateMetricSample(request.ServiceID)
-		_ = m.updateState(request.ServiceID, func(s *State) error { s.RuntimeEdited = true; s.Prepared = false; return nil })
+		_ = m.updateState(request.ServiceID, func(s *State) error {
+			s.RuntimeEdited = true
+			s.Prepared = false
+			s.SoftwareSourceRevision++
+			return nil
+		})
 	}
 	result, err = m.workspaceHelper(ctx, *state.Configuration, request.RequestID, helper)
 	if err == nil && result.OK && !workspaceRead(request.Operation) && !strings.HasPrefix(request.Operation, "backup.") || err == nil && result.OK && request.Operation == "backup.restore" {
-		_ = m.updateState(request.ServiceID, func(s *State) error { s.RuntimeEdited = true; s.Prepared = false; return nil })
+		_ = m.updateState(request.ServiceID, func(s *State) error {
+			s.RuntimeEdited = true
+			s.Prepared = false
+			s.SoftwareSourceRevision++
+			return nil
+		})
 	}
 	return result, err
 }

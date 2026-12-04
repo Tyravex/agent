@@ -24,7 +24,10 @@ func (m *Manager) runtimeMetrics(ctx context.Context, state State, running bool)
 			data["metricsFresh"], data["sampledAt"] = true, sample.measuredAt.UTC().Format(time.RFC3339)
 		}
 	}
-	ports, verified := m.publishedPorts(ctx, state.ServiceID)
+	ports, verified, startedAt := m.inspectRuntimeNetwork(ctx, state.ServiceID)
+	if running && startedAt != "" {
+		data["startedAt"] = startedAt
+	}
 	data["publishedPorts"], data["portsVerified"] = ports, verified
 	data["measuredAt"] = time.Now().UTC().Format(time.RFC3339)
 	return data

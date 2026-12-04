@@ -79,7 +79,7 @@ type Client struct {
 type Session struct {
 	workspaceExecutor    WorkspaceExecutor
 	workspaceClient      *Client
-	workspaceSlots       chan struct{}
+	workspaceQueue       *workspaceQueue
 	installer            InstallationExecutor
 	environmentProvider  environmentProvider
 	projectFilesProvider projectFilesProvider
@@ -240,10 +240,17 @@ func (c *Client) connect(
 		capabilities = append(capabilities, "service.kill.v1")
 	}
 	if provider, ok := executor.(interface{ WorkspaceEnabled() bool }); ok && provider.WorkspaceEnabled() {
-		capabilities = append(capabilities, "service.workspace.v1", "service.workspace.files.v2", "service.lifecycle-reconcile.v1", protocol.ServiceMetricsCapability, protocol.ServiceNetworkInspectionCapability, protocol.ServiceRuntimeReadsCapability)
+		capabilities = append(capabilities, "service.workspace.v1", "service.workspace.files.v2", "service.lifecycle-reconcile.v1", protocol.ServiceMetricsCapability, protocol.ServiceNetworkInspectionCapability, protocol.ServiceRuntimeReadsCapability, protocol.ServiceSoftwareCapability, protocol.ServiceConsoleCapability)
+		capabilities = append(capabilities, "service.minecraft.tools.v1", protocol.ServiceMinecraftExtensionsCapability)
 		if installer, ok := executor.(interface{ InstallationEnabled() bool }); ok && installer.InstallationEnabled() {
 			capabilities = append(capabilities, "service.minecraft.v1", "service.steamcmd.valheim.v1")
 		}
+	}
+	if provider, ok := executor.(interface{ OperationsEnabled() bool }); ok && provider.OperationsEnabled() {
+		capabilities = append(capabilities, protocol.ServiceOperationsCapability)
+	}
+	if provider, ok := executor.(interface{ SftpEnabled() bool }); ok && provider.SftpEnabled() {
+		capabilities = append(capabilities, protocol.ServiceSftpCapability)
 	}
 	welcome, err := c.handshake(ctx, conn, capabilities)
 	if err != nil {
@@ -319,7 +326,7 @@ func (c *Client) connect(
 	if workspace, ok := executor.(WorkspaceExecutor); ok {
 		session.workspaceExecutor = workspace
 		session.workspaceClient = c
-		session.workspaceSlots = make(chan struct{}, 2)
+		session.workspaceQueue = newWorkspaceQueue(2, 32, 8*time.Second)
 	}
 	c.trackSession(session)
 

@@ -8,6 +8,8 @@ import (
 	"encoding/hex"
 	"errors"
 	"github.com/Tyravex/agent/internal/minecraft"
+	mctools "github.com/Tyravex/agent/internal/minecraft/tools"
+	"github.com/Tyravex/agent/internal/software"
 	"io"
 	"io/fs"
 	"os"
@@ -23,16 +25,28 @@ var ErrPath = errors.New("INVALID_SERVICE_PATH")
 var ErrConflict = errors.New("FILE_REVISION_CHANGED")
 
 type Args struct {
-	Entries          []FileReference `json:"entries,omitempty"`
-	Path             string          `json:"path,omitempty"`
-	Target           string          `json:"target,omitempty"`
-	ExpectedHash     string          `json:"expectedHash,omitempty"`
-	ExpectedRevision string          `json:"expectedRevision,omitempty"`
-	ContentBase64    string          `json:"contentBase64,omitempty"`
-	BackupID         string          `json:"backupId,omitempty"`
-	Offset           int64           `json:"offset,omitempty"`
+	Command string `json:"command,omitempty"`
+	Tool             *mctools.Input    `json:"tool,omitempty"`
+	Force            bool              `json:"force,omitempty"`
+	PlanID           string            `json:"planId,omitempty"`
+	Plan             *software.Plan    `json:"plan,omitempty"`
+	Environment      map[string]string `json:"environment,omitempty"`
+	Entries          []FileReference   `json:"entries,omitempty"`
+	Path             string            `json:"path,omitempty"`
+	Target           string            `json:"target,omitempty"`
+	ExpectedHash     string            `json:"expectedHash,omitempty"`
+	ExpectedRevision string            `json:"expectedRevision,omitempty"`
+	ContentBase64    string            `json:"contentBase64,omitempty"`
+	BackupID         string            `json:"backupId,omitempty"`
+	Offset           int64             `json:"offset,omitempty"`
 }
 type Request struct {
+	ManagedMinecraft  bool                `json:"managedMinecraft,omitempty"`
+	MinecraftLive     bool                `json:"minecraftLive,omitempty"`
+	FullVolume        bool                `json:"fullVolume,omitempty"`
+	SkipSafetyBackup  bool                `json:"skipSafetyBackup,omitempty"`
+	SoftwareArtifact  *software.Artifact  `json:"softwareArtifact,omitempty"`
+	StageID           string              `json:"stageId,omitempty"`
 	MinecraftArtifact *minecraft.Artifact `json:"minecraftArtifact,omitempty"`
 	EULAAccepted      bool                `json:"eulaAccepted,omitempty"`
 	Operation         string              `json:"operation"`
@@ -120,6 +134,12 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 		return nil, err
 	}
 	defer data.Close()
+	if req.FullVolume {
+		if !strings.HasPrefix(req.Operation, "backup.") {
+			return nil, ErrPath
+		}
+		return runBackup(data, backupDirectory, req)
+	}
 	info, err := data.Lstat("project")
 	if err != nil || !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
 		return nil, ErrPath
@@ -148,8 +168,23 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 	if strings.HasPrefix(req.Operation, "backup.") {
 		return runBackup(root, backupDirectory, req)
 	}
+	if strings.HasPrefix(req.Operation, "software.") {
+		return runSoftware(root, data, req)
+	}
+	if req.Operation == "minecraft.network.prepare" {
+		if !req.ManagedMinecraft {
+			return nil, ErrPath
+		}
+		return prepareMinecraftNetwork(root)
+	}
+	if strings.HasPrefix(req.Operation, "minecraft.") && req.Operation != "minecraft.install" {
+		return runMinecraftTools(root, req)
+	}
 	name, err := clean(req.Args.Path)
 	if err != nil {
+		return nil, err
+	}
+	if err = minecraftManagedPathError(req, name); err != nil {
 		return nil, err
 	}
 	if err = check(root, name, req.Operation == "files.write" || req.Operation == "files.mkdir", req.Operation == "files.remove"); err != nil {
@@ -250,6 +285,10 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 		if err != nil || len(content) > MaxFileBytes {
 			return nil, errors.New("FILE_TOO_LARGE")
 		}
+		content, err = normalizeMinecraftWrite(root, req, name, content)
+		if err != nil {
+			return nil, err
+		}
 		original, statErr := root.Lstat(name)
 		if statErr == nil {
 			hash, err := fileHash(root, name)
@@ -296,7 +335,12 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 			return nil, err
 		}
 		sum := sha256.Sum256(content)
-		return map[string]any{"sha256": hex.EncodeToString(sum[:])}, nil
+		result := map[string]any{"sha256": hex.EncodeToString(sum[:])}
+		if managedProperties(req, name) {
+			result["contentBase64"] = base64.StdEncoding.EncodeToString(content)
+			result["networkManaged"] = true
+		}
+		return result, nil
 	case "files.mkdir":
 		if name == "" {
 			return nil, ErrPath
@@ -330,6 +374,9 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 			if _, e = root.Lstat(target); !os.IsNotExist(e) {
 				return nil, ErrConflict
 			}
+			if managedProperties(req, target) {
+				return renameMinecraftProperties(root, req, name)
+			}
 			err = root.Rename(name, target)
 		}
 		return map[string]any{}, err
@@ -355,7 +402,7 @@ func preflight(root *os.Root, req Request) map[string]any {
 		return map[string]any{"startBlockers": blockers}
 	}
 	if req.StartupMode == "java-jar" {
-		return minecraftPreflight(root)
+		return minecraftPreflight(root, req.ManagedMinecraft)
 	}
 	// Dependency installers can produce a configured entrypoint from a build script.
 	if req.PackageManager == "npm" || req.PackageManager == "pnpm" {

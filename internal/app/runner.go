@@ -24,6 +24,7 @@ type Runner struct {
 	localDockerHost        string
 	localOwnershipIdentity *ownershipIdentity
 	startedAt              time.Time
+	additionalServices     *additionalServiceState
 }
 
 func NewRunner(cfg config.Config) *Runner {
@@ -55,6 +56,7 @@ func (r *Runner) Run(ctx context.Context) {
 		defer cancel()
 		go manager.RunMonitor(monitorCtx)
 		go manager.RunMetricsSampler(monitorCtx)
+		r.runAdditionalServices(monitorCtx)
 	}
 	reconnectDelay := reconnectInitialDelay
 

@@ -34,11 +34,16 @@ func (r *Runner) prepareServices() (*installation.Manager, error) {
 		return nil, err
 	}
 	manager.ConfigureWorkspaceRunner(runtime.RunWorkspaceCommand)
-	execution, err := transport.NewOwnershipExecution(r.config.NodeID, commands.NewOwnershipSyncManager(r.config.NodeID), manager)
+	manager.ConfigureConsoleInput(runtime.RunServiceInput)
+	managed, err := r.prepareAdditionalServices(manager, client.OperationsHTTPClient())
 	if err != nil {
 		return nil, err
 	}
-	if err = execution.EnableInstallation(manager); err != nil {
+	execution, err := transport.NewOwnershipExecution(r.config.NodeID, commands.NewOwnershipSyncManager(r.config.NodeID), managed)
+	if err != nil {
+		return nil, err
+	}
+	if err = execution.EnableInstallation(managed); err != nil {
 		return nil, err
 	}
 	r.transport = client

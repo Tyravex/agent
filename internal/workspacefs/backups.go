@@ -21,6 +21,7 @@ import (
 var backupID = regexp.MustCompile(`^[a-f0-9-]{36}$`)
 
 type Backup struct {
+	Scope     string `json:"scope,omitempty"`
 	ID        string `json:"id"`
 	CreatedAt string `json:"createdAt"`
 	Bytes     int64  `json:"bytes"`
@@ -74,7 +75,11 @@ func internalLink(name, target string) bool {
 	return resolved != ".." && !strings.HasPrefix(resolved, "../")
 }
 func createBackup(project, backups *os.Root, limit int64, safety bool) (Backup, error) {
+	return createScopedBackup(project, backups, limit, safety, "")
+}
+func createScopedBackup(project, backups *os.Root, limit int64, safety bool, scope string) (Backup, error) {
 	result := Backup{ID: randomID(), CreatedAt: time.Now().UTC().Format(time.RFC3339), Safety: safety}
+	result.Scope = scope
 	items, err := backupList(backups)
 	if err != nil {
 		return result, err
@@ -244,12 +249,26 @@ func validateArchive(backups *os.Root, entry Backup, limit int64) error {
 	return nil
 }
 func restoreBackup(project, backups *os.Root, entry Backup, limit int64) (map[string]any, error) {
+	return restoreScopedBackup(project, backups, entry, limit, true)
+}
+func restoreScopedBackup(project, backups *os.Root, entry Backup, limit int64, safetyRequired bool, policies ...*minecraftRestorePolicy) (map[string]any, error) {
 	if err := validateArchive(backups, entry, limit); err != nil {
 		return nil, err
 	}
-	safety, err := createBackup(project, backups, limit, true)
-	if err != nil {
+	var policy *minecraftRestorePolicy
+	if len(policies) > 0 {
+		policy = policies[0]
+	}
+	if err := policy.validate(backups, entry); err != nil {
 		return nil, err
+	}
+	var safety Backup
+	var err error
+	if safetyRequired {
+		safety, err = createScopedBackup(project, backups, limit, true, entry.Scope)
+		if err != nil {
+			return nil, err
+		}
 	}
 	directory, err := project.Open(".")
 	if err != nil {
@@ -324,6 +343,9 @@ func restoreBackup(project, backups *os.Root, entry Backup, limit int64) (map[st
 		}
 		return nil
 	})
+	if err := policy.apply(project); err != nil {
+		return nil, errors.New("RESTORE_PARTIAL_SAFETY_BACKUP_AVAILABLE")
+	}
 	return map[string]any{"safetyBackup": safety}, nil
 }
 func runBackup(project *os.Root, directory string, req Request) (map[string]any, error) {
@@ -336,11 +358,27 @@ func runBackup(project *os.Root, directory string, req Request) (map[string]any,
 		return nil, errors.New("INVALID_BACKUP_LIMIT")
 	}
 	switch req.Operation {
+	case "backup.verify":
+		entry, err := readBackup(backups, req.Args.BackupID)
+		if err != nil {
+			return nil, err
+		}
+		if entry.Skipped != 0 {
+			return nil, errors.New("SOFTWARE_BACKUP_INCOMPLETE")
+		}
+		if (entry.Scope == "volume") != req.FullVolume {
+			return nil, ErrPath
+		}
+		return map[string]any{"verified": true}, validateArchive(backups, entry, req.MaxBytes)
 	case "backup.list":
 		list, err := backupList(backups)
 		return map[string]any{"backups": list, "limit": 5}, err
 	case "backup.create":
-		entry, err := createBackup(project, backups, req.MaxBytes, false)
+		scope := ""
+		if req.FullVolume {
+			scope = "volume"
+		}
+		entry, err := createScopedBackup(project, backups, req.MaxBytes, false, scope)
 		return map[string]any{"backup": entry}, err
 	case "backup.read":
 		entry, err := readBackup(backups, req.Args.BackupID)
@@ -378,7 +416,17 @@ func runBackup(project *os.Root, directory string, req Request) (map[string]any,
 		if err != nil {
 			return nil, err
 		}
-		return restoreBackup(project, backups, entry, req.MaxBytes)
+		if (entry.Scope == "volume") != req.FullVolume {
+			return nil, errors.New("SOFTWARE_BACKUP_SCOPE_MISMATCH")
+		}
+		if req.SkipSafetyBackup && !req.FullVolume {
+			return nil, ErrPath
+		}
+		policy, err := newMinecraftRestorePolicy(project, req)
+		if err != nil {
+			return nil, err
+		}
+		return restoreScopedBackup(project, backups, entry, req.MaxBytes, !req.SkipSafetyBackup, policy)
 	}
 	return nil, errors.New("UNSUPPORTED_BACKUP_OPERATION")
 }

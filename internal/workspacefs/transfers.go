@@ -180,6 +180,9 @@ func runCopy(root *os.Root, req Request, name string) (map[string]any, error) {
 			}
 		}
 	}
+	if err = normalizeMinecraftTransfer(root, req, stage, target); err != nil {
+		return nil, err
+	}
 	if current, e := root.Lstat(name); e != nil || revision(current) != req.Args.ExpectedRevision {
 		return nil, ErrConflict
 	}

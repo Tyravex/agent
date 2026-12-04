@@ -1,0 +1,17 @@
+{
+  "id": "skyblock",
+  "version": "1.0.0",
+  "minecraftVersion": "1.21.1",
+  "dataVersion": 3955,
+  "sha256": "c2708ca93f7521837a24fdf736479a7e33165c9a518bdd81bd22ef7d94ebc8c0",
+  "bytes": 303598,
+  "origin": "Original Tyravex Skyblock world generated on official Minecraft Vanilla 1.21.1",
+  "generation": "Void flat world; 9x9 island at y=80; oak tree and starter chest; no players or credentials",
+  "files": [
+    "level.dat",
+    "region/r.-1.-1.mca",
+    "region/r.-1.0.mca",
+    "region/r.0.-1.mca",
+    "region/r.0.0.mca"
+  ]
+}
