@@ -25,7 +25,7 @@ var ErrPath = errors.New("INVALID_SERVICE_PATH")
 var ErrConflict = errors.New("FILE_REVISION_CHANGED")
 
 type Args struct {
-	Command string `json:"command,omitempty"`
+	Command          string            `json:"command,omitempty"`
 	Tool             *mctools.Input    `json:"tool,omitempty"`
 	Force            bool              `json:"force,omitempty"`
 	PlanID           string            `json:"planId,omitempty"`
