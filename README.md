@@ -5,7 +5,9 @@ Standalone node daemon for Tyravex Panel, written in Go.
 
 ## Features
 
-- Authenticated heartbeat to Tyravex Panel
+- Authenticated WebSocket transport, heartbeat, ownership and reconnect recovery
+- Supported service installation, lifecycle, console, files and runtime observations
+- Linux workspace/SFTP helpers, bounded file access and revocable SFTP credentials
 - Local HTTP API with separate authentication token
 - Docker Engine diagnostics
 - YAML configuration
@@ -97,8 +99,9 @@ When Docker integration is disabled or unavailable,
 the endpoint returns HTTP 503.
 
 Never expose the HTTP API directly to the public internet.
-Remote Panel-to-Agent access requires a secure transport
-mechanism, which is not yet implemented.
+Panel commands use authenticated WebSocket transport with validated ownership
+and scoped capabilities. Configure the correct panel TLS origin/private CA; a
+connected heartbeat does not prove that every service capability is enabled.
 
 ## Commands
 
@@ -167,3 +170,24 @@ See [GitHub Releases](https://github.com/Tyravex/agent/releases).
 - The local HTTP API does not provide TLS.
 - Do not expose the local API directly over a public network.
 ```
+
+## Release packages and helper compatibility
+
+Linux release archives include the host agent, tyravex-workspace-linux-ARCH and
+tyravex-sftp-linux-ARCH
+for the selected architecture. Windows archives contain the Windows host agent;
+Docker Desktop still needs the matching Linux helpers from the corresponding
+Linux package. Place the workspace helper beside the agent or configure
+TYRAVEX_WORKSPACE_HELPER explicitly. Optional SFTP requires its helper absolute
+path in TYRAVEX_SFTP_HELPER and a protected host key. Preserve the private service
+state directory across upgrades.
+
+The release workflow injects internal/buildinfo identity and verifies the native
+Linux binary before publication. Source builds without release flags report dev.
+Inspect the exact executable using version --json; copying source or changing a
+tag does not replace a running process or its helpers. Do not mix architectures.
+
+Use the [agent operator guide](https://github.com/Tyravex/docs/blob/main/agent/index.md)
+and the example configuration from the same revision. Environment-controlled
+optional SFTP/runtime features require their explicit configuration and readiness
+checks. Never publish host keys, node tokens or a populated config.yml.

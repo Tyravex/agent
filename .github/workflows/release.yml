@@ -97,12 +97,12 @@ jobs:
 
           mkdir -p dist/package
 
-          COMMIT="$(git rev-parse --short HEAD)"
+          COMMIT="$(git rev-parse HEAD)"
           BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
-          LDFLAGS="-X github.com/Tyravex/agent/internal/version.Number=$VERSION"
-          LDFLAGS="$LDFLAGS -X github.com/Tyravex/agent/internal/version.Commit=$COMMIT"
-          LDFLAGS="$LDFLAGS -X github.com/Tyravex/agent/internal/version.BuildDate=$BUILD_DATE"
+          LDFLAGS="-X github.com/Tyravex/agent/internal/buildinfo.Number=$VERSION"
+          LDFLAGS="$LDFLAGS -X github.com/Tyravex/agent/internal/buildinfo.Commit=$COMMIT"
+          LDFLAGS="$LDFLAGS -X github.com/Tyravex/agent/internal/buildinfo.BuildDate=$BUILD_DATE"
 
           go build \
             -trimpath \
@@ -110,9 +110,32 @@ jobs:
             -o "dist/package/tyravex-agent${{ matrix.extension }}" \
             ./cmd/tyravex-agent
 
+          if [[ "$GOOS" == "linux" ]]; then
+            go build -trimpath -o dist/package/tyravex-workspace-linux-$GOARCH ./cmd/tyravex-workspace
+            go build -trimpath -o dist/package/tyravex-sftp-linux-$GOARCH ./cmd/sftp-helper
+          fi
+
+          echo "RELEASE_COMMIT=$COMMIT" >> "$GITHUB_ENV"
+          echo "RELEASE_BUILD_DATE=$BUILD_DATE" >> "$GITHUB_ENV"
           cp config.example.yml dist/package/
           cp VERSION dist/package/
           cp README.md dist/package/
+
+      - name: Verify native release identity and helpers
+        if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
+        shell: bash
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          INFO="$(dist/package/tyravex-agent version --json)"
+          grep -Fq "\"version\": \"$VERSION\"" <<< "$INFO"
+          grep -Fq "\"commit\": \"$RELEASE_COMMIT\"" <<< "$INFO"
+          grep -Fq "\"buildDate\": \"$RELEASE_BUILD_DATE\"" <<< "$INFO"
+          grep -Fq '"os": "linux"' <<< "$INFO"
+          grep -Fq '"arch": "amd64"' <<< "$INFO"
+          test -x dist/package/tyravex-workspace-linux-amd64
+          test -x dist/package/tyravex-sftp-linux-amd64
 
       - name: Package ZIP
         if: matrix.archive == 'zip'
