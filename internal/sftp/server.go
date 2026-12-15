@@ -7,14 +7,16 @@ import (
 	"golang.org/x/crypto/ssh"
 	"io"
 	"net"
+	"strings"
 	"sync"
 	"time"
 )
 
 type Credentials struct {
-	ID       string `json:"id"`
-	Password string `json:"password"`
-	LeaseID  string `json:"leaseId"`
+	ID        string `json:"id"`
+	Password  string `json:"password,omitempty"`
+	PublicKey string `json:"publicKey,omitempty"`
+	LeaseID   string `json:"leaseId"`
 }
 type Validator interface {
 	Validate(context.Context, Credentials) (Grant, error)
@@ -51,6 +53,13 @@ func (s *Server) Handle(ctx context.Context, conn net.Conn) error {
 		}
 		return &ssh.Permissions{}, nil
 	}}
+	cfg.PublicKeyCallback = func(meta ssh.ConnMetadata, key ssh.PublicKey) (*ssh.Permissions, error) {
+		if len(meta.User()) != 36 || (key.Type() != ssh.KeyAlgoED25519 && key.Type() != ssh.KeyAlgoRSA) {
+			return nil, errors.New("authentication failed")
+		}
+		// This callback also handles unsigned probes. Defer authorization until SSH verifies possession.
+		return &ssh.Permissions{Extensions: map[string]string{"account-public-key": strings.TrimSpace(string(ssh.MarshalAuthorizedKey(key)))}}, nil
+	}
 	cfg.AddHostKey(s.Signer)
 	_ = conn.SetDeadline(time.Now().Add(15 * time.Second))
 	connection, channels, requests, err := ssh.NewServerConn(conn, cfg)
@@ -58,6 +67,14 @@ func (s *Server) Handle(ctx context.Context, conn net.Conn) error {
 		return err
 	}
 	defer connection.Close()
+	if connection.Permissions != nil && connection.Permissions.Extensions["account-public-key"] != "" {
+		credentials = Credentials{ID: connection.User(), PublicKey: connection.Permissions.Extensions["account-public-key"], LeaseID: leaseID()}
+		grant, err = s.Validator.Validate(ctx, credentials)
+		if err != nil || !grant.Readable || grant.ExpiresAt.Before(time.Now()) || grant.LeaseSeconds < 1 || grant.LeaseSeconds > 20 {
+			return errors.New("authentication failed")
+		}
+	}
+
 	_ = conn.SetDeadline(time.Time{})
 	s.mu.Lock()
 	if s.active == nil {
