@@ -40,9 +40,14 @@ func Prepare(root *os.Root, artifact Artifact) error {
 	command := exec.CommandContext(ctx, "java", args...)
 	command.Dir = root.Name()
 	command.Env = []string{"PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "JAVA_HOME=/opt/java/openjdk", "HOME=" + root.Name(), "LANG=C.UTF-8", "GIT_CONFIG_NOSYSTEM=1", "GIT_TERMINAL_PROMPT=0"}
-	log,err:=NewInstallerLog(root);if err!=nil{return err};defer log.Close()
- command.Stdout=log;command.Stderr=log
- isolateInstaller(command)
+	log, err := NewInstallerLog(root)
+	if err != nil {
+		return err
+	}
+	defer log.Close()
+	command.Stdout = log
+	command.Stderr = log
+	isolateInstaller(command)
 	// Compiler output may contain unbounded upstream diagnostics. Return a stable code, not raw logs.
 	if err := command.Run(); err != nil {
 		return errors.New("SOFTWARE_INSTALLER_FAILED")
