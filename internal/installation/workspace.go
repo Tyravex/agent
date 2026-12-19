@@ -40,11 +40,30 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 	name := "tyravex-workspace-" + requestID
 	args := append([]string{"container", "run", "--rm", "--name", name}, m.common(payload.ServiceID, payload.Resources)...)
 	network, image := "none", m.scannerImage
-	if request.Operation == "minecraft.extensions.apply" {
-		network = "bridge"
+	// Download helpers need the Java runtime's system CA bundle. The minimal scanner
+	// has no trust store; local JAR management keeps network access disabled.
+	if request.Operation == "minecraft.extensions.apply" && request.Args.Tool != nil && request.Args.Tool.ExtensionPlan != nil {
+		for _, artifact := range request.Args.Tool.ExtensionPlan.Files {
+			if artifact.URL != "" {
+				network, image = "bridge", payload.Runtime.Image
+				break
+			}
+		}
 	}
 	if request.Operation == "minecraft.install" || request.Operation == "software.stage" {
 		network, image = "bridge", payload.Runtime.Image
+		if request.SoftwareArtifact != nil {
+			installerPayload := payload
+			installerPayload.Project.SoftwareArtifact = request.SoftwareArtifact
+			var err error
+			image, err = m.minecraftInstallerImage(ctx, installerPayload)
+			if err != nil {
+				return result, err
+			}
+			if request.SoftwareArtifact.Engine == "spigot" || request.SoftwareArtifact.Engine == "forge" || request.SoftwareArtifact.Engine == "neoforge" {
+				args = append(args, "--cap-add", "SETUID", "--cap-add", "SETGID", "--cap-add", "FOWNER")
+			}
+		}
 	}
 	if strings.HasPrefix(request.Operation, "minecraft.") && request.Operation != "minecraft.install" && request.MinecraftLive {
 		network = "container:" + containerName(payload.ServiceID)

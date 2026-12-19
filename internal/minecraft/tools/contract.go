@@ -17,6 +17,7 @@ type Input struct {
 	ExtensionPlan *ExtensionPlan    `json:"extensionPlan,omitempty"`
 }
 type ExtensionFile struct {
+	Enabled       *bool  `json:"enabled,omitempty"`
 	ProjectID     string `json:"projectId"`
 	VersionID     string `json:"versionId"`
 	Filename      string `json:"filename"`
@@ -29,6 +30,8 @@ type ExtensionFile struct {
 	ContentBase64 string `json:"contentBase64,omitempty"`
 }
 type ExtensionPlan struct {
+	Action      string            `json:"action,omitempty"`
+	Target      string            `json:"target,omitempty"`
 	Engine      string            `json:"engine"`
 	GameVersion string            `json:"gameVersion"`
 	Files       []ExtensionFile   `json:"files"`

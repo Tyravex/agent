@@ -9,7 +9,6 @@ import (
 	"io"
 	"os"
 	"path"
-	"strings"
 
 	"github.com/Tyravex/agent/internal/minecraft"
 	"github.com/Tyravex/agent/internal/software"
@@ -53,44 +52,20 @@ func detectSoftware(root *os.Root) (map[string]any, error) {
 	if len(archive.File) > 20000 {
 		return result, nil
 	}
-	for _, entry := range archive.File {
-		name := strings.ToLower(entry.Name)
-		if strings.Contains(name, "net/fabricmc/") {
-			result["engine"] = "fabric"
-			return result, nil
-		}
-		if strings.Contains(name, "net/neoforged/") {
-			result["engine"] = "neoforge"
-			return result, nil
-		}
-		if strings.Contains(name, "net/minecraftforge/") {
-			result["engine"] = "forge"
-			return result, nil
-		}
-	}
-	for _, entry := range archive.File {
-		name := strings.ToLower(entry.Name)
-		if strings.Contains(name, "purpur") {
-			result["engine"] = "purpur"
-			return result, nil
-		}
-		if strings.Contains(name, "paperclip") || strings.Contains(name, "papermc") {
-			result["engine"] = "paper"
-			return result, nil
-		}
-		if strings.Contains(name, "org/bukkit/") || strings.Contains(name, "org/spigotmc/") {
-			result["engine"] = "spigot"
-			return result, nil
-		}
+	engine := minecraftArchiveEngine(archive)
+	// A Vanilla identity still requires the exact official artifact proof in the manager.
+	if engine != "vanilla" {
+		result["engine"] = engine
 	}
 	return result, nil
 }
+
 func softwareStage(root *os.Root, req Request) (map[string]any, error) {
 	if !backupID.MatchString(req.StageID) {
 		return nil, ErrPath
 	}
 	const parent = ".tyravex-software"
-	if e := root.Mkdir(parent, 0700); e != nil && !os.IsExist(e) {
+	if e := root.Mkdir(parent, 0755); e != nil && !os.IsExist(e) {
 		return nil, e
 	}
 	info, e := root.Lstat(parent)
@@ -109,6 +84,13 @@ func softwareStage(root *os.Root, req Request) (map[string]any, error) {
 	digest := ""
 	if req.SoftwareArtifact != nil {
 		digest, e = software.Download(context.Background(), stage, *req.SoftwareArtifact)
+		if e == nil {
+			e = software.Prepare(stage, *req.SoftwareArtifact)
+			logErr := preserveMinecraftInstallerLog(root, stage)
+			if e == nil {
+				e = logErr
+			}
+		}
 	} else if req.MinecraftArtifact != nil {
 		e = minecraft.Download(context.Background(), stage, *req.MinecraftArtifact)
 	} else {
@@ -117,6 +99,9 @@ func softwareStage(root *os.Root, req Request) (map[string]any, error) {
 	if e != nil {
 		_ = root.RemoveAll(name)
 		_ = root.Remove(parent)
+		return nil, e
+	}
+	if e = stageMinecraftRecipe(stage, req.SoftwareArtifact); e != nil {
 		return nil, e
 	}
 	return map[string]any{"staged": true, "sha256": digest}, nil
@@ -160,6 +145,27 @@ func softwarePublish(root *os.Root, req Request) (map[string]any, error) {
 		}
 	} else if !os.IsNotExist(targetErr) {
 		return nil, targetErr
+	}
+	if e = publishMinecraftCompanions(root, req.StageID); e != nil {
+		return nil, e
+	}
+	// Generated loader libraries are published only after the full-volume backup and staging checks.
+	libraries := path.Join(".tyravex-software", req.StageID, "libraries")
+	if info, err := root.Lstat(libraries); err == nil {
+		if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+			return nil, ErrPath
+		}
+		if err = check(root, "libraries", true, true); err != nil {
+			return nil, err
+		}
+		if err = root.RemoveAll("libraries"); err != nil {
+			return nil, err
+		}
+		if err = root.Rename(libraries, "libraries"); err != nil {
+			return nil, err
+		}
+	} else if !os.IsNotExist(err) {
+		return nil, err
 	}
 	// Rename replaces a regular JAR atomically on the Linux workspace filesystem.
 	// Keep the old JAR in place when publication fails; never unlink it first.

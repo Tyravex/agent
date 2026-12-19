@@ -1,0 +1,66 @@
+package workspacefs
+
+import (
+	"archive/zip"
+	"os"
+	"strings"
+)
+
+// Inspect bounded JAR metadata without hashing a large server artifact for each catalog read.
+func minecraftExtensionEngine(root *os.Root) string {
+	if check(root, "server.jar", false, false) != nil {
+		return "custom"
+	}
+	file, err := root.Open("server.jar")
+	if err != nil {
+		return "custom"
+	}
+	defer file.Close()
+	info, err := file.Stat()
+	if err != nil || !info.Mode().IsRegular() || info.Size() > 512*1048576 {
+		return "custom"
+	}
+	archive, err := zip.NewReader(&limitedMetadataReader{file: file, remaining: 4 * 1048576}, info.Size())
+	if err != nil || len(archive.File) > 20000 {
+		return "custom"
+	}
+	return minecraftArchiveEngine(archive)
+}
+
+// Software identity and extension policy share precedence across mixed loader namespaces.
+func minecraftArchiveEngine(archive *zip.Reader) string {
+	markers := map[string]bool{}
+	for _, entry := range archive.File {
+		name := strings.ToLower(entry.Name)
+		for _, marker := range []string{"net/fabricmc/", "net/neoforged/", "net/minecraftforge/", "purpur", "paperclip", "papermc", "org/bukkit/", "org/spigotmc/", "net/minecraft/server/", "net/minecraft/bundler/"} {
+			if strings.Contains(name, marker) {
+				markers[marker] = true
+			}
+		}
+	}
+	for _, row := range []struct {
+		engine  string
+		markers []string
+	}{
+		{"fabric", []string{"net/fabricmc/"}}, {"neoforge", []string{"net/neoforged/"}}, {"forge", []string{"net/minecraftforge/"}},
+		{"purpur", []string{"purpur"}}, {"paper", []string{"paperclip", "papermc"}}, {"spigot", []string{"org/bukkit/", "org/spigotmc/"}},
+		{"vanilla", []string{"net/minecraft/server/", "net/minecraft/bundler/"}},
+	} {
+		for _, marker := range row.markers {
+			if markers[marker] {
+				return row.engine
+			}
+		}
+	}
+	return "custom"
+}
+
+func extensionKindForEngine(engine string) string {
+	switch engine {
+	case "paper", "spigot", "purpur":
+		return "plugin"
+	case "fabric", "forge", "neoforge":
+		return "mod"
+	}
+	return ""
+}

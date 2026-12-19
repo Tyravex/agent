@@ -17,5 +17,10 @@ func ValidateMinecraftProject(value ServiceInstallPayloadV2) error {
 		value.Catalog.Install.Mode != "minecraft" || value.Catalog.RuntimeVersion == nil || *value.Catalog.RuntimeVersion != strconv.Itoa(project.JavaMajor) {
 		return errors.New("invalid Minecraft project or allocation")
 	}
+	if project.SoftwareArtifact != nil {
+		if project.SoftwareArtifact.Validate() != nil || project.SoftwareArtifact.GameVersion != "" && project.SoftwareArtifact.GameVersion != project.Version {
+			return errors.New("invalid Minecraft software recipe")
+		}
+	}
 	return nil
 }

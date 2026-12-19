@@ -18,7 +18,7 @@ import (
 
 func (a Artifact) Validate() error {
 	u, e := url.Parse(a.URL)
-	if e != nil || u.Scheme != "https" || u.User != nil || u.Port() != "" || u.RawQuery != "" || u.Fragment != "" {
+	if e != nil || u.Scheme != "https" || u.User != nil || u.Port() != "" || u.RawQuery != "" || u.Fragment != "" || u.RawPath != "" || strings.Contains(u.Path, "/../") {
 		return errors.New("SOFTWARE_ARTIFACT_INVALID")
 	}
 	valid := regexp.MustCompile(`^[A-Za-z0-9_.+\-]{1,80}$`)
@@ -35,9 +35,12 @@ func (a Artifact) Validate() error {
 			return errors.New("SOFTWARE_ARTIFACT_INVALID")
 		}
 	default:
-		return errors.New("SOFTWARE_ENGINE_UNSUPPORTED")
+		return a.validateAdditionalEngine()
 	}
 	return nil
+}
+func softwareDownloadHost(a Artifact, host, original string) bool {
+	return host == original || a.Engine == "spigot" && host == "release-assets.githubusercontent.com"
 }
 func publicIP(ip netip.Addr) bool {
 	ip = ip.Unmap()
@@ -58,7 +61,7 @@ func Download(ctx context.Context, root *os.Root, a Artifact) (string, error) {
 	u, _ := url.Parse(a.URL)
 	transport := &http.Transport{Proxy: nil, TLSHandshakeTimeout: 10 * time.Second, ResponseHeaderTimeout: 15 * time.Second, DialContext: func(ctx context.Context, network, address string) (net.Conn, error) {
 		host, port, e := net.SplitHostPort(address)
-		if e != nil || host != u.Hostname() || port != "443" {
+		if e != nil || (!softwareDownloadHost(a, host, u.Hostname())) || port != "443" {
 			return nil, errors.New("SOFTWARE_ARTIFACT_INVALID")
 		}
 		ips, e := net.DefaultResolver.LookupNetIP(ctx, "ip", host)
@@ -73,7 +76,12 @@ func Download(ctx context.Context, root *os.Root, a Artifact) (string, error) {
 		return (&net.Dialer{Timeout: 10 * time.Second}).DialContext(ctx, network, net.JoinHostPort(ips[0].String(), port))
 	}}
 	defer transport.CloseIdleConnections()
-	client := &http.Client{Transport: transport, Timeout: 3 * time.Minute, CheckRedirect: func(*http.Request, []*http.Request) error { return errors.New("SOFTWARE_DOWNLOAD_REDIRECT") }}
+	client := &http.Client{Transport: transport, Timeout: 3 * time.Minute, CheckRedirect: func(req *http.Request, via []*http.Request) error {
+		if a.Engine != "spigot" || len(via) > 3 || req.URL.Scheme != "https" || req.URL.User != nil || req.URL.Port() != "" || req.URL.Hostname() != "release-assets.githubusercontent.com" {
+			return errors.New("SOFTWARE_DOWNLOAD_REDIRECT")
+		}
+		return nil
+	}}
 	return download(ctx, root, a, client)
 }
 func download(ctx context.Context, root *os.Root, a Artifact, client *http.Client) (string, error) {
@@ -85,7 +93,7 @@ func download(ctx context.Context, root *os.Root, a Artifact, client *http.Clien
 		return "", e
 	}
 	req.Header.Set("Accept-Encoding", "identity")
-	req.Header.Set("User-Agent", "Tyravex-Agent-Software/1")
+	req.Header.Set("User-Agent", "Tyravex-Agent-Software/1 (https://github.com/Tyravex/agent)")
 	response, e := client.Do(req)
 	if e != nil {
 		return "", errors.New("SOFTWARE_DOWNLOAD_FAILED")

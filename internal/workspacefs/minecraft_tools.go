@@ -102,7 +102,11 @@ func runMinecraftTools(root *os.Root, req Request) (map[string]any, error) {
 		}
 		return map[string]any{"commandAccepted": true, "reply": reply}, nil
 	case "minecraft.extensions.read":
-		return minecraftExtensions(root)
+		data, err := minecraftExtensions(root)
+		if err == nil {
+			data["running"] = req.MinecraftLive
+		}
+		return data, err
 	case "minecraft.extensions.apply":
 		if req.MinecraftLive {
 			return nil, errors.New("MC_STOP_REQUIRED")

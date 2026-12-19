@@ -204,12 +204,13 @@ func (m *Manager) applySoftware(ctx context.Context, state State, request protoc
 		}
 		if payload.Project.Kind == "minecraft" {
 			engine := plan.Input.Target.Engine
-			if engine != "vanilla" && engine != "paper" && engine != "fabric" {
+			if engine != "vanilla" && engine != "paper" && engine != "fabric" && engine != "spigot" && engine != "purpur" && engine != "forge" && engine != "neoforge" {
 				return finishFailure("SOFTWARE_ENGINE_UNSUPPORTED")
 			}
 			if engine == "vanilla" && plan.Artifact != nil || engine != "vanilla" && (plan.Artifact == nil || plan.Artifact.Engine != engine || plan.Artifact.Validate() != nil) {
 				return finishFailure("SOFTWARE_ARTIFACT_INVALID")
 			}
+			payload.Project.SoftwareArtifact = plan.Artifact
 			artifact := minecraftArtifact(payload.Project)
 			software.Report(ctx, "DOWNLOAD", 40)
 			result, e := helper("software.stage", workspacefs.Request{StageID: journal.PlanID, SoftwareArtifact: plan.Artifact, MinecraftArtifact: &artifact})

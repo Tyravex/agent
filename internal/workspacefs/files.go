@@ -194,6 +194,19 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 		if !req.EULAAccepted || req.MinecraftArtifact == nil {
 			return nil, errors.New("MINECRAFT_EULA_REQUIRED")
 		}
+		if req.SoftwareArtifact != nil {
+			// Reuse the same isolated staging path as managed software changes.
+			id := make([]byte, 16)
+			if _, err := rand.Read(id); err != nil {
+				return nil, err
+			}
+			value := hex.EncodeToString(id)
+			req.StageID = value[:8] + "-" + value[8:12] + "-" + value[12:16] + "-" + value[16:20] + "-" + value[20:]
+			if _, err := softwareStage(root, req); err != nil {
+				return nil, err
+			}
+			return softwarePublish(root, req)
+		}
 		if err := minecraft.Download(context.Background(), root, *req.MinecraftArtifact); err != nil {
 			return nil, errors.New("MINECRAFT_DOWNLOAD_FAILED")
 		}

@@ -1,0 +1,122 @@
+package installation
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"github.com/Tyravex/agent/internal/software"
+	"github.com/Tyravex/agent/internal/transport/protocol"
+	"net"
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+	"time"
+)
+
+// Opt-in proof: actual official installers, isolated volumes, no existing node or service state.
+func TestMinecraftEngineInstallersDocker(t *testing.T) {
+	if os.Getenv("TYRAVEX_MINECRAFT_ENGINES_TEST") != "1" {
+		t.Skip("requires disposable engine test opt-in")
+	}
+	var fixture struct {
+		Payload   protocol.ServiceInstallPayloadV2 `json:"payload"`
+		Artifacts []software.Artifact              `json:"artifacts"`
+	}
+	raw, err := os.ReadFile(os.Getenv("TYRAVEX_MINECRAFT_ENGINES_FIXTURE"))
+	if err != nil || json.Unmarshal(raw, &fixture) != nil {
+		t.Fatal("public fixture required")
+	}
+	for _, artifact := range fixture.Artifacts {
+		t.Run(artifact.Engine, func(t *testing.T) {
+			if wanted := os.Getenv("TYRAVEX_MINECRAFT_ENGINE"); wanted != "" && wanted != artifact.Engine {
+				t.Skip("different selected engine")
+			}
+			node := fmt.Sprintf("engine-proof-%s-%d", artifact.Engine, time.Now().UnixNano())
+			p := fixture.Payload
+			p.ServiceID = node
+			p.NodeID = node
+			p.JobID = node
+			p.Egg.Key = "tyravex.minecraft.java." + artifact.Engine
+			p.Project.SoftwareArtifact = &artifact
+			listener, err := net.Listen("tcp", "127.0.0.1:0")
+			if err != nil {
+				t.Fatal(err)
+			}
+			p.Project.HostPort = listener.Addr().(*net.TCPAddr).Port
+			p.Project.HostIP = "127.0.0.1"
+			listener.Close()
+			run := func(ctx context.Context, args ...string) (string, error) {
+				out, err := exec.CommandContext(ctx, "docker", args...).CombinedOutput()
+				return string(out), err
+			}
+			t.Cleanup(func() {
+				ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+				defer cancel()
+				for _, kind := range []string{"container", "volume"} {
+					args := []string{kind, "ls", "--filter", "label=dev.tyravex.node=" + node, "--format", "{{.Name}}"}
+					if kind == "container" {
+						args = []string{kind, "ls", "--all", "--filter", "label=dev.tyravex.node=" + node, "--format", "{{.Names}}"}
+					}
+					names, _ := run(ctx, args...)
+					for _, name := range strings.Fields(names) {
+						remove := []string{kind, "rm"}
+						if kind == "container" {
+							remove = append(remove, "--force")
+						}
+						remove = append(remove, name)
+						if _, err := run(ctx, remove...); err != nil {
+							t.Error("owned resource cleanup failed", name)
+						}
+					}
+				}
+			})
+			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
+			defer cancel()
+			manager, err := NewManager(node, "proof-key", t.TempDir(), run)
+			if err != nil {
+				t.Fatal(err)
+			}
+			manager.workspaceBinary = os.Getenv("TYRAVEX_WORKSPACE_HELPER")
+			manager.ConfigureWorkspaceRunner(run)
+			manager.settleInterval = 100 * time.Millisecond
+			if err := manager.Install(ctx, p, map[string]string{}); err != nil {
+				diagnostic, _ := run(ctx, "container", "run", "--rm", "--network", "none", "--read-only", "--label", "dev.tyravex.node="+node, "--mount", "type=volume,source="+volumeName(node)+",target=/data,readonly", "busybox:1.37", "sh", "-c", "tail -60 /data/project/.tyravex-installer.log 2>/dev/null || true")
+				t.Fatal("installation", err, diagnostic)
+			}
+			identity, identityErr := manager.detectSoftware(ctx, manager.states[node], "11111111-2222-3333-4444-555555555555", true)
+			if identityErr != nil || !identity.OK || identity.Data["engine"] != artifact.Engine {
+				t.Fatalf("engine identity: %#v %v", identity, identityErr)
+			}
+			if err := manager.StartConfigured(ctx, p, map[string]string{}, nil); err != nil {
+				t.Fatal("start", err)
+			}
+			deadline := time.Now().Add(4 * time.Minute)
+			logs := ""
+			for time.Now().Before(deadline) {
+				logs, _ = run(ctx, "container", "logs", containerName(node))
+				if strings.Contains(logs, "Done (") {
+					break
+				}
+				time.Sleep(time.Second)
+			}
+			if !strings.Contains(logs, "Done (") {
+				if len(logs) > 5000 {
+					logs = logs[len(logs)-5000:]
+				}
+				t.Fatal("server did not become ready", logs)
+			}
+			if err := manager.Stop(ctx, node); err != nil {
+				t.Fatal("stop", err)
+			}
+			// Start again from the persisted recipe, not from a mutable upstream alias.
+			if err := manager.StartConfigured(ctx, p, map[string]string{}, nil); err != nil {
+				t.Fatal("restart", err)
+			}
+			if err := manager.Stop(ctx, node); err != nil {
+				t.Fatal("second stop", err)
+			}
+			t.Log(artifact.Engine + " installed, reached Done, stopped and started again")
+		})
+	}
+}

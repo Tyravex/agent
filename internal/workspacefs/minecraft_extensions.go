@@ -29,6 +29,7 @@ var extensionHash = regexp.MustCompile(`^[a-f0-9]{128}$`)
 var extensionConfigPath = regexp.MustCompile(`^(config|defaultconfigs|kubejs|scripts)/[A-Za-z0-9_+./ -]+$`)
 
 type minecraftExtensionHistory struct {
+	Action     string   `json:"action,omitempty"`
 	At         string   `json:"at"`
 	ProjectIDs []string `json:"projectIds"`
 	Filenames  []string `json:"filenames"`
@@ -82,7 +83,7 @@ func readExtensionLedger(root *os.Root) (minecraftExtensionLedger, error) {
 		return ledger, errors.New("MC_EXTENSION_LEDGER_INVALID")
 	}
 	for _, entry := range ledger.Installed {
-		if _, err := extensionPath(entry); err != nil {
+		if _, err := installedExtensionPath(entry); err != nil {
 			return ledger, err
 		}
 	}
@@ -101,6 +102,7 @@ func minecraftExtensions(root *os.Root) (map[string]any, error) {
 		fingerprints = append(fingerprints, fmt.Sprintf("server.jar:%d:%d", info.Size(), info.ModTime().UnixNano()))
 	}
 	installed := []mc.ExtensionFile{}
+	localFiles := []minecraftLocalExtension{}
 	for _, directory := range []string{"plugins", "mods"} {
 		if _, err := root.Lstat(directory); os.IsNotExist(err) {
 			continue
@@ -121,7 +123,7 @@ func minecraftExtensions(root *os.Root) (map[string]any, error) {
 			return nil, errors.New("MC_SCAN_LIMIT")
 		}
 		for _, entry := range entries {
-			if !extensionFilename.MatchString(entry.Name()) {
+			if !extensionFilename.MatchString(strings.TrimSuffix(entry.Name(), ".disabled")) {
 				continue
 			}
 			if entry.Type()&os.ModeSymlink != 0 {
@@ -132,12 +134,24 @@ func minecraftExtensions(root *os.Root) (map[string]any, error) {
 				return nil, ErrPath
 			}
 			fingerprints = append(fingerprints, fmt.Sprintf("%s/%s:%d:%d", directory, entry.Name(), info.Size(), info.ModTime().UnixNano()))
+			kind := "plugin"
+			if directory == "mods" {
+				kind = "mod"
+			}
+			localFiles = append(localFiles, minecraftLocalExtension{Path: path.Join(directory, entry.Name()), Filename: entry.Name(), Kind: kind, Size: info.Size(), Enabled: !strings.HasSuffix(entry.Name(), ".disabled")})
 		}
 	}
 	for _, entry := range ledger.Installed {
-		name, _ := extensionPath(entry)
+		name, _ := installedExtensionPath(entry)
 		if check(root, name, false, false) == nil {
 			installed = append(installed, entry)
+			for index := range localFiles {
+				if localFiles[index].Path == name {
+					localFiles[index].Managed = true
+					localFiles[index].ProjectID = entry.ProjectID
+					localFiles[index].VersionID = entry.VersionID
+				}
+			}
 			if entry.Kind == "config" {
 				if info, e := root.Stat(name); e == nil {
 					fingerprints = append(fingerprints, fmt.Sprintf("%s:%d:%d", name, info.Size(), info.ModTime().UnixNano()))
@@ -150,7 +164,13 @@ func minecraftExtensions(root *os.Root) (map[string]any, error) {
 		Ledger       minecraftExtensionLedger
 		Fingerprints []string
 	}{ledger, fingerprints})
-	return map[string]any{"revision": mcHash(encoded), "installed": installed, "history": ledger.History}, nil
+	engine := minecraftExtensionEngine(root)
+	detection := "DETECTED"
+	if engine == "custom" {
+		detection = "UNKNOWN"
+	}
+	sort.Slice(localFiles, func(i, j int) bool { return localFiles[i].Path < localFiles[j].Path })
+	return map[string]any{"revision": mcHash(encoded), "installed": installed, "history": ledger.History, "localFiles": localFiles, "detectedEngine": engine, "detection": detection}, nil
 }
 
 func downloadMinecraftExtension(ctx context.Context, root *os.Root, target string, entry mc.ExtensionFile) error {
@@ -230,7 +250,16 @@ func applyMinecraftExtensions(root *os.Root, req Request, input mc.Input) (resul
 		return nil, ErrConflict
 	}
 	plan := input.ExtensionPlan
-	if plan == nil || len(plan.Files) < 1 || len(plan.Files) > 256 || len(plan.Remove) > 256 {
+	if plan == nil {
+		return nil, errors.New("MC_EXTENSION_PLAN_INVALID")
+	}
+	if extensionKindForEngine(plan.Engine) == "" || snapshot["detectedEngine"] != plan.Engine {
+		return nil, errors.New("MC_EXTENSION_ENGINE_MISMATCH")
+	}
+	if plan.Action != "" && plan.Action != "INSTALL" {
+		return manageMinecraftExtension(root, plan, snapshot)
+	}
+	if plan.Target != "" || len(plan.Files) < 1 || len(plan.Files) > 256 || len(plan.Remove) > 256 {
 		return nil, errors.New("MC_EXTENSION_PLAN_INVALID")
 	}
 	ledger, err := readExtensionLedger(root)
@@ -239,7 +268,7 @@ func applyMinecraftExtensions(root *os.Root, req Request, input mc.Input) (resul
 	}
 	known := map[string]mc.ExtensionFile{}
 	for _, entry := range ledger.Installed {
-		name, _ := extensionPath(entry)
+		name, _ := installedExtensionPath(entry)
 		known[name] = entry
 	}
 	targets := map[string]bool{}
@@ -247,7 +276,7 @@ func applyMinecraftExtensions(root *os.Root, req Request, input mc.Input) (resul
 	total := int64(0)
 	inlineTotal := 0
 	for _, entry := range plan.Files {
-		name, err := extensionPath(entry)
+		name, err := installedExtensionPath(entry)
 		if err != nil {
 			return nil, err
 		}
@@ -341,7 +370,7 @@ func applyMinecraftExtensions(root *os.Root, req Request, input mc.Input) (resul
 		backups[name] = backup
 	}
 	for index, entry := range plan.Files {
-		name, _ := extensionPath(entry)
+		name, _ := installedExtensionPath(entry)
 		directory := path.Dir(name)
 		if err = extensionDirectories(root, directory); err != nil {
 			return nil, err
@@ -356,7 +385,7 @@ func applyMinecraftExtensions(root *os.Root, req Request, input mc.Input) (resul
 	}
 	next := []mc.ExtensionFile{}
 	for _, entry := range ledger.Installed {
-		name, _ := extensionPath(entry)
+		name, _ := installedExtensionPath(entry)
 		if !replace[name] && !targets[name] {
 			next = append(next, entry)
 		}

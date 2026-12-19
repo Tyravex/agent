@@ -254,7 +254,7 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 			return protocol.InstallHelperUnavailable
 		}
 		artifact := minecraftArtifact(payload.Project)
-		result, err := m.workspaceHelper(ctx, payload, payload.JobID+"-minecraft", workspacefs.Request{Operation: "minecraft.install", MinecraftArtifact: &artifact, EULAAccepted: payload.Project.EULAAccepted})
+		result, err := m.workspaceHelper(ctx, payload, payload.JobID+"-minecraft", workspacefs.Request{Operation: "minecraft.install", SoftwareArtifact: payload.Project.SoftwareArtifact, MinecraftArtifact: &artifact, EULAAccepted: payload.Project.EULAAccepted})
 		if err != nil {
 			return protocol.InstallPreparationFailed
 		}
@@ -351,7 +351,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 	}
 	if payload.Catalog.Startup.Mode == "java-jar" {
 		entrypoint = "java"
-		arguments = minecraftJavaArguments(payload.Project.JavaMajor)
+		arguments = minecraftProjectArguments(payload.Project)
 	}
 	if payload.Project.Kind == "steam" {
 		entrypoint = "/bin/sh"

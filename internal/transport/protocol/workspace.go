@@ -8,6 +8,7 @@ import (
 const ServiceConsoleCapability = "service.console.input.v1"
 const ServiceOperationsCapability = "service.operations.v1"
 const ServiceSftpCapability = "service.sftp.v1"
+const ServiceMinecraftExtensionManagementCapability = "service.minecraft.extensions.v2"
 const ServiceMinecraftExtensionsCapability = "service.minecraft.extensions.v1"
 const ServiceMetricsCapability = "service.metrics.v1"
 const ServiceRuntimeReadsCapability = "service.runtime.reads.v2"

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"github.com/Tyravex/agent/internal/software"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"io"
 	"regexp"
@@ -11,24 +12,25 @@ import (
 )
 
 type ServiceGitProject struct {
-	HostIP        string `json:"hostIp,omitempty"`
-	AppID         int    `json:"appId,omitempty"`
-	Version       string `json:"version,omitempty"`
-	URL           string `json:"url,omitempty"`
-	SHA1          string `json:"sha1,omitempty"`
-	Bytes         int64  `json:"bytes,omitempty"`
-	JavaMajor     int    `json:"javaMajor,omitempty"`
-	HostPort      int    `json:"hostPort,omitempty"`
-	EULAAccepted  bool   `json:"eulaAccepted,omitempty"`
-	Kind          string `json:"kind,omitempty"`
-	BundleID      string `json:"bundleId,omitempty"`
-	SHA256        string `json:"sha256,omitempty"`
-	FileCount     int    `json:"fileCount,omitempty"`
-	TotalBytes    int64  `json:"totalBytes,omitempty"`
-	RepositoryURL string `json:"repositoryUrl,omitempty"`
-	Reference     string `json:"reference,omitempty"`
-	Commit        string `json:"commit,omitempty"`
-	Subdirectory  string `json:"subdirectory"`
+	SoftwareArtifact *software.Artifact `json:"softwareArtifact,omitempty"`
+	HostIP           string             `json:"hostIp,omitempty"`
+	AppID            int                `json:"appId,omitempty"`
+	Version          string             `json:"version,omitempty"`
+	URL              string             `json:"url,omitempty"`
+	SHA1             string             `json:"sha1,omitempty"`
+	Bytes            int64              `json:"bytes,omitempty"`
+	JavaMajor        int                `json:"javaMajor,omitempty"`
+	HostPort         int                `json:"hostPort,omitempty"`
+	EULAAccepted     bool               `json:"eulaAccepted,omitempty"`
+	Kind             string             `json:"kind,omitempty"`
+	BundleID         string             `json:"bundleId,omitempty"`
+	SHA256           string             `json:"sha256,omitempty"`
+	FileCount        int                `json:"fileCount,omitempty"`
+	TotalBytes       int64              `json:"totalBytes,omitempty"`
+	RepositoryURL    string             `json:"repositoryUrl,omitempty"`
+	Reference        string             `json:"reference,omitempty"`
+	Commit           string             `json:"commit,omitempty"`
+	Subdirectory     string             `json:"subdirectory"`
 }
 type ServiceInstallPayloadV2 struct {
 	FormatVersion int               `json:"formatVersion"`
@@ -115,14 +117,14 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 	if value.Project.Kind == "steam" {
 		p := value.Project
 		if p.AppID != 896660 || p.HostPort < 1024 || p.HostPort > 65534 || p.Subdirectory != "." || value.Egg.Key != "tyravex.valheim.vanilla" || value.Runtime.Image != steamcmd.BaseImage || value.Catalog.Install.Mode != "steamcmd" || value.Resources.MemoryMB < 4096 || value.Resources.DiskMB < 10240 ||
-			p.Version != "" || p.URL != "" || p.SHA1 != "" || p.Bytes != 0 || p.JavaMajor != 0 || p.EULAAccepted || p.RepositoryURL != "" || p.Reference != "" || p.Commit != "" || p.BundleID != "" || p.SHA256 != "" || p.FileCount != 0 || p.TotalBytes != 0 {
+			p.SoftwareArtifact != nil || p.Version != "" || p.URL != "" || p.SHA1 != "" || p.Bytes != 0 || p.JavaMajor != 0 || p.EULAAccepted || p.RepositoryURL != "" || p.Reference != "" || p.Commit != "" || p.BundleID != "" || p.SHA256 != "" || p.FileCount != 0 || p.TotalBytes != 0 {
 			return errors.New("invalid Valheim project")
 		}
 	} else if value.Project.Kind == "minecraft" {
 		if err := ValidateMinecraftProject(value); err != nil {
 			return err
 		}
-	} else if value.Project.Version != "" || value.Project.URL != "" || value.Project.SHA1 != "" || value.Project.Bytes != 0 || value.Project.JavaMajor != 0 || value.Project.HostPort != 0 || value.Project.EULAAccepted || value.Catalog.Install.Mode == "minecraft" {
+	} else if value.Project.SoftwareArtifact != nil || value.Project.Version != "" || value.Project.URL != "" || value.Project.SHA1 != "" || value.Project.Bytes != 0 || value.Project.JavaMajor != 0 || value.Project.HostPort != 0 || value.Project.EULAAccepted || value.Catalog.Install.Mode == "minecraft" {
 		return errors.New("unexpected Minecraft fields")
 	} else if value.Project.Kind == "files" {
 		if !ValidFilesDescriptor(value.Project) {

@@ -241,9 +241,9 @@ func (c *Client) connect(
 	}
 	if provider, ok := executor.(interface{ WorkspaceEnabled() bool }); ok && provider.WorkspaceEnabled() {
 		capabilities = append(capabilities, "service.workspace.v1", "service.workspace.files.v2", "service.lifecycle-reconcile.v1", protocol.ServiceMetricsCapability, protocol.ServiceNetworkInspectionCapability, protocol.ServiceRuntimeReadsCapability, protocol.ServiceSoftwareCapability, protocol.ServiceConsoleCapability)
-		capabilities = append(capabilities, "service.minecraft.tools.v1", protocol.ServiceMinecraftExtensionsCapability)
+		capabilities = append(capabilities, "service.minecraft.tools.v1", protocol.ServiceMinecraftExtensionsCapability, protocol.ServiceMinecraftExtensionManagementCapability)
 		if installer, ok := executor.(interface{ InstallationEnabled() bool }); ok && installer.InstallationEnabled() {
-			capabilities = append(capabilities, "service.minecraft.v1", "service.steamcmd.valheim.v1")
+			capabilities = append(capabilities, "service.minecraft.v1", "service.minecraft.engines.v1", "service.steamcmd.valheim.v1")
 		}
 	}
 	if provider, ok := executor.(interface{ OperationsEnabled() bool }); ok && provider.OperationsEnabled() {

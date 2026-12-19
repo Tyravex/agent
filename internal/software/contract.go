@@ -29,11 +29,12 @@ type Plan struct {
 	RestoreOperationID string          `json:"restoreOperationId,omitempty"`
 }
 type Artifact struct {
-	Engine    string `json:"engine"`
-	Version   string `json:"version"`
-	URL       string `json:"url"`
-	SHA256    string `json:"sha256,omitempty"`
-	Bytes     int64  `json:"bytes,omitempty"`
-	Loader    string `json:"loader,omitempty"`
-	Installer string `json:"installer,omitempty"`
+	GameVersion string `json:"gameVersion,omitempty"`
+	Engine      string `json:"engine"`
+	Version     string `json:"version"`
+	URL         string `json:"url"`
+	SHA256      string `json:"sha256,omitempty"`
+	Bytes       int64  `json:"bytes,omitempty"`
+	Loader      string `json:"loader,omitempty"`
+	Installer   string `json:"installer,omitempty"`
 }

@@ -2,6 +2,14 @@ package installation
 
 import "github.com/Tyravex/agent/internal/transport/protocol"
 
+func minecraftProjectArguments(project protocol.ServiceGitProject) []string {
+	args := minecraftJavaArguments(project.JavaMajor)
+	if project.SoftwareArtifact != nil && project.SoftwareArtifact.ArgumentsFile() != "" {
+		args = append(args[:len(args)-3], "@"+project.SoftwareArtifact.ArgumentsFile(), "nogui")
+	}
+	return args
+}
+
 const minecraftNativeDirectory = "/run/tyravex-native"
 
 func minecraftRuntimeMounts(payload protocol.ServiceInstallPayloadV2) []string {

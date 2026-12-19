@@ -53,7 +53,7 @@ func TestMinecraftGeneratorNamesRespectServerPropertyDialect(t *testing.T) {
 	}
 }
 func TestExtensionInlineInstallAndConfinement(t *testing.T) {
-	root, backups := minecraftFixture(t)
+	root, backups := extensionFixture(t, "fabric")
 	view := minecraftCall(t, root, backups, "extensions.read", nil)
 	data := []byte("{\"enabled\":true}")
 	digest := sha512.Sum512(data)
@@ -79,7 +79,7 @@ func TestExtensionInlineInstallAndConfinement(t *testing.T) {
 	}
 }
 func TestExtensionChecksumFailurePreservesExistingFiles(t *testing.T) {
-	root, backups := minecraftFixture(t)
+	root, backups := extensionFixture(t, "fabric")
 	view := minecraftCall(t, root, backups, "extensions.read", nil)
 	file := mc.ExtensionFile{ProjectID: "pack", VersionID: "v1", Filename: "settings.json", Destination: "config/settings.json", Kind: "config", Size: 3, SHA512: hex.EncodeToString(make([]byte, 64)), ContentBase64: base64.StdEncoding.EncodeToString([]byte("new"))}
 	_, err := Run(root, backups, Request{Operation: "minecraft.extensions.apply", MaxBytes: 16 * 1048576, Args: Args{Tool: &mc.Input{Revision: view["revision"].(string), ExtensionPlan: &mc.ExtensionPlan{Engine: "fabric", Files: []mc.ExtensionFile{file}}}}})
