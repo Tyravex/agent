@@ -22,6 +22,7 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 	var result protocol.WorkspaceResult
 	// Derive this policy only from agent-owned installation state, never file arguments.
 	request.ManagedMinecraft = payload.Project.Kind == "minecraft"
+	request.ManagedProxy = payload.Project.Kind == "minecraft-proxy"
 	if !m.WorkspaceEnabled() {
 		return result, errors.New("WORKSPACE_HELPER_UNAVAILABLE")
 	}
@@ -50,7 +51,7 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 			}
 		}
 	}
-	if request.Operation == "minecraft.install" || request.Operation == "software.stage" {
+	if request.Operation == "proxy.install" || request.Operation == "minecraft.install" || request.Operation == "software.stage" {
 		network, image = "bridge", payload.Runtime.Image
 		if request.SoftwareArtifact != nil {
 			installerPayload := payload

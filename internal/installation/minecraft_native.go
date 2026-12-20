@@ -4,6 +4,9 @@ import "github.com/Tyravex/agent/internal/transport/protocol"
 
 func minecraftProjectArguments(project protocol.ServiceGitProject) []string {
 	args := minecraftJavaArguments(project.JavaMajor)
+	if project.Kind == "minecraft-proxy" {
+		return args[:len(args)-1]
+	}
 	if project.SoftwareArtifact != nil && project.SoftwareArtifact.ArgumentsFile() != "" {
 		args = append(args[:len(args)-3], "@"+project.SoftwareArtifact.ArgumentsFile(), "nogui")
 	}
@@ -13,7 +16,7 @@ func minecraftProjectArguments(project protocol.ServiceGitProject) []string {
 const minecraftNativeDirectory = "/run/tyravex-native"
 
 func minecraftRuntimeMounts(payload protocol.ServiceInstallPayloadV2) []string {
-	if payload.Project.Kind != "minecraft" {
+	if payload.Project.Kind != "minecraft" && payload.Project.Kind != "minecraft-proxy" {
 		return nil
 	}
 	return []string{"--tmpfs", minecraftNativeDirectory + ":rw,exec,nosuid,nodev,size=64m,mode=0700,uid=1000,gid=1000"}

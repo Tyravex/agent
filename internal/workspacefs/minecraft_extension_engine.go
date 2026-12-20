@@ -32,7 +32,7 @@ func minecraftArchiveEngine(archive *zip.Reader) string {
 	markers := map[string]bool{}
 	for _, entry := range archive.File {
 		name := strings.ToLower(entry.Name)
-		for _, marker := range []string{"net/fabricmc/", "net/neoforged/", "net/minecraftforge/", "purpur", "paperclip", "papermc", "org/bukkit/", "org/spigotmc/", "net/minecraft/server/", "net/minecraft/bundler/"} {
+		for _, marker := range []string{"com/velocitypowered/proxy/velocityserver.class", "net/md_5/bungee/bungeecord.class", "net/md_5/bungee/bootstrap.class", "net/fabricmc/", "net/neoforged/", "net/minecraftforge/", "purpur", "paperclip", "papermc", "org/bukkit/", "org/spigotmc/", "net/minecraft/server/", "net/minecraft/bundler/"} {
 			if strings.Contains(name, marker) {
 				markers[marker] = true
 			}
@@ -42,7 +42,7 @@ func minecraftArchiveEngine(archive *zip.Reader) string {
 		engine  string
 		markers []string
 	}{
-		{"fabric", []string{"net/fabricmc/"}}, {"neoforge", []string{"net/neoforged/"}}, {"forge", []string{"net/minecraftforge/"}},
+		{"velocity", []string{"com/velocitypowered/proxy/velocityserver.class"}}, {"bungeecord", []string{"net/md_5/bungee/bungeecord.class", "net/md_5/bungee/bootstrap.class"}}, {"fabric", []string{"net/fabricmc/"}}, {"neoforge", []string{"net/neoforged/"}}, {"forge", []string{"net/minecraftforge/"}},
 		{"purpur", []string{"purpur"}}, {"paper", []string{"paperclip", "papermc"}}, {"spigot", []string{"org/bukkit/", "org/spigotmc/"}},
 		{"vanilla", []string{"net/minecraft/server/", "net/minecraft/bundler/"}},
 	} {
@@ -57,7 +57,7 @@ func minecraftArchiveEngine(archive *zip.Reader) string {
 
 func extensionKindForEngine(engine string) string {
 	switch engine {
-	case "paper", "spigot", "purpur":
+	case "paper", "spigot", "purpur", "velocity", "bungeecord":
 		return "plugin"
 	case "fabric", "forge", "neoforge":
 		return "mod"

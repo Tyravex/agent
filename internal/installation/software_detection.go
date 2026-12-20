@@ -15,7 +15,7 @@ func (m *Manager) detectSoftware(ctx context.Context, state State, id string, fo
 	cached := !force && state.SoftwareIdentity != nil && state.SoftwareSourceRevision == state.SoftwareIdentityRevision
 	if cached {
 		data = maps.Clone(state.SoftwareIdentity)
-	} else if state.Configuration.Project.Kind == "minecraft" {
+	} else if state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy" {
 		result, e := m.workspaceHelper(ctx, *state.Configuration, id, workspacefs.Request{Operation: "software.detect"})
 		if e != nil || !result.OK {
 			if state.SoftwarePending == "" {
@@ -25,7 +25,7 @@ func (m *Manager) detectSoftware(ctx context.Context, state State, id string, fo
 		} else {
 			data = result.Data
 		}
-		if data["sha1"] == state.Configuration.Project.SHA1 {
+		if state.Configuration.Project.Kind == "minecraft" && data["sha1"] == state.Configuration.Project.SHA1 {
 			data["engine"] = "vanilla"
 		}
 	} else if state.Configuration.Project.Kind == "steam" {

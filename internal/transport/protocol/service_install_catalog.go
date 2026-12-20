@@ -70,7 +70,7 @@ func ValidateServiceInstallCatalog(value ServiceInstallCatalog) error {
 		}
 		return nil
 	}
-	if value.Install.Mode == "minecraft" {
+	if value.Install.Mode == "minecraft" || value.Install.Mode == "minecraft-proxy" {
 		if value.Install.PackageManager != "none" || value.Startup.Mode != "java-jar" || value.Startup.Entrypoint == nil || *value.Startup.Entrypoint != "server.jar" || value.ProfileID != nil || value.RuntimeVersion == nil {
 			return errors.New("invalid Minecraft catalog")
 		}

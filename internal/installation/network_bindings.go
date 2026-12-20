@@ -7,7 +7,7 @@ import (
 )
 
 func runtimeBindings(payload protocol.ServiceInstallPayloadV2) []protocol.ServicePortBinding {
-	if payload.Project.Kind == "minecraft" {
+	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" {
 		return []protocol.ServicePortBinding{{Name: "game", Protocol: "tcp", ContainerPort: 25565, HostPort: payload.Project.HostPort, HostIP: payload.Project.HostIP}}
 	}
 	if payload.Project.Kind == "steam" {

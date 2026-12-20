@@ -89,7 +89,7 @@ func (m *Manager) minecraftTools(ctx context.Context, state State, request proto
 	fail := func(code string) (protocol.WorkspaceResult, error) {
 		return protocol.WorkspaceResult{OK: false, Error: code}, nil
 	}
-	if state.Configuration.Project.Kind != "minecraft" {
+	if state.Configuration.Project.Kind != "minecraft" && !(state.Configuration.Project.Kind == "minecraft-proxy" && strings.HasPrefix(request.Operation, "minecraft.extensions.")) {
 		return fail("MC_UNSUPPORTED_SERVICE")
 	}
 	token := m.minecraftPresentation.token(state.ServiceID, state.Fingerprint)

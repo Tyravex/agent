@@ -47,6 +47,12 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 		previousProject.HostPort, nextProject.HostPort = 0, 0
 		previousProject.HostIP, nextProject.HostIP = "", ""
 	}
+	if payload.Project.Kind == "minecraft-proxy" {
+		previousProject.Proxy, nextProject.Proxy = nil, nil
+		if previousProject.Artifact != nil && nextProject.Artifact != nil && *previousProject.Artifact == *nextProject.Artifact {
+			previousProject.Artifact, nextProject.Artifact = nil, nil
+		}
+	}
 	if payload.Project.Kind != "files" && previousProject != nextProject {
 		return errors.New("installed Git source changed")
 	}
@@ -95,7 +101,7 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	if err := m.updateState(payload.ServiceID, func(s *State) error { s.Prepared = false; return nil }); err != nil {
 		return err
 	}
-	changed := payload.Project.Kind != "minecraft" && payload.Project.Kind != "steam" && (!state.Prepared || payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256)
+	changed := payload.Project.Kind != "minecraft" && payload.Project.Kind != "minecraft-proxy" && payload.Project.Kind != "steam" && (!state.Prepared || payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256)
 	if changed {
 		if payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256 {
 			// Validate every destination before deleting or copying any managed source file.
@@ -160,6 +166,15 @@ done`
 	}
 	if err := m.checkDisk(ctx, payload.ServiceID); err != nil {
 		return err
+	}
+	if payload.Project.Kind == "minecraft-proxy" {
+		result, err := m.workspaceHelper(ctx, payload, payload.JobID+"-proxy-configure", workspacefs.Request{Operation: "proxy.configure", ProxySettings: payload.Project.Proxy})
+		if err != nil {
+			return err
+		}
+		if !result.OK {
+			return errors.New(result.Error)
+		}
 	}
 	// Only replace the verified, stopped container; its persistent volume is retained.
 	if _, err := m.command(ctx, "container", "rm", containerName(payload.ServiceID)); err != nil {

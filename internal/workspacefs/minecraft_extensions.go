@@ -280,7 +280,7 @@ func applyMinecraftExtensions(root *os.Root, req Request, input mc.Input) (resul
 		if err != nil {
 			return nil, err
 		}
-		compatible := entry.Kind == "plugin" && (plan.Engine == "paper" || plan.Engine == "spigot" || plan.Engine == "purpur") || (entry.Kind == "mod" || entry.Kind == "config") && (plan.Engine == "fabric" || plan.Engine == "forge" || plan.Engine == "neoforge")
+		compatible := entry.Kind == "plugin" && (plan.Engine == "paper" || plan.Engine == "spigot" || plan.Engine == "purpur" || plan.Engine == "velocity" || plan.Engine == "bungeecord") || (entry.Kind == "mod" || entry.Kind == "config") && (plan.Engine == "fabric" || plan.Engine == "forge" || plan.Engine == "neoforge")
 		if !compatible || targets[name] {
 			return nil, errors.New("MC_EXTENSION_INCOMPATIBLE")
 		}

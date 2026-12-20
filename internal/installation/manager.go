@@ -246,6 +246,17 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 		if err := m.installSteam(ctx, payload); err != nil {
 			return err
 		}
+	} else if payload.Project.Kind == "minecraft-proxy" {
+		if _, err := m.helper(ctx, payload, "proxy-directory", m.scannerImage, "mkdir", "-p", "/app/project"); err != nil {
+			return err
+		}
+		result, err := m.workspaceHelper(ctx, payload, payload.JobID+"-proxy", workspacefs.Request{Operation: "proxy.install", SoftwareArtifact: payload.Project.Artifact, ProxySettings: payload.Project.Proxy})
+		if err != nil {
+			return err
+		}
+		if !result.OK {
+			return errors.New(result.Error)
+		}
 	} else if payload.Project.Kind == "minecraft" {
 		if _, err := m.helper(ctx, payload, "minecraft-directory", m.scannerImage, "mkdir", "-p", "/app/project"); err != nil {
 			return protocol.InstallPreparationFailed
@@ -295,7 +306,7 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	}
 	return m.updateState(payload.ServiceID, func(state *State) error {
 		state.Ready = true
-		state.Prepared = payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam"
+		state.Prepared = payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" || payload.Project.Kind == "steam"
 		state.AppliedSHA = payload.Project.SHA256
 		return nil
 	})
@@ -329,7 +340,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 	}
 	create := append([]string{"container", "create", "--name", containerName(payload.ServiceID)}, m.common(payload.ServiceID, payload.Resources)...)
 	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", "unless-stopped", "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
-	if payload.Project.Kind == "minecraft" {
+	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" {
 		create = append(create, "--stop-timeout", "60")
 		create = append(create, minecraftRuntimeMounts(payload)...)
 	}
@@ -422,7 +433,7 @@ func (m *Manager) start(ctx context.Context, id, softwarePlanID string) error {
 	if err := m.checkDisk(ctx, id); err != nil {
 		return err
 	}
-	if state.Configuration != nil && state.Configuration.Project.Kind == "minecraft" {
+	if state.Configuration != nil && (state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy") {
 		running, err := m.command(ctx, "container", "inspect", "--format", "{{.State.Running}}", containerName(id))
 		if err != nil {
 			return err
@@ -430,7 +441,15 @@ func (m *Manager) start(ctx context.Context, id, softwarePlanID string) error {
 		if strings.TrimSpace(running) == "true" {
 			return nil
 		}
-		if err = m.prepareMinecraftStart(ctx, *state.Configuration); err != nil {
+		if state.Configuration.Project.Kind == "minecraft-proxy" {
+			result, err := m.workspaceHelper(ctx, *state.Configuration, id+"-proxy-settings", workspacefs.Request{Operation: "proxy.configure", ProxySettings: state.Configuration.Project.Proxy})
+			if err != nil {
+				return err
+			}
+			if !result.OK {
+				return errors.New(result.Error)
+			}
+		} else if err = m.prepareMinecraftStart(ctx, *state.Configuration); err != nil {
 			return err
 		}
 	}
@@ -464,7 +483,7 @@ func (m *Manager) Restart(ctx context.Context, id string) error {
 	if err := m.checkDisk(ctx, id); err != nil {
 		return err
 	}
-	if state.Configuration != nil && state.Configuration.Project.Kind == "minecraft" {
+	if state.Configuration != nil && (state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy") {
 		if err := m.Stop(ctx, id); err != nil {
 			return err
 		}

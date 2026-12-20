@@ -9,6 +9,7 @@ import (
 	"errors"
 	"github.com/Tyravex/agent/internal/minecraft"
 	mctools "github.com/Tyravex/agent/internal/minecraft/tools"
+	"github.com/Tyravex/agent/internal/minecraftproxy"
 	"github.com/Tyravex/agent/internal/software"
 	"io"
 	"io/fs"
@@ -41,21 +42,23 @@ type Args struct {
 	Offset           int64             `json:"offset,omitempty"`
 }
 type Request struct {
-	ManagedMinecraft  bool                `json:"managedMinecraft,omitempty"`
-	MinecraftLive     bool                `json:"minecraftLive,omitempty"`
-	FullVolume        bool                `json:"fullVolume,omitempty"`
-	SkipSafetyBackup  bool                `json:"skipSafetyBackup,omitempty"`
-	SoftwareArtifact  *software.Artifact  `json:"softwareArtifact,omitempty"`
-	StageID           string              `json:"stageId,omitempty"`
-	MinecraftArtifact *minecraft.Artifact `json:"minecraftArtifact,omitempty"`
-	EULAAccepted      bool                `json:"eulaAccepted,omitempty"`
-	Operation         string              `json:"operation"`
-	Args              Args                `json:"args"`
-	MaxBytes          int64               `json:"maxBytes"`
-	StartupMode       string              `json:"startupMode"`
-	Entrypoint        string              `json:"entrypoint"`
-	PackageManager    string              `json:"packageManager"`
-	ProjectDirectory  string              `json:"projectDirectory"`
+	ProxySettings     *minecraftproxy.Settings `json:"proxySettings,omitempty"`
+	ManagedProxy      bool                     `json:"managedProxy,omitempty"`
+	ManagedMinecraft  bool                     `json:"managedMinecraft,omitempty"`
+	MinecraftLive     bool                     `json:"minecraftLive,omitempty"`
+	FullVolume        bool                     `json:"fullVolume,omitempty"`
+	SkipSafetyBackup  bool                     `json:"skipSafetyBackup,omitempty"`
+	SoftwareArtifact  *software.Artifact       `json:"softwareArtifact,omitempty"`
+	StageID           string                   `json:"stageId,omitempty"`
+	MinecraftArtifact *minecraft.Artifact      `json:"minecraftArtifact,omitempty"`
+	EULAAccepted      bool                     `json:"eulaAccepted,omitempty"`
+	Operation         string                   `json:"operation"`
+	Args              Args                     `json:"args"`
+	MaxBytes          int64                    `json:"maxBytes"`
+	StartupMode       string                   `json:"startupMode"`
+	Entrypoint        string                   `json:"entrypoint"`
+	PackageManager    string                   `json:"packageManager"`
+	ProjectDirectory  string                   `json:"projectDirectory"`
 }
 type Entry struct {
 	Name     string `json:"name"`
@@ -167,6 +170,30 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 
 	if strings.HasPrefix(req.Operation, "backup.") {
 		return runBackup(root, backupDirectory, req)
+	}
+	if req.Operation == "proxy.install" {
+		return installMinecraftProxy(root, req)
+	}
+	if req.Operation == "proxy.configure" {
+		if err := configureMinecraftProxy(root, req.ProxySettings); err != nil {
+			return nil, err
+		}
+		return map[string]any{"configured": true}, nil
+	}
+	if req.ManagedProxy && strings.HasPrefix(req.Operation, "files.") && req.Operation != "files.read" && req.Operation != "files.readChunk" && req.Operation != "files.list" && req.Operation != "files.tree" {
+		names := []string{req.Args.Path, req.Args.Target}
+		for _, entry := range req.Args.Entries {
+			names = append(names, entry.Path)
+		}
+		for _, name := range names {
+			normalized, err := clean(name)
+			if err != nil {
+				return nil, err
+			}
+			if normalized == "velocity.toml" || normalized == "config.yml" || normalized == "forwarding.secret" {
+				return nil, errors.New("PROXY_MANAGED_CONFIGURATION")
+			}
+		}
 	}
 	if strings.HasPrefix(req.Operation, "software.") {
 		return runSoftware(root, data, req)
@@ -411,6 +438,21 @@ func preflight(root *os.Root, req Request) map[string]any {
 		info, err := root.Stat("valheim_server.x86_64")
 		if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
 			blockers = append(blockers, "VALHEIM_BINARY_REQUIRED")
+		}
+		return map[string]any{"startBlockers": blockers}
+	}
+	if req.ManagedProxy {
+		blockers := []string{}
+		for _, name := range []string{"server.jar"} {
+			if check(root, name, false, false) != nil {
+				blockers = append(blockers, "PROXY_FILES_REQUIRED")
+				break
+			}
+			info, err := root.Stat(name)
+			if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
+				blockers = append(blockers, "PROXY_FILES_REQUIRED")
+				break
+			}
 		}
 		return map[string]any{"startBlockers": blockers}
 	}

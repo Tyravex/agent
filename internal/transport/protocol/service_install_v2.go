@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"github.com/Tyravex/agent/internal/minecraftproxy"
 	"github.com/Tyravex/agent/internal/software"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"io"
@@ -12,25 +13,27 @@ import (
 )
 
 type ServiceGitProject struct {
-	SoftwareArtifact *software.Artifact `json:"softwareArtifact,omitempty"`
-	HostIP           string             `json:"hostIp,omitempty"`
-	AppID            int                `json:"appId,omitempty"`
-	Version          string             `json:"version,omitempty"`
-	URL              string             `json:"url,omitempty"`
-	SHA1             string             `json:"sha1,omitempty"`
-	Bytes            int64              `json:"bytes,omitempty"`
-	JavaMajor        int                `json:"javaMajor,omitempty"`
-	HostPort         int                `json:"hostPort,omitempty"`
-	EULAAccepted     bool               `json:"eulaAccepted,omitempty"`
-	Kind             string             `json:"kind,omitempty"`
-	BundleID         string             `json:"bundleId,omitempty"`
-	SHA256           string             `json:"sha256,omitempty"`
-	FileCount        int                `json:"fileCount,omitempty"`
-	TotalBytes       int64              `json:"totalBytes,omitempty"`
-	RepositoryURL    string             `json:"repositoryUrl,omitempty"`
-	Reference        string             `json:"reference,omitempty"`
-	Commit           string             `json:"commit,omitempty"`
-	Subdirectory     string             `json:"subdirectory"`
+	Proxy            *minecraftproxy.Settings `json:"proxy,omitempty"`
+	Artifact         *software.Artifact       `json:"artifact,omitempty"`
+	SoftwareArtifact *software.Artifact       `json:"softwareArtifact,omitempty"`
+	HostIP           string                   `json:"hostIp,omitempty"`
+	AppID            int                      `json:"appId,omitempty"`
+	Version          string                   `json:"version,omitempty"`
+	URL              string                   `json:"url,omitempty"`
+	SHA1             string                   `json:"sha1,omitempty"`
+	Bytes            int64                    `json:"bytes,omitempty"`
+	JavaMajor        int                      `json:"javaMajor,omitempty"`
+	HostPort         int                      `json:"hostPort,omitempty"`
+	EULAAccepted     bool                     `json:"eulaAccepted,omitempty"`
+	Kind             string                   `json:"kind,omitempty"`
+	BundleID         string                   `json:"bundleId,omitempty"`
+	SHA256           string                   `json:"sha256,omitempty"`
+	FileCount        int                      `json:"fileCount,omitempty"`
+	TotalBytes       int64                    `json:"totalBytes,omitempty"`
+	RepositoryURL    string                   `json:"repositoryUrl,omitempty"`
+	Reference        string                   `json:"reference,omitempty"`
+	Commit           string                   `json:"commit,omitempty"`
+	Subdirectory     string                   `json:"subdirectory"`
 }
 type ServiceInstallPayloadV2 struct {
 	FormatVersion int               `json:"formatVersion"`
@@ -108,8 +111,11 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 	if err := ValidateServiceInstallCatalog(value.Catalog); err != nil {
 		return err
 	}
-	if !ValidHostIP(value.Project.HostIP) || (value.Project.HostIP != "" && value.Project.Kind != "minecraft" && value.Project.Kind != "steam") {
+	if !ValidHostIP(value.Project.HostIP) || (value.Project.HostIP != "" && value.Project.Kind != "minecraft" && value.Project.Kind != "minecraft-proxy" && value.Project.Kind != "steam") {
 		return errors.New("invalid project bind address")
+	}
+	if value.Project.Kind != "minecraft-proxy" && (value.Project.Proxy != nil || value.Project.Artifact != nil) {
+		return errors.New("unexpected proxy fields")
 	}
 	if value.Project.Kind != "steam" && (value.Project.AppID != 0 || value.Catalog.Install.Mode == "steamcmd") {
 		return errors.New("unexpected Steam fields")
@@ -119,6 +125,10 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 		if p.AppID != 896660 || p.HostPort < 1024 || p.HostPort > 65534 || p.Subdirectory != "." || value.Egg.Key != "tyravex.valheim.vanilla" || value.Runtime.Image != steamcmd.BaseImage || value.Catalog.Install.Mode != "steamcmd" || value.Resources.MemoryMB < 4096 || value.Resources.DiskMB < 10240 ||
 			p.SoftwareArtifact != nil || p.Version != "" || p.URL != "" || p.SHA1 != "" || p.Bytes != 0 || p.JavaMajor != 0 || p.EULAAccepted || p.RepositoryURL != "" || p.Reference != "" || p.Commit != "" || p.BundleID != "" || p.SHA256 != "" || p.FileCount != 0 || p.TotalBytes != 0 {
 			return errors.New("invalid Valheim project")
+		}
+	} else if value.Project.Kind == "minecraft-proxy" {
+		if err := ValidateMinecraftProxyProject(value); err != nil {
+			return err
 		}
 	} else if value.Project.Kind == "minecraft" {
 		if err := ValidateMinecraftProject(value); err != nil {

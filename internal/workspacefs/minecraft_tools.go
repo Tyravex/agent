@@ -73,6 +73,28 @@ func mcPatch(root *os.Root, input mc.Input, changes map[string]string) (map[stri
 	return map[string]any{"revision": mcHash(next), "restartRequired": true}, nil
 }
 func runMinecraftTools(root *os.Root, req Request) (map[string]any, error) {
+	if req.ManagedProxy {
+		switch req.Operation {
+		case "minecraft.extensions.read":
+			data, err := minecraftExtensions(root)
+			if err == nil {
+				data["running"] = req.MinecraftLive
+			}
+			return data, err
+		case "minecraft.extensions.apply":
+			if req.MinecraftLive {
+				return nil, errors.New("MC_STOP_REQUIRED")
+			}
+			input := mc.Input{}
+			if req.Args.Tool != nil {
+				input = *req.Args.Tool
+			}
+			return applyMinecraftExtensions(root, req, input)
+		default:
+			return nil, errors.New("MC_UNSUPPORTED_SERVICE")
+		}
+	}
+
 	input := mc.Input{}
 	if req.Args.Tool != nil {
 		input = *req.Args.Tool

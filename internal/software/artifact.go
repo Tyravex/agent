@@ -26,6 +26,17 @@ func (a Artifact) Validate() error {
 		return errors.New("SOFTWARE_ARTIFACT_INVALID")
 	}
 	switch a.Engine {
+	case "velocity", "bungeecord":
+		if !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(a.SHA256) || a.Bytes < 1 || a.Bytes > 512*1048576 {
+			return errors.New("SOFTWARE_ARTIFACT_INVALID")
+		}
+		if a.Engine == "velocity" {
+			if u.Host != "fill-data.papermc.io" || !regexp.MustCompile(`^/v1/objects/`+regexp.QuoteMeta(a.SHA256)+`/[A-Za-z0-9_.+\-]+\.jar$`).MatchString(u.Path) {
+				return errors.New("SOFTWARE_ARTIFACT_INVALID")
+			}
+		} else if !regexp.MustCompile(`^b\d+$`).MatchString(a.Version) || a.URL != "https://github.com/SpigotMC/BungeeCord/releases/download/build/"+a.Version+"/BungeeCord.jar" {
+			return errors.New("SOFTWARE_ARTIFACT_INVALID")
+		}
 	case "paper":
 		if !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(a.SHA256) || a.Bytes < 1 || a.Bytes > 512*1048576 || u.Host != "fill-data.papermc.io" || u.RawPath != "" || !regexp.MustCompile(`^/v1/objects/`+regexp.QuoteMeta(a.SHA256)+`/[A-Za-z0-9_.+\-]+\.jar$`).MatchString(u.Path) || strings.Contains(u.Path, "/../") {
 			return errors.New("SOFTWARE_ARTIFACT_INVALID")
@@ -40,7 +51,7 @@ func (a Artifact) Validate() error {
 	return nil
 }
 func softwareDownloadHost(a Artifact, host, original string) bool {
-	return host == original || a.Engine == "spigot" && host == "release-assets.githubusercontent.com"
+	return host == original || (a.Engine == "spigot" || a.Engine == "bungeecord") && host == "release-assets.githubusercontent.com"
 }
 func publicIP(ip netip.Addr) bool {
 	ip = ip.Unmap()
@@ -77,7 +88,7 @@ func Download(ctx context.Context, root *os.Root, a Artifact) (string, error) {
 	}}
 	defer transport.CloseIdleConnections()
 	client := &http.Client{Transport: transport, Timeout: 3 * time.Minute, CheckRedirect: func(req *http.Request, via []*http.Request) error {
-		if a.Engine != "spigot" || len(via) > 3 || req.URL.Scheme != "https" || req.URL.User != nil || req.URL.Port() != "" || req.URL.Hostname() != "release-assets.githubusercontent.com" {
+		if (a.Engine != "spigot" && a.Engine != "bungeecord") || len(via) > 3 || req.URL.Scheme != "https" || req.URL.User != nil || req.URL.Port() != "" || req.URL.Hostname() != "release-assets.githubusercontent.com" {
 			return errors.New("SOFTWARE_DOWNLOAD_REDIRECT")
 		}
 		return nil
