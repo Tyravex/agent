@@ -26,6 +26,8 @@ var ErrPath = errors.New("INVALID_SERVICE_PATH")
 var ErrConflict = errors.New("FILE_REVISION_CHANGED")
 
 type Args struct {
+	Transfer         *TransferInput    `json:"transfer,omitempty"`
+	BackupProvider   string            `json:"backupProvider,omitempty"`
 	Command          string            `json:"command,omitempty"`
 	Tool             *mctools.Input    `json:"tool,omitempty"`
 	Force            bool              `json:"force,omitempty"`
@@ -42,23 +44,27 @@ type Args struct {
 	Offset           int64             `json:"offset,omitempty"`
 }
 type Request struct {
-	ProxySettings     *minecraftproxy.Settings `json:"proxySettings,omitempty"`
-	ManagedProxy      bool                     `json:"managedProxy,omitempty"`
-	ManagedMinecraft  bool                     `json:"managedMinecraft,omitempty"`
-	MinecraftLive     bool                     `json:"minecraftLive,omitempty"`
-	FullVolume        bool                     `json:"fullVolume,omitempty"`
-	SkipSafetyBackup  bool                     `json:"skipSafetyBackup,omitempty"`
-	SoftwareArtifact  *software.Artifact       `json:"softwareArtifact,omitempty"`
-	StageID           string                   `json:"stageId,omitempty"`
-	MinecraftArtifact *minecraft.Artifact      `json:"minecraftArtifact,omitempty"`
-	EULAAccepted      bool                     `json:"eulaAccepted,omitempty"`
-	Operation         string                   `json:"operation"`
-	Args              Args                     `json:"args"`
-	MaxBytes          int64                    `json:"maxBytes"`
-	StartupMode       string                   `json:"startupMode"`
-	Entrypoint        string                   `json:"entrypoint"`
-	PackageManager    string                   `json:"packageManager"`
-	ProjectDirectory  string                   `json:"projectDirectory"`
+	Transfer *TransferInput `json:"transfer,omitempty"`
+	// These fields are supplied by the agent, not by workspace request arguments.
+	ResticBinary          string                   `json:"resticBinary,omitempty"`
+	BackupDefaultProvider string                   `json:"backupDefaultProvider,omitempty"`
+	ProxySettings         *minecraftproxy.Settings `json:"proxySettings,omitempty"`
+	ManagedProxy          bool                     `json:"managedProxy,omitempty"`
+	ManagedMinecraft      bool                     `json:"managedMinecraft,omitempty"`
+	MinecraftLive         bool                     `json:"minecraftLive,omitempty"`
+	FullVolume            bool                     `json:"fullVolume,omitempty"`
+	SkipSafetyBackup      bool                     `json:"skipSafetyBackup,omitempty"`
+	SoftwareArtifact      *software.Artifact       `json:"softwareArtifact,omitempty"`
+	StageID               string                   `json:"stageId,omitempty"`
+	MinecraftArtifact     *minecraft.Artifact      `json:"minecraftArtifact,omitempty"`
+	EULAAccepted          bool                     `json:"eulaAccepted,omitempty"`
+	Operation             string                   `json:"operation"`
+	Args                  Args                     `json:"args"`
+	MaxBytes              int64                    `json:"maxBytes"`
+	StartupMode           string                   `json:"startupMode"`
+	Entrypoint            string                   `json:"entrypoint"`
+	PackageManager        string                   `json:"packageManager"`
+	ProjectDirectory      string                   `json:"projectDirectory"`
 }
 type Entry struct {
 	Name     string `json:"name"`

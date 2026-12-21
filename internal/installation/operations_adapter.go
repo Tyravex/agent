@@ -25,7 +25,7 @@ func (a *OperationsRuntime) Observe(ctx context.Context, id string) (serviceops.
 	o := serviceops.Observation{}
 	if !known || !s.Ready || s.Configuration == nil || !s.Prepared {
 		o.BlockCode = "INSTALLATION_ACTIVE"
-	} else if s.SoftwarePending != "" || s.MinecraftPending != "" {
+	} else if s.TransferID != "" || s.SoftwarePending != "" || s.MinecraftPending != "" {
 		o.BlockCode = "RECOVERY_REQUIRED"
 	} else if active {
 		o.BlockCode = "SOFTWARE_ACTIVE"

@@ -41,3 +41,11 @@ services:
   # Linux example: /var/lib/tyravex/services
   # Windows example: C:/ProgramData/Tyravex/services
   state_directory: ""
+
+# Optional deduplicated local backups. Existing archives remain readable.
+# Supply a verified static Linux Restic binary matching Docker Engine architecture,
+# including when the host runs Windows with Docker Desktop. No remote URL is accepted.
+backups:
+  provider: "archive"
+  # Set a regular absolute host path to enable Restic in the service backup selector.
+  # restic_binary: "/opt/tyravex/restic-linux-amd64"

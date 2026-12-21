@@ -6,12 +6,17 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
 )
 
 type fileConfig struct {
+	Backups struct {
+		Provider     string `yaml:"provider"`
+		ResticBinary string `yaml:"restic_binary"`
+	} `yaml:"backups"`
 	Services struct {
 		Enabled        bool   `yaml:"enabled"`
 		StateDirectory string `yaml:"state_directory"`
@@ -74,6 +79,23 @@ func LoadFile(path string) (Config, error) {
 		return Config{}, err
 	}
 
+	cfg.BackupProvider = strings.TrimSpace(raw.Backups.Provider)
+	if cfg.BackupProvider == "" {
+		cfg.BackupProvider = "archive"
+	}
+	if cfg.BackupProvider != "archive" && cfg.BackupProvider != "restic" {
+		return Config{}, errors.New("backups.provider must be archive or restic")
+	}
+	cfg.BackupResticBinary = strings.TrimSpace(raw.Backups.ResticBinary)
+	if cfg.BackupResticBinary != "" {
+		info, e := os.Lstat(cfg.BackupResticBinary)
+		if !filepath.IsAbs(cfg.BackupResticBinary) || strings.ContainsAny(cfg.BackupResticBinary, ",\r\n") || e != nil || !info.Mode().IsRegular() {
+			return Config{}, errors.New("backups.restic_binary must be an absolute regular file path")
+		}
+	}
+	if cfg.BackupProvider == "restic" && cfg.BackupResticBinary == "" {
+		return Config{}, errors.New("restic backups require backups.restic_binary")
+	}
 	cfg.PanelCAFile = strings.TrimSpace(raw.Panel.CAFile)
 	cfg.ServicesEnabled = raw.Services.Enabled
 	cfg.ServiceStateDirectory = strings.TrimSpace(raw.Services.StateDirectory)

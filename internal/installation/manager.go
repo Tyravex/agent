@@ -22,11 +22,14 @@ import (
 
 type CommandRunner func(context.Context, ...string) (string, error)
 type Manager struct {
+	transferReaders       map[string]int
 	nodeID                string
 	token                 string
 	workspaceRun          CommandRunner
 	consoleInput          func(context.Context, string, string) error
 	workspaceBinary       string
+	backupProvider        string
+	backupResticBinary    string
 	run                   CommandRunner
 	store                 *stateStore
 	gitImage              string
@@ -339,6 +342,13 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		return errors.New("environment staging failed")
 	}
 	create := append([]string{"container", "create", "--name", containerName(payload.ServiceID)}, m.common(payload.ServiceID, payload.Resources)...)
+	m.mu.Lock()
+	transfer := m.states[payload.ServiceID].TransferID
+	role := m.states[payload.ServiceID].TransferRole
+	m.mu.Unlock()
+	if transfer != "" && role == "incoming" {
+		create = append(create, "--label", "dev.tyravex.transfer="+transfer)
+	}
 	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", "unless-stopped", "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
 	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" {
 		create = append(create, "--stop-timeout", "60")
@@ -417,6 +427,9 @@ func (m *Manager) start(ctx context.Context, id, softwarePlanID string) error {
 	m.mu.Lock()
 	state, known := m.states[id]
 	m.mu.Unlock()
+	if state.TransferID != "" {
+		return errors.New("SERVICE_TRANSFER_ACTIVE")
+	}
 	// Only the internal start of the owning software operation can retain this gate.
 	if state.SoftwarePending != "" && (softwarePlanID == "" || state.SoftwarePending != softwarePlanID) {
 		return errors.New("SOFTWARE_RECOVERY_REQUIRED")
@@ -467,6 +480,12 @@ func (m *Manager) Stop(ctx context.Context, id string) error {
 	return err
 }
 func (m *Manager) Restart(ctx context.Context, id string) error {
+	m.mu.Lock()
+	fenced := m.states[id].TransferID != ""
+	m.mu.Unlock()
+	if fenced {
+		return errors.New("SERVICE_TRANSFER_ACTIVE")
+	}
 	m.mu.Lock()
 	state := m.states[id]
 	m.mu.Unlock()

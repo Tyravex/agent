@@ -34,6 +34,7 @@ func (r *Runner) prepareServices() (*installation.Manager, error) {
 		return nil, err
 	}
 	manager.ConfigureWorkspaceRunner(runtime.RunWorkspaceCommand)
+	manager.ConfigureBackups(r.config.BackupProvider, r.config.BackupResticBinary)
 	manager.ConfigureConsoleInput(runtime.RunServiceInput)
 	managed, err := r.prepareAdditionalServices(manager, client.OperationsHTTPClient())
 	if err != nil {

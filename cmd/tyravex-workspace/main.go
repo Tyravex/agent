@@ -21,7 +21,12 @@ func main() {
 		result(nil, err)
 		return
 	}
-	data, err := workspacefs.Run("/data", "/backups", request)
+	var data map[string]any
+	if request.Transfer != nil {
+		data, err = workspacefs.RunTransfer("/data", "/backups", "/transfer", *request.Transfer, request.MaxBytes)
+	} else {
+		data, err = workspacefs.Run("/data", "/backups", request)
+	}
 	result(data, err)
 }
 func result(data map[string]any, err error) {

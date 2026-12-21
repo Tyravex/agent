@@ -2,7 +2,6 @@ package workspacefs
 
 import (
 	"archive/tar"
-	"compress/gzip"
 	mc "github.com/Tyravex/agent/internal/minecraft/tools"
 	"io"
 	"os"
@@ -51,17 +50,11 @@ func (p *minecraftRestorePolicy) validate(backups *os.Root, entry Backup) error 
 	if p == nil {
 		return nil
 	}
-	file, err := backups.Open(entry.ID + ".tar.gz")
+	archive, closeArchive, err := openBackupArchive(backups, entry)
 	if err != nil {
 		return err
 	}
-	defer file.Close()
-	compressed, err := gzip.NewReader(file)
-	if err != nil {
-		return err
-	}
-	defer compressed.Close()
-	archive := tar.NewReader(compressed)
+	defer closeArchive()
 	configPath := path.Join(p.directory, "server.properties")
 	for {
 		header, err := archive.Next()

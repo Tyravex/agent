@@ -16,7 +16,7 @@ func (m *Manager) SftpGuard(owned func(string) bool) func(context.Context, subsy
 		m.mu.Lock()
 		state, known := m.states[g.ServiceID]
 		_, busy := m.active[g.ServiceID]
-		if !known || !state.Ready || !state.Prepared || state.Configuration == nil || busy || state.SoftwarePending != "" || state.MinecraftPending != "" || state.DiskExceeded {
+		if !known || !state.Ready || !state.Prepared || state.Configuration == nil || busy || state.TransferID != "" || state.SoftwarePending != "" || state.MinecraftPending != "" || state.DiskExceeded {
 			m.mu.Unlock()
 			return "", nil, errors.New("service unavailable")
 		}

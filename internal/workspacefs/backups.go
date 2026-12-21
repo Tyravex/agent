@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"github.com/Tyravex/agent/internal/backupstore"
 	"io"
 	"io/fs"
 	"os"
@@ -21,14 +22,20 @@ import (
 var backupID = regexp.MustCompile(`^[a-f0-9-]{36}$`)
 
 type Backup struct {
-	Scope     string `json:"scope,omitempty"`
-	ID        string `json:"id"`
-	CreatedAt string `json:"createdAt"`
-	Bytes     int64  `json:"bytes"`
-	SHA256    string `json:"sha256"`
-	Files     int    `json:"files"`
-	Skipped   int    `json:"skipped"`
-	Safety    bool   `json:"safety"`
+	PendingDeletion bool   `json:"pendingDeletion,omitempty"`
+	Provider        string `json:"provider,omitempty"`
+	Format          string `json:"format,omitempty"`
+	SnapshotID      string `json:"snapshotId,omitempty"`
+	LogicalBytes    int64  `json:"logicalBytes,omitempty"`
+	AddedBytes      int64  `json:"addedBytes,omitempty"`
+	Scope           string `json:"scope,omitempty"`
+	ID              string `json:"id"`
+	CreatedAt       string `json:"createdAt"`
+	Bytes           int64  `json:"bytes"`
+	SHA256          string `json:"sha256"`
+	Files           int    `json:"files"`
+	Skipped         int    `json:"skipped"`
+	Safety          bool   `json:"safety"`
 }
 
 func readBackup(root *os.Root, id string) (Backup, error) {
@@ -40,9 +47,17 @@ func readBackup(root *os.Root, id string) (Backup, error) {
 	if err != nil {
 		return entry, err
 	}
-	if len(data) > 4096 || json.Unmarshal(data, &entry) != nil || entry.ID != id {
+	if len(data) > 4096 || json.Unmarshal(data, &entry) != nil || entry.ID != id || !validBackupStorageMetadata(entry) {
 		return entry, errors.New("BACKUP_METADATA_INVALID")
 	}
+	info, statErr := root.Lstat(id + ".deleting")
+	if statErr != nil && !os.IsNotExist(statErr) {
+		return entry, statErr
+	}
+	if statErr == nil && !info.Mode().IsRegular() {
+		return entry, errors.New("BACKUP_METADATA_INVALID")
+	}
+	entry.PendingDeletion = statErr == nil
 	return entry, nil
 }
 func backupList(root *os.Root) ([]Backup, error) {
@@ -77,9 +92,12 @@ func internalLink(name, target string) bool {
 func createBackup(project, backups *os.Root, limit int64, safety bool) (Backup, error) {
 	return createScopedBackup(project, backups, limit, safety, "")
 }
-func createScopedBackup(project, backups *os.Root, limit int64, safety bool, scope string) (Backup, error) {
+func createScopedBackup(project, backups *os.Root, limit int64, safety bool, scope string, formats ...string) (Backup, error) {
 	result := Backup{ID: randomID(), CreatedAt: time.Now().UTC().Format(time.RFC3339), Safety: safety}
 	result.Scope = scope
+	if len(formats) > 0 && formats[0] == "tar" {
+		result.Format = "tar"
+	}
 	items, err := backupList(backups)
 	if err != nil {
 		return result, err
@@ -97,13 +115,18 @@ func createScopedBackup(project, backups *os.Root, limit int64, safety bool, sco
 		file.Close()
 		if !completed {
 			_ = backups.Remove(temporary)
-			_ = backups.Remove(result.ID + ".tar.gz")
+			_ = backups.Remove(backupArchiveName(result))
 			_ = backups.Remove(result.ID + ".json")
 		}
 	}()
 	hash := sha256.New()
-	compressed := gzip.NewWriter(io.MultiWriter(file, hash))
-	archive := tar.NewWriter(compressed)
+	var compressed *gzip.Writer
+	var output io.Writer = io.MultiWriter(file, hash)
+	if result.Format != "tar" {
+		compressed = gzip.NewWriter(output)
+		output = compressed
+	}
+	archive := tar.NewWriter(output)
 	var total int64
 	err = fs.WalkDir(project.FS(), ".", func(name string, entry fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
@@ -171,9 +194,12 @@ func createScopedBackup(project, backups *os.Root, limit int64, safety bool, sco
 	if err = archive.Close(); err != nil {
 		return result, err
 	}
-	if err = compressed.Close(); err != nil {
-		return result, err
+	if compressed != nil {
+		if err = compressed.Close(); err != nil {
+			return result, err
+		}
 	}
+	result.LogicalBytes = total
 	if err = file.Sync(); err != nil {
 		return result, err
 	}
@@ -186,7 +212,7 @@ func createScopedBackup(project, backups *os.Root, limit int64, safety bool, sco
 	if err = file.Close(); err != nil {
 		return result, err
 	}
-	if err = backups.Rename(temporary, result.ID+".tar.gz"); err != nil {
+	if err = backups.Rename(temporary, backupArchiveName(result)); err != nil {
 		return result, err
 	}
 	metadata, _ := json.Marshal(result)
@@ -197,27 +223,14 @@ func createScopedBackup(project, backups *os.Root, limit int64, safety bool, sco
 	return result, nil
 }
 func validateArchive(backups *os.Root, entry Backup, limit int64) error {
-	file, err := backups.Open(entry.ID + ".tar.gz")
+	if err := verifyBackupChecksum(backups, entry); err != nil {
+		return err
+	}
+	archive, closeArchive, err := openBackupArchive(backups, entry)
 	if err != nil {
 		return err
 	}
-	defer file.Close()
-	hash := sha256.New()
-	if _, err = io.Copy(hash, file); err != nil {
-		return err
-	}
-	if hex.EncodeToString(hash.Sum(nil)) != entry.SHA256 {
-		return errors.New("BACKUP_CHECKSUM_MISMATCH")
-	}
-	if _, err = file.Seek(0, 0); err != nil {
-		return err
-	}
-	compressed, err := gzip.NewReader(file)
-	if err != nil {
-		return err
-	}
-	defer compressed.Close()
-	archive := tar.NewReader(compressed)
+	defer closeArchive()
 	var total int64
 	count := 0
 	seen := map[string]bool{}
@@ -284,17 +297,11 @@ func restoreScopedBackup(project, backups *os.Root, entry Backup, limit int64, s
 			return nil, errors.New("RESTORE_PARTIAL_SAFETY_BACKUP_AVAILABLE")
 		}
 	}
-	file, err := backups.Open(entry.ID + ".tar.gz")
+	archive, closeArchive, err := openBackupArchive(backups, entry)
 	if err != nil {
 		return nil, err
 	}
-	defer file.Close()
-	compressed, err := gzip.NewReader(file)
-	if err != nil {
-		return nil, err
-	}
-	defer compressed.Close()
-	archive := tar.NewReader(compressed)
+	defer closeArchive()
 	type link struct{ name, target string }
 	links := []link{}
 	for {
@@ -354,14 +361,33 @@ func runBackup(project *os.Root, directory string, req Request) (map[string]any,
 		return nil, err
 	}
 	defer backups.Close()
+	if req.Args.BackupProvider != "" && (req.Operation != "backup.create" || (req.Args.BackupProvider != "archive" && req.Args.BackupProvider != "restic")) {
+		return nil, errors.New("BACKUP_PROVIDER_INVALID")
+	}
+	unlock, err := backupstore.Lock(backups)
+	if err != nil {
+		return nil, err
+	}
+	defer unlock()
+	if err = cleanBackupExports(backups); err != nil {
+		return nil, err
+	}
 	if req.MaxBytes < 1 {
 		return nil, errors.New("INVALID_BACKUP_LIMIT")
 	}
 	switch req.Operation {
+	case "backup.check", "backup.prune":
+		return maintainBackupStorage(backups, req)
 	case "backup.verify":
 		entry, err := readBackup(backups, req.Args.BackupID)
 		if err != nil {
 			return nil, err
+		}
+		if err = prepareStoredBackup(backups, entry, req); err != nil {
+			return nil, err
+		}
+		if entry.Provider == "restic" {
+			defer backups.Remove(backupArchiveName(entry))
 		}
 		if entry.Skipped != 0 {
 			return nil, errors.New("SOFTWARE_BACKUP_INCOMPLETE")
@@ -372,23 +398,35 @@ func runBackup(project *os.Root, directory string, req Request) (map[string]any,
 		return map[string]any{"verified": true}, validateArchive(backups, entry, req.MaxBytes)
 	case "backup.list":
 		list, err := backupList(backups)
-		return map[string]any{"backups": list, "limit": 5}, err
+		if err != nil {
+			return nil, err
+		}
+		storage, err := backupStorageSummary(backups, list, req)
+		return map[string]any{"backups": list, "limit": 5, "storage": storage}, err
 	case "backup.create":
 		scope := ""
 		if req.FullVolume {
 			scope = "volume"
 		}
-		entry, err := createScopedBackup(project, backups, req.MaxBytes, false, scope)
+		entry, err := createStoredBackup(project, backups, req, scope)
 		return map[string]any{"backup": entry}, err
 	case "backup.read":
 		entry, err := readBackup(backups, req.Args.BackupID)
 		if err != nil {
 			return nil, err
 		}
+		if err = prepareStoredBackup(backups, entry, req); err != nil {
+			return nil, err
+		}
 		if req.Args.Offset < 0 || req.Args.Offset > entry.Bytes {
 			return nil, ErrPath
 		}
-		file, err := backups.Open(entry.ID + ".tar.gz")
+		if req.Args.Offset == 0 {
+			if err = verifyBackupChecksum(backups, entry); err != nil {
+				return nil, err
+			}
+		}
+		file, err := backups.Open(backupArchiveName(entry))
 		if err != nil {
 			return nil, err
 		}
@@ -400,17 +438,20 @@ func runBackup(project *os.Root, directory string, req Request) (map[string]any,
 		if err != nil {
 			return nil, err
 		}
-		return map[string]any{"contentBase64": base64.StdEncoding.EncodeToString(data), "eof": req.Args.Offset+int64(len(data)) >= entry.Bytes}, nil
+		if req.Args.Offset+int64(len(data)) > entry.Bytes || (len(data) == 0 && req.Args.Offset < entry.Bytes) {
+			return nil, errors.New("BACKUP_CHECKSUM_MISMATCH")
+		}
+		eof := req.Args.Offset+int64(len(data)) == entry.Bytes
+		if eof && entry.Provider == "restic" {
+			defer backups.Remove(backupArchiveName(entry))
+		}
+		return map[string]any{"contentBase64": base64.StdEncoding.EncodeToString(data), "eof": eof, "format": entry.Format, "bytes": entry.Bytes, "sha256": entry.SHA256}, nil
 	case "backup.remove":
 		entry, err := readBackup(backups, req.Args.BackupID)
 		if err != nil {
 			return nil, err
 		}
-		if err = backups.Remove(entry.ID + ".tar.gz"); err != nil && !os.IsNotExist(err) {
-			return nil, err
-		}
-		err = backups.Remove(entry.ID + ".json")
-		return map[string]any{}, err
+		return map[string]any{}, removeStoredBackup(backups, entry, req)
 	case "backup.restore":
 		entry, err := readBackup(backups, req.Args.BackupID)
 		if err != nil {
@@ -421,6 +462,12 @@ func runBackup(project *os.Root, directory string, req Request) (map[string]any,
 		}
 		if req.SkipSafetyBackup && !req.FullVolume {
 			return nil, ErrPath
+		}
+		if err = prepareStoredBackup(backups, entry, req); err != nil {
+			return nil, err
+		}
+		if entry.Provider == "restic" {
+			defer backups.Remove(backupArchiveName(entry))
 		}
 		policy, err := newMinecraftRestorePolicy(project, req)
 		if err != nil {

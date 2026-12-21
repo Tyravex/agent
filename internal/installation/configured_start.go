@@ -26,6 +26,9 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	if !known || !state.Ready || state.Configuration == nil {
 		return errors.New("installed environment configuration unavailable")
 	}
+	if state.TransferID != "" {
+		return errors.New("SERVICE_TRANSFER_ACTIVE")
+	}
 	if state.SoftwarePending != "" {
 		return errors.New("SOFTWARE_RECOVERY_REQUIRED")
 	}

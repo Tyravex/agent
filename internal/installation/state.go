@@ -13,6 +13,12 @@ import (
 var safeServiceID = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$`)
 
 type State struct {
+	TransferRestored         uint8                             `json:"transferRestored,omitempty"`
+	TransferCopyBackups      bool                              `json:"transferCopyBackups,omitempty"`
+	TransferLast             string                            `json:"transferLast,omitempty"`
+	TransferID               string                            `json:"transferId,omitempty"`
+	TransferRole             string                            `json:"transferRole,omitempty"`
+	TransferRestart          string                            `json:"transferRestart,omitempty"`
 	MinecraftPending         string                            `json:"minecraftPending,omitempty"`
 	MinecraftLast            string                            `json:"minecraftLast,omitempty"`
 	SoftwarePending          string                            `json:"softwarePending,omitempty"`

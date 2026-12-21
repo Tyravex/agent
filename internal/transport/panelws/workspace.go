@@ -20,6 +20,27 @@ type WorkspaceExecutor interface {
 }
 
 func (e *ownedInstallationExecutor) Workspace(ctx context.Context, request protocol.WorkspaceRequest) (protocol.WorkspaceResult, error) {
+	if strings.HasPrefix(request.Operation, "transfer.") {
+		executor, ok := e.installer.(interface {
+			Transfer(context.Context, protocol.WorkspaceRequest) (protocol.WorkspaceResult, error)
+		})
+		if !ok {
+			return protocol.WorkspaceResult{}, ErrCommandExecutorUnavailable
+		}
+		if request.Args.Transfer == nil {
+			return protocol.WorkspaceResult{}, errors.New("TRANSFER_INVALID_REQUEST")
+		}
+		var result protocol.WorkspaceResult
+		if request.Args.Transfer.Action == "authorize" || request.Args.Transfer.Action == "inspect" || request.Args.Transfer.Action == "freeze" || request.Args.Transfer.Action == "export" || request.Args.Transfer.Action == "read" || request.Args.Transfer.Action == "release" || request.Args.Transfer.Action == "activate" {
+			err := e.withInstallation(ctx, protocol.ServiceInstallPayloadV2{NodeID: request.NodeID, ServiceID: request.ServiceID}, func(owned context.Context) error {
+				var err error
+				result, err = executor.Transfer(owned, request)
+				return err
+			})
+			return result, err
+		}
+		return executor.Transfer(ctx, request)
+	}
 	executor, ok := e.installer.(WorkspaceExecutor)
 	if !ok {
 		return protocol.WorkspaceResult{}, ErrCommandExecutorUnavailable
@@ -37,12 +58,18 @@ func (b *ownershipExecutorBinder) WorkspaceEnabled() bool {
 	return ok && executor.WorkspaceEnabled()
 }
 func (c *Client) workspaceHTTP(ctx context.Context, nodeID, sessionID, requestID, phase string, result *protocol.WorkspaceResult) (*protocol.WorkspaceRequest, error) {
+	return c.operationHTTP(ctx, nodeID, sessionID, requestID, "workspace", phase, result)
+}
+func (c *Client) operationHTTP(ctx context.Context, nodeID, sessionID, requestID, resource, phase string, result *protocol.WorkspaceResult) (*protocol.WorkspaceRequest, error) {
+	if resource != "workspace" && resource != "transfers" {
+		return nil, errors.New("invalid operation resource")
+	}
 	fail := errors.New("workspace delivery unavailable")
 	endpoint, err := url.Parse(c.config.PanelURL)
 	if err != nil || endpoint.Scheme != "https" || endpoint.User != nil || endpoint.RawQuery != "" || endpoint.Fragment != "" || nodeID != c.config.NodeID || !protocol.ValidWorkspaceID(requestID) {
 		return nil, fail
 	}
-	endpoint.Path = strings.TrimRight(endpoint.Path, "/") + "/agent/nodes/" + url.PathEscape(nodeID) + "/workspace/" + requestID + "/" + phase
+	endpoint.Path = strings.TrimRight(endpoint.Path, "/") + "/agent/nodes/" + url.PathEscape(nodeID) + "/" + resource + "/" + requestID + "/" + phase
 	var body bytes.Buffer
 	contentType := "application/json"
 	if result == nil {
@@ -101,6 +128,7 @@ func (c *Client) workspaceHTTP(ctx context.Context, nodeID, sessionID, requestID
 }
 
 type workspaceBinding struct {
+	Transfer  bool   `json:"transfer,omitempty"`
 	RequestID string `json:"requestId"`
 	ServiceID string `json:"serviceId"`
 }
@@ -116,8 +144,12 @@ func (s *Session) handleWorkspace(ctx context.Context, raw json.RawMessage) erro
 	if err := s.ownership.checkActive(ctx); err != nil {
 		return err
 	}
+	resource := "workspace"
+	if binding.Transfer {
+		resource = "transfers"
+	}
 	reject := func() {
-		_, _ = s.workspaceClient.workspaceHTTP(ctx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "result", &protocol.WorkspaceResult{OK: false, Error: "WORKSPACE_BUSY"})
+		_, _ = s.workspaceClient.operationHTTP(ctx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, resource, "result", &protocol.WorkspaceResult{OK: false, Error: "WORKSPACE_BUSY"})
 	}
 	if !s.workspaceQueue.submit(ctx, func() { s.runWorkspace(ctx, binding) }, reject) {
 		go reject()
@@ -127,11 +159,15 @@ func (s *Session) handleWorkspace(ctx context.Context, raw json.RawMessage) erro
 func (s *Session) runWorkspace(ctx context.Context, binding workspaceBinding) {
 	operationCtx, cancel := context.WithTimeout(ctx, 960*time.Second)
 	defer cancel()
-	request, err := s.workspaceClient.workspaceHTTP(operationCtx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "request", nil)
+	resource := "workspace"
+	if binding.Transfer {
+		resource = "transfers"
+	}
+	request, err := s.workspaceClient.operationHTTP(operationCtx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, resource, "request", nil)
 	if err != nil {
 		return
 	}
-	if request.ServiceID != binding.ServiceID {
+	if request.ServiceID != binding.ServiceID || binding.Transfer != strings.HasPrefix(request.Operation, "transfer.") {
 		return
 	}
 	var result protocol.WorkspaceResult
@@ -163,7 +199,7 @@ func (s *Session) runWorkspace(ctx context.Context, binding workspaceBinding) {
 	}
 	// Delivery retries never re-execute the filesystem operation.
 	for attempt := 0; attempt < 3 && operationCtx.Err() == nil; attempt++ {
-		if _, err = s.workspaceClient.workspaceHTTP(operationCtx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, "result", &result); err == nil {
+		if _, err = s.workspaceClient.operationHTTP(operationCtx, s.welcome.NodeID, s.welcome.SessionID, binding.RequestID, resource, "result", &result); err == nil {
 			return
 		}
 		select {

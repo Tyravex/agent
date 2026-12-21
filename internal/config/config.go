@@ -3,6 +3,8 @@ package config
 import "time"
 
 type Config struct {
+	BackupProvider        string
+	BackupResticBinary    string
 	PanelURL              string
 	PanelCAFile           string
 	NodeID                string

@@ -18,6 +18,11 @@ func (m *Manager) WorkspaceEnabled() bool {
 	return err == nil && info.Mode().IsRegular()
 }
 func (m *Manager) ConfigureWorkspaceRunner(run CommandRunner) { m.workspaceRun = run }
+
+// The mounted binary is operator configuration, never a path from the panel client.
+func (m *Manager) ConfigureBackups(provider, binary string) {
+	m.backupProvider, m.backupResticBinary = provider, binary
+}
 func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceInstallPayloadV2, requestID string, request workspacefs.Request) (protocol.WorkspaceResult, error) {
 	var result protocol.WorkspaceResult
 	// Derive this policy only from agent-owned installation state, never file arguments.
@@ -31,6 +36,12 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 		return result, err
 	}
 	defer func() { _ = os.Remove(filepath.Join(directory, "request.json")); _ = os.Remove(directory) }()
+	if strings.HasPrefix(request.Operation, "backup.") {
+		request.BackupDefaultProvider = m.backupProvider
+		if m.backupResticBinary != "" {
+			request.ResticBinary = "/tyravex-restic"
+		}
+	}
 	body, err := json.Marshal(request)
 	if err != nil {
 		return result, err
@@ -71,6 +82,9 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 	}
 	args = append(args, "--label", "dev.tyravex.job="+requestID, "--network", network, "--user", "0:0", "--cap-add", "CHOWN", "--cap-add", "DAC_OVERRIDE", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/data,volume-nocopy", "--mount", "type=bind,source="+directory+",target=/request,readonly", "--mount", "type=bind,source="+m.workspaceBinary+",target=/tyravex-helper,readonly")
 	if strings.HasPrefix(request.Operation, "backup.") {
+		if m.backupResticBinary != "" {
+			args = append(args, "--mount", "type=bind,source="+m.backupResticBinary+",target=/tyravex-restic,readonly")
+		}
 		backupVolume := "tyravex-backups-" + payload.ServiceID
 		labels, err := m.command(ctx, "volume", "inspect", "--format", "{{json .Labels}}", backupVolume)
 		if err != nil {
@@ -91,6 +105,10 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 			}
 		}
 		args = append(args, "--mount", "type=volume,source="+backupVolume+",target=/backups")
+	}
+	if request.Transfer != nil {
+		args = append(args, "--mount", "type=volume,source=tyravex-transfer-"+request.Transfer.ID+",target=/transfer")
+		args = append(args, "--mount", "type=volume,source=tyravex-backups-"+payload.ServiceID+",target=/backups")
 	}
 	args = append(args, "--entrypoint", "/tyravex-helper", image)
 	defer func() {
@@ -135,12 +153,36 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 	}
 	m.mu.Lock()
 	state, known := m.states[request.ServiceID]
+	backupRead := strings.HasPrefix(request.Operation, "backup.") && workspaceRead(request.Operation)
+	if backupRead {
+		if state.TransferID != "" {
+			m.mu.Unlock()
+			return result, errors.New("SERVICE_TRANSFER_ACTIVE")
+		}
+		if _, busy := m.active[request.ServiceID]; busy {
+			m.mu.Unlock()
+			return result, errors.New("SERVICE_OPERATION_ACTIVE")
+		}
+		if m.transferReaders == nil {
+			m.transferReaders = make(map[string]int)
+		}
+		m.transferReaders[request.ServiceID]++
+	}
 	m.mu.Unlock()
+	if backupRead {
+		defer func() { m.mu.Lock(); m.transferReaders[request.ServiceID]--; m.mu.Unlock() }()
+	}
 	if !known || (!state.Ready && !strings.HasPrefix(request.Operation, "software.")) || state.Configuration == nil {
 		return result, errors.New("SERVICE_NOT_INSTALLED")
 	}
+	if state.TransferID != "" && !strings.HasPrefix(request.Operation, "runtime.") {
+		return result, errors.New("SERVICE_TRANSFER_ACTIVE")
+	}
+	if state.TransferID != "" && (request.Operation == "runtime.input" || request.Operation == "runtime.console") {
+		return result, errors.New("SERVICE_TRANSFER_ACTIVE")
+	}
 	timeout := 120 * time.Second
-	if request.Operation == "software.apply" {
+	if request.Operation == "software.apply" || strings.HasPrefix(request.Operation, "backup.") {
 		timeout = 900 * time.Second
 	}
 	if strings.HasPrefix(request.Operation, "runtime.") {
