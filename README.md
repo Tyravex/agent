@@ -191,3 +191,8 @@ Use the [agent operator guide](https://github.com/Tyravex/docs/blob/main/agent/i
 and the example configuration from the same revision. Environment-controlled
 optional SFTP/runtime features require their explicit configuration and readiness
 checks. Never publish host keys, node tokens or a populated config.yml.
+
+## Managed node updates
+
+See [Agent updates](docs/agent-updates.md) for the independent signed-release
+supervisor, first activation, OS autostart and recovery workflow.

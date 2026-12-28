@@ -1,0 +1,17 @@
+[Unit]
+Description=Tyravex Agent update supervisor
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tyravex
+WorkingDirectory=/etc/tyravex/agent
+ExecStart=/opt/tyravex/tyravex-agent-updater -config /etc/tyravex/agent/config.yml -initial /opt/tyravex/agent-initial -state /var/lib/tyravex/agent-updates -public-key /etc/tyravex/agent/update-public.pem
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

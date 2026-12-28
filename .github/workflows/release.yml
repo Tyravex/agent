@@ -33,7 +33,7 @@ jobs:
           VERSION="$(tr -d '\r\n' < VERSION)"
           TAG="${GITHUB_REF_NAME}"
 
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(beta|rc)\.(0|[1-9][0-9]*))?$ ]]; then
             echo "Invalid VERSION: $VERSION"
             exit 1
           fi
@@ -110,10 +110,13 @@ jobs:
             -o "dist/package/tyravex-agent${{ matrix.extension }}" \
             ./cmd/tyravex-agent
 
-          if [[ "$GOOS" == "linux" ]]; then
-            go build -trimpath -o dist/package/tyravex-workspace-linux-$GOARCH ./cmd/tyravex-workspace
-            go build -trimpath -o dist/package/tyravex-sftp-linux-$GOARCH ./cmd/sftp-helper
-          fi
+          go build -trimpath -o "dist/package/tyravex-agent-updater${{ matrix.extension }}" ./cmd/tyravex-agent-updater
+          # Helpers execute inside Linux service containers, also on Docker Desktop.
+          GOOS=linux go build -trimpath -o dist/package/tyravex-workspace-linux-$GOARCH ./cmd/tyravex-workspace
+          GOOS=linux go build -trimpath -o dist/package/tyravex-sftp-linux-$GOARCH ./cmd/sftp-helper
+          for NAME in "tyravex-agent${{ matrix.extension }}" "tyravex-workspace-linux-$GOARCH" "tyravex-sftp-linux-$GOARCH"; do
+            cp "dist/package/$NAME" "dist/agent-$VERSION-$GOOS-$GOARCH-$NAME"
+          done
 
           echo "RELEASE_COMMIT=$COMMIT" >> "$GITHUB_ENV"
           echo "RELEASE_BUILD_DATE=$BUILD_DATE" >> "$GITHUB_ENV"
@@ -159,6 +162,7 @@ jobs:
           path: |
             dist/*.zip
             dist/*.tar.gz
+            dist/agent-*
           if-no-files-found: error
           retention-days: 7
 
@@ -174,6 +178,13 @@ jobs:
       contents: write
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
@@ -181,11 +192,19 @@ jobs:
           path: release
           merge-multiple: true
 
+      - name: Sign Agent update manifest
+        env:
+          AGENT_UPDATE_SIGNING_KEY: ${{ secrets.AGENT_UPDATE_SIGNING_KEY }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          go run ./cmd/sign-agent-release -directory release -version "$VERSION"
+          cp deployment/agent-update-public.pub release/agent-update-public.pub
+
       - name: Generate checksums
         shell: bash
         run: |
           cd release
-          sha256sum *.zip *.tar.gz > SHA256SUMS
+          sha256sum *.zip *.tar.gz agent-* > SHA256SUMS
 
       - name: Publish release
         env:
@@ -198,7 +217,9 @@ jobs:
             release/*.zip \
             release/*.tar.gz \
             release/SHA256SUMS \
+            release/agent-* \
             --repo "$REPOSITORY" \
             --title "Tyravex Agent v$VERSION" \
             --generate-notes \
-            --verify-tag
+            --verify-tag \
+            $([[ "$VERSION" == *-* ]] && echo --prerelease)
