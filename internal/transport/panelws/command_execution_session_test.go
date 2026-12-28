@@ -129,15 +129,12 @@ func TestSessionExecutesLifecycleCommand(t *testing.T) {
 	defer cancel()
 
 	executor := &recordingExecutor{}
-	session, err := sessionTestClient(server).Connect(ctx)
+	// Bind the executor before the server can send a command to the read loop.
+	session, err := sessionTestClient(server).ConnectWithExecutor(ctx, executor)
 	if err != nil {
 		t.Fatalf("Connect: %v", err)
 	}
 	defer session.Close()
-
-	if err := session.SetCommandExecutor(executor); err != nil {
-		t.Fatalf("SetCommandExecutor: %v", err)
-	}
 
 	select {
 	case err := <-serverDone:
