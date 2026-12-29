@@ -424,7 +424,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 			return err
 		}
 		entrypoint = "python3"
-		arguments = []string{"-c", steamgames.Launcher, string(raw)}
+		arguments = []string{"-c", steamgames.LauncherFor(recipe), string(raw)}
 		create = append(create, "--env", "TYRAVEX_GAME_HOST_PORT="+strconv.Itoa(payload.Project.HostPort))
 	}
 	create = append(create, "--entrypoint", entrypoint, steamRuntimeImage(payload))

@@ -45,6 +45,7 @@ type Recipe struct {
 	Variables          []Variable `json:"variables"`
 	StopSignal         string     `json:"stopSignal"`
 	StopTimeoutSeconds int        `json:"stopTimeoutSeconds"`
+	ReadySaveDirectory string     `json:"readySaveDirectory,omitempty"`
 	ReadyPattern       string     `json:"readyPattern"`
 	Upstream           string     `json:"upstream"`
 }
@@ -138,11 +139,29 @@ var Dockerfile []byte
 //go:embed launch.py
 var launchScript string
 
-//go:embed configurations.py
-var configurationScript string
+//go:embed configuration/*.py
+var configurationFiles embed.FS
 
-// The trusted preflight writes only known game configuration, before replacing the launcher process.
-var Launcher = configurationScript + "\n" + launchScript
+// LauncherFor keeps each Docker command bounded by embedding only that game's configuration handler.
+func LauncherFor(recipe Recipe) string {
+	if recipe.Configuration == "" {
+		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
+	}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia"}
+	function, ok := handlers[recipe.Configuration]
+	if !ok {
+		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
+	}
+	common, err := configurationFiles.ReadFile("configuration/common.py")
+	if err != nil {
+		panic(err)
+	}
+	handler, err := configurationFiles.ReadFile("configuration/" + recipe.Configuration + ".py")
+	if err != nil {
+		panic(err)
+	}
+	return string(common) + "\n" + string(handler) + "\nconfigure_native_game = " + function + "\n" + launchScript
+}
 
 func (r Recipe) InstallScript() string {
 	// The app ID is a compiled integer. No catalog or user text is interpolated into shell code.

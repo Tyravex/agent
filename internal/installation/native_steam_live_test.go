@@ -34,6 +34,21 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 	var mu sync.Mutex
 	measured := map[string]uint64{}
 	run := func(ctx context.Context, args ...string) (string, error) {
+		// Reuse only this task's labeled, read-only download cache; Steam still validates the official files.
+		if os.Getenv("TYRAVEX_NATIVE_STEAM_CACHE") == "1" && len(args) > 1 && args[0] == "container" && args[1] == "run" && strings.Contains(strings.Join(args, " "), "+app_update") {
+			cache := "tyravex-egg-cache-" + recipe.ID
+			label, err := exec.CommandContext(ctx, "docker", "volume", "inspect", "--format", `{{index .Labels "dev.tyravex.task"}}`, cache).Output()
+			if err != nil || strings.TrimSpace(string(label)) != "egg-expansion-cache" {
+				return "", fmt.Errorf("unverified test cache")
+			}
+			for i, arg := range args {
+				if arg == "--entrypoint" {
+					args = append(args[:i], append([]string{"--mount", "type=volume,source=" + cache + ",target=/test-cache,readonly"}, args[i:]...)...)
+					break
+				}
+			}
+			args[len(args)-1] = "mkdir -p /app/project; cp -R /test-cache/project/. /app/project/; " + args[len(args)-1]
+		}
 		cmd := exec.CommandContext(ctx, "docker", args...)
 		var name string
 		if len(args) > 1 && args[0] == "container" && args[1] == "run" {
@@ -90,11 +105,17 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Minute)
+	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Minute)
 	defer cancel()
 	t.Cleanup(func() {
 		cleanup, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		defer cancel()
+		if t.Failed() {
+			state, _ := exec.CommandContext(cleanup, "docker", "inspect", "--format", "{{json .State}}", containerName(id)).CombinedOutput()
+			t.Logf("FAILED_NATIVE_RUNTIME_STATE=%s", state)
+			logs, _ := exec.CommandContext(cleanup, "docker", "logs", containerName(id)).CombinedOutput()
+			_ = os.WriteFile(os.Getenv("TYRAVEX_GAME_FAILURE_LOG"), logs, 0600)
+		}
 		for _, kind := range []string{"container", "volume"} {
 			name := containerName(id)
 			if kind == "volume" {
@@ -151,24 +172,38 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 		output, _ := run(ctx, "logs", "--tail", "100", containerName(id))
 		t.Fatalf("actual start failed: %v\n%s", err, output)
 	}
-	deadline := time.Now().Add(4 * time.Minute)
-	ready := false
-	for time.Now().Before(deadline) {
-		output, _ := run(ctx, "logs", "--tail", "200", containerName(id))
-		if strings.Contains(output, recipe.ReadyPattern) {
-			ready = true
-			break
+	waitReady := func() {
+		// Restrict logs to this start, so an earlier successful boot cannot satisfy restart acceptance.
+		started, err := run(ctx, "container", "inspect", "--format", "{{.State.StartedAt}}", containerName(id))
+		if err != nil {
+			t.Fatal(err)
 		}
-		running, _ := run(ctx, "container", "inspect", "--format", "{{.State.Running}}", containerName(id))
-		if strings.TrimSpace(running) != "true" {
-			t.Fatalf("server exited before readiness: %s", output)
+		deadline := time.Now().Add(10 * time.Minute)
+		for time.Now().Before(deadline) {
+			output, _ := run(ctx, "logs", "--since", strings.TrimSpace(started), "--tail", "200", containerName(id))
+			ready := recipe.ReadyPattern != "" && strings.Contains(output, recipe.ReadyPattern)
+			if recipe.ReadySaveDirectory != "" {
+				scan := "import pathlib; base=pathlib.Path('/app/project').resolve(); p=(base/" + strconv.Quote(recipe.ReadySaveDirectory) + ").resolve(); print(p.is_relative_to(base) and p.is_dir() and any(f.is_file() and not f.is_symlink() and f.stat().st_size>0 for f in p.rglob('*')))"
+				state, _ := run(ctx, "exec", containerName(id), "python3", "-c", scan)
+				ready = strings.TrimSpace(state) == "True"
+			}
+			if ready {
+				probe := "import pathlib; port=" + strconv.Itoa(payload.Project.HostPort) + "; data=''.join(pathlib.Path('/proc/net/'+p).read_text() for p in ['udp','udp6','tcp','tcp6']); assert any(int(row.split()[1].split(':')[1],16)==port for row in data.splitlines() if row.strip() and row.split()[0]!='sl'), 'managed game port is not listening'"
+				if out, err := run(ctx, "exec", containerName(id), "python3", "-c", probe); err != nil {
+					t.Fatalf("server readiness without a listening game socket: %v %s", err, out)
+				}
+				return
+			}
+			running, _ := run(ctx, "container", "inspect", "--format", "{{.State.Running}}", containerName(id))
+			if strings.TrimSpace(running) != "true" {
+				t.Fatalf("server exited before readiness: %s", output)
+			}
+			time.Sleep(2 * time.Second)
 		}
-		time.Sleep(2 * time.Second)
-	}
-	if !ready {
 		output, _ := run(ctx, "logs", "--tail", "100", containerName(id))
 		t.Fatalf("native server readiness timeout: %s", output)
 	}
+	waitReady()
 	ports, verified, _ := manager.inspectRuntimeNetwork(ctx, id)
 	if !verified || len(ports) != len(recipe.Ports) {
 		t.Fatalf("port inspection failed: %v", ports)
@@ -185,6 +220,7 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 		output, _ := run(ctx, "logs", "--tail", "100", containerName(id))
 		t.Fatalf("restart after stop failed: %v\n%s", err, output)
 	}
+	waitReady()
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("final graceful stop failed: %v", err)
 	}

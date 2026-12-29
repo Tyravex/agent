@@ -1,15 +1,8 @@
-"""Apply reviewed, bounded game settings without following configuration symlinks."""
-import os, stat, tempfile, xml.etree.ElementTree as ET
-
-def configure_native_game(recipe, base):
-    mode = recipe.get('configuration')
-    if mode is None:
-        return
-    if mode != 'barotrauma':
-        raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')
+"""Preserve Barotrauma settings while enforcing reviewed ports and protected values."""
+def configure_barotrauma(recipe, base):
     path = base / 'serversettings.xml'
     try:
-        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     except FileNotFoundError:
         root = ET.Element('ServerSettings')
     else:
@@ -17,9 +10,12 @@ def configure_native_game(recipe, base):
             if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
                 raise SystemExit('STEAM_GAME_CONFIGURATION_INVALID')
             data = stream.read(131073)
-        if len(data) > 131072 or b'<!DOCTYPE' in data.upper() or b'<!ENTITY' in data.upper():
+        if len(data) > 131072:
             raise SystemExit('STEAM_GAME_CONFIGURATION_INVALID')
-        root = ET.fromstring(data)
+        text = data.decode('utf-8-sig')
+        if '<!DOCTYPE' in text.upper() or '<!ENTITY' in text.upper():
+            raise SystemExit('STEAM_GAME_CONFIGURATION_INVALID')
+        root = ET.fromstring(text)
         # The game normalizes its saved root name to lowercase after the first shutdown.
         if root.tag.lower() != 'serversettings':
             raise SystemExit('STEAM_GAME_CONFIGURATION_INVALID')
