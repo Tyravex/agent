@@ -1,0 +1,64 @@
+{
+  "id": "colony-survival",
+  "eggKey": "tyravex.colonysurvival.vanilla",
+  "name": "Colony Survival",
+  "appId": 748090,
+  "memoryMb": 2048,
+  "diskMb": 4096,
+  "binary": "colonyserver.x86_64",
+  "directory": ".",
+  "args": [
+    "-batchmode",
+    "-nographics",
+    "+server.world",
+    "Tyravex",
+    "+server.networktype",
+    "SteamOnline",
+    "+server.name",
+    "{{env:SERVER_NAME}}",
+    "+server.maxplayers",
+    "{{env:MAX_PLAYERS}}",
+    "+server.gameport",
+    "{{port:game}}",
+    "+server.ip",
+    "0.0.0.0",
+    "+server.steamport",
+    "{{port:query}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27004,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 27005,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex",
+      "secret": false,
+      "maxBytes": 100
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "10",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Starting networking type",
+  "upstream": "https://github.com/pterodactyl/game-eggs/blob/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/colony_survival/egg-colony-survival.json"
+}
