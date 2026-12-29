@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/steamgames"
+	dockerRuntime "github.com/Tyravex/agent/internal/runtime/docker"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"os"
 	"os/exec"
@@ -105,6 +106,7 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	manager.ConfigureConsoleInput(dockerRuntime.NewRuntime().RunServiceInput)
 	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Minute)
 	defer cancel()
 	t.Cleanup(func() {

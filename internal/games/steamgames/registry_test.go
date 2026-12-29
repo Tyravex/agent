@@ -38,7 +38,7 @@ func TestEnvironmentDefaultsAndBoundaries(t *testing.T) {
 	if err != nil || values["SERVER_NAME"] != "Tyravex" {
 		t.Fatal(values, err)
 	}
-	for _, input := range []map[string]string{{"PORT": "22"}, {"SERVER_NAME": "name\nPORT=22"}, {"SERVER_NAME": strings.Repeat("ą", 51)}} {
+	for _, input := range []map[string]string{{"PORT": "22"}, {"SERVER_NAME": "name\nPORT=22"}, {"SERVER_NAME": strings.Repeat("\u0105", 51)}} {
 		if _, err = r.Environment(input); err == nil {
 			t.Fatal("unsafe environment accepted")
 		}
@@ -51,5 +51,19 @@ func TestEnvironmentDefaultsAndBoundaries(t *testing.T) {
 	}
 	if strings.Contains(r.InstallScript(), "Friends") || !strings.Contains(r.InstallScript(), "+app_update 203300 validate") {
 		t.Fatal("installer is not fixed")
+	}
+}
+
+func TestCounterStrike16InstallsAndVerifiesItsFixedMod(t *testing.T) {
+	r, ok := Lookup("tyravex.counterstrike16.vanilla")
+	if !ok {
+		t.Fatal("missing CS 1.6 recipe")
+	}
+	script := r.InstallScript()
+	if strings.Count(script, "+app_update 90 validate") != 3 || !strings.Contains(script, "+app_set_config 90 mod cstrike") || !strings.Contains(script, "test -s /app/project/cstrike/dlls/cs.so") {
+		t.Fatal("partial or wrong HLDS installation could be accepted")
+	}
+	if _, err := r.Environment(map[string]string{"MAX_PLAYERS": "33"}); err == nil {
+		t.Fatal("invalid player limit accepted")
 	}
 }

@@ -1,0 +1,50 @@
+{
+  "id": "counter-strike-1-6-vanilla",
+  "eggKey": "tyravex.counterstrike16.vanilla",
+  "name": "Counter-Strike 1.6 - Vanilla",
+  "appId": 90,
+  "memoryMb": 512,
+  "diskMb": 4096,
+  "binary": "hlds_linux",
+  "directory": ".",
+  "steamMod": "cstrike",
+  "args": [
+    "-game",
+    "cstrike",
+    "-console",
+    "-strictportbind",
+    "-ip",
+    "0.0.0.0",
+    "-port",
+    "{{port:game}}",
+    "+map",
+    "de_dust2",
+    "+maxplayers",
+    "{{env:MAX_PLAYERS}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Connection to Steam servers successful",
+  "upstream": "https://developer.valvesoftware.com/wiki/SteamCMD",
+  "stopCommand": "quit",
+  "consoleInput": true
+}

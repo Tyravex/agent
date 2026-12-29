@@ -31,10 +31,13 @@ type Variable struct {
 	Choices  []string `json:"choices,omitempty"`
 }
 type Recipe struct {
+	StopCommand        string     `json:"stopCommand,omitempty"`
+	ConsoleInput       bool       `json:"consoleInput,omitempty"`
 	Configuration      string     `json:"configuration,omitempty"`
 	ID                 string     `json:"id"`
 	EggKey             string     `json:"eggKey"`
 	Name               string     `json:"name"`
+	SteamMod           string     `json:"steamMod,omitempty"`
 	AppID              int        `json:"appId"`
 	MemoryMB           int64      `json:"memoryMb"`
 	DiskMB             int64      `json:"diskMb"`
@@ -66,6 +69,12 @@ func load() map[string]Recipe {
 		var recipe Recipe
 		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || recipe.AppID < 1 || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.MemoryMB < 128 || recipe.DiskMB < 1 {
 			panic("invalid built-in Steam recipe")
+		}
+		if recipe.SteamMod != "" && (recipe.AppID != 90 || recipe.SteamMod != "cstrike") {
+			panic("unreviewed Steam mod")
+		}
+		if recipe.StopCommand != "" && (recipe.StopCommand != "quit" || !recipe.ConsoleInput) {
+			panic("unreviewed Steam stop command")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
 			panic("duplicate built-in Steam recipe")
@@ -165,15 +174,23 @@ func LauncherFor(recipe Recipe) string {
 
 func (r Recipe) InstallScript() string {
 	// The app ID is a compiled integer. No catalog or user text is interpolated into shell code.
+	updates := fmt.Sprintf("+app_update %d validate", r.AppID)
+	verification := ""
+	if r.SteamMod == "cstrike" {
+		// HLDS may expose partial depots after one pass. Repeat only this fixed application, then verify the mod.
+		updates = "+app_set_config 90 mod cstrike +app_update 90 validate +app_update 90 validate +app_update 90 validate"
+		verification = "test -s /app/project/cstrike/dlls/cs.so"
+	}
 	return fmt.Sprintf(`set -eu
 mkdir -p /app/.steamcmd /app/.steam-home /app/project
 cp -R /opt/steamcmd/. /app/.steamcmd/
 export HOME=/app/.steam-home
-/app/.steamcmd/steamcmd.sh +force_install_dir /app/project +login anonymous +app_update %d validate +quit
+/app/.steamcmd/steamcmd.sh +force_install_dir /app/project +login anonymous %s +quit
+%s
 test -s /app/project/%s
 chmod u+x /app/project/%s
 mkdir -p /app/.steam-home/.steam/sdk64 /app/.steam-home/.steam/sdk32
 cp /app/.steamcmd/linux64/steamclient.so /app/.steam-home/.steam/sdk64/steamclient.so
 cp /app/.steamcmd/linux32/steamclient.so /app/.steam-home/.steam/sdk32/steamclient.so
-`, r.AppID, r.Binary, r.Binary)
+`, updates, verification, r.Binary, r.Binary)
 }

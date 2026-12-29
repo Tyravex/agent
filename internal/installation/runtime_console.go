@@ -55,7 +55,7 @@ func (m *Manager) runtimeConsole(ctx context.Context, state State, request proto
 			reason = "STDIN_NOT_ENABLED"
 		}
 	}
-	if _, known := steamgames.Lookup(state.Configuration.Egg.Key); known {
+	if recipe, known := steamgames.Lookup(state.Configuration.Egg.Key); known && !recipe.ConsoleInput {
 		supported = false
 		reason = "STDIN_NOT_ENABLED"
 	}

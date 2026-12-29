@@ -17,7 +17,15 @@ func (m *Manager) stopNativeSteamGame(ctx context.Context, id string, recipe ste
 	if strings.TrimSpace(running) != "true" {
 		return nil
 	}
-	if _, err = m.command(ctx, "kill", "--signal", recipe.StopSignal, containerName(id)); err != nil {
+	if recipe.StopCommand != "" {
+		// GoldSrc handles its quit command but ignores SIGINT when running as container PID1.
+		if m.consoleInput == nil {
+			return errors.New("CONSOLE_UNAVAILABLE")
+		}
+		if err = m.consoleInput(ctx, containerName(id), recipe.StopCommand); err != nil {
+			return err
+		}
+	} else if _, err = m.command(ctx, "kill", "--signal", recipe.StopSignal, containerName(id)); err != nil {
 		return err
 	}
 	deadline := time.NewTimer(time.Duration(recipe.StopTimeoutSeconds) * time.Second)
