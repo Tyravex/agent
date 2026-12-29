@@ -36,6 +36,7 @@ func TestLauncherSelectsGameSpecificSteamLibraryABI(t *testing.T) {
 	for _, item := range []struct{ key, prefix string }{
 		{"tyravex.counterstrike16.vanilla", "/tmp/"},
 		{"tyravex.avorion.vanilla", "/app/.steam-home/.steam/sdk64:"},
+		{"tyravex.counterstrike.source", "/tmp/"},
 	} {
 		t.Run(item.key, func(t *testing.T) {
 			recipe, ok := Lookup(item.key)
@@ -53,6 +54,11 @@ p=pathlib.Path(tempfile.mkdtemp())
 			if recipe.SteamMod != "" {
 				input = `{"steamMod":"cstrike","binary":"server","directory":".","variables":[],"ports":[],"args":[]}`
 			}
+			if len(recipe.LibraryDirectories) > 0 {
+				input = `{"libraryDirectories":["native"],"binary":"server","directory":".","variables":[],"ports":[],"args":[]}`
+				script = strings.Replace(script, "print(os.environ['LD_LIBRARY_PATH'])", "assert os.environ['LD_LIBRARY_PATH'].split(':')[0]==str(p/'native');print(os.environ['LD_LIBRARY_PATH'])", 1)
+			}
+
 			script = strings.Replace(script, "pathlib.Path('/app/.machine-id')", "p / 'machine-id'", 1)
 			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 			defer cancel()

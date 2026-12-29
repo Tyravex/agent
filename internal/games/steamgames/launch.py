@@ -55,7 +55,7 @@ if recipe.get('libraryDirectories'):
     libraries = [(base / relative).resolve() for relative in recipe['libraryDirectories']]
     if any(not directory.is_relative_to(base) for directory in libraries):
         raise SystemExit('STEAM_GAME_BINARY_INVALID')
-    os.environ['LD_LIBRARY_PATH'] = ':'.join([str(base)] + [str(directory) for directory in libraries] + ['/app/.steam-home/.steam/sdk64', '/app/.steam-home/.steam/sdk32'])
+    os.environ['LD_LIBRARY_PATH'] = ':'.join([str(directory) for directory in libraries] + [str(base), '/app/.steam-home/.steam/sdk64', '/app/.steam-home/.steam/sdk32'])
 elif recipe.get('steamMod') == 'cstrike':
     os.environ['LD_LIBRARY_PATH'] = str(base) + ':/app/.steam-home/.steam/sdk32'
 else:
