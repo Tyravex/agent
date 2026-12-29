@@ -3,6 +3,7 @@ package installation
 import (
 	"context"
 	"errors"
+	"github.com/Tyravex/agent/internal/games/sevendaystodie"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"github.com/Tyravex/agent/internal/workspacefs"
 	"strings"
@@ -14,7 +15,7 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	if err := protocol.ValidateServiceInstallPayloadV2(payload); err != nil {
 		return err
 	}
-	if err := validateSteamPayload(payload, values); err != nil {
+	if err := validateDedicatedGame(payload, values, false); err != nil {
 		return err
 	}
 	if payload.NodeID != m.nodeID {
@@ -46,7 +47,7 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 		return errors.New("installed source mode changed")
 	}
 	previousProject, nextProject := state.Configuration.Project, payload.Project
-	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam" {
+	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam" || payload.Project.Kind == "hytale" {
 		previousProject.HostPort, nextProject.HostPort = 0, 0
 		previousProject.HostIP, nextProject.HostIP = "", ""
 	}
@@ -104,7 +105,7 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	if err := m.updateState(payload.ServiceID, func(s *State) error { s.Prepared = false; return nil }); err != nil {
 		return err
 	}
-	changed := payload.Project.Kind != "minecraft" && payload.Project.Kind != "minecraft-proxy" && payload.Project.Kind != "steam" && (!state.Prepared || payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256)
+	changed := payload.Project.Kind != "minecraft" && payload.Project.Kind != "minecraft-proxy" && payload.Project.Kind != "steam" && payload.Project.Kind != "hytale" && (!state.Prepared || payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256)
 	if changed {
 		if payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256 {
 			// Validate every destination before deleting or copying any managed source file.
@@ -179,6 +180,11 @@ done`
 			return errors.New(result.Error)
 		}
 	}
+	if payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
+		if _, err := m.helperWithInputs(ctx, payload, "game-configure", sevendaystodie.RuntimeImage, "python3", "", values, "-c", sevendaystodie.ConfigureScript); err != nil {
+			return err
+		}
+	}
 	// Only replace the verified, stopped container; its persistent volume is retained.
 	if _, err := m.command(ctx, "container", "rm", containerName(payload.ServiceID)); err != nil {
 		return err
@@ -193,6 +199,9 @@ done`
 		return nil
 	}); err != nil {
 		return err
+	}
+	if payload.Project.Kind == "hytale" {
+		ctx = context.WithValue(ctx, hytaleSessionKey{}, true)
 	}
 	return m.observeStart(ctx, payload.ServiceID)
 }

@@ -440,6 +440,20 @@ func nameOrDot(name string) string {
 }
 func preflight(root *os.Root, req Request) map[string]any {
 	blockers := []string{}
+	if req.StartupMode == "hytale" || req.StartupMode == "7-days-to-die" {
+		names, code := []string{"Server/HytaleServer.jar", "Assets.zip"}, "HYTALE_FILES_REQUIRED"
+		if req.StartupMode == "7-days-to-die" {
+			names, code = []string{"7DaysToDieServer.x86_64", "tyravex-serverconfig.xml"}, "SEVEN_DAYS_BINARY_REQUIRED"
+		}
+		for _, name := range names {
+			info, err := root.Stat(name)
+			if err != nil || check(root, name, false, false) != nil || !info.Mode().IsRegular() || info.Size() == 0 {
+				blockers = append(blockers, code)
+				break
+			}
+		}
+		return map[string]any{"startBlockers": blockers}
+	}
 	if req.StartupMode == "valheim" {
 		info, err := root.Stat("valheim_server.x86_64")
 		if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {

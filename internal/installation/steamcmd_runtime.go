@@ -54,6 +54,12 @@ func (m *Manager) installSteam(ctx context.Context, payload protocol.ServiceInst
 }
 
 func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
+	if payload.Project.Kind == "hytale" {
+		return "tyravex-hytale-runtime:24dd15ea22d6-v1"
+	}
+	if payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
+		return "tyravex-sevendaystodie-runtime:a42d62fd3bf4-v1"
+	}
 	if payload.Project.Kind == "steam" {
 		return steamcmd.RuntimeImage
 	}

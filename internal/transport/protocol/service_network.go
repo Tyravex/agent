@@ -33,7 +33,7 @@ func ValidateServiceNetwork(payload ServiceInstallPayloadV2) error {
 	if payload.Network == nil {
 		return nil
 	}
-	if len(payload.Network) == 0 || len(payload.Network) > 8 || payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam" {
+	if len(payload.Network) == 0 || len(payload.Network) > 8 || payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam" || payload.Project.Kind == "hytale" {
 		return errors.New("invalid network bindings")
 	}
 	names, hosts, containers := map[string]bool{}, map[string]bool{}, map[string]bool{}

@@ -8,6 +8,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/Tyravex/agent/internal/games/hytale"
+	"github.com/Tyravex/agent/internal/games/sevendaystodie"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"github.com/Tyravex/agent/internal/workspacefs"
@@ -120,9 +122,20 @@ func (m *Manager) helper(ctx context.Context, payload protocol.ServiceInstallPay
 	return m.helperWithFiles(ctx, payload, phase, image, entrypoint, "", arguments...)
 }
 func (m *Manager) helperWithFiles(ctx context.Context, payload protocol.ServiceInstallPayloadV2, phase, image, entrypoint, staging string, arguments ...string) (string, error) {
+	return m.helperWithInputs(ctx, payload, phase, image, entrypoint, staging, nil, arguments...)
+}
+func (m *Manager) helperWithInputs(ctx context.Context, payload protocol.ServiceInstallPayloadV2, phase, image, entrypoint, staging string, values map[string]string, arguments ...string) (string, error) {
 	name := "tyravex-init-" + payload.ServiceID + "-" + phase
 	args := append([]string{"container", "run", "--rm", "--name", name}, m.common(payload.ServiceID, payload.Resources)...)
 	args = append(args, "--label", "dev.tyravex.job="+payload.JobID, "--user", "1000:1000", "--env", "HOME=/tmp", "--env", "GIT_TERMINAL_PROMPT=0", "--env", "GIT_CONFIG_NOSYSTEM=1", "--env", "PROJECT_DIRECTORY="+path.Join("/app/project", payload.Project.Subdirectory), "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", "/app")
+	if values != nil {
+		filename, err := gameEnvironmentFile(values)
+		if err != nil {
+			return "", err
+		}
+		defer os.Remove(filename)
+		args = append(args, "--env-file", filename)
+	}
 	if phase == "prepare" {
 		args = append(args, "--user", "0:0", "--cap-add", "CHOWN")
 	}
@@ -156,7 +169,7 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	if err := protocol.ValidateServiceInstallPayloadV2(payload); err != nil {
 		return err
 	}
-	if err := validateSteamPayload(payload, values); err != nil {
+	if err := validateDedicatedGame(payload, values, true); err != nil {
 		return err
 	}
 	if payload.Project.Kind == "files" && files == nil {
@@ -187,12 +200,19 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	m.active[payload.ServiceID] = cancel
 	m.mu.Unlock()
 	defer func() { m.mu.Lock(); delete(m.active, payload.ServiceID); m.mu.Unlock() }()
+	stableValues := make(map[string]string, len(values))
+	for key, value := range values {
+		// Short-lived account credentials can rotate without changing the installation recipe.
+		if key != "HYTALE_DOWNLOAD_CREDENTIALS" && key != "HYTALE_SERVER_SESSION_TOKEN" && key != "HYTALE_SERVER_IDENTITY_TOKEN" {
+			stableValues[key] = value
+		}
+	}
 	signature := payload
 	signature.JobID = ""
 	data, _ := json.Marshal(struct {
 		Configuration protocol.ServiceInstallPayloadV2
 		Environment   map[string]string
-	}{signature, values})
+	}{signature, stableValues})
 	mac := hmac.New(sha256.New, []byte(m.token))
 	mac.Write(data)
 	fingerprint := hex.EncodeToString(mac.Sum(nil))
@@ -245,7 +265,11 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	if _, err := m.helper(ctx, payload, "prepare", m.scannerImage, "chown", "1000:1000", "/app"); err != nil {
 		return protocol.InstallPreparationFailed
 	}
-	if payload.Project.Kind == "steam" {
+	if payload.Project.Kind == "hytale" || payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
+		if err := m.installDedicatedGame(ctx, payload, values); err != nil {
+			return err
+		}
+	} else if payload.Project.Kind == "steam" {
 		if err := m.installSteam(ctx, payload); err != nil {
 			return err
 		}
@@ -309,7 +333,7 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	}
 	return m.updateState(payload.ServiceID, func(state *State) error {
 		state.Ready = true
-		state.Prepared = payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" || payload.Project.Kind == "steam"
+		state.Prepared = payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" || payload.Project.Kind == "steam" || payload.Project.Kind == "hytale"
 		state.AppliedSHA = payload.Project.SHA256
 		return nil
 	})
@@ -329,6 +353,9 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 	}
 	names := make([]string, 0, len(values))
 	for key := range values {
+		if key == "HYTALE_DOWNLOAD_CREDENTIALS" {
+			continue
+		}
 		names = append(names, key)
 	}
 	sort.Strings(names)
@@ -349,7 +376,11 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 	if transfer != "" && role == "incoming" {
 		create = append(create, "--label", "dev.tyravex.transfer="+transfer)
 	}
-	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", "unless-stopped", "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
+	restartPolicy := "unless-stopped"
+	if payload.Project.Kind == "hytale" {
+		restartPolicy = "no"
+	}
+	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", restartPolicy, "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
 	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" {
 		create = append(create, "--stop-timeout", "60")
 		create = append(create, minecraftRuntimeMounts(payload)...)
@@ -374,9 +405,16 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		entrypoint = "java"
 		arguments = minecraftProjectArguments(payload.Project)
 	}
+	if payload.Project.Kind == "hytale" {
+		entrypoint = "/bin/sh"
+		arguments = []string{"-c", hytale.StartupScript}
+	}
 	if payload.Project.Kind == "steam" {
 		entrypoint = "/bin/sh"
 		arguments = []string{"-c", steamcmd.StartupScript}
+		if payload.Project.AppID == 294420 {
+			arguments = []string{"-c", sevendaystodie.StartupScript}
+		}
 	}
 	create = append(create, "--entrypoint", entrypoint, steamRuntimeImage(payload))
 	create = append(create, arguments...)
@@ -427,6 +465,10 @@ func (m *Manager) start(ctx context.Context, id, softwarePlanID string) error {
 	m.mu.Lock()
 	state, known := m.states[id]
 	m.mu.Unlock()
+	// Hytale cold starts require a fresh session from the validated panel command.
+	if state.Configuration != nil && state.Configuration.Project.Kind == "hytale" && ctx.Value(hytaleSessionKey{}) != true {
+		return errors.New("HYTALE_SESSION_REFRESH_REQUIRED")
+	}
 	if state.TransferID != "" {
 		return errors.New("SERVICE_TRANSFER_ACTIVE")
 	}
@@ -476,6 +518,9 @@ func (m *Manager) Stop(ctx context.Context, id string) error {
 	if err := m.ownedContainer(ctx, id); err != nil {
 		return err
 	}
+	if err := m.stopDedicatedGame(ctx, id); err != nil {
+		return err
+	}
 	_, err := m.command(ctx, "container", "stop", "--time", m.stopTimeout(id), containerName(id))
 	return err
 }
@@ -489,6 +534,9 @@ func (m *Manager) Restart(ctx context.Context, id string) error {
 	m.mu.Lock()
 	state := m.states[id]
 	m.mu.Unlock()
+	if state.Configuration != nil && state.Configuration.Project.Kind == "hytale" && ctx.Value(hytaleSessionKey{}) != true {
+		return errors.New("HYTALE_SESSION_REFRESH_REQUIRED")
+	}
 	if state.MinecraftPending != "" {
 		return errors.New("MC_RECOVERY_REQUIRED")
 	}
@@ -502,7 +550,7 @@ func (m *Manager) Restart(ctx context.Context, id string) error {
 	if err := m.checkDisk(ctx, id); err != nil {
 		return err
 	}
-	if state.Configuration != nil && (state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy") {
+	if state.Configuration != nil && (state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy" || state.Configuration.Project.Kind == "steam" && state.Configuration.Project.AppID == 294420) {
 		if err := m.Stop(ctx, id); err != nil {
 			return err
 		}

@@ -196,3 +196,32 @@ checks. Never publish host keys, node tokens or a populated config.yml.
 
 See [Agent updates](docs/agent-updates.md) for the independent signed-release
 supervisor, first activation, OS autostart and recovery workflow.
+
+## Hytale and 7 Days to Die
+
+Agent 0.5.0-rc.2 adds fixed Hytale and 7 Days to Die installation recipes for
+Linux amd64 containers, on Linux or Windows Docker Desktop. Matching panel
+support is required; the agent advertises each game's capability separately.
+
+- Hytale uses Java 25 and the pinned official downloader. Each service owner
+  connects their own account through the panel, separately authorizing downloads
+  and server sessions. The panel retains encrypted refresh credentials; the agent
+  receives only bounded installation/session credentials. Docker cold restarts
+  are disabled because a fresh start requires new session tokens from the panel.
+- 7 Days to Die installs anonymous SteamCMD app 294420 and uses a managed TCP/UDP
+  port group. Its Telnet control port is never published. The fixed client handles
+  the game's authentication-buffer flush and split greeting/command frames.
+  Graceful stop sends `shutdown` and waits for world saving and process exit.
+- Epic authentication remains enabled by default. Explicit Steam-only mode is
+  available during provider outages; it disables Epic sign-in, EAC and console
+  crossplay. Never switch modes automatically or discard player data to repair
+  an external authentication outage.
+
+These recipes use monitored disk limits. They never delete existing world data
+as an automatic initial-install recovery step. Changing a Steam branch or Hytale
+channel does not automatically replace installed game binaries.
+
+Validation included a real 7 Days to Die V3.5.0 installation/start/console/stop
+cycle in Steam-only mode. Hytale archive boundaries and Java 25 were tested in
+disposable containers; an authenticated live Hytale installation still requires
+the owner's entitled account.

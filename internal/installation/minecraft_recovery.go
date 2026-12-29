@@ -11,7 +11,8 @@ import (
 // Only an unchanged, unfinished Minecraft installation may reuse its own empty volume.
 // Existing files, unknown ownership and containers using that volume require reconciliation.
 func (m *Manager) validateMinecraftRecovery(ctx context.Context, payload protocol.ServiceInstallPayloadV2, previous State, known bool) error {
-	if payload.Project.Kind != "minecraft" || !known || previous.Ready || previous.Configuration == nil ||
+	dedicated := payload.Project.Kind == "hytale" || payload.Project.Kind == "steam" && payload.Project.AppID == 294420
+	if payload.Project.Kind != "minecraft" && !dedicated || !known || previous.Ready || previous.Configuration == nil ||
 		previous.NodeID != m.nodeID || previous.ServiceID != payload.ServiceID {
 		return protocol.InstallReconciliationRequired
 	}
@@ -31,10 +32,14 @@ func (m *Manager) validateMinecraftRecovery(ctx context.Context, payload protoco
 	if _, err = m.command(ctx, "image", "pull", m.scannerImage); err != nil {
 		return protocol.InstallImageUnavailable
 	}
+	directory := "/data"
+	if dedicated {
+		directory = "/data/project"
+	}
 	args := []string{"container", "run", "--rm", "--pull=never", "--network", "none", "--read-only",
 		"--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", "--pids-limit", "32", "--memory", "64m",
 		"--mount", "type=volume,source=" + volumeName(payload.ServiceID) + ",target=/data,readonly,volume-nocopy",
-		"--entrypoint", "find", m.scannerImage, "/data", "-mindepth", "1", "-maxdepth", "1", "-print", "-quit"}
+		"--entrypoint", "find", m.scannerImage, directory, "-mindepth", "1", "-maxdepth", "1", "-print", "-quit"}
 	output, err = m.command(ctx, args...)
 	if err != nil {
 		return protocol.InstallReconciliationRequired

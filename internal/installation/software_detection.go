@@ -30,6 +30,9 @@ func (m *Manager) detectSoftware(ctx context.Context, state State, id string, fo
 		}
 	} else if state.Configuration.Project.Kind == "steam" {
 		data["engine"] = "valheim"
+		if state.Configuration.Project.AppID == 294420 {
+			data["engine"] = "7-days-to-die"
+		}
 	}
 	if !cached {
 		if state.SoftwareIdentity != nil && state.SoftwareIdentity["sha1"] != nil && state.SoftwareIdentity["sha1"] != data["sha1"] {

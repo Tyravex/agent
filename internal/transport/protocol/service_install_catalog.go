@@ -65,8 +65,14 @@ func ValidateServiceInstallCatalog(value ServiceInstallCatalog) error {
 		return errors.New("unsupported catalog working directory")
 	}
 	if value.Install.Mode == "steamcmd" {
-		if value.Install.PackageManager != "none" || value.Startup.Mode != "valheim" || value.Startup.Entrypoint != nil || value.ProfileID != nil || value.RuntimeVersion != nil {
+		if value.Install.PackageManager != "none" || (value.Startup.Mode != "valheim" && value.Startup.Mode != "7-days-to-die") || value.Startup.Entrypoint != nil || value.ProfileID != nil || value.RuntimeVersion != nil {
 			return errors.New("invalid SteamCMD catalog")
+		}
+		return nil
+	}
+	if value.Install.Mode == "hytale" {
+		if value.Install.PackageManager != "none" || value.Startup.Mode != "hytale" || value.Startup.Entrypoint != nil || value.ProfileID != nil || value.RuntimeVersion != nil {
+			return errors.New("invalid Hytale catalog")
 		}
 		return nil
 	}

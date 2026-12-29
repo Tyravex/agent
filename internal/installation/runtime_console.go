@@ -6,6 +6,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/Tyravex/agent/internal/games/sevendaystodie"
 	mctools "github.com/Tyravex/agent/internal/minecraft/tools"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"github.com/Tyravex/agent/internal/workspacefs"
@@ -38,7 +39,11 @@ func (m *Manager) runtimeConsole(ctx context.Context, state State, request proto
 			reason = "CONTROLS_REQUIRED"
 		}
 	}
-	if !minecraft {
+	sevenDays := state.Configuration.Project.Kind == "steam" && state.Configuration.Project.AppID == 294420
+	if sevenDays {
+		supported, transport, reason = true, "telnet", "APPLICATION_INPUT"
+	}
+	if !minecraft && !sevenDays {
 		transport, reason = "stdin", "APPLICATION_INPUT"
 		value, err := m.command(ctx, "container", "inspect", "--format", "{{.Config.OpenStdin}}", containerName(request.ServiceID))
 		if err != nil {
@@ -69,6 +74,13 @@ func (m *Manager) runtimeConsole(ctx context.Context, state State, request proto
 	}
 	if !supported {
 		return protocol.WorkspaceResult{}, errors.New("CONSOLE_STDIN_NOT_ENABLED")
+	}
+	if sevenDays {
+		response, err := m.command(ctx, "exec", containerName(request.ServiceID), "python3", "-c", sevendaystodie.ConsoleScript, input)
+		if err != nil {
+			return protocol.WorkspaceResult{}, errors.New("CONSOLE_UNAVAILABLE")
+		}
+		return protocol.WorkspaceResult{OK: true, Data: map[string]any{"commandAccepted": true, "response": response}}, nil
 	}
 	if minecraft {
 		return m.workspaceHelper(ctx, *state.Configuration, request.RequestID, workspacefs.Request{Operation: "minecraft.console.write", MinecraftLive: true, Args: workspacefs.Args{Tool: &mctools.Input{Command: input}}, ProjectDirectory: state.Configuration.Project.Subdirectory})

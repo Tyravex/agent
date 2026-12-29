@@ -152,7 +152,11 @@ func (s *Session) handleInstallationV2(ctx context.Context, data json.RawMessage
 	}
 	go func() {
 		defer s.finishCommand(done)
-		installCtx, cancel := context.WithTimeout(ctx, 15*time.Minute)
+		installationTimeout := 15 * time.Minute
+		if command.Parameters.Project.Kind == "steam" && command.Parameters.Project.AppID == 294420 || command.Parameters.Project.Kind == "hytale" {
+			installationTimeout = 35 * time.Minute
+		}
+		installCtx, cancel := context.WithTimeout(ctx, installationTimeout)
 		defer cancel()
 		allowed := make(map[string]bool)
 		for _, variable := range command.Parameters.Variables {

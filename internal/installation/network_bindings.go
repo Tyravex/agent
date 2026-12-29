@@ -10,6 +10,16 @@ func runtimeBindings(payload protocol.ServiceInstallPayloadV2) []protocol.Servic
 	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" {
 		return []protocol.ServicePortBinding{{Name: "game", Protocol: "tcp", ContainerPort: 25565, HostPort: payload.Project.HostPort, HostIP: payload.Project.HostIP}}
 	}
+	if payload.Project.Kind == "hytale" {
+		return []protocol.ServicePortBinding{{Name: "game", Protocol: "udp", ContainerPort: 5520, HostPort: payload.Project.HostPort, HostIP: payload.Project.HostIP}}
+	}
+	if payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
+		result := []protocol.ServicePortBinding{{Name: "game", Protocol: "tcp", ContainerPort: 26900, HostPort: payload.Project.HostPort, HostIP: payload.Project.HostIP}}
+		for i, name := range []string{"game-udp", "game-udp-1", "game-udp-2", "game-udp-3"} {
+			result = append(result, protocol.ServicePortBinding{Name: name, Protocol: "udp", ContainerPort: 26900 + i, HostPort: payload.Project.HostPort + i, HostIP: payload.Project.HostIP})
+		}
+		return result
+	}
 	if payload.Project.Kind == "steam" {
 		return []protocol.ServicePortBinding{{Name: "game", Protocol: "udp", ContainerPort: 2456, HostPort: payload.Project.HostPort, HostIP: payload.Project.HostIP}, {Name: "query", Protocol: "udp", ContainerPort: 2457, HostPort: payload.Project.HostPort + 1, HostIP: payload.Project.HostIP}}
 	}
