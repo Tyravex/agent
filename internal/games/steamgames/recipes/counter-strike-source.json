@@ -1,0 +1,56 @@
+{
+  "id": "counter-strike-source",
+  "eggKey": "tyravex.counterstrike.source",
+  "name": "Counter-Strike: Source",
+  "appId": 232330,
+  "memoryMb": 1024,
+  "diskMb": 6144,
+  "binary": "srcds_linux64",
+  "directory": ".",
+  "libraryDirectories": [
+    "bin",
+    "bin/linux64",
+    "cstrike/bin",
+    "cstrike/bin/linux64"
+  ],
+  "args": [
+    "-game",
+    "cstrike",
+    "-console",
+    "-strictportbind",
+    "-ip",
+    "0.0.0.0",
+    "-port",
+    "{{port:game}}",
+    "+map",
+    "de_dust2",
+    "+maxplayers",
+    "{{env:MAX_PLAYERS}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 64
+    }
+  ],
+  "stopCommand": "quit",
+  "consoleInput": true,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Connection to Steam servers successful",
+  "upstream": "https://developer.valvesoftware.com/wiki/Counter-Strike:_Source/Dedicated_Servers",
+  "terminal": true
+}

@@ -31,6 +31,8 @@ type Variable struct {
 	Choices  []string `json:"choices,omitempty"`
 }
 type Recipe struct {
+	Terminal           bool       `json:"terminal,omitempty"`
+	LibraryDirectories []string   `json:"libraryDirectories,omitempty"`
 	StopCommand        string     `json:"stopCommand,omitempty"`
 	ConsoleInput       bool       `json:"consoleInput,omitempty"`
 	Configuration      string     `json:"configuration,omitempty"`
@@ -140,7 +142,7 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 }
 
 const BaseImage = "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509"
-const RuntimeImage = "tyravex-steam-game-runtime:a42d62fd3bf4-v3"
+const RuntimeImage = "tyravex-steam-game-runtime:a42d62fd3bf4-v4"
 
 //go:embed runtime.Dockerfile
 var Dockerfile []byte

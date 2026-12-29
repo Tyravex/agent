@@ -79,7 +79,7 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 	defer gameImageBuild.Unlock()
 	image, label, dockerfile := sevendaystodie.RuntimeImage, "sevendaystodie-v1", sevendaystodie.Dockerfile
 	if _, ok := steamgames.Lookup(p.Egg.Key); ok {
-		image, label, dockerfile = steamgames.RuntimeImage, "native-steam-v3", steamgames.Dockerfile
+		image, label, dockerfile = steamgames.RuntimeImage, "native-steam-v4", steamgames.Dockerfile
 	}
 	if p.Project.Kind == "hytale" {
 		image, label, dockerfile = hytale.RuntimeImage, "hytale-v1", hytale.Dockerfile

@@ -2,6 +2,24 @@
 import json, os, pathlib, re, sys
 
 recipe = json.loads(sys.argv[1])
+# Steam/native middleware requires a nonempty identity. Never reuse the image builder's machine ID.
+import uuid, stat
+machine_identity = pathlib.Path('/app/.machine-id')
+try:
+    descriptor = os.open(machine_identity, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+except FileExistsError:
+    descriptor = None
+if descriptor is not None:
+    with os.fdopen(descriptor, 'w') as stream:
+        stream.write(uuid.uuid4().hex + '\n')
+        stream.flush()
+        os.fsync(stream.fileno())
+descriptor = os.open(machine_identity, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+with os.fdopen(descriptor, 'rb') as stream:
+    metadata = os.fstat(stream.fileno())
+    if not stat.S_ISREG(metadata.st_mode) or not re.fullmatch(rb'[a-f0-9]{32}\n', stream.read(64)):
+        raise SystemExit('STEAM_GAME_IDENTITY_INVALID')
+
 base = pathlib.Path('/app/project').resolve(strict=True)
 binary = (base / recipe['binary']).resolve(strict=True)
 directory = (base / recipe['directory']).resolve(strict=True)
@@ -32,7 +50,13 @@ except Exception:
 arguments = [re.sub(r'\{\{(env|port):([A-Za-z0-9_-]+)\}\}', substitute, value) for value in recipe['args']]
 os.environ['HOME'] = '/app/.steam-home'
 # GoldSrc bundles its matching Steam client ABI; newer SteamCMD libraries are only a fallback.
-if recipe.get('steamMod') == 'cstrike':
+if recipe.get('libraryDirectories'):
+    # Source engine libraries ship beside the game. Resolve each reviewed directory inside its volume.
+    libraries = [(base / relative).resolve() for relative in recipe['libraryDirectories']]
+    if any(not directory.is_relative_to(base) for directory in libraries):
+        raise SystemExit('STEAM_GAME_BINARY_INVALID')
+    os.environ['LD_LIBRARY_PATH'] = ':'.join([str(base)] + [str(directory) for directory in libraries] + ['/app/.steam-home/.steam/sdk64', '/app/.steam-home/.steam/sdk32'])
+elif recipe.get('steamMod') == 'cstrike':
     os.environ['LD_LIBRARY_PATH'] = str(base) + ':/app/.steam-home/.steam/sdk32'
 else:
     os.environ['LD_LIBRARY_PATH'] = '/app/.steam-home/.steam/sdk64:/app/.steam-home/.steam/sdk32:' + str(base) + ':' + str(binary.parent)

@@ -8,4 +8,6 @@ RUN usermod --home /app/.steam-home "$(getent passwd 1000 | cut -d: -f1)"
 # Native Unreal servers ship a crash handler that also links against libcurl.
 RUN apt-get update && apt-get install -y --no-install-recommends libcurl4t64 xdg-user-dirs \
  && rm -rf /var/lib/apt/lists/*
-LABEL dev.tyravex.runtime="native-steam-v3"
+# Keep each service identity outside its editable project and stable across container restarts.
+RUN rm -f /etc/machine-id && ln -s /app/.machine-id /etc/machine-id
+LABEL dev.tyravex.runtime="native-steam-v4"

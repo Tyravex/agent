@@ -383,6 +383,9 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		restartPolicy = "no"
 	}
 	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", restartPolicy, "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
+	if recipe, ok := steamgames.Lookup(payload.Egg.Key); ok && recipe.Terminal {
+		create = append(create, "--tty")
+	}
 	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" {
 		create = append(create, "--stop-timeout", "60")
 		create = append(create, minecraftRuntimeMounts(payload)...)
