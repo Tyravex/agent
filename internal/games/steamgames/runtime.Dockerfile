@@ -5,4 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 libatom
  && cp -a /root/.local/share/Steam/steamcmd /opt/steamcmd && chmod -R a+rX /opt/steamcmd
 # Some native games use getpwuid instead of HOME. Keep both in the persistent service volume.
 RUN usermod --home /app/.steam-home "$(getent passwd 1000 | cut -d: -f1)"
-LABEL dev.tyravex.runtime="native-steam-v2"
+# Native Unreal servers ship a crash handler that also links against libcurl.
+RUN apt-get update && apt-get install -y --no-install-recommends libcurl4t64 xdg-user-dirs \
+ && rm -rf /var/lib/apt/lists/*
+LABEL dev.tyravex.runtime="native-steam-v3"
