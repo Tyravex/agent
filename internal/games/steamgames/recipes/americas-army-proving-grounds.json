@@ -1,0 +1,23 @@
+{
+  "id": "americas-army-proving-grounds",
+  "eggKey": "tyravex.americasarmy.provinggrounds",
+  "name": "America's Army: Proving Grounds",
+  "appId": 203300,
+  "memoryMb": 2048,
+  "diskMb": 4096,
+  "binary": "Binaries/Linux/AAPG",
+  "directory": ".",
+  "args": ["-port={{port:game}}", "-SAP={{port:auth}}", "-SQP={{port:query}}", "-servername={{env:SERVER_NAME}}"],
+  "ports": [
+    {"name":"game", "protocol":"udp", "containerPort":7778, "hostOffset":0, "purpose":"game"},
+    {"name":"auth", "protocol":"udp", "containerPort":7780, "hostOffset":1, "purpose":"query"},
+    {"name":"query", "protocol":"udp", "containerPort":27015, "hostOffset":2, "purpose":"query"}
+  ],
+  "variables": [
+    {"name":"SERVER_NAME", "default":"Tyravex", "secret":false, "maxBytes":100}
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Finished loading level",
+  "upstream": "https://github.com/pterodactyl/game-eggs/blob/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/americas_army/proving_grounds/egg-america-s-army--proving-grounds.json"
+}

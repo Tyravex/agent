@@ -2,6 +2,7 @@ package installation
 
 import (
 	"context"
+	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"github.com/Tyravex/agent/internal/workspacefs"
 	"maps"
@@ -30,6 +31,9 @@ func (m *Manager) detectSoftware(ctx context.Context, state State, id string, fo
 		}
 	} else if state.Configuration.Project.Kind == "steam" {
 		data["engine"] = "valheim"
+		if _, ok := steamgames.Lookup(state.Configuration.Egg.Key); ok {
+			data["engine"] = "steam-game"
+		}
 		if state.Configuration.Project.AppID == 294420 {
 			data["engine"] = "7-days-to-die"
 		}

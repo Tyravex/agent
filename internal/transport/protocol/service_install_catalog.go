@@ -65,6 +65,12 @@ func ValidateServiceInstallCatalog(value ServiceInstallCatalog) error {
 		return errors.New("unsupported catalog working directory")
 	}
 	if value.Install.Mode == "steamcmd" {
+		if value.Startup.Mode == "steam-game" {
+			if value.Install.PackageManager != "none" || value.Startup.Entrypoint == nil || !regexp.MustCompile(`^[A-Za-z0-9_./-]{1,160}$`).MatchString(*value.Startup.Entrypoint) || strings.HasPrefix(*value.Startup.Entrypoint, "/") || strings.Contains(*value.Startup.Entrypoint, "..") || value.ProfileID != nil || value.RuntimeVersion != nil {
+				return errors.New("invalid native Steam catalog")
+			}
+			return nil
+		}
 		if value.Install.PackageManager != "none" || (value.Startup.Mode != "valheim" && value.Startup.Mode != "7-days-to-die") || value.Startup.Entrypoint != nil || value.ProfileID != nil || value.RuntimeVersion != nil {
 			return errors.New("invalid SteamCMD catalog")
 		}

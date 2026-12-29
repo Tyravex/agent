@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/Tyravex/agent/internal/games/hytale"
+	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/minecraftproxy"
 	"github.com/Tyravex/agent/internal/software"
 	"github.com/Tyravex/agent/internal/steamcmd"
@@ -132,11 +133,18 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 	} else if value.Project.Kind == "steam" {
 		p := value.Project
 		seven := p.AppID == 294420
+		recipe, managed := steamgames.Lookup(value.Egg.Key)
 		key, mode, memory, disk, lastPort := "tyravex.valheim.vanilla", "valheim", int64(4096), int64(10240), 65534
 		if seven {
 			key, mode, memory, disk, lastPort = "tyravex.sevendaystodie.vanilla", "7-days-to-die", 8192, 20480, 65532
 		}
-		if (p.AppID != 896660 && !seven) || p.HostPort < 1024 || p.HostPort > lastPort || p.Subdirectory != "." || value.Egg.Key != key || value.Runtime.Image != steamcmd.BaseImage || value.Catalog.Install.Mode != "steamcmd" || value.Catalog.Startup.Mode != mode || value.Resources.MemoryMB < memory || value.Resources.DiskMB < disk ||
+		if managed {
+			if p.AppID != recipe.AppID || value.Catalog.Startup.Entrypoint == nil || *value.Catalog.Startup.Entrypoint != recipe.Binary {
+				return errors.New("native Steam recipe mismatch")
+			}
+			key, mode, memory, disk, lastPort = recipe.EggKey, "steam-game", recipe.MemoryMB, recipe.DiskMB, recipe.LastPort()
+		}
+		if (p.AppID != 896660 && !seven && !managed) || p.HostPort < 1024 || p.HostPort > lastPort || p.Subdirectory != "." || value.Egg.Key != key || value.Runtime.Image != steamcmd.BaseImage || value.Catalog.Install.Mode != "steamcmd" || value.Catalog.Startup.Mode != mode || value.Resources.MemoryMB < memory || value.Resources.DiskMB < disk ||
 			p.SoftwareArtifact != nil || p.Version != "" || p.URL != "" || p.SHA1 != "" || p.Bytes != 0 || p.JavaMajor != 0 || p.EULAAccepted || p.RepositoryURL != "" || p.Reference != "" || p.Commit != "" || p.BundleID != "" || p.SHA256 != "" || p.FileCount != 0 || p.TotalBytes != 0 {
 			return errors.New("invalid Valheim project")
 		}

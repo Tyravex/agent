@@ -440,6 +440,15 @@ func nameOrDot(name string) string {
 }
 func preflight(root *os.Root, req Request) map[string]any {
 	blockers := []string{}
+	if req.StartupMode == "steam-game" {
+		name, err := clean(req.Entrypoint)
+		if err != nil || name == "" || check(root, name, false, false) != nil {
+			blockers = append(blockers, "STEAM_GAME_BINARY_REQUIRED")
+		} else if info, err := root.Stat(name); err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
+			blockers = append(blockers, "STEAM_GAME_BINARY_REQUIRED")
+		}
+		return map[string]any{"startBlockers": blockers}
+	}
 	if req.StartupMode == "hytale" || req.StartupMode == "7-days-to-die" {
 		names, code := []string{"Server/HytaleServer.jar", "Assets.zip"}, "HYTALE_FILES_REQUIRED"
 		if req.StartupMode == "7-days-to-die" {

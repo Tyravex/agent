@@ -3,6 +3,7 @@ package installation
 import (
 	"context"
 	"errors"
+	"github.com/Tyravex/agent/internal/games/steamgames"
 	"strings"
 	"unicode"
 
@@ -53,6 +54,10 @@ func (m *Manager) runtimeConsole(ctx context.Context, state State, request proto
 		if !supported {
 			reason = "STDIN_NOT_ENABLED"
 		}
+	}
+	if _, known := steamgames.Lookup(state.Configuration.Egg.Key); known {
+		supported = false
+		reason = "STDIN_NOT_ENABLED"
 	}
 	if request.Operation == "runtime.console" {
 		if supported && !running {

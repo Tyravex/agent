@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/Tyravex/agent/internal/games/steamgames"
 	"maps"
 	"os"
 	"path/filepath"
@@ -24,6 +25,10 @@ type hytaleSessionKey struct{}
 var gameImageBuild sync.Mutex
 
 func validateDedicatedGame(p protocol.ServiceInstallPayloadV2, values map[string]string, installing bool) error {
+	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
+		_, err := recipe.Environment(values)
+		return err
+	}
 	if p.Project.Kind == "hytale" {
 		return hytale.ValidateEnvironment(values, installing)
 	}
@@ -73,6 +78,9 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 	gameImageBuild.Lock()
 	defer gameImageBuild.Unlock()
 	image, label, dockerfile := sevendaystodie.RuntimeImage, "sevendaystodie-v1", sevendaystodie.Dockerfile
+	if _, ok := steamgames.Lookup(p.Egg.Key); ok {
+		image, label, dockerfile = steamgames.RuntimeImage, "native-steam-v1", steamgames.Dockerfile
+	}
 	if p.Project.Kind == "hytale" {
 		image, label, dockerfile = hytale.RuntimeImage, "hytale-v1", hytale.Dockerfile
 	}
@@ -106,6 +114,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		return err
 	}
 	image, script := sevendaystodie.RuntimeImage, sevendaystodie.InstallScript
+	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
+		image, script = steamgames.RuntimeImage, recipe.InstallScript()
+	}
 	if p.Project.Kind == "hytale" {
 		image, script = hytale.RuntimeImage, hytale.InstallScript
 	}
@@ -116,7 +127,7 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 	if _, err := m.helperWithInputs(installCtx, p, "game-install", image, "/bin/sh", "", values, "-c", script); err != nil {
 		return err
 	}
-	if p.Project.Kind == "steam" {
+	if p.Project.Kind == "steam" && p.Project.AppID == 294420 {
 		_, err := m.helperWithInputs(ctx, p, "game-configure", image, "python3", "", values, "-c", sevendaystodie.ConfigureScript)
 		return err
 	}
@@ -131,6 +142,9 @@ func (m *Manager) stopDedicatedGame(ctx context.Context, id string) error {
 		return nil
 	}
 	p := state.Configuration
+	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
+		return m.stopNativeSteamGame(ctx, id, recipe)
+	}
 	seven := p.Project.Kind == "steam" && p.Project.AppID == 294420
 	if !seven && p.Project.Kind != "hytale" {
 		return nil

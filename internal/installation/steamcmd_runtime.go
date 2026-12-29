@@ -3,6 +3,7 @@ package installation
 import (
 	"context"
 	"errors"
+	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"os"
@@ -54,6 +55,9 @@ func (m *Manager) installSteam(ctx context.Context, payload protocol.ServiceInst
 }
 
 func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
+	if _, ok := steamgames.Lookup(payload.Egg.Key); ok {
+		return steamgames.RuntimeImage
+	}
 	if payload.Project.Kind == "hytale" {
 		return "tyravex-hytale-runtime:24dd15ea22d6-v1"
 	}

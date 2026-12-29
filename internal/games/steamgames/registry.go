@@ -1,0 +1,153 @@
+// Package steamgames owns reviewed native Linux Steam recipes, not remote installation scripts.
+package steamgames
+
+import (
+	"embed"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"regexp"
+	"strconv"
+	"strings"
+)
+
+//go:embed recipes/*.json
+var files embed.FS
+
+type Port struct {
+	Name          string `json:"name"`
+	Protocol      string `json:"protocol"`
+	ContainerPort int    `json:"containerPort"`
+	HostOffset    int    `json:"hostOffset"`
+	Purpose       string `json:"purpose"`
+}
+type Variable struct {
+	Name     string   `json:"name"`
+	Default  string   `json:"default"`
+	Secret   bool     `json:"secret"`
+	MaxBytes int      `json:"maxBytes"`
+	Min      *int     `json:"min,omitempty"`
+	Max      *int     `json:"max,omitempty"`
+	Choices  []string `json:"choices,omitempty"`
+}
+type Recipe struct {
+	ID                 string     `json:"id"`
+	EggKey             string     `json:"eggKey"`
+	Name               string     `json:"name"`
+	AppID              int        `json:"appId"`
+	MemoryMB           int64      `json:"memoryMb"`
+	DiskMB             int64      `json:"diskMb"`
+	Binary             string     `json:"binary"`
+	Directory          string     `json:"directory"`
+	Args               []string   `json:"args"`
+	Ports              []Port     `json:"ports"`
+	Variables          []Variable `json:"variables"`
+	StopSignal         string     `json:"stopSignal"`
+	StopTimeoutSeconds int        `json:"stopTimeoutSeconds"`
+	ReadyPattern       string     `json:"readyPattern"`
+	Upstream           string     `json:"upstream"`
+}
+
+var recipes = load()
+
+func load() map[string]Recipe {
+	entries, err := files.ReadDir("recipes")
+	if err != nil {
+		panic(err)
+	}
+	result := map[string]Recipe{}
+	for _, entry := range entries {
+		data, err := files.ReadFile("recipes/" + entry.Name())
+		if err != nil {
+			panic(err)
+		}
+		var recipe Recipe
+		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || recipe.AppID < 1 || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.MemoryMB < 128 || recipe.DiskMB < 1 {
+			panic("invalid built-in Steam recipe")
+		}
+		if _, duplicate := result[recipe.EggKey]; duplicate {
+			panic("duplicate built-in Steam recipe")
+		}
+		result[recipe.EggKey] = recipe
+	}
+	return result
+}
+func Lookup(key string) (Recipe, bool) { recipe, ok := recipes[key]; return recipe, ok }
+func All() []Recipe {
+	result := []Recipe{}
+	for _, r := range recipes {
+		result = append(result, r)
+	}
+	return result
+}
+func Capability(r Recipe) string { return "service.steamcmd." + r.ID + ".v1" }
+func (r Recipe) LastPort() int {
+	maximum := 0
+	for _, p := range r.Ports {
+		if p.HostOffset > maximum {
+			maximum = p.HostOffset
+		}
+	}
+	return 65535 - maximum
+}
+
+var digits = regexp.MustCompile(`^[0-9]+$`)
+
+func (r Recipe) Environment(values map[string]string) (map[string]string, error) {
+	result := map[string]string{}
+	for _, field := range r.Variables {
+		value, ok := values[field.Name]
+		if !ok {
+			value = field.Default
+		}
+		if len(value) > field.MaxBytes || strings.ContainsAny(value, "\r\n\x00") {
+			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+		}
+		if field.Min != nil || field.Max != nil {
+			n, err := strconv.Atoi(value)
+			if !digits.MatchString(value) || err != nil || field.Min != nil && n < *field.Min || field.Max != nil && n > *field.Max {
+				return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+			}
+		}
+		if len(field.Choices) > 0 {
+			found := false
+			for _, choice := range field.Choices {
+				found = found || value == choice
+			}
+			if !found {
+				return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+			}
+		}
+		result[field.Name] = value
+	}
+	for key := range values {
+		if _, ok := result[key]; !ok {
+			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+		}
+	}
+	return result, nil
+}
+
+const BaseImage = "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509"
+const RuntimeImage = "tyravex-steam-game-runtime:a42d62fd3bf4-v1"
+
+//go:embed runtime.Dockerfile
+var Dockerfile []byte
+
+//go:embed launch.py
+var Launcher string
+
+func (r Recipe) InstallScript() string {
+	// The app ID is a compiled integer. No catalog or user text is interpolated into shell code.
+	return fmt.Sprintf(`set -eu
+mkdir -p /app/.steamcmd /app/.steam-home /app/project
+cp -R /opt/steamcmd/. /app/.steamcmd/
+export HOME=/app/.steam-home
+/app/.steamcmd/steamcmd.sh +force_install_dir /app/project +login anonymous +app_update %d validate +quit
+test -s /app/project/%s
+chmod u+x /app/project/%s
+mkdir -p /app/.steam-home/.steam/sdk64 /app/.steam-home/.steam/sdk32
+cp /app/.steamcmd/linux64/steamclient.so /app/.steam-home/.steam/sdk64/steamclient.so
+cp /app/.steamcmd/linux32/steamclient.so /app/.steam-home/.steam/sdk32/steamclient.so
+`, r.AppID, r.Binary, r.Binary)
+}

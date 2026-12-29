@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/hytale"
 	"github.com/Tyravex/agent/internal/games/sevendaystodie"
+	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"github.com/Tyravex/agent/internal/workspacefs"
@@ -265,7 +266,8 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	if _, err := m.helper(ctx, payload, "prepare", m.scannerImage, "chown", "1000:1000", "/app"); err != nil {
 		return protocol.InstallPreparationFailed
 	}
-	if payload.Project.Kind == "hytale" || payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
+	_, managedSteam := steamgames.Lookup(payload.Egg.Key)
+	if payload.Project.Kind == "hytale" || managedSteam || payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
 		if err := m.installDedicatedGame(ctx, payload, values); err != nil {
 			return err
 		}
@@ -377,7 +379,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		create = append(create, "--label", "dev.tyravex.transfer="+transfer)
 	}
 	restartPolicy := "unless-stopped"
-	if payload.Project.Kind == "hytale" {
+	if payload.Project.Kind == "hytale" || payload.Catalog.Startup.Mode == "steam-game" {
 		restartPolicy = "no"
 	}
 	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", restartPolicy, "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
@@ -415,6 +417,15 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		if payload.Project.AppID == 294420 {
 			arguments = []string{"-c", sevendaystodie.StartupScript}
 		}
+	}
+	if recipe, ok := steamgames.Lookup(payload.Egg.Key); ok {
+		raw, err := json.Marshal(recipe)
+		if err != nil {
+			return err
+		}
+		entrypoint = "python3"
+		arguments = []string{"-c", steamgames.Launcher, string(raw)}
+		create = append(create, "--env", "TYRAVEX_GAME_HOST_PORT="+strconv.Itoa(payload.Project.HostPort))
 	}
 	create = append(create, "--entrypoint", entrypoint, steamRuntimeImage(payload))
 	create = append(create, arguments...)
@@ -550,7 +561,11 @@ func (m *Manager) Restart(ctx context.Context, id string) error {
 	if err := m.checkDisk(ctx, id); err != nil {
 		return err
 	}
-	if state.Configuration != nil && (state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy" || state.Configuration.Project.Kind == "steam" && state.Configuration.Project.AppID == 294420) {
+	managedSteam := false
+	if state.Configuration != nil {
+		_, managedSteam = steamgames.Lookup(state.Configuration.Egg.Key)
+	}
+	if state.Configuration != nil && (managedSteam || state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy" || state.Configuration.Project.Kind == "steam" && state.Configuration.Project.AppID == 294420) {
 		if err := m.Stop(ctx, id); err != nil {
 			return err
 		}
