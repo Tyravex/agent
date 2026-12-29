@@ -170,6 +170,10 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 	if err := manager.Install(ctx, payload, values); err != nil {
 		t.Fatalf("actual installation failed: %v", err)
 	}
+	// A server that immediately exceeds its advertised disk minimum is not installable support.
+	if err := manager.checkDisk(ctx, id); err != nil {
+		t.Fatalf("installed volume exceeds the reviewed minimum or cannot be measured: %v", err)
+	}
 	if err := manager.observeStart(ctx, id); err != nil {
 		output, _ := run(ctx, "logs", "--tail", "100", containerName(id))
 		t.Fatalf("actual start failed: %v\n%s", err, output)

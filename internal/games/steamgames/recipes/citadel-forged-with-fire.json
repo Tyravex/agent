@@ -1,0 +1,41 @@
+{
+  "id": "citadel-forged-with-fire",
+  "eggKey": "tyravex.citadel.vanilla",
+  "name": "Citadel: Forged with Fire",
+  "appId": 489650,
+  "memoryMb": 2048,
+  "diskMb": 4096,
+  "binary": "Citadel/Binaries/Linux/CitadelServer-Linux-Shipping",
+  "directory": ".",
+  "args": [
+    "Citadel",
+    "-server",
+    "-nosteamclient",
+    "-log",
+    "-port={{port:game}}",
+    "-QueryPort={{port:query}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "",
+  "upstream": "https://github.com/pterodactyl/game-eggs/tree/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/citadel",
+  "configuration": "citadel",
+  "readyProbe": "a2s"
+}
