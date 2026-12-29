@@ -172,6 +172,13 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
+	if recipe.Configuration == "citadel" {
+		helper, err := configurationFiles.ReadFile("configuration/bounded_ini.py")
+		if err != nil {
+			panic(err)
+		}
+		common = append(common, helper...)
+	}
 	return string(common) + "\n" + string(handler) + "\nconfigure_native_game = " + function + "\n" + launchScript
 }
 

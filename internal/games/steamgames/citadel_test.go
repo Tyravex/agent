@@ -15,21 +15,22 @@ func TestCitadelManagedConfigurationRejectsUnsafeFiles(t *testing.T) {
 	}
 	common, _ := configurationFiles.ReadFile("configuration/common.py")
 	handler, _ := configurationFiles.ReadFile("configuration/citadel.py")
-	script := string(common) + "\n" + string(handler) + `
+	helper, _ := configurationFiles.ReadFile("configuration/bounded_ini.py")
+	script := string(common) + "\n" + string(helper) + "\n" + string(handler) + `
 import pathlib,shutil
 base=pathlib.Path(tempfile.mkdtemp());root=base/'Citadel/Saved/Config/LinuxServer'
 os.environ['TYRAVEX_GAME_HOST_PORT']='32170';configure_citadel({},base)
 def read(name):
  p=configparser.ConfigParser(interpolation=None);p.read(root/name);return p
-p=read('Game.ini');secret=p['/script/citadel.socialmanager']['password']
+p=read('Game.ini');secret=p['/Script/Citadel.SocialManager']['password']
 assert re.fullmatch('[a-f0-9]{48}',secret)
-assert p['uworks']['connectionport']=='32170' and p['uworks']['queryport']=='32171'
-assert read('Engine.ini')['url']['port']=='32170'
+assert p['UWorks']['connectionport']=='32170' and p['UWorks']['queryport']=='32171'
+assert read('Engine.ini')['URL']['port']=='32170'
 assert stat.S_IMODE((root/'Game.ini').stat().st_mode)==0o600
-configure_citadel({},base);assert read('Game.ini')['/script/citadel.socialmanager']['password']==secret
+configure_citadel({},base);assert read('Game.ini')['/Script/Citadel.SocialManager']['password']==secret
 (root/'Game.ini').write_text('[UWorks]\nConnectionPort=1\nQueryPort=2\n[/Script/Citadel.SocialManager]\nPassword=owner-changed-credential\n[Custom]\nOption=kept\n')
-configure_citadel({},base);p=read('Game.ini');assert p['custom']['option']=='kept'
-assert p['uworks']['connectionport']=='32170' and p['/script/citadel.socialmanager']['password']=='owner-changed-credential'
+configure_citadel({},base);p=read('Game.ini');assert p['Custom']['option']=='kept'
+assert p['UWorks']['connectionport']=='32170' and p['/Script/Citadel.SocialManager']['password']=='owner-changed-credential'
 target=root/'Game.ini'
 for raw in ['[UWorks]\nPort=1\n[uworks]\nPort=2','[DEFAULT]\nInherited=bad','X'*131073]:
  target.write_text(raw)

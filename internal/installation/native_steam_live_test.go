@@ -220,11 +220,12 @@ except Exception:print('WAIT')
 				ready = strings.TrimSpace(state) == "True"
 			}
 			if ready {
-				probe := "import pathlib; port=" + strconv.Itoa(payload.Project.HostPort) + "; data=''.join(pathlib.Path('/proc/net/'+p).read_text() for p in ['udp','udp6','tcp','tcp6']); assert any(int(row.split()[1].split(':')[1],16)==port for row in data.splitlines() if row.strip() and row.split()[0]!='sl'), 'managed game port is not listening'"
-				if out, err := run(ctx, "exec", containerName(id), "python3", "-c", probe); err != nil {
-					t.Fatalf("server readiness without a listening game socket: %v %s", err, out)
+				// Query listeners may start before the game socket. Both must be ready in this start.
+				probe := "import pathlib; port=" + strconv.Itoa(payload.Project.HostPort) + "; data=''.join(pathlib.Path('/proc/net/'+p).read_text() for p in ['udp','udp6','tcp','tcp6']); print('GAME_READY' if any(int(row.split()[1].split(':')[1],16)==port for row in data.splitlines() if row.strip() and row.split()[0]!='sl') else 'WAIT')"
+				output, err := run(ctx, "exec", containerName(id), "python3", "-c", probe)
+				if err == nil && strings.TrimSpace(output) == "GAME_READY" {
+					return
 				}
-				return
 			}
 			running, _ := run(ctx, "container", "inspect", "--format", "{{.State.Running}}", containerName(id))
 			if strings.TrimSpace(running) != "true" {
