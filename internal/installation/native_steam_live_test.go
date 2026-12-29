@@ -148,7 +148,8 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 		t.Fatalf("actual installation failed: %v", err)
 	}
 	if err := manager.observeStart(ctx, id); err != nil {
-		t.Fatalf("actual start failed: %v", err)
+		output, _ := run(ctx, "logs", "--tail", "100", containerName(id))
+		t.Fatalf("actual start failed: %v\n%s", err, output)
 	}
 	deadline := time.Now().Add(4 * time.Minute)
 	ready := false

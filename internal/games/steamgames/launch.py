@@ -25,7 +25,7 @@ def substitute(match):
 
 arguments = [re.sub(r'\{\{(env|port):([A-Za-z0-9_-]+)\}\}', substitute, value) for value in recipe['args']]
 os.environ['HOME'] = '/app/.steam-home'
-os.environ['LD_LIBRARY_PATH'] = str(base) + ':' + str(binary.parent)
+os.environ['LD_LIBRARY_PATH'] = '/app/.steam-home/.steam/sdk64:' + str(base) + ':' + str(binary.parent)
 os.chdir(directory)
 # execv preserves signal delivery and never invokes a shell with user-provided arguments.
 os.execv(str(binary), [str(binary)] + arguments)
