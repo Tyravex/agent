@@ -184,6 +184,32 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 		for time.Now().Before(deadline) {
 			output, _ := run(ctx, "logs", "--since", strings.TrimSpace(started), "--tail", "200", containerName(id))
 			ready := recipe.ReadyPattern != "" && strings.Contains(output, recipe.ReadyPattern)
+			if recipe.ReadyProbe == "a2s" {
+				queryPort := payload.Project.HostPort
+				for _, binding := range recipe.Ports {
+					if binding.Purpose == "query" {
+						queryPort += binding.HostOffset
+						break
+					}
+				}
+				// Query this test container's own UDP endpoint; a valid response proves application readiness.
+				probe := `import socket,sys
+query=bytes([255,255,255,255,84])+b'Source Engine Query'+bytes([0])
+try:
+ with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as channel:
+  channel.settimeout(1)
+  endpoint=('127.0.0.1',int(sys.argv[1]))
+  channel.sendto(query,endpoint);data,_=channel.recvfrom(65535)
+  if data[:5]==bytes([255,255,255,255,65]):
+   channel.sendto(query+data[5:9],endpoint);data,_=channel.recvfrom(65535)
+  assert data[:5]==bytes([255,255,255,255,73]) and len(data[6:].split(bytes([0]),4))==5
+  print('A2S_READY')
+except Exception:print('WAIT')
+`
+				state, err := run(ctx, "exec", containerName(id), "python3", "-c", probe, strconv.Itoa(queryPort))
+				ready = err == nil && strings.TrimSpace(state) == "A2S_READY"
+			}
+
 			if recipe.ReadySaveDirectory != "" {
 				scan := "import pathlib; base=pathlib.Path('/app/project').resolve(); p=(base/" + strconv.Quote(recipe.ReadySaveDirectory) + ").resolve(); print(p.is_relative_to(base) and p.is_dir() and any(f.is_file() and not f.is_symlink() and f.stat().st_size>0 for f in p.rglob('*')))"
 				state, _ := run(ctx, "exec", containerName(id), "python3", "-c", scan)

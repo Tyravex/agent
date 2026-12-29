@@ -1,0 +1,63 @@
+{
+  "id": "arma-reforger",
+  "eggKey": "tyravex.armareforger.vanilla",
+  "name": "Arma Reforger",
+  "appId": 1874900,
+  "memoryMb": 4096,
+  "diskMb": 16384,
+  "binary": "ArmaReforgerServer",
+  "directory": ".",
+  "configuration": "arma-reforger",
+  "args": [
+    "-config",
+    "/app/project/config.json",
+    "-profile",
+    "/app/project/profile",
+    "-maxFPS",
+    "60",
+    "-nothrow"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 2001,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 17777,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex",
+      "secret": false,
+      "maxBytes": 100
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "name": "SERVER_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "",
+  "upstream": "https://community.bistudio.com/wiki/Arma_Reforger:Server_Config",
+  "readyProbe": "a2s"
+}

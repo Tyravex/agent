@@ -31,6 +31,7 @@ type Variable struct {
 	Choices  []string `json:"choices,omitempty"`
 }
 type Recipe struct {
+	ReadyProbe         string     `json:"readyProbe,omitempty"`
 	Terminal           bool       `json:"terminal,omitempty"`
 	LibraryDirectories []string   `json:"libraryDirectories,omitempty"`
 	StopCommand        string     `json:"stopCommand,omitempty"`
@@ -158,7 +159,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
