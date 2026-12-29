@@ -182,7 +182,8 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 		t.Fatalf("graceful stop failed: %v", err)
 	}
 	if err := manager.observeStart(ctx, id); err != nil {
-		t.Fatalf("restart after stop failed: %v", err)
+		output, _ := run(ctx, "logs", "--tail", "100", containerName(id))
+		t.Fatalf("restart after stop failed: %v\n%s", err, output)
 	}
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("final graceful stop failed: %v", err)

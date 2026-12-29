@@ -23,6 +23,8 @@ def substitute(match):
         raise SystemExit('STEAM_GAME_PORT_INVALID')
     return str(value)
 
+configure_native_game(recipe, base)
+
 arguments = [re.sub(r'\{\{(env|port):([A-Za-z0-9_-]+)\}\}', substitute, value) for value in recipe['args']]
 os.environ['HOME'] = '/app/.steam-home'
 os.environ['LD_LIBRARY_PATH'] = '/app/.steam-home/.steam/sdk64:' + str(base) + ':' + str(binary.parent)

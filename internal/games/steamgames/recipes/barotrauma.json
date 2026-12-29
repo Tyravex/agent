@@ -1,0 +1,56 @@
+{
+  "id": "barotrauma",
+  "eggKey": "tyravex.barotrauma.vanilla",
+  "name": "Barotrauma",
+  "appId": 1026340,
+  "memoryMb": 2048,
+  "diskMb": 8192,
+  "binary": "DedicatedServer",
+  "directory": ".",
+  "configuration": "barotrauma",
+  "args": [
+    "-simpleio"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 27016,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex",
+      "secret": false,
+      "maxBytes": 100
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "SERVER_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 128
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Server started",
+  "upstream": "https://github.com/pterodactyl/game-eggs/blob/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/barotrauma/egg-barotrauma.json"
+}

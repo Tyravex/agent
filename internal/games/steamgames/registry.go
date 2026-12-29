@@ -31,6 +31,7 @@ type Variable struct {
 	Choices  []string `json:"choices,omitempty"`
 }
 type Recipe struct {
+	Configuration      string     `json:"configuration,omitempty"`
 	ID                 string     `json:"id"`
 	EggKey             string     `json:"eggKey"`
 	Name               string     `json:"name"`
@@ -135,7 +136,13 @@ const RuntimeImage = "tyravex-steam-game-runtime:a42d62fd3bf4-v2"
 var Dockerfile []byte
 
 //go:embed launch.py
-var Launcher string
+var launchScript string
+
+//go:embed configurations.py
+var configurationScript string
+
+// The trusted preflight writes only known game configuration, before replacing the launcher process.
+var Launcher = configurationScript + "\n" + launchScript
 
 func (r Recipe) InstallScript() string {
 	// The app ID is a compiled integer. No catalog or user text is interpolated into shell code.
