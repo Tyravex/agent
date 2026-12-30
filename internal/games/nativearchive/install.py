@@ -6,6 +6,7 @@ import bz2
 import hashlib
 import io
 import json
+import lzma
 import os
 from pathlib import Path, PurePosixPath
 import shutil
@@ -20,7 +21,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 def trusted_url(url):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.hostname not in {
-        "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"
+        "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org"
     } or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment):
         raise ValueError("NATIVE_ARTIFACT_HOST_INVALID")
     return url
@@ -90,11 +91,30 @@ def member_name(member):
     return name
 
 
+class XzReader:
+    """Stream one XZ artifact with a bounded dictionary as well as bounded output."""
+    def __init__(self, source):
+        self.source = source
+        self.decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=128 * 1024 * 1024)
+
+    def read(self, size):
+        output = bytearray()
+        while len(output) < size and not self.decoder.eof:
+            data = self.source.read(65536) if self.decoder.needs_input else b""
+            if not data and self.decoder.needs_input:
+                raise ValueError("NATIVE_ARCHIVE_TRUNCATED")
+            output.extend(self.decoder.decompress(data, max_length=size-len(output)))
+        if self.decoder.eof and (self.decoder.unused_data or self.source.read(1)):
+            raise ValueError("NATIVE_ARCHIVE_TRAILING_DATA")
+        return bytes(output)
+
+
 def extract_verified(archive_path, destination, artifact, binary):
     """Reject links/special entries and write only new regular files in a private staging tree."""
     seen = set()
     count = total = 0
-    with bz2.open(archive_path, "rb") as source:
+    with archive_path.open("rb") as compressed:
+        source = XzReader(compressed) if artifact["format"] == "tar.xz" else bz2.BZ2File(compressed)
         reader = BoundedReader(source, artifact["maxUnpackedBytes"])
         with tarfile.open(fileobj=reader, mode="r|") as archive:
             for member in archive:

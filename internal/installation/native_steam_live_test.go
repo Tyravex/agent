@@ -237,6 +237,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	for _, field := range recipe.Variables {
 		payload.Variables = append(payload.Variables, protocol.ServiceInstallVariable{Key: field.Name, Required: false})
 	}
+	if archive && recipe.ID == "ddnet" {
+		values["RCON_PASSWORD"] = "tyravex-isolated-dummy-rcon"
+	}
 	if err := manager.Install(ctx, payload, values); err != nil {
 		t.Fatalf("actual installation failed: %v", err)
 	}
@@ -260,6 +263,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 		deadline := time.Now().Add(10 * time.Minute)
 		for time.Now().Before(deadline) {
 			output, _ := run(ctx, "logs", "--since", strings.TrimSpace(started), "--tail", "200", containerName(id))
+			if archive && recipe.ID == "ddnet" && strings.Contains(output, "tyravex-isolated-dummy-rcon") {
+				t.Fatal("RCON credential leaked to game logs")
+			}
 			ready := recipe.ReadyPattern != "" && strings.Contains(output, recipe.ReadyPattern)
 			if recipe.ReadyProbe == "a2s" {
 				queryPort := payload.Project.HostPort

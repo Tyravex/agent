@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import secrets
 
 
 def launch(recipe):
@@ -13,15 +14,18 @@ def launch(recipe):
     if not binary.is_relative_to(base) or not directory.is_relative_to(base) or not binary.is_file() or not directory.is_dir():
         raise ValueError("NATIVE_GAME_PATH_INVALID")
     port = os.environ.get("TYRAVEX_GAME_HOST_PORT", "")
-    if not re.fullmatch(r"[0-9]+", port) or not 1024 <= int(port) <= 65534:
+    if not re.fullmatch(r"[0-9]+", port) or not 1024 <= int(port) <= 65535-max(p["hostOffset"] for p in recipe["ports"]):
         raise ValueError("NATIVE_GAME_PORT_INVALID")
-    key=os.environ.get("SERVER_KEY", "")
-    lan=os.environ.get("LAN_ONLY", "true")
-    if lan not in ("true","false") or (key and not re.fullmatch(r"[0-9a-f]{64}", key)) or (lan=="false" and not key):
-        raise ValueError("NATIVE_GAME_CONFIGURATION_INVALID")
-    # Private launch parameters keep the owner's authentication key out of Docker arguments and console output.
-    _managed_file(base.parent,[".native-assaultcube"],"params.cfg",lambda _old: (("-Y"+key+"\n") if key else "").encode())
-    replacements = {"game": port,"master":"localhost" if lan=="true" else "ms.cubers.net"}
+    if recipe["id"] == "assaultcube":
+        key=os.environ.get("SERVER_KEY", "")
+        lan=os.environ.get("LAN_ONLY", "true")
+        if lan not in ("true","false") or (key and not re.fullmatch(r"[0-9a-f]{64}", key)) or (lan=="false" and not key):
+            raise ValueError("NATIVE_GAME_CONFIGURATION_INVALID")
+        # Private launch parameters keep the owner's authentication key out of Docker arguments and console output.
+        _managed_file(base.parent,[".native-assaultcube"],"params.cfg",lambda _old: (("-Y"+key+"\n") if key else "").encode())
+    replacements = {"game": port}
+    if recipe["id"] == "assaultcube":
+        replacements["master"] = "localhost" if lan=="true" else "ms.cubers.net"
     for field in recipe["variables"]:
         value = os.environ.get(field["name"], field["default"])
         if len(value.encode()) > field["maxBytes"] or any(char in value for char in "\r\n\0"):
@@ -32,6 +36,29 @@ def launch(recipe):
         if "choices" in field and value not in field["choices"]:
             raise ValueError("NATIVE_GAME_CONFIGURATION_INVALID")
         replacements[field["name"]] = value
+    if recipe["id"] == "ddnet":
+        # A persistent private config prevents default RCON credentials from appearing in server output.
+        def quote(value):
+            return '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
+        automatic = {}
+        def private_password(previous):
+            if previous and not re.fullmatch(rb"[0-9a-f]{48}", previous):
+                raise ValueError("NATIVE_GAME_CONFIGURATION_INVALID")
+            value = previous or secrets.token_hex(24).encode()
+            automatic["value"] = value.decode()
+            return value
+        _managed_file(base.parent,[".native-ddnet"],"rcon.key",private_password)
+        def config(_previous):
+            password = replacements["RCON_PASSWORD"] or automatic["value"]
+            return ("sv_map Tutorial\nexec autoexec_server.cfg\n" +
+                "sv_port " + port + "\nsv_name " + quote(replacements["SERVER_NAME"]) +
+                "\nsv_max_clients " + replacements["MAX_PLAYERS"] +
+                "\nsv_register " + ("0" if replacements["LAN_ONLY"] == "true" else "1") +
+                "\nsv_rcon_password " + quote(password) +
+                "\nsv_test_cmds 0\nec_port 0\nlogfile \"\"\n").encode()
+        _managed_file(base.parent,[".native-ddnet"],"managed.cfg",config)
+        _managed_file(directory,["userdata"],".tyravex",lambda _old:b"")
+        _managed_file(directory,[],"storage.cfg",lambda _old:("add_path " + str(directory/"userdata") + "\nadd_path $DATADIR\nadd_path $CURRENTDIR\n").encode())
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)

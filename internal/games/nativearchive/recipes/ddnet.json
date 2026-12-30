@@ -1,0 +1,67 @@
+{
+  "id": "ddnet",
+  "eggKey": "tyravex.ddnet.vanilla",
+  "name": "DDraceNetwork (DDNet)",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "DDNet-20.3-linux_x86_64/DDNet-Server",
+  "directory": "DDNet-20.3-linux_x86_64",
+  "args": [
+    "-f",
+    "/app/.native-ddnet/managed.cfg"
+  ],
+  "terminal": true,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 8303,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex DDNet",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "RCON_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 128
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "server name is",
+  "upstream": "https://ddnet.org/settingscommands/",
+  "artifact": {
+    "url": "https://ddnet.org/downloads/DDNet-20.3-linux_x86_64.tar.xz",
+    "sha256": "b99e55ba3acd1f83aa7a175ef6ec022eeabae02b3c02b37fff85a533d590691d",
+    "bytes": 46164876,
+    "format": "tar.xz",
+    "maxEntries": 2000,
+    "maxUnpackedBytes": 201326592
+  }
+}

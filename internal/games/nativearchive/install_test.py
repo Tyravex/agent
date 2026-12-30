@@ -116,6 +116,27 @@ class ArchiveBoundaryTests(unittest.TestCase):
                 installer.install(self.recipe, self.root)
         self.assertEqual((self.root / "project/world.dat").read_bytes(), b"concurrent world")
 
+    def test_xz_is_bounded_and_rejects_truncation_and_trailing_streams(self):
+        import lzma
+        source = self.artifact([("bin/server", tarfile.REGTYPE)])
+        tar_bytes = bz2.decompress(source.read_bytes())
+        path = self.root / "input.tar.xz"
+        valid = lzma.compress(tar_bytes)
+        path.write_bytes(valid)
+        policy = {**self.recipe["artifact"], "format": "tar.xz"}
+        destination = self.root / "xz-valid"
+        destination.mkdir()
+        installer.extract_verified(path, destination, policy, "bin/server")
+        self.assertEqual((destination / "bin/server").read_bytes(), b"test")
+        for index, content in enumerate([valid[:-10], valid+b"trailing", lzma.compress(tar_bytes, filters=[{"id": lzma.FILTER_LZMA2, "dict_size": 256*1024*1024}])]):
+            path.write_bytes(content)
+            target = self.root / ("xz-reject-"+str(index));target.mkdir()
+            with self.assertRaises((ValueError, EOFError, lzma.LZMAError)):
+                installer.extract_verified(path, target, policy, "bin/server")
+        path.write_bytes(lzma.compress(b"x"*200000))
+        with self.assertRaises(ValueError):
+            installer.extract_verified(path, self.root, {**policy, "maxUnpackedBytes":1024}, "bin/server")
+
     def test_only_reviewed_https_hosts_are_allowed(self):
         for url in ("file:///etc/passwd", "http://github.com/x", "https://github.com.evil.test/x", "https://user@github.com/x", "https://github.com:8443/x", "https://127.0.0.1/x"):
             with self.assertRaises(ValueError):
