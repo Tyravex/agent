@@ -50,9 +50,12 @@ var beammpSupervisor string
 //go:embed configuration/cs2d.py
 var cs2dConfiguration string
 
+//go:embed configuration/gtac.py
+var gtacConfiguration string
+
 // Launcher adds only shared safe file primitives, never user-provided executable code.
 func Launcher() string {
-	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + beammpSupervisor + "\n" + cs2dConfiguration + "\n" + launchScript
+	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + beammpSupervisor + "\n" + cs2dConfiguration + "\n" + gtacConfiguration + "\n" + launchScript
 }
 
 const BaseImage = nativeruntime.BaseImage

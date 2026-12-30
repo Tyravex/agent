@@ -269,6 +269,16 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 				t.Fatal("RCON credential leaked to game logs")
 			}
 			ready := recipe.ReadyPattern != "" && strings.Contains(output, recipe.ReadyPattern)
+			if archive && recipe.ID == "gtac" {
+				probe := `import http.client,sys
+try:
+ c=http.client.HTTPConnection('127.0.0.1',int(sys.argv[1]),timeout=1);c.request('GET','/tyravex-acceptance-missing');r=c.getresponse();print('GTAC_READY' if r.status in (200,400,403,404) else 'WAIT');c.close()
+except Exception:print('WAIT')
+`
+				result, e := run(ctx, "exec", containerName(id), "python3", "-c", probe, strconv.Itoa(payload.Project.HostPort))
+				ready = e == nil && strings.TrimSpace(result) == "GTAC_READY"
+			}
+
 			if recipe.ReadyProbe == "a2s" {
 				queryPort := payload.Project.HostPort
 				for _, binding := range recipe.Ports {
@@ -341,6 +351,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("native server readiness timeout: %s", output)
 	}
 	waitReady()
+	if archive && recipe.ID == "gtac" {
+		verifyGTACApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "cs2d" {
 		verifyCS2DApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -370,6 +383,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("restart after stop failed: %v\n%s", err, output)
 	}
 	waitReady()
+	if archive && recipe.ID == "gtac" {
+		verifyGTACApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
 	if archive && recipe.ID == "cs2d" {
 		verifyCS2DApplication(t, ctx, id, payload.Project.HostPort, true)
 	}

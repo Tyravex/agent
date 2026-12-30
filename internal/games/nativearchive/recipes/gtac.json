@@ -1,0 +1,87 @@
+{
+  "id": "gtac",
+  "eggKey": "tyravex.gtac.vanilla",
+  "name": "Grand Theft Auto Connected",
+  "memoryMb": 512,
+  "diskMb": 512,
+  "binary": "Server",
+  "directory": ".",
+  "init": true,
+  "args": [
+    "-noinput",
+    "-port",
+    "{game}",
+    "-httpport",
+    "{game}",
+    "-maxplayers",
+    "{MAX_PLAYERS}"
+  ],
+  "ports": [
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 22000,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "resources-http",
+      "protocol": "tcp",
+      "containerPort": 22000,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex GTA Connected",
+      "secret": false,
+      "maxBytes": 60
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "32",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 127
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "GAME_TYPE",
+      "default": "gta:iii",
+      "secret": false,
+      "maxBytes": 8,
+      "choices": [
+        "gta:iii",
+        "gta:vc",
+        "gta:sa",
+        "gta:ug",
+        "gta:iv",
+        "gta:eflc"
+      ]
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "GTA Connected",
+  "upstream": "https://wiki.gtaconnected.com/LinuxServer",
+  "artifact": {
+    "url": "https://gtaconnected.com/downloads/server/GTAC-Server-Linux-1.7.3.tar.gz",
+    "sha256": "033b9e7ba00695f35948bd75d10e44b8c616d535c314b26c48f5b0f972dac3ba",
+    "bytes": 13446184,
+    "format": "tar.gz",
+    "maxEntries": 20,
+    "maxUnpackedBytes": 67108864
+  }
+}
