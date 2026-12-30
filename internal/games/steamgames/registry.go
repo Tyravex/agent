@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/Tyravex/agent/internal/games/nativeruntime"
 	"regexp"
 	"strconv"
 	"strings"
@@ -171,10 +172,10 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 }
 
 const BaseImage = "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509"
-const RuntimeImage = "tyravex-steam-game-runtime:a42d62fd3bf4-v6"
+const RuntimeImage = nativeruntime.Image
 
-//go:embed runtime.Dockerfile
-var Dockerfile []byte
+// Compatibility alias preserves existing callers without duplicating the runtime definition.
+var Dockerfile = nativeruntime.Dockerfile
 
 //go:embed launch.py
 var launchScript string
@@ -183,6 +184,12 @@ var launchScript string
 var configurationFiles embed.FS
 
 // LauncherFor keeps each Docker command bounded by embedding only that game's configuration handler.
+func ConfigurationFile(name string) ([]byte, error) {
+	if name == "bounded_file.py" {
+		return []byte(nativeruntime.BoundedFiles), nil
+	}
+	return configurationFiles.ReadFile("configuration/" + name)
+}
 func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
@@ -201,7 +208,7 @@ func LauncherFor(recipe Recipe) string {
 		panic(err)
 	}
 	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" {
-		boundary, err := configurationFiles.ReadFile("configuration/bounded_file.py")
+		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
 		}

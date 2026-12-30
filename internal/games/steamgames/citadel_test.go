@@ -16,9 +16,9 @@ func TestCitadelManagedConfigurationRejectsUnsafeFiles(t *testing.T) {
 	common, _ := configurationFiles.ReadFile("configuration/common.py")
 	handler, _ := configurationFiles.ReadFile("configuration/citadel.py")
 	helper, _ := configurationFiles.ReadFile("configuration/bounded_ini.py")
-	boundary, _ := configurationFiles.ReadFile("configuration/bounded_file.py")
+	boundary, _ := ConfigurationFile("bounded_file.py")
 	script := string(common) + "\n" + string(boundary) + "\n" + string(helper) + "\n" + string(handler) + `
-import pathlib,shutil
+import pathlib,shutil,re
 base=pathlib.Path(tempfile.mkdtemp());root=base/'Citadel/Saved/Config/LinuxServer'
 os.environ['TYRAVEX_GAME_HOST_PORT']='32170';configure_citadel({},base)
 def read(name):

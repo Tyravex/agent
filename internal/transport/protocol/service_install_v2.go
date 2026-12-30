@@ -15,6 +15,7 @@ import (
 )
 
 type ServiceGitProject struct {
+	RecipeID         string                   `json:"recipeId,omitempty"`
 	Proxy            *minecraftproxy.Settings `json:"proxy,omitempty"`
 	Artifact         *software.Artifact       `json:"artifact,omitempty"`
 	SoftwareArtifact *software.Artifact       `json:"softwareArtifact,omitempty"`
@@ -113,7 +114,7 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 	if err := ValidateServiceInstallCatalog(value.Catalog); err != nil {
 		return err
 	}
-	if !ValidHostIP(value.Project.HostIP) || (value.Project.HostIP != "" && value.Project.Kind != "minecraft" && value.Project.Kind != "minecraft-proxy" && value.Project.Kind != "steam" && value.Project.Kind != "hytale") {
+	if !ValidHostIP(value.Project.HostIP) || (value.Project.HostIP != "" && value.Project.Kind != "minecraft" && value.Project.Kind != "minecraft-proxy" && value.Project.Kind != "steam" && value.Project.Kind != "hytale" && value.Project.Kind != "native-game") {
 		return errors.New("invalid project bind address")
 	}
 	if value.Project.Kind != "minecraft-proxy" && (value.Project.Proxy != nil || value.Project.Artifact != nil) {
@@ -122,7 +123,14 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 	if value.Project.Kind != "steam" && (value.Project.AppID != 0 || value.Catalog.Install.Mode == "steamcmd") {
 		return errors.New("unexpected Steam fields")
 	}
-	if value.Project.Kind == "hytale" {
+	if value.Project.Kind != "native-game" && (value.Project.RecipeID != "" || value.Catalog.Install.Mode == "native-archive") {
+		return errors.New("unexpected native archive fields")
+	}
+	if value.Project.Kind == "native-game" {
+		if err := validateNativeArchiveProject(value); err != nil {
+			return err
+		}
+	} else if value.Project.Kind == "hytale" {
 		p := value.Project
 		if p.HostPort < 1024 || p.HostPort > 65535 || p.Subdirectory != "." || value.Runtime.Image != hytale.BaseImage || value.Egg.Key != "tyravex.hytale.vanilla" || value.Catalog.Install.Mode != "hytale" || value.Resources.MemoryMB < 4096 || value.Resources.DiskMB < 16384 ||
 			p.AppID != 0 || p.SoftwareArtifact != nil || p.Version != "" || p.URL != "" || p.SHA1 != "" || p.Bytes != 0 || p.JavaMajor != 0 || p.EULAAccepted || p.RepositoryURL != "" || p.Reference != "" || p.Commit != "" || p.BundleID != "" || p.SHA256 != "" || p.FileCount != 0 || p.TotalBytes != 0 {

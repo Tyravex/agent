@@ -1,0 +1,79 @@
+{
+  "id": "assaultcube",
+  "eggKey": "tyravex.assaultcube.vanilla",
+  "name": "AssaultCube",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "bin_unix/linux_64_server",
+  "directory": ".",
+  "args": [
+    "-f{game}",
+    "-c{MAX_PLAYERS}",
+    "-n{SERVER_NAME}",
+    "-m{master}",
+    "-LS5",
+    "-LF5",
+    "-C/app/.native-assaultcube/params.cfg"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 28763,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 28764,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex AssaultCube",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "SERVER_KEY",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "dedicated server started",
+  "upstream": "https://assault.cubers.net/docs/server.html",
+  "artifact": {
+    "url": "https://github.com/assaultcube/AC/releases/download/v1.3.0.2/AssaultCube_v1.3.0.2_LockdownEdition_RC1.tar.bz2",
+    "sha256": "9b3118e7929253f0114fa06cad8310faab646d177b4660406011152f34086b55",
+    "bytes": 52071427,
+    "format": "tar.bz2",
+    "maxEntries": 5000,
+    "maxUnpackedBytes": 134217728
+  },
+  "terminal": true
+}

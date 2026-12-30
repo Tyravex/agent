@@ -15,7 +15,7 @@ func TestArcheanManagedConfiguration(t *testing.T) {
 	}
 	var script string
 	for _, name := range []string{"common.py", "bounded_file.py", "bounded_ini.py", "archean.py"} {
-		raw, err := configurationFiles.ReadFile("configuration/" + name)
+		raw, err := ConfigurationFile(name)
 		if err != nil {
 			t.Fatal(err)
 		}

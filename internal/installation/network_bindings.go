@@ -1,6 +1,7 @@
 package installation
 
 import (
+	"github.com/Tyravex/agent/internal/games/nativearchive"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"net"
@@ -8,6 +9,14 @@ import (
 )
 
 func runtimeBindings(payload protocol.ServiceInstallPayloadV2) []protocol.ServicePortBinding {
+	if recipe, ok := nativearchive.Lookup(payload.Egg.Key); ok {
+		result := []protocol.ServicePortBinding{}
+		for _, p := range recipe.Ports {
+			port := payload.Project.HostPort + p.HostOffset
+			result = append(result, protocol.ServicePortBinding{Name: p.Name, Protocol: p.Protocol, ContainerPort: port, HostPort: port, HostIP: payload.Project.HostIP})
+		}
+		return result
+	}
 	if recipe, ok := steamgames.Lookup(payload.Egg.Key); ok {
 		result := []protocol.ServicePortBinding{}
 		for _, p := range recipe.Ports {

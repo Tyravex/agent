@@ -47,7 +47,7 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 		return errors.New("installed source mode changed")
 	}
 	previousProject, nextProject := state.Configuration.Project, payload.Project
-	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam" || payload.Project.Kind == "hytale" {
+	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam" || payload.Project.Kind == "native-game" || payload.Project.Kind == "hytale" {
 		previousProject.HostPort, nextProject.HostPort = 0, 0
 		previousProject.HostIP, nextProject.HostIP = "", ""
 	}
@@ -105,7 +105,7 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	if err := m.updateState(payload.ServiceID, func(s *State) error { s.Prepared = false; return nil }); err != nil {
 		return err
 	}
-	changed := payload.Project.Kind != "minecraft" && payload.Project.Kind != "minecraft-proxy" && payload.Project.Kind != "steam" && payload.Project.Kind != "hytale" && (!state.Prepared || payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256)
+	changed := payload.Project.Kind != "minecraft" && payload.Project.Kind != "minecraft-proxy" && payload.Project.Kind != "steam" && payload.Project.Kind != "native-game" && payload.Project.Kind != "hytale" && (!state.Prepared || payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256)
 	if changed {
 		if payload.Project.Kind == "files" && state.AppliedSHA != payload.Project.SHA256 {
 			// Validate every destination before deleting or copying any managed source file.

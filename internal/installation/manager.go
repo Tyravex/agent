@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/hytale"
+	"github.com/Tyravex/agent/internal/games/nativearchive"
 	"github.com/Tyravex/agent/internal/games/sevendaystodie"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/steamcmd"
@@ -267,7 +268,7 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 		return protocol.InstallPreparationFailed
 	}
 	_, managedSteam := steamgames.Lookup(payload.Egg.Key)
-	if payload.Project.Kind == "hytale" || managedSteam || payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
+	if payload.Project.Kind == "native-game" || payload.Project.Kind == "hytale" || managedSteam || payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
 		if err := m.installDedicatedGame(ctx, payload, values); err != nil {
 			return err
 		}
@@ -335,7 +336,7 @@ func (m *Manager) install(ctx context.Context, payload protocol.ServiceInstallPa
 	}
 	return m.updateState(payload.ServiceID, func(state *State) error {
 		state.Ready = true
-		state.Prepared = payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" || payload.Project.Kind == "steam" || payload.Project.Kind == "hytale"
+		state.Prepared = payload.Project.Kind == "minecraft" || payload.Project.Kind == "minecraft-proxy" || payload.Project.Kind == "steam" || payload.Project.Kind == "native-game" || payload.Project.Kind == "hytale"
 		state.AppliedSHA = payload.Project.SHA256
 		return nil
 	})
@@ -379,10 +380,13 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		create = append(create, "--label", "dev.tyravex.transfer="+transfer)
 	}
 	restartPolicy := "unless-stopped"
-	if payload.Project.Kind == "hytale" || payload.Catalog.Startup.Mode == "steam-game" {
+	if payload.Project.Kind == "hytale" || payload.Catalog.Startup.Mode == "steam-game" || payload.Project.Kind == "native-game" {
 		restartPolicy = "no"
 	}
 	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", restartPolicy, "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
+	if recipe, ok := nativearchive.Lookup(payload.Egg.Key); ok && recipe.Terminal {
+		create = append(create, "--tty")
+	}
 	if recipe, ok := steamgames.Lookup(payload.Egg.Key); ok && recipe.Terminal {
 		create = append(create, "--tty")
 	}
@@ -429,6 +433,15 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		entrypoint = "python3"
 		arguments = []string{"-c", steamgames.LauncherFor(recipe), string(raw)}
 		create = append(create, "--env", "TYRAVEX_GAME_HOST_PORT="+strconv.Itoa(payload.Project.HostPort))
+	}
+	if recipe, ok := nativearchive.Lookup(payload.Egg.Key); ok {
+		raw, err := json.Marshal(recipe)
+		if err != nil {
+			return err
+		}
+		entrypoint = "python3"
+		arguments = []string{"-c", nativearchive.Launcher(), string(raw)}
+		create = append(create, "--env", "TYRAVEX_GAME_HOST_PORT="+strconv.Itoa(payload.Project.HostPort), "--stop-signal", recipe.StopSignal, "--stop-timeout", strconv.Itoa(recipe.StopTimeoutSeconds))
 	}
 	create = append(create, "--entrypoint", entrypoint, steamRuntimeImage(payload))
 	create = append(create, arguments...)
@@ -568,7 +581,7 @@ func (m *Manager) Restart(ctx context.Context, id string) error {
 	if state.Configuration != nil {
 		_, managedSteam = steamgames.Lookup(state.Configuration.Egg.Key)
 	}
-	if state.Configuration != nil && (managedSteam || state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy" || state.Configuration.Project.Kind == "steam" && state.Configuration.Project.AppID == 294420) {
+	if state.Configuration != nil && (managedSteam || state.Configuration.Project.Kind == "native-game" || state.Configuration.Project.Kind == "minecraft" || state.Configuration.Project.Kind == "minecraft-proxy" || state.Configuration.Project.Kind == "steam" && state.Configuration.Project.AppID == 294420) {
 		if err := m.Stop(ctx, id); err != nil {
 			return err
 		}

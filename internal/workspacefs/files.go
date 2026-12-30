@@ -440,12 +440,17 @@ func nameOrDot(name string) string {
 }
 func preflight(root *os.Root, req Request) map[string]any {
 	blockers := []string{}
-	if req.StartupMode == "steam-game" {
-		name, err := clean(req.Entrypoint)
+	if req.StartupMode == "steam-game" || req.StartupMode == "native-game" {
+		code := "STEAM_GAME_BINARY_REQUIRED"
+		if req.StartupMode == "native-game" {
+			code = "NATIVE_GAME_BINARY_REQUIRED"
+		}
+		// Catalog entrypoints are project-relative; the filesystem boundary expects a rooted workspace path.
+		name, err := clean("/" + strings.TrimPrefix(req.Entrypoint, "/"))
 		if err != nil || name == "" || check(root, name, false, false) != nil {
-			blockers = append(blockers, "STEAM_GAME_BINARY_REQUIRED")
+			blockers = append(blockers, code)
 		} else if info, err := root.Stat(name); err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
-			blockers = append(blockers, "STEAM_GAME_BINARY_REQUIRED")
+			blockers = append(blockers, code)
 		}
 		return map[string]any{"startBlockers": blockers}
 	}

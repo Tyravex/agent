@@ -2,8 +2,10 @@ package installation
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/Tyravex/agent/internal/games/nativearchive"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"maps"
 	"os"
@@ -25,6 +27,10 @@ type hytaleSessionKey struct{}
 var gameImageBuild sync.Mutex
 
 func validateDedicatedGame(p protocol.ServiceInstallPayloadV2, values map[string]string, installing bool) error {
+	if recipe, ok := nativearchive.Lookup(p.Egg.Key); ok {
+		_, err := recipe.Environment(values)
+		return err
+	}
 	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
 		_, err := recipe.Environment(values)
 		return err
@@ -78,7 +84,8 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 	gameImageBuild.Lock()
 	defer gameImageBuild.Unlock()
 	image, label, dockerfile := sevendaystodie.RuntimeImage, "sevendaystodie-v1", sevendaystodie.Dockerfile
-	if _, ok := steamgames.Lookup(p.Egg.Key); ok {
+	_, archive := nativearchive.Lookup(p.Egg.Key)
+	if _, ok := steamgames.Lookup(p.Egg.Key); ok || archive {
 		image, label, dockerfile = steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile
 	}
 	if p.Project.Kind == "hytale" {
@@ -113,6 +120,16 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 	if err := m.prepareDedicatedRuntime(ctx, p); err != nil {
 		return err
 	}
+	if recipe, ok := nativearchive.Lookup(p.Egg.Key); ok {
+		raw, err := json.Marshal(recipe)
+		if err != nil {
+			return err
+		}
+		installCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
+		defer cancel()
+		_, err = m.helperWithInputs(installCtx, p, "native-install", nativearchive.RuntimeImage, "python3", "", nil, "-c", nativearchive.InstallScript, string(raw))
+		return err
+	}
 	image, script := sevendaystodie.RuntimeImage, sevendaystodie.InstallScript
 	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
 		image, script = steamgames.RuntimeImage, recipe.InstallScript()
@@ -142,6 +159,9 @@ func (m *Manager) stopDedicatedGame(ctx context.Context, id string) error {
 		return nil
 	}
 	p := state.Configuration
+	if recipe, ok := nativearchive.Lookup(p.Egg.Key); ok {
+		return m.stopNativeGame(ctx, id, recipe.StopSignal, "", recipe.StopTimeoutSeconds)
+	}
 	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
 		return m.stopNativeSteamGame(ctx, id, recipe)
 	}

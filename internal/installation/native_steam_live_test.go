@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/Tyravex/agent/internal/games/nativearchive"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	dockerRuntime "github.com/Tyravex/agent/internal/runtime/docker"
 	"github.com/Tyravex/agent/internal/transport/protocol"
@@ -18,13 +19,57 @@ import (
 
 // Opt-in acceptance uses the real installation manager and only its own labeled resources.
 func TestNativeSteamLiveRecipe(t *testing.T) {
-	key := os.Getenv("TYRAVEX_NATIVE_STEAM_LIVE")
+	testNativeLiveRecipe(t, os.Getenv("TYRAVEX_NATIVE_STEAM_LIVE"), false)
+}
+func TestNativeArchiveLiveRecipe(t *testing.T) {
+	testNativeLiveRecipe(t, os.Getenv("TYRAVEX_NATIVE_ARCHIVE_LIVE"), true)
+}
+
+// Test metadata is independent of the provisioning family; the actual payload keeps their contracts distinct.
+type nativeLiveRecipe struct {
+	ID       string `json:"id"`
+	AppID    int    `json:"appId"`
+	Binary   string `json:"binary"`
+	MemoryMB int64  `json:"memoryMb"`
+	DiskMB   int64  `json:"diskMb"`
+	Ports    []struct {
+		Name       string `json:"name"`
+		Protocol   string `json:"protocol"`
+		HostOffset int    `json:"hostOffset"`
+		Purpose    string `json:"purpose"`
+	} `json:"ports"`
+	Variables []struct {
+		Name string `json:"name"`
+	} `json:"variables"`
+	PrimaryPortRange *struct {
+		Minimum int `json:"minimum"`
+	} `json:"primaryPortRange"`
+	ReadyPattern       string `json:"readyPattern"`
+	ReadyProbe         string `json:"readyProbe"`
+	ReadySaveDirectory string `json:"readySaveDirectory"`
+}
+
+func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if key == "" {
-		t.Skip("set TYRAVEX_NATIVE_STEAM_LIVE to a built-in Egg key")
+		t.Skip("set the explicit live Egg key to enable isolated acceptance")
 	}
-	recipe, ok := steamgames.Lookup(key)
-	if !ok {
-		t.Fatal("unknown native recipe")
+	var raw []byte
+	if archive {
+		recipe, ok := nativearchive.Lookup(key)
+		if !ok {
+			t.Fatal("unknown native archive recipe")
+		}
+		raw, _ = json.Marshal(recipe)
+	} else {
+		recipe, ok := steamgames.Lookup(key)
+		if !ok {
+			t.Fatal("unknown Steam recipe")
+		}
+		raw, _ = json.Marshal(recipe)
+	}
+	var recipe nativeLiveRecipe
+	if json.Unmarshal(raw, &recipe) != nil {
+		t.Fatal("invalid live recipe metadata")
 	}
 	id := fmt.Sprintf("egg-live-%d", time.Now().UnixNano())
 	node := "egg-expansion-test-node"
@@ -96,6 +141,19 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 			}()
 		}
 		output, e := cmd.CombinedOutput()
+		if archive && name != "" {
+			// Fast 52 MB downloads may complete between samples. Include the installer's verified byte count.
+			for _, line := range strings.Split(string(output), "\n") {
+				if strings.HasPrefix(line, "NATIVE_ARCHIVE_DOWNLOAD_BYTES=") {
+					n, _ := strconv.ParseUint(strings.TrimPrefix(strings.TrimSpace(line), "NATIVE_ARCHIVE_DOWNLOAD_BYTES="), 10, 64)
+					mu.Lock()
+					if n > measured[name] {
+						measured[name] = n
+					}
+					mu.Unlock()
+				}
+			}
+		}
 		close(done)
 		if e != nil {
 			t.Logf("Docker operation %s failed: %s", args[0], string(output))
@@ -163,10 +221,17 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 	entry := recipe.Binary
 	payload := protocol.ServiceInstallPayloadV2{FormatVersion: 2, ServiceID: id, JobID: "job-native-live", NodeID: node, Egg: protocol.ServiceInstallEgg{ID: "egg-test", Key: key, Version: "1.0.0"}, Resources: protocol.ServiceInstallResources{MemoryMB: recipe.MemoryMB, CPUPercent: 100, DiskMB: recipe.DiskMB}, Catalog: protocol.ServiceInstallCatalog{WorkingDirectory: "/app", Install: protocol.ServiceCatalogInstall{Mode: "steamcmd", PackageManager: "none"}, Startup: protocol.ServiceCatalogStartup{Mode: "steam-game", Entrypoint: &entry}}, Project: protocol.ServiceGitProject{Kind: "steam", AppID: recipe.AppID, HostPort: func() int {
 		if recipe.PrimaryPortRange != nil {
-			return recipe.FirstPort() + 1
+			return recipe.PrimaryPortRange.Minimum + 1
 		}
 		return 32170
 	}(), HostIP: "127.0.0.1", Subdirectory: "."}, DiskPolicy: "MONITORED_STOP", Variables: []protocol.ServiceInstallVariable{}}
+	if archive {
+		payload.Project.Kind = "native-game"
+		payload.Project.RecipeID = recipe.ID
+		payload.Project.AppID = 0
+		payload.Catalog.Install.Mode = "native-archive"
+		payload.Catalog.Startup.Mode = "native-game"
+	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
 	for _, field := range recipe.Variables {
@@ -288,7 +353,11 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("final graceful stop failed: %v", err)
 	}
-	t.Log("NATIVE_STEAM_LIVE_OK " + recipe.ID)
+	if archive {
+		t.Log("NATIVE_ARCHIVE_LIVE_OK " + recipe.ID)
+	} else {
+		t.Log("NATIVE_STEAM_LIVE_OK " + recipe.ID)
+	}
 }
 
 // Keep only this isolated test's validated download, before runtime acceptance can fail.

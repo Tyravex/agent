@@ -1,6 +1,7 @@
 package panelws
 
 import (
+	"github.com/Tyravex/agent/internal/games/nativearchive"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 
@@ -244,6 +245,9 @@ func (c *Client) connect(
 		capabilities = append(capabilities, "service.workspace.v1", "service.workspace.files.v2", "service.backups.storage.v1", "service.transfer.v1", "service.lifecycle-reconcile.v1", protocol.ServiceMetricsCapability, protocol.ServiceNetworkInspectionCapability, protocol.ServiceRuntimeReadsCapability, protocol.ServiceSoftwareCapability, protocol.ServiceConsoleCapability)
 		capabilities = append(capabilities, "service.minecraft.tools.v1", protocol.ServiceMinecraftExtensionsCapability, protocol.ServiceMinecraftExtensionManagementCapability)
 		if installer, ok := executor.(interface{ InstallationEnabled() bool }); ok && installer.InstallationEnabled() {
+			for _, recipe := range nativearchive.All() {
+				capabilities = append(capabilities, nativearchive.Capability(recipe))
+			}
 			for _, recipe := range steamgames.All() {
 				capabilities = append(capabilities, steamgames.Capability(recipe))
 			}

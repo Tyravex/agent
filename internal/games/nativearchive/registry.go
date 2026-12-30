@@ -1,0 +1,150 @@
+// Package nativearchive owns reviewed artifact recipes, never remotely supplied installer code.
+package nativearchive
+
+import (
+	"embed"
+	"encoding/json"
+	"errors"
+	"github.com/Tyravex/agent/internal/games/nativeruntime"
+	"regexp"
+	"strconv"
+	"strings"
+)
+
+//go:embed recipes/*.json
+var recipesFS embed.FS
+
+//go:embed install.py
+var InstallScript string
+
+//go:embed launch.py
+var launchScript string
+
+// Launcher adds only shared safe file primitives, never user-provided executable code.
+func Launcher() string { return nativeruntime.BoundedFiles + "\n" + launchScript }
+
+const BaseImage = nativeruntime.BaseImage
+const RuntimeImage = nativeruntime.Image
+
+type Port struct {
+	Name          string `json:"name"`
+	Protocol      string `json:"protocol"`
+	ContainerPort int    `json:"containerPort"`
+	HostOffset    int    `json:"hostOffset"`
+	Purpose       string `json:"purpose"`
+}
+type Variable struct {
+	Name     string   `json:"name"`
+	Default  string   `json:"default"`
+	Secret   bool     `json:"secret"`
+	MaxBytes int      `json:"maxBytes"`
+	Choices  []string `json:"choices,omitempty"`
+	Min      *int     `json:"min,omitempty"`
+	Max      *int     `json:"max,omitempty"`
+}
+type Artifact struct {
+	URL              string `json:"url"`
+	SHA256           string `json:"sha256"`
+	Bytes            int64  `json:"bytes"`
+	Format           string `json:"format"`
+	MaxEntries       int    `json:"maxEntries"`
+	MaxUnpackedBytes int64  `json:"maxUnpackedBytes"`
+}
+type Recipe struct {
+	Terminal           bool       `json:"terminal,omitempty"`
+	ID                 string     `json:"id"`
+	EggKey             string     `json:"eggKey"`
+	Name               string     `json:"name"`
+	MemoryMB           int64      `json:"memoryMb"`
+	DiskMB             int64      `json:"diskMb"`
+	Binary             string     `json:"binary"`
+	Directory          string     `json:"directory"`
+	Args               []string   `json:"args"`
+	Ports              []Port     `json:"ports"`
+	Variables          []Variable `json:"variables"`
+	StopSignal         string     `json:"stopSignal"`
+	StopTimeoutSeconds int        `json:"stopTimeoutSeconds"`
+	ReadyPattern       string     `json:"readyPattern"`
+	Upstream           string     `json:"upstream"`
+	Artifact           Artifact   `json:"artifact"`
+}
+
+var recipes = load()
+
+func load() map[string]Recipe {
+	result := map[string]Recipe{}
+	entries, err := recipesFS.ReadDir("recipes")
+	if err != nil {
+		panic(err)
+	}
+	for _, entry := range entries {
+		data, err := recipesFS.ReadFile("recipes/" + entry.Name())
+		if err != nil {
+			panic(err)
+		}
+		var recipe Recipe
+		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || recipe.Artifact.Format != "tar.bz2" || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
+			panic("invalid compiled native archive recipe")
+		}
+		if _, duplicate := result[recipe.EggKey]; duplicate {
+			panic("duplicate compiled recipe")
+		}
+		result[recipe.EggKey] = recipe
+	}
+	return result
+}
+func Lookup(key string) (Recipe, bool) { recipe, ok := recipes[key]; return recipe, ok }
+func All() []Recipe {
+	result := []Recipe{}
+	for _, r := range recipes {
+		result = append(result, r)
+	}
+	return result
+}
+func Capability(r Recipe) string { return "service.native-archive." + r.ID + ".v1" }
+func (r Recipe) LastPort() int {
+	maximum := 0
+	for _, p := range r.Ports {
+		if p.HostOffset > maximum {
+			maximum = p.HostOffset
+		}
+	}
+	return 65535 - maximum
+}
+func (r Recipe) Environment(values map[string]string) (map[string]string, error) {
+	result := map[string]string{}
+	for _, field := range r.Variables {
+		value, ok := values[field.Name]
+		if !ok {
+			value = field.Default
+		}
+		if len(value) > field.MaxBytes || strings.ContainsAny(value, "\r\n\x00") {
+			return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+		}
+		if field.Min != nil || field.Max != nil {
+			n, err := strconv.Atoi(value)
+			if err != nil || !regexp.MustCompile(`^[0-9]+$`).MatchString(value) || field.Min != nil && n < *field.Min || field.Max != nil && n > *field.Max {
+				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+			}
+		}
+		if len(field.Choices) > 0 {
+			found := false
+			for _, choice := range field.Choices {
+				found = found || value == choice
+			}
+			if !found {
+				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+			}
+		}
+		result[field.Name] = value
+	}
+	for key := range values {
+		if _, ok := result[key]; !ok {
+			return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+		}
+	}
+	if r.ID == "assaultcube" && ((result["SERVER_KEY"] != "" && !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(result["SERVER_KEY"])) || (result["LAN_ONLY"] == "false" && result["SERVER_KEY"] == "")) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	return result, nil
+}

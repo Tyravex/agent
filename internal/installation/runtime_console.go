@@ -3,6 +3,7 @@ package installation
 import (
 	"context"
 	"errors"
+	"github.com/Tyravex/agent/internal/games/nativearchive"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"strings"
 	"unicode"
@@ -56,6 +57,10 @@ func (m *Manager) runtimeConsole(ctx context.Context, state State, request proto
 		}
 	}
 	if recipe, known := steamgames.Lookup(state.Configuration.Egg.Key); known && !recipe.ConsoleInput {
+		supported = false
+		reason = "STDIN_NOT_ENABLED"
+	}
+	if _, known := nativearchive.Lookup(state.Configuration.Egg.Key); known {
 		supported = false
 		reason = "STDIN_NOT_ENABLED"
 	}

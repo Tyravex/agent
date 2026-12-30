@@ -29,6 +29,8 @@ func (m *Manager) detectSoftware(ctx context.Context, state State, id string, fo
 		if state.Configuration.Project.Kind == "minecraft" && data["sha1"] == state.Configuration.Project.SHA1 {
 			data["engine"] = "vanilla"
 		}
+	} else if state.Configuration.Project.Kind == "native-game" {
+		data["engine"] = "native-game"
 	} else if state.Configuration.Project.Kind == "steam" {
 		data["engine"] = "valheim"
 		if _, ok := steamgames.Lookup(state.Configuration.Egg.Key); ok {

@@ -64,6 +64,12 @@ func ValidateServiceInstallCatalog(value ServiceInstallCatalog) error {
 	if value.WorkingDirectory != "/app" {
 		return errors.New("unsupported catalog working directory")
 	}
+	if value.Install.Mode == "native-archive" {
+		if value.Install.PackageManager != "none" || value.Startup.Mode != "native-game" || value.Startup.Entrypoint == nil || !regexp.MustCompile(`^[A-Za-z0-9_./-]{1,160}$`).MatchString(*value.Startup.Entrypoint) || strings.HasPrefix(*value.Startup.Entrypoint, "/") || strings.Contains(*value.Startup.Entrypoint, "..") || value.ProfileID != nil || value.RuntimeVersion != nil {
+			return errors.New("invalid native archive catalog")
+		}
+		return nil
+	}
 	if value.Install.Mode == "steamcmd" {
 		if value.Startup.Mode == "steam-game" {
 			if value.Install.PackageManager != "none" || value.Startup.Entrypoint == nil || !regexp.MustCompile(`^[A-Za-z0-9_./-]{1,160}$`).MatchString(*value.Startup.Entrypoint) || strings.HasPrefix(*value.Startup.Entrypoint, "/") || strings.Contains(*value.Startup.Entrypoint, "..") || value.ProfileID != nil || value.RuntimeVersion != nil {
