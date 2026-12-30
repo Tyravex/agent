@@ -20,8 +20,11 @@ var installScript string
 //go:embed extraction_zip.py
 var zipExtraction string
 
+//go:embed extraction_elf.py
+var elfExtraction string
+
 // InstallScript embeds reviewed extraction helpers so the container needs no project imports.
-var InstallScript = zipExtraction + "\n" + installScript
+var InstallScript = zipExtraction + "\n" + elfExtraction + "\n" + installScript
 
 //go:embed launch.py
 var launchScript string
@@ -35,9 +38,15 @@ var kissmpConfiguration string
 //go:embed configuration/cuberite.py
 var cuberiteConfiguration string
 
+//go:embed configuration/beammp.py
+var beammpConfiguration string
+
+//go:embed beammp_supervisor.py
+var beammpSupervisor string
+
 // Launcher adds only shared safe file primitives, never user-provided executable code.
 func Launcher() string {
-	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + launchScript
+	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + beammpSupervisor + "\n" + launchScript
 }
 
 const BaseImage = nativeruntime.BaseImage
@@ -69,6 +78,7 @@ type Artifact struct {
 }
 type Recipe struct {
 	Init               bool       `json:"init,omitempty"`
+	ConsoleInput       bool       `json:"consoleInput,omitempty"`
 	Terminal           bool       `json:"terminal,omitempty"`
 	ID                 string     `json:"id"`
 	EggKey             string     `json:"eggKey"`
@@ -80,6 +90,7 @@ type Recipe struct {
 	Args               []string   `json:"args"`
 	Ports              []Port     `json:"ports"`
 	Variables          []Variable `json:"variables"`
+	StopCommand        string     `json:"stopCommand,omitempty"`
 	StopSignal         string     `json:"stopSignal"`
 	StopTimeoutSeconds int        `json:"stopTimeoutSeconds"`
 	ReadySaveDirectory string     `json:"readySaveDirectory,omitempty"`
@@ -102,8 +113,11 @@ func load() map[string]Recipe {
 			panic(err)
 		}
 		var recipe Recipe
-		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip" && recipe.Artifact.Format != "tar.gz") || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
+		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip" && recipe.Artifact.Format != "tar.gz" && recipe.Artifact.Format != "elf") || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
 			panic("invalid compiled native archive recipe")
+		}
+		if recipe.StopCommand != "" && (recipe.ID != "beammp" || recipe.StopCommand != "exit" || !recipe.ConsoleInput) {
+			panic("unreviewed native shutdown command")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
 			panic("duplicate compiled recipe")
@@ -166,6 +180,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "factorio" && result["LAN_ONLY"] == "false" && (result["FACTORIO_USERNAME"] == "" || result["FACTORIO_TOKEN"] == "") {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "beammp" && ((result["AUTH_KEY"] != "" && !regexp.MustCompile(`^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$`).MatchString(result["AUTH_KEY"])) || (result["LAN_ONLY"] == "false" && result["AUTH_KEY"] == "")) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

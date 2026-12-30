@@ -160,7 +160,7 @@ func (m *Manager) stopDedicatedGame(ctx context.Context, id string) error {
 	}
 	p := state.Configuration
 	if recipe, ok := nativearchive.Lookup(p.Egg.Key); ok {
-		return m.stopNativeGame(ctx, id, recipe.StopSignal, "", recipe.StopTimeoutSeconds)
+		return m.stopNativeGame(ctx, id, recipe.StopSignal, recipe.StopCommand, recipe.StopTimeoutSeconds)
 	}
 	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
 		return m.stopNativeSteamGame(ctx, id, recipe)

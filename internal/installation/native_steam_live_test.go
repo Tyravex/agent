@@ -339,6 +339,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("native server readiness timeout: %s", output)
 	}
 	waitReady()
+	if archive && recipe.ID == "beammp" {
+		verifyBeamMPConfiguration(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteStatus(t, ctx, id, payload.Project.HostPort)
 	}
@@ -362,6 +365,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("restart after stop failed: %v\n%s", err, output)
 	}
 	waitReady()
+	if archive && recipe.ID == "beammp" {
+		verifyBeamMPConfiguration(t, ctx, id, payload.Project.HostPort, true)
+	}
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("final graceful stop failed: %v", err)
 	}

@@ -1,0 +1,85 @@
+{
+  "id": "beammp",
+  "eggKey": "tyravex.beammp.vanilla",
+  "name": "BeamMP Server",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "BeamMP-Server",
+  "directory": ".",
+  "args": [
+    "--port={game}",
+    "--config=/app/.native-beammp/ServerConfig.toml"
+  ],
+  "ports": [
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 30814,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 30814,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex BeamMP",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "name": "MAX_CARS",
+      "default": "2",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "AUTH_KEY",
+      "default": "",
+      "secret": true,
+      "maxBytes": 36
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "ALL SYSTEMS STARTED SUCCESSFULLY",
+  "upstream": "https://docs.beammp.dev/en/server-owners/manual.html",
+  "artifact": {
+    "url": "https://github.com/BeamMP/BeamMP-Server/releases/download/v3.9.3/BeamMP-Server.ubuntu.24.04.x86_64",
+    "bytes": 12331560,
+    "sha256": "7de765ccbb9c2ae685c5394c70518a1a948801fb488ea419150fb54f5b41bd0b",
+    "format": "elf",
+    "maxEntries": 1,
+    "maxUnpackedBytes": 16777216
+  },
+  "init": true,
+  "stopCommand": "exit",
+  "consoleInput": true,
+  "terminal": true
+}

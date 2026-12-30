@@ -1,0 +1,25 @@
+import io
+from pathlib import Path
+import sys
+import unittest
+from beammp_supervisor import supervise_beammp
+
+
+class BeamMPInputTests(unittest.TestCase):
+    def test_exit_delivers_application_command_and_eof(self):
+        script="import sys; assert sys.stdin.read()=='version\\nexit\\n'"
+        self.assertEqual(supervise_beammp(Path(sys.executable),['-c',script],io.BytesIO(b'version\nexit\n')),0)
+
+    def test_oversized_input_is_discarded_as_one_line(self):
+        script="import sys; assert sys.stdin.read()=='exit\\n'"
+        self.assertEqual(supervise_beammp(Path(sys.executable),['-c',script],io.BytesIO(b'x'*3000+b'\nexit\n')),0)
+
+    def test_temporary_docker_detach_eof_does_not_disable_future_console_commands(self):
+        class ReattachedInput:
+            def __init__(self): self.parts=iter([b'',b'version\n',b'',b'exit\n'])
+            def readline(self, _limit): return next(self.parts,b'')
+        script="import sys; assert sys.stdin.read()=='version\\nexit\\n'"
+        self.assertEqual(supervise_beammp(Path(sys.executable),['-c',script],ReattachedInput()),0)
+
+
+if __name__=='__main__':unittest.main()

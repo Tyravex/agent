@@ -115,6 +115,11 @@ class XzReader:
 
 def extract_verified(archive_path, destination, artifact, binary):
     """Reject links/special entries and write only new regular files in a private staging tree."""
+    if artifact["format"] == "elf":
+        extractor = globals().get("extract_elf_verified")
+        if extractor is None:
+            from extraction_elf import extract_elf_verified as extractor
+        return extractor(archive_path, destination, artifact, binary, safe_member_name)
     if artifact["format"] == "zip":
         # The embedded runner already defines this helper; local Python tests import its owning module.
         extractor = globals().get("extract_zip_verified")

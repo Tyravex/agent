@@ -60,7 +60,7 @@ func (m *Manager) runtimeConsole(ctx context.Context, state State, request proto
 		supported = false
 		reason = "STDIN_NOT_ENABLED"
 	}
-	if _, known := nativearchive.Lookup(state.Configuration.Egg.Key); known {
+	if recipe, known := nativearchive.Lookup(state.Configuration.Egg.Key); known && !recipe.ConsoleInput {
 		supported = false
 		reason = "STDIN_NOT_ENABLED"
 	}
