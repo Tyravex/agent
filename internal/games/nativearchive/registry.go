@@ -23,8 +23,11 @@ var zipExtraction string
 //go:embed extraction_elf.py
 var elfExtraction string
 
+//go:embed cs2d_download.py
+var cs2dDownload string
+
 // InstallScript embeds reviewed extraction helpers so the container needs no project imports.
-var InstallScript = zipExtraction + "\n" + elfExtraction + "\n" + installScript
+var InstallScript = zipExtraction + "\n" + elfExtraction + "\n" + cs2dDownload + "\n" + installScript
 
 //go:embed launch.py
 var launchScript string
@@ -44,9 +47,12 @@ var beammpConfiguration string
 //go:embed beammp_supervisor.py
 var beammpSupervisor string
 
+//go:embed configuration/cs2d.py
+var cs2dConfiguration string
+
 // Launcher adds only shared safe file primitives, never user-provided executable code.
 func Launcher() string {
-	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + beammpSupervisor + "\n" + launchScript
+	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + beammpSupervisor + "\n" + cs2dConfiguration + "\n" + launchScript
 }
 
 const BaseImage = nativeruntime.BaseImage
@@ -97,6 +103,7 @@ type Recipe struct {
 	ReadyPattern       string     `json:"readyPattern"`
 	Upstream           string     `json:"upstream"`
 	Artifact           Artifact   `json:"artifact"`
+	SupportArtifact    *Artifact  `json:"supportArtifact,omitempty"`
 }
 
 var recipes = load()
@@ -183,6 +190,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "beammp" && ((result["AUTH_KEY"] != "" && !regexp.MustCompile(`^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$`).MatchString(result["AUTH_KEY"])) || (result["LAN_ONLY"] == "false" && result["AUTH_KEY"] == "")) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "cs2d" && regexp.MustCompile(`[\x00-\x1f\x7f";\\]`).MatchString(result["SERVER_NAME"]) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

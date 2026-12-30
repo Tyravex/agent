@@ -22,7 +22,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 def trusted_url(url):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.hostname not in {
-        "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com", "builds.cuberite.org"
+        "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com", "builds.cuberite.org", "www.unrealsoftware.de"
     } or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment):
         raise ValueError("NATIVE_ARTIFACT_HOST_INVALID")
     return url
@@ -38,7 +38,10 @@ class VendorRedirect(HTTPRedirectHandler):
 
 def download(artifact, destination):
     opener = build_opener(VendorRedirect())
-    request = Request(trusted_url(artifact["url"]), headers={"User-Agent": "Tyravex-native-installer/1"})
+    resolver = globals().get("resolve_cs2d_download")
+    if resolver is None:
+        from cs2d_download import resolve_cs2d_download as resolver
+    request = Request(trusted_url(resolver(artifact, opener)), headers={"User-Agent": "Tyravex-native-installer/1"})
     count = 0
     digest = hashlib.sha256()
     # Validate the immutable byte length and digest before any archive parsing.
@@ -199,6 +202,15 @@ def install(recipe, root=Path("/app")):
         staging = temporary / "project"
         staging.mkdir(mode=0o700)
         extract_verified(artifact, staging, recipe["artifact"], recipe["binary"])
+        support = recipe.get("supportArtifact")
+        if support:
+            if recipe["id"] != "cs2d":
+                raise ValueError("NATIVE_ARTIFACT_SUPPORT_INVALID")
+            # Both independent digests must pass in the same private staging tree before the atomic rename.
+            supporting = temporary / "support.zip"
+            download(support, supporting)
+            extract_verified(supporting, staging, support, "CS2D")
+            os.chmod(staging / "CS2D", 0o644)
         empty_project(project)
         os.chmod(staging, 0o755)
         # Linux refuses to replace a non-empty directory if an owner writes after the preceding check.

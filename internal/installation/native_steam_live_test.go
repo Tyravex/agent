@@ -143,12 +143,14 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 		output, e := cmd.CombinedOutput()
 		if archive && name != "" {
 			// Fast 52 MB downloads may complete between samples. Include the installer's verified byte count.
+			verifiedTotal := uint64(0)
 			for _, line := range strings.Split(string(output), "\n") {
 				if strings.HasPrefix(line, "NATIVE_ARCHIVE_DOWNLOAD_BYTES=") {
 					n, _ := strconv.ParseUint(strings.TrimPrefix(strings.TrimSpace(line), "NATIVE_ARCHIVE_DOWNLOAD_BYTES="), 10, 64)
 					mu.Lock()
-					if n > measured[name] {
-						measured[name] = n
+					verifiedTotal += n
+					if verifiedTotal > measured[name] {
+						measured[name] = verifiedTotal
 					}
 					mu.Unlock()
 				}
@@ -339,6 +341,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("native server readiness timeout: %s", output)
 	}
 	waitReady()
+	if archive && recipe.ID == "cs2d" {
+		verifyCS2DApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "beammp" {
 		verifyBeamMPConfiguration(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -365,6 +370,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("restart after stop failed: %v\n%s", err, output)
 	}
 	waitReady()
+	if archive && recipe.ID == "cs2d" {
+		verifyCS2DApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
 	if archive && recipe.ID == "beammp" {
 		verifyBeamMPConfiguration(t, ctx, id, payload.Project.HostPort, true)
 	}

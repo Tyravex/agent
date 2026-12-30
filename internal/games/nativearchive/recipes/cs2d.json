@@ -1,0 +1,70 @@
+{
+  "id": "cs2d",
+  "eggKey": "tyravex.cs2d.vanilla",
+  "name": "CS2D",
+  "memoryMb": 256,
+  "diskMb": 512,
+  "binary": "cs2d_dedicated",
+  "directory": ".",
+  "args": [
+    "-port",
+    "{game}"
+  ],
+  "init": true,
+  "terminal": true,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 36963,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex CS2D",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "12",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Server started",
+  "upstream": "https://www.cs2d.com/serverhosting.php",
+  "artifact": {
+    "url": "https://www.unrealsoftware.de/files_pub/cs2d_dedicated_linux.zip",
+    "sha256": "a1b39e1f0aaca1903dc150dd9dfbfe67fcae67a264de56c3de1a7ba3b20ca7b0",
+    "bytes": 3903595,
+    "format": "zip",
+    "maxEntries": 2,
+    "maxUnpackedBytes": 16777216
+  },
+  "supportArtifact": {
+    "url": "https://www.unrealsoftware.de/get.php?get=cs2d_1018_linux.zip&p=1",
+    "sha256": "855314b79c1cca60e93834461784882464fe00bf6a5aa2e86017c4ecbc4b16b1",
+    "bytes": 29404443,
+    "format": "zip",
+    "maxEntries": 1500,
+    "maxUnpackedBytes": 83886080
+  }
+}
