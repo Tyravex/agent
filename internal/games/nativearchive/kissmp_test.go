@@ -59,7 +59,7 @@ func TestKissMPCompiledRuntimeBoundary(t *testing.T) {
 		}
 	}
 	for _, other := range All() {
-		if other.ID != "kissmp" && other.ID != "beammp" && other.ID != "cs2d" && other.ID != "gtac" && other.Init {
+		if other.ID != "kissmp" && other.ID != "beammp" && other.ID != "cs2d" && other.ID != "gtac" && other.ID != "mindustry" && other.Init {
 			t.Fatal("KissMP must not change earlier native runtime options")
 		}
 	}

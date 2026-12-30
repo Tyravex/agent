@@ -40,7 +40,7 @@ func TestArchiveSecurityBoundary(t *testing.T) {
 	if err != nil {
 		t.Fatal("Python required for native archive security verification")
 	}
-	command := exec.Command(python, "-B", "-m", "unittest", "install_test", "extraction_zip_test", "extraction_elf_test", "configuration.beammp_test", "beammp_supervisor_test", "cs2d_download_test", "configuration.cs2d_test", "support_artifact_test", "configuration.gtac_test")
+	command := exec.Command(python, "-B", "-m", "unittest", "install_test", "extraction_zip_test", "extraction_elf_test", "configuration.beammp_test", "beammp_supervisor_test", "cs2d_download_test", "configuration.cs2d_test", "support_artifact_test", "configuration.gtac_test", "mindustry_test")
 	if out, err := command.CombinedOutput(); err != nil {
 		t.Fatalf("archive boundary failed: %v %s", err, out)
 	}
@@ -77,5 +77,17 @@ print('NATIVE_KEY_BOUNDARY_OK')
 	out, err := exec.Command("docker", "run", "--rm", "--network", "none", "--read-only", "--tmpfs", "/tmp:rw,noexec,nosuid,size=32m", "--user", "1000:1000", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", "--entrypoint", "python3", RuntimeImage, "-c", script, string(raw)).CombinedOutput()
 	if err != nil || !strings.Contains(string(out), "NATIVE_KEY_BOUNDARY_OK") || strings.Contains(string(out), strings.Repeat("ab", 32)) || !strings.Contains(string(out), "{game} safe") {
 		t.Fatalf("unsafe launcher: %v %s", err, out)
+	}
+}
+
+func TestSelectedLauncherFitsWindowsProcessBoundary(t *testing.T) {
+	for _, recipe := range All() {
+		source := LauncherFor(recipe)
+		if len(source) > 26000 || !strings.Contains(source, "def launch(recipe)") {
+			t.Fatal("launcher exceeds reviewed process boundary", recipe.ID, len(source))
+		}
+		if recipe.ID != "mindustry" && strings.Contains(source, "def supervise_mindustry") {
+			t.Fatal("unrelated Java supervisor leaked into another runtime")
+		}
 	}
 }

@@ -210,7 +210,7 @@ func (m *Manager) transferStep(ctx context.Context, request protocol.WorkspaceRe
 		if _, err = m.command(ctx, "image", "pull", m.scannerImage); err != nil {
 			return protocol.WorkspaceResult{}, errors.New("TRANSFER_IMAGE_UNAVAILABLE")
 		}
-		if _, err = m.command(ctx, "image", "pull", steamRuntimeImage(*incoming.Configuration)); err != nil {
+		if err = m.prepareTransferRuntime(ctx, *incoming.Configuration); err != nil {
 			return protocol.WorkspaceResult{}, errors.New("TRANSFER_IMAGE_UNAVAILABLE")
 		}
 		return success(map[string]any{"prepared": true})

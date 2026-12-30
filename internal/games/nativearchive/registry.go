@@ -23,11 +23,14 @@ var zipExtraction string
 //go:embed extraction_elf.py
 var elfExtraction string
 
+//go:embed extraction_jar.py
+var jarExtraction string
+
 //go:embed cs2d_download.py
 var cs2dDownload string
 
 // InstallScript embeds reviewed extraction helpers so the container needs no project imports.
-var InstallScript = zipExtraction + "\n" + elfExtraction + "\n" + cs2dDownload + "\n" + installScript
+var InstallScript = jarExtraction + "\n" + zipExtraction + "\n" + elfExtraction + "\n" + cs2dDownload + "\n" + installScript
 
 //go:embed launch.py
 var launchScript string
@@ -53,9 +56,38 @@ var cs2dConfiguration string
 //go:embed configuration/gtac.py
 var gtacConfiguration string
 
+//go:embed configuration/mindustry.py
+var mindustryConfiguration string
+
+//go:embed mindustry_supervisor.py
+var mindustrySupervisor string
+
 // Launcher adds only shared safe file primitives, never user-provided executable code.
 func Launcher() string {
-	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + beammpSupervisor + "\n" + cs2dConfiguration + "\n" + gtacConfiguration + "\n" + launchScript
+	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + beammpSupervisor + "\n" + cs2dConfiguration + "\n" + gtacConfiguration + "\n" + mindustryConfiguration + "\n" + mindustrySupervisor + "\n" + launchScript
+}
+
+// LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
+// below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
+func LauncherFor(recipe Recipe) string {
+	configuration := ""
+	switch recipe.ID {
+	case "factorio":
+		configuration = factorioConfiguration
+	case "kissmp":
+		configuration = kissmpConfiguration
+	case "cuberite":
+		configuration = cuberiteConfiguration
+	case "beammp":
+		configuration = beammpConfiguration + "\n" + beammpSupervisor
+	case "cs2d":
+		configuration = cs2dConfiguration
+	case "gtac":
+		configuration = gtacConfiguration
+	case "mindustry":
+		configuration = mindustryConfiguration + "\n" + mindustrySupervisor
+	}
+	return nativeruntime.BoundedFiles + "\n" + configuration + "\n" + launchScript
 }
 
 const BaseImage = nativeruntime.BaseImage
@@ -86,6 +118,7 @@ type Artifact struct {
 	MaxUnpackedBytes int64  `json:"maxUnpackedBytes"`
 }
 type Recipe struct {
+	JavaMajor          int        `json:"javaMajor,omitempty"`
 	Init               bool       `json:"init,omitempty"`
 	ConsoleInput       bool       `json:"consoleInput,omitempty"`
 	Terminal           bool       `json:"terminal,omitempty"`
@@ -123,11 +156,14 @@ func load() map[string]Recipe {
 			panic(err)
 		}
 		var recipe Recipe
-		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip" && recipe.Artifact.Format != "tar.gz" && recipe.Artifact.Format != "elf") || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
+		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip" && recipe.Artifact.Format != "tar.gz" && recipe.Artifact.Format != "elf" && recipe.Artifact.Format != "jar") || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
 			panic("invalid compiled native archive recipe")
 		}
-		if recipe.StopCommand != "" && (recipe.ID != "beammp" || recipe.StopCommand != "exit" || !recipe.ConsoleInput) {
+		if recipe.StopCommand != "" && ((recipe.ID != "beammp" && recipe.ID != "mindustry") || recipe.StopCommand != "exit" || !recipe.ConsoleInput) {
 			panic("unreviewed native shutdown command")
+		}
+		if recipe.JavaMajor != 0 && (recipe.ID != "mindustry" || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
+			panic("unreviewed Java runtime")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
 			panic("duplicate compiled recipe")
@@ -196,6 +232,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "cs2d" && regexp.MustCompile(`[\x00-\x1f\x7f";\\]`).MatchString(result["SERVER_NAME"]) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "mindustry" && regexp.MustCompile(`[\x00-\x1f\x7f,]`).MatchString(result["SERVER_NAME"]) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

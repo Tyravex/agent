@@ -118,6 +118,11 @@ class XzReader:
 
 def extract_verified(archive_path, destination, artifact, binary):
     """Reject links/special entries and write only new regular files in a private staging tree."""
+    if artifact["format"] == "jar":
+        extractor = globals().get("extract_jar_verified")
+        if extractor is None:
+            from extraction_jar import extract_jar_verified as extractor
+        return extractor(archive_path, destination, artifact, binary, safe_member_name)
     if artifact["format"] == "elf":
         extractor = globals().get("extract_elf_verified")
         if extractor is None:

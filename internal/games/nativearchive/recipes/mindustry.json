@@ -1,0 +1,65 @@
+{
+  "id": "mindustry",
+  "eggKey": "tyravex.mindustry.vanilla",
+  "name": "Mindustry",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "server.jar",
+  "directory": ".",
+  "init": true,
+  "consoleInput": true,
+  "terminal": true,
+  "javaMajor": 21,
+  "args": [
+    "-Xms64M",
+    "-XX:MaxRAMPercentage=70",
+    "-jar",
+    "server.jar",
+    "config port {game},playerlimit {MAX_PLAYERS},config name {SERVER_NAME},config autosave true,config autosaveSpacing 300,{world}"
+  ],
+  "ports": [
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 6567,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 6567,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Mindustry",
+      "secret": false,
+      "maxBytes": 60
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 256
+    }
+  ],
+  "stopCommand": "exit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Opened a server",
+  "upstream": "https://mindustrygame.github.io/wiki/servers/",
+  "artifact": {
+    "url": "https://github.com/Anuken/Mindustry/releases/download/v160.9/server-release.jar",
+    "sha256": "426719062d280a3c5cef02a203ea37d708b829873ea8055877932e10a651839d",
+    "bytes": 19359009,
+    "format": "jar",
+    "maxEntries": 6000,
+    "maxUnpackedBytes": 67108864
+  }
+}

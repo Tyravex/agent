@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/nativearchive"
+	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"maps"
 	"os"
@@ -84,13 +85,25 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 	gameImageBuild.Lock()
 	defer gameImageBuild.Unlock()
 	image, label, dockerfile := sevendaystodie.RuntimeImage, "sevendaystodie-v1", sevendaystodie.Dockerfile
-	_, archive := nativearchive.Lookup(p.Egg.Key)
+	recipe, archive := nativearchive.Lookup(p.Egg.Key)
 	if _, ok := steamgames.Lookup(p.Egg.Key); ok || archive {
 		image, label, dockerfile = steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile
 	}
 	if p.Project.Kind == "hytale" {
 		image, label, dockerfile = hytale.RuntimeImage, "hytale-v1", hytale.Dockerfile
 	}
+	if archive && recipe.JavaMajor == 21 {
+		// The Java layer depends on the reviewed native base, not on another game's identity.
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = javaRuntime.Image, javaRuntime.Label, javaRuntime.Dockerfile
+	}
+	return m.prepareReviewedGameImage(ctx, p, image, label, dockerfile)
+}
+
+// The caller serializes image creation. Every image and Dockerfile comes from compiled sources.
+func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.ServiceInstallPayloadV2, image, label string, dockerfile []byte) error {
 	platform, err := m.command(ctx, "info", "--format", "{{.OSType}}/{{.Architecture}}")
 	if err != nil || (strings.TrimSpace(platform) != "linux/amd64" && strings.TrimSpace(platform) != "linux/x86_64") {
 		return errors.New("GAME_LINUX_AMD64_REQUIRED")
@@ -207,4 +220,17 @@ func (m *Manager) stopDedicatedGame(ctx context.Context, id string) error {
 			}
 		}
 	}
+}
+
+// Transfer targets must build derived game images locally; these tags are not registry artifacts.
+func (m *Manager) prepareTransferRuntime(ctx context.Context, payload protocol.ServiceInstallPayloadV2) error {
+	_, managedSteam := steamgames.Lookup(payload.Egg.Key)
+	if payload.Project.Kind == "native-game" || payload.Project.Kind == "hytale" || managedSteam || payload.Project.Kind == "steam" && payload.Project.AppID == 294420 {
+		return m.prepareDedicatedRuntime(ctx, payload)
+	}
+	if payload.Project.Kind == "steam" {
+		return m.prepareSteamRuntime(ctx)
+	}
+	_, err := m.command(ctx, "image", "pull", steamRuntimeImage(payload))
+	return err
 }

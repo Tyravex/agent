@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"github.com/Tyravex/agent/internal/games/nativearchive"
+	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"github.com/Tyravex/agent/internal/transport/protocol"
@@ -56,7 +57,10 @@ func (m *Manager) installSteam(ctx context.Context, payload protocol.ServiceInst
 }
 
 func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
-	if _, ok := nativearchive.Lookup(payload.Egg.Key); ok {
+	if recipe, ok := nativearchive.Lookup(payload.Egg.Key); ok {
+		if recipe.JavaMajor == 21 {
+			return javaRuntime.Image
+		}
 		return nativearchive.RuntimeImage
 	}
 	if _, ok := steamgames.Lookup(payload.Egg.Key); ok {
