@@ -187,7 +187,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -200,7 +200,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" {
+	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" {
 		boundary, err := configurationFiles.ReadFile("configuration/bounded_file.py")
 		if err != nil {
 			panic(err)

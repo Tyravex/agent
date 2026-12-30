@@ -229,8 +229,31 @@ except Exception:print('WAIT')
 			}
 			if ready {
 				// Query listeners may start before the game socket. Both must be ready in this start.
-				probe := "import pathlib; port=" + strconv.Itoa(payload.Project.HostPort) + "; data=''.join(pathlib.Path('/proc/net/'+p).read_text() for p in ['udp','udp6','tcp','tcp6']); print('GAME_READY' if any(int(row.split()[1].split(':')[1],16)==port for row in data.splitlines() if row.strip() and row.split()[0]!='sl') else 'WAIT')"
-				output, err := run(ctx, "exec", containerName(id), "python3", "-c", probe)
+				targets := []struct {
+					Protocol string `json:"protocol"`
+					Port     int    `json:"port"`
+				}{}
+				for _, binding := range recipe.Ports {
+					if binding.Purpose == "game" {
+						targets = append(targets, struct {
+							Protocol string `json:"protocol"`
+							Port     int    `json:"port"`
+						}{binding.Protocol, payload.Project.HostPort + binding.HostOffset})
+					}
+				}
+				encoded, err := json.Marshal(targets)
+				if err != nil {
+					t.Fatal(err)
+				}
+				// Every gameplay transport must really listen; Docker publication alone is insufficient.
+				probe := `import pathlib,json,sys
+targets=json.loads(sys.argv[1])
+def bound(target):
+ data=''.join(pathlib.Path('/proc/net/'+target['protocol']+suffix).read_text() for suffix in ['', '6'])
+ return any(int(row.split()[1].split(':')[1],16)==target['port'] for row in data.splitlines() if row.strip() and row.split()[0]!='sl')
+print('GAME_READY' if targets and all(bound(target) for target in targets) else 'WAIT')
+`
+				output, err := run(ctx, "exec", containerName(id), "python3", "-c", probe, string(encoded))
 				if err == nil && strings.TrimSpace(output) == "GAME_READY" {
 					return
 				}

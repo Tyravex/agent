@@ -1,5 +1,5 @@
 """Bounded atomic file transforms anchored to a non-following directory descriptor."""
-import contextlib, io, re, secrets
+import contextlib, io, os, secrets, stat
 
 def _managed_file(base,components,filename,transform):
     directory=os.open(base,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)

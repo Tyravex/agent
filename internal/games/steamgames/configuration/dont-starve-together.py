@@ -8,18 +8,18 @@ def configure_dst(recipe,base):
     if not offline and not token:raise ValueError('online token required')
     components=['storage','DoNotStarveTogether','Tyravex']
     def cluster(parser):
-        network=_unreal_section(parser,'NETWORK')
+        network=_managed_section(parser,'NETWORK')
         network['cluster_name']=os.environ.get('SERVER_NAME','Tyravex')
         network['offline_cluster']='true' if offline else 'false'
         network['lan_only']='true' if offline else 'false'
-        game=_unreal_section(parser,'GAMEPLAY');game['max_players']=os.environ.get('MAX_PLAYERS','6')
+        game=_managed_section(parser,'GAMEPLAY');game['max_players']=os.environ.get('MAX_PLAYERS','6')
         if 'game_mode' not in game:game['game_mode']='survival'
         # A multi-shard cluster needs a separate reviewed lifecycle; do not silently spawn a second server.
-        _unreal_section(parser,'SHARD')['shard_enabled']='false'
+        _managed_section(parser,'SHARD')['shard_enabled']='false'
     def server(parser):
-        _unreal_section(parser,'NETWORK')['server_port']=str(primary)
-        steam=_unreal_section(parser,'STEAM');steam['authentication_port']=str(primary+1);steam['master_server_port']=str(primary+2)
-        _unreal_section(parser,'SHARD')['is_master']='true'
+        _managed_section(parser,'NETWORK')['server_port']=str(primary)
+        steam=_managed_section(parser,'STEAM');steam['authentication_port']=str(primary+1);steam['master_server_port']=str(primary+2)
+        _managed_section(parser,'SHARD')['is_master']='true'
     _managed_file(base,components,'cluster_token.txt',lambda raw:token.encode('ascii'))
     _managed_ini(base,components,'cluster.ini',cluster)
     _managed_ini(base,components+['Master'],'server.ini',server)

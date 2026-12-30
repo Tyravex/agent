@@ -1,0 +1,54 @@
+{
+  "id": "archean",
+  "eggKey": "tyravex.archean.vanilla",
+  "name": "Archean",
+  "appId": 3557220,
+  "memoryMb": 8192,
+  "diskMb": 8192,
+  "binary": "Archean-game/Archean_server",
+  "directory": "Archean-game",
+  "configuration": "archean",
+  "args": [],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 8881,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 8881,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex",
+      "maxBytes": 100,
+      "secret": false
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "4",
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16,
+      "secret": false
+    },
+    {
+      "name": "SERVER_PASSWORD",
+      "default": "",
+      "maxBytes": 128,
+      "secret": true
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Server started",
+  "upstream": "https://wiki.archean.space/en/multiplayer/settingup.html"
+}

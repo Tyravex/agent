@@ -9,7 +9,7 @@ def _managed_ini(base,components,filename,mutate):
         output=io.StringIO();parser.write(output);return output.getvalue().encode('utf-8')
     _managed_file(base,components,filename,transform)
 
-def _unreal_section(parser,name):
+def _managed_section(parser,name):
     # Canonicalize only managed sections; keep owner-defined section names untouched.
     existing=next((section for section in parser.sections() if section.casefold()==name.casefold()),None)
     if existing is not None and existing!=name:
