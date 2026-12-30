@@ -20,8 +20,13 @@ var InstallScript string
 //go:embed launch.py
 var launchScript string
 
+//go:embed configuration/factorio.py
+var factorioConfiguration string
+
 // Launcher adds only shared safe file primitives, never user-provided executable code.
-func Launcher() string { return nativeruntime.BoundedFiles + "\n" + launchScript }
+func Launcher() string {
+	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + launchScript
+}
 
 const BaseImage = nativeruntime.BaseImage
 const RuntimeImage = nativeruntime.Image
@@ -64,6 +69,7 @@ type Recipe struct {
 	Variables          []Variable `json:"variables"`
 	StopSignal         string     `json:"stopSignal"`
 	StopTimeoutSeconds int        `json:"stopTimeoutSeconds"`
+	ReadySaveDirectory string     `json:"readySaveDirectory,omitempty"`
 	ReadyPattern       string     `json:"readyPattern"`
 	Upstream           string     `json:"upstream"`
 	Artifact           Artifact   `json:"artifact"`
@@ -144,6 +150,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		}
 	}
 	if r.ID == "assaultcube" && ((result["SERVER_KEY"] != "" && !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(result["SERVER_KEY"])) || (result["LAN_ONLY"] == "false" && result["SERVER_KEY"] == "")) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "factorio" && result["LAN_ONLY"] == "false" && (result["FACTORIO_USERNAME"] == "" || result["FACTORIO_TOKEN"] == "") {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

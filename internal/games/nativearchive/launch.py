@@ -59,6 +59,8 @@ def launch(recipe):
         _managed_file(base.parent,[".native-ddnet"],"managed.cfg",config)
         _managed_file(directory,["userdata"],".tyravex",lambda _old:b"")
         _managed_file(directory,[],"storage.cfg",lambda _old:("add_path " + str(directory/"userdata") + "\nadd_path $DATADIR\nadd_path $CURRENTDIR\n").encode())
+    if recipe["id"] == "factorio":
+        configure_factorio(base,directory,binary,replacements,port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)

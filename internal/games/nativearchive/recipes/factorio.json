@@ -1,0 +1,89 @@
+{
+  "id": "factorio",
+  "eggKey": "tyravex.factorio.vanilla",
+  "name": "Factorio Headless",
+  "memoryMb": 2048,
+  "diskMb": 2048,
+  "binary": "factorio/bin/x64/factorio",
+  "directory": "factorio",
+  "terminal": true,
+  "args": [
+    "--config",
+    "/app/.native-factorio/config.ini",
+    "--mod-directory",
+    "/app/project/factorio/userdata/mods",
+    "--start-server-load-latest",
+    "--server-settings",
+    "/app/.native-factorio/server-settings.json",
+    "--port",
+    "{game}",
+    "--bind",
+    "0.0.0.0"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 34197,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Factorio",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "SERVER_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 128
+    },
+    {
+      "name": "FACTORIO_USERNAME",
+      "default": "",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "FACTORIO_TOKEN",
+      "default": "",
+      "secret": true,
+      "maxBytes": 256
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Hosting game at",
+  "upstream": "https://wiki.factorio.com/Multiplayer",
+  "artifact": {
+    "url": "https://factorio.com/get-download/2.1.28/headless/linux64",
+    "bytes": 62999124,
+    "sha256": "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb",
+    "format": "tar.xz",
+    "maxEntries": 8000,
+    "maxUnpackedBytes": 536870912
+  },
+  "readySaveDirectory": "factorio/userdata/saves"
+}
