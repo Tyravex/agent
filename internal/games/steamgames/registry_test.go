@@ -67,3 +67,25 @@ func TestCounterStrike16InstallsAndVerifiesItsFixedMod(t *testing.T) {
 		t.Fatal("invalid player limit accepted")
 	}
 }
+
+func TestDSTOnlineModeRequiresOwnerToken(t *testing.T) {
+	r, ok := Lookup("tyravex.dontstarvetogether.vanilla")
+	if !ok {
+		t.Fatal("missing DST")
+	}
+	values, err := r.Environment(nil)
+	if err != nil || values["LAN_ONLY"] != "true" || values["CLUSTER_TOKEN"] != "" {
+		t.Fatal("offline defaults", err)
+	}
+	for _, input := range []map[string]string{{"LAN_ONLY": "false"}, {"CLUSTER_TOKEN": "invalid token"}, {"CLUSTER_TOKEN": "ą"}, {"MAX_PLAYERS": "17"}} {
+		if _, err = r.Environment(input); err == nil {
+			t.Fatal("invalid DST configuration accepted")
+		}
+	}
+	if _, err = r.Environment(map[string]string{"LAN_ONLY": "false", "CLUSTER_TOKEN": "pds-g^TEST^dummy-test-token"}); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(r.InstallScript(), "+app_update 343050 validate") || r.StopCommand != "c_shutdown()" || !r.ConsoleInput {
+		t.Fatal("wrong native contract")
+	}
+}

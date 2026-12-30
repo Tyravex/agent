@@ -161,7 +161,12 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 		t.Logf("NATIVE_STEAM_DOWNLOAD_BYTES=%d", total)
 	})
 	entry := recipe.Binary
-	payload := protocol.ServiceInstallPayloadV2{FormatVersion: 2, ServiceID: id, JobID: "job-native-live", NodeID: node, Egg: protocol.ServiceInstallEgg{ID: "egg-test", Key: key, Version: "1.0.0"}, Resources: protocol.ServiceInstallResources{MemoryMB: recipe.MemoryMB, CPUPercent: 100, DiskMB: recipe.DiskMB}, Catalog: protocol.ServiceInstallCatalog{WorkingDirectory: "/app", Install: protocol.ServiceCatalogInstall{Mode: "steamcmd", PackageManager: "none"}, Startup: protocol.ServiceCatalogStartup{Mode: "steam-game", Entrypoint: &entry}}, Project: protocol.ServiceGitProject{Kind: "steam", AppID: recipe.AppID, HostPort: 32170, HostIP: "127.0.0.1", Subdirectory: "."}, DiskPolicy: "MONITORED_STOP", Variables: []protocol.ServiceInstallVariable{}}
+	payload := protocol.ServiceInstallPayloadV2{FormatVersion: 2, ServiceID: id, JobID: "job-native-live", NodeID: node, Egg: protocol.ServiceInstallEgg{ID: "egg-test", Key: key, Version: "1.0.0"}, Resources: protocol.ServiceInstallResources{MemoryMB: recipe.MemoryMB, CPUPercent: 100, DiskMB: recipe.DiskMB}, Catalog: protocol.ServiceInstallCatalog{WorkingDirectory: "/app", Install: protocol.ServiceCatalogInstall{Mode: "steamcmd", PackageManager: "none"}, Startup: protocol.ServiceCatalogStartup{Mode: "steam-game", Entrypoint: &entry}}, Project: protocol.ServiceGitProject{Kind: "steam", AppID: recipe.AppID, HostPort: func() int {
+		if recipe.PrimaryPortRange != nil {
+			return recipe.FirstPort() + 1
+		}
+		return 32170
+	}(), HostIP: "127.0.0.1", Subdirectory: "."}, DiskPolicy: "MONITORED_STOP", Variables: []protocol.ServiceInstallVariable{}}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
 	for _, field := range recipe.Variables {
@@ -169,6 +174,9 @@ func TestNativeSteamLiveRecipe(t *testing.T) {
 	}
 	if err := manager.Install(ctx, payload, values); err != nil {
 		t.Fatalf("actual installation failed: %v", err)
+	}
+	if os.Getenv("TYRAVEX_NATIVE_STEAM_SAVE_CACHE") == "1" {
+		saveNativeLiveCache(t, ctx, id, node, recipe.ID)
 	}
 	// A server that immediately exceeds its advertised disk minimum is not installable support.
 	if err := manager.checkDisk(ctx, id); err != nil {
@@ -258,4 +266,33 @@ except Exception:print('WAIT')
 		t.Fatalf("final graceful stop failed: %v", err)
 	}
 	t.Log("NATIVE_STEAM_LIVE_OK " + recipe.ID)
+}
+
+// Keep only this isolated test's validated download, before runtime acceptance can fail.
+func saveNativeLiveCache(t *testing.T, ctx context.Context, id, node, recipeID string) {
+	t.Helper()
+	raw, err := exec.CommandContext(ctx, "docker", "volume", "inspect", volumeName(id)).Output()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var volumes []struct{ Labels map[string]string }
+	if json.Unmarshal(raw, &volumes) != nil || len(volumes) != 1 || volumes[0].Labels["dev.tyravex.node"] != node || volumes[0].Labels["dev.tyravex.service"] != id {
+		t.Fatal("cache source ownership mismatch")
+	}
+	cache := "tyravex-egg-cache-" + recipeID
+	if existing, err := exec.CommandContext(ctx, "docker", "volume", "inspect", cache).Output(); err == nil {
+		var objects []struct{ Labels map[string]string }
+		if json.Unmarshal(existing, &objects) != nil || len(objects) != 1 || objects[0].Labels["dev.tyravex.task"] != "egg-expansion-cache" {
+			t.Fatal("cache destination ownership mismatch")
+		}
+		return
+	}
+	if out, err := exec.CommandContext(ctx, "docker", "volume", "create", "--label", "dev.tyravex.task=egg-expansion-cache", cache).CombinedOutput(); err != nil {
+		t.Fatalf("create owned cache: %v %s", err, out)
+	}
+	args := []string{"run", "--rm", "--network", "none", "--memory", "256m", "--pids-limit", "32", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", "--user", "0:0", "--mount", "type=volume,source=" + volumeName(id) + ",target=/source,readonly", "--mount", "type=volume,source=" + cache + ",target=/cache", "--entrypoint", "sh", steamgames.RuntimeImage, "-c", "mkdir -p /cache/project; cp -R /source/project/. /cache/project/"}
+	if out, err := exec.CommandContext(ctx, "docker", args...).CombinedOutput(); err != nil {
+		t.Fatalf("copy owned cache: %v %s", err, out)
+	}
+	t.Log("OWNED_NATIVE_DOWNLOAD_CACHE=" + cache)
 }

@@ -1,0 +1,90 @@
+{
+  "id": "dont-starve-together",
+  "eggKey": "tyravex.dontstarvetogether.vanilla",
+  "name": "Don't Starve Together",
+  "appId": 343050,
+  "memoryMb": 2048,
+  "diskMb": 8192,
+  "binary": "bin64/dontstarve_dedicated_server_nullrenderer_x64",
+  "directory": "bin64",
+  "configuration": "dont-starve-together",
+  "terminal": true,
+  "consoleInput": true,
+  "stopCommand": "c_shutdown()",
+  "args": [
+    "-console",
+    "-persistent_storage_root",
+    "/app/project/storage",
+    "-conf_dir",
+    "DoNotStarveTogether",
+    "-cluster",
+    "Tyravex",
+    "-shard",
+    "Master",
+    "-port",
+    "{{port:game}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 10999,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "authentication",
+      "protocol": "udp",
+      "containerPort": 8766,
+      "hostOffset": 1,
+      "purpose": "query"
+    },
+    {
+      "name": "master",
+      "protocol": "udp",
+      "containerPort": 27016,
+      "hostOffset": 2,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex",
+      "maxBytes": 100,
+      "secret": false
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "6",
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16,
+      "secret": false
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ],
+      "secret": false
+    },
+    {
+      "name": "CLUSTER_TOKEN",
+      "default": "",
+      "maxBytes": 1024,
+      "secret": true
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Telling Client our new session identifier:",
+  "upstream": "https://support.klei.com/hc/en-us/articles/360029556192-Dedicated-Server-Command-Line-Options-Guide",
+  "primaryPortRange": {
+    "minimum": 10998,
+    "maximum": 11018
+  }
+}

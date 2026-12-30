@@ -30,7 +30,13 @@ type Variable struct {
 	Max      *int     `json:"max,omitempty"`
 	Choices  []string `json:"choices,omitempty"`
 }
+type PortRange struct {
+	Minimum int `json:"minimum"`
+	Maximum int `json:"maximum"`
+}
+
 type Recipe struct {
+	PrimaryPortRange   *PortRange `json:"primaryPortRange,omitempty"`
 	ReadyProbe         string     `json:"readyProbe,omitempty"`
 	Terminal           bool       `json:"terminal,omitempty"`
 	LibraryDirectories []string   `json:"libraryDirectories,omitempty"`
@@ -76,7 +82,7 @@ func load() map[string]Recipe {
 		if recipe.SteamMod != "" && (recipe.AppID != 90 || recipe.SteamMod != "cstrike") {
 			panic("unreviewed Steam mod")
 		}
-		if recipe.StopCommand != "" && (recipe.StopCommand != "quit" || !recipe.ConsoleInput) {
+		if recipe.StopCommand != "" && ((recipe.StopCommand != "quit" && !(recipe.ID == "dont-starve-together" && recipe.AppID == 343050 && recipe.StopCommand == "c_shutdown()")) || !recipe.ConsoleInput) {
 			panic("unreviewed Steam stop command")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
@@ -95,6 +101,13 @@ func All() []Recipe {
 	return result
 }
 func Capability(r Recipe) string { return "service.steamcmd." + r.ID + ".v1" }
+func (r Recipe) FirstPort() int {
+	if r.PrimaryPortRange != nil {
+		return r.PrimaryPortRange.Minimum
+	}
+	return 1024
+}
+
 func (r Recipe) LastPort() int {
 	maximum := 0
 	for _, p := range r.Ports {
@@ -102,7 +115,11 @@ func (r Recipe) LastPort() int {
 			maximum = p.HostOffset
 		}
 	}
-	return 65535 - maximum
+	last := 65535 - maximum
+	if r.PrimaryPortRange != nil && r.PrimaryPortRange.Maximum < last {
+		last = r.PrimaryPortRange.Maximum
+	}
+	return last
 }
 
 var digits = regexp.MustCompile(`^[0-9]+$`)
@@ -139,11 +156,22 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
 		}
 	}
+	if r.ID == "dont-starve-together" {
+		token := result["CLUSTER_TOKEN"]
+		if result["LAN_ONLY"] == "false" && token == "" {
+			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+		}
+		for _, char := range token {
+			if char < 33 || char > 126 {
+				return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+			}
+		}
+	}
 	return result, nil
 }
 
 const BaseImage = "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509"
-const RuntimeImage = "tyravex-steam-game-runtime:a42d62fd3bf4-v4"
+const RuntimeImage = "tyravex-steam-game-runtime:a42d62fd3bf4-v6"
 
 //go:embed runtime.Dockerfile
 var Dockerfile []byte
@@ -159,7 +187,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -172,7 +200,12 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "citadel" {
+	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" {
+		boundary, err := configurationFiles.ReadFile("configuration/bounded_file.py")
+		if err != nil {
+			panic(err)
+		}
+		common = append(common, boundary...)
 		helper, err := configurationFiles.ReadFile("configuration/bounded_ini.py")
 		if err != nil {
 			panic(err)

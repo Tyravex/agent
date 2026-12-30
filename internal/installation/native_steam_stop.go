@@ -18,7 +18,7 @@ func (m *Manager) stopNativeSteamGame(ctx context.Context, id string, recipe ste
 		return nil
 	}
 	if recipe.StopCommand != "" {
-		// GoldSrc handles its quit command but ignores SIGINT when running as container PID1.
+		// Reviewed games save through their fixed application command instead of an OS signal.
 		if m.consoleInput == nil {
 			return errors.New("CONSOLE_UNAVAILABLE")
 		}

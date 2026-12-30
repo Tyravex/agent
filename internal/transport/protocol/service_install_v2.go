@@ -138,13 +138,15 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 		if seven {
 			key, mode, memory, disk, lastPort = "tyravex.sevendaystodie.vanilla", "7-days-to-die", 8192, 20480, 65532
 		}
+		firstPort := 1024
 		if managed {
+			firstPort = recipe.FirstPort()
 			if p.AppID != recipe.AppID || value.Catalog.Startup.Entrypoint == nil || *value.Catalog.Startup.Entrypoint != recipe.Binary {
 				return errors.New("native Steam recipe mismatch")
 			}
 			key, mode, memory, disk, lastPort = recipe.EggKey, "steam-game", recipe.MemoryMB, recipe.DiskMB, recipe.LastPort()
 		}
-		if (p.AppID != 896660 && !seven && !managed) || p.HostPort < 1024 || p.HostPort > lastPort || p.Subdirectory != "." || value.Egg.Key != key || value.Runtime.Image != steamcmd.BaseImage || value.Catalog.Install.Mode != "steamcmd" || value.Catalog.Startup.Mode != mode || value.Resources.MemoryMB < memory || value.Resources.DiskMB < disk ||
+		if (p.AppID != 896660 && !seven && !managed) || p.HostPort < firstPort || p.HostPort > lastPort || p.Subdirectory != "." || value.Egg.Key != key || value.Runtime.Image != steamcmd.BaseImage || value.Catalog.Install.Mode != "steamcmd" || value.Catalog.Startup.Mode != mode || value.Resources.MemoryMB < memory || value.Resources.DiskMB < disk ||
 			p.SoftwareArtifact != nil || p.Version != "" || p.URL != "" || p.SHA1 != "" || p.Bytes != 0 || p.JavaMajor != 0 || p.EULAAccepted || p.RepositoryURL != "" || p.Reference != "" || p.Commit != "" || p.BundleID != "" || p.SHA256 != "" || p.FileCount != 0 || p.TotalBytes != 0 {
 			return errors.New("invalid Valheim project")
 		}
