@@ -68,11 +68,6 @@ var mindustrySupervisor string
 //go:embed configuration/limbo.py
 var limboConfiguration string
 
-// Launcher adds only shared safe file primitives, never user-provided executable code.
-func Launcher() string {
-	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + stdinSupervisor + "\n" + beammpSupervisor + "\n" + cs2dConfiguration + "\n" + gtacConfiguration + "\n" + mindustryConfiguration + "\n" + mindustrySupervisor + "\n" + limboConfiguration + "\n" + launchScript
-}
-
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {

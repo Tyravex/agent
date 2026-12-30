@@ -51,7 +51,7 @@ func TestOwnerKeyNeverAppearsInArgumentsAndUnsafePathsAreRejected(t *testing.T) 
 	}
 	recipe, _ := Lookup("tyravex.assaultcube.vanilla")
 	raw, _ := json.Marshal(recipe)
-	prefix := strings.Split(Launcher(), "if __name__ == ")[0]
+	prefix := strings.Split(LauncherFor(recipe), "if __name__ == ")[0]
 	script := prefix + `
 import tempfile,stat
 root=Path(tempfile.mkdtemp());project=root/'project';(project/'bin_unix').mkdir(parents=True)

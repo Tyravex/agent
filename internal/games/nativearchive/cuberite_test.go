@@ -14,7 +14,7 @@ func TestCuberitePreservesRepeatedWorldsAndEnforcesSinglePort(t *testing.T) {
 	}
 	recipe, _ := Lookup("tyravex.cuberite.vanilla")
 	raw, _ := json.Marshal(recipe)
-	script := strings.Split(Launcher(), "if __name__ == ")[0] + `
+	script := strings.Split(LauncherFor(recipe), "if __name__ == ")[0] + `
 import tempfile,stat
 root=Path(tempfile.mkdtemp());project=root/'project';project.mkdir();recipe=json.loads(sys.argv[1])
 binary=project/'Cuberite';binary.write_bytes(b'not executed');target=project/'settings.ini';web=project/'webadmin.ini'

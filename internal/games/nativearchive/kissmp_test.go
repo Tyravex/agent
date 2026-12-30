@@ -14,7 +14,7 @@ func TestKissMPPreservesOwnerConfigurationAndEnforcesAllocation(t *testing.T) {
 	}
 	recipe, _ := Lookup("tyravex.kissmp.vanilla")
 	raw, _ := json.Marshal(recipe)
-	script := strings.Split(Launcher(), "if __name__ == ")[0] + `
+	script := strings.Split(LauncherFor(recipe), "if __name__ == ")[0] + `
 import tempfile,stat
 root=Path(tempfile.mkdtemp());project=root/'project';recipe=json.loads(sys.argv[1])
 binary=project/recipe['binary'];binary.parent.mkdir(parents=True);binary.write_bytes(b'not executed');directory=project/recipe['directory']
