@@ -75,6 +75,8 @@ def launch(recipe):
         replacements["world"] = configure_mindustry(directory, replacements, port)
     if recipe["id"] == "limbo":
         configure_limbo(directory, replacements, port)
+    if recipe["id"] == "impostor":
+        configure_impostor(directory, os.environ.get("TYRAVEX_GAME_ADVERTISED_IP", ""), port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master|world)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)

@@ -50,6 +50,7 @@ func (m *Manager) StartConfigured(ctx context.Context, payload protocol.ServiceI
 	if payload.Project.Kind == "minecraft" || payload.Project.Kind == "steam" || payload.Project.Kind == "native-game" || payload.Project.Kind == "hytale" {
 		previousProject.HostPort, nextProject.HostPort = 0, 0
 		previousProject.HostIP, nextProject.HostIP = "", ""
+		previousProject.AdvertisedIP, nextProject.AdvertisedIP = "", ""
 	}
 	if payload.Project.Kind == "minecraft-proxy" {
 		previousProject.Proxy, nextProject.Proxy = nil, nil

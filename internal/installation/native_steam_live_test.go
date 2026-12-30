@@ -239,6 +239,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	for _, field := range recipe.Variables {
 		payload.Variables = append(payload.Variables, protocol.ServiceInstallVariable{Key: field.Name, Required: false})
 	}
+	if archive && recipe.ID == "impostor" {
+		payload.Project.AdvertisedIP = "127.0.0.1"
+	}
 	if archive && recipe.ID == "ddnet" {
 		values["RCON_PASSWORD"] = "tyravex-isolated-dummy-rcon"
 	}
@@ -351,6 +354,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("native server readiness timeout: %s", output)
 	}
 	waitReady()
+	if archive && recipe.ID == "impostor" {
+		verifyImpostorApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "limbo" {
 		verifyLimboApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -389,6 +395,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("restart after stop failed: %v\n%s", err, output)
 	}
 	waitReady()
+	if archive && recipe.ID == "impostor" {
+		verifyImpostorApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
 	if archive && recipe.ID == "limbo" {
 		verifyLimboApplication(t, ctx, id, payload.Project.HostPort, true)
 	}

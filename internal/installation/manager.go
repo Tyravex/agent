@@ -445,7 +445,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		}
 		entrypoint = "python3"
 		arguments = []string{"-c", nativearchive.LauncherFor(recipe), string(raw)}
-		create = append(create, "--env", "TYRAVEX_GAME_HOST_PORT="+strconv.Itoa(payload.Project.HostPort), "--stop-signal", recipe.StopSignal, "--stop-timeout", strconv.Itoa(recipe.StopTimeoutSeconds))
+		create = append(create, "--env", "TYRAVEX_GAME_ADVERTISED_IP="+payload.Project.AdvertisedIP, "--env", "TYRAVEX_GAME_HOST_PORT="+strconv.Itoa(payload.Project.HostPort), "--stop-signal", recipe.StopSignal, "--stop-timeout", strconv.Itoa(recipe.StopTimeoutSeconds))
 	}
 	create = append(create, "--entrypoint", entrypoint, steamRuntimeImage(payload))
 	create = append(create, arguments...)

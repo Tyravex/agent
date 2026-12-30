@@ -68,6 +68,9 @@ var mindustrySupervisor string
 //go:embed configuration/limbo.py
 var limboConfiguration string
 
+//go:embed configuration/impostor.py
+var impostorConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -89,6 +92,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = mindustryConfiguration + "\n" + mindustrySupervisor
 	case "limbo":
 		configuration = limboConfiguration + "\n" + stdinSupervisor
+	case "impostor":
+		configuration = impostorConfiguration
 	}
 	return nativeruntime.BoundedFiles + "\n" + configuration + "\n" + launchScript
 }
@@ -122,6 +127,7 @@ type Artifact struct {
 	MaxUnpackedBytes int64  `json:"maxUnpackedBytes"`
 }
 type Recipe struct {
+	DotnetMajor        int        `json:"dotnetMajor,omitempty"`
 	JavaMajor          int        `json:"javaMajor,omitempty"`
 	Init               bool       `json:"init,omitempty"`
 	ConsoleInput       bool       `json:"consoleInput,omitempty"`
@@ -171,6 +177,9 @@ func load() map[string]Recipe {
 		}
 		if recipe.Artifact.MainClass != "" && (recipe.ID != "limbo" || recipe.Artifact.MainClass != "com.loohp.limbo.Limbo") {
 			panic("unreviewed Java entrypoint")
+		}
+		if recipe.DotnetMajor != 0 && (recipe.ID != "impostor" || recipe.DotnetMajor != 10 || recipe.Artifact.Format != "tar.gz" || recipe.JavaMajor != 0) {
+			panic("unreviewed .NET runtime")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
 			panic("duplicate compiled recipe")

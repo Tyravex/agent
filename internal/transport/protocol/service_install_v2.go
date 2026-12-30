@@ -19,6 +19,7 @@ type ServiceGitProject struct {
 	Proxy            *minecraftproxy.Settings `json:"proxy,omitempty"`
 	Artifact         *software.Artifact       `json:"artifact,omitempty"`
 	SoftwareArtifact *software.Artifact       `json:"softwareArtifact,omitempty"`
+	AdvertisedIP     string                   `json:"advertisedIp,omitempty"`
 	HostIP           string                   `json:"hostIp,omitempty"`
 	AppID            int                      `json:"appId,omitempty"`
 	Version          string                   `json:"version,omitempty"`
@@ -113,6 +114,9 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 	}
 	if err := ValidateServiceInstallCatalog(value.Catalog); err != nil {
 		return err
+	}
+	if value.Project.AdvertisedIP != "" && (value.Project.Kind != "native-game" || value.Project.RecipeID != "impostor") {
+		return errors.New("unexpected advertised game address")
 	}
 	if !ValidHostIP(value.Project.HostIP) || (value.Project.HostIP != "" && value.Project.Kind != "minecraft" && value.Project.Kind != "minecraft-proxy" && value.Project.Kind != "steam" && value.Project.Kind != "hytale" && value.Project.Kind != "native-game") {
 		return errors.New("invalid project bind address")

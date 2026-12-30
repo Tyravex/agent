@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
+	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"maps"
 	"os"
@@ -99,6 +100,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = javaRuntime.Image, javaRuntime.Label, javaRuntime.Dockerfile
 	}
+	if archive && recipe.DotnetMajor == 10 {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = dotnet10.Image, dotnet10.Label, dotnet10.Dockerfile
+	}
 	return m.prepareReviewedGameImage(ctx, p, image, label, dockerfile)
 }
 
@@ -119,6 +126,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 	defer os.RemoveAll(directory)
 	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), dockerfile, 0600); err != nil {
 		return err
+	}
+	if label == dotnet10.Label {
+		if err = os.WriteFile(filepath.Join(directory, "install.py"), dotnet10.Installer, 0600); err != nil {
+			return err
+		}
 	}
 	if p.Project.Kind == "hytale" {
 		if err = os.WriteFile(filepath.Join(directory, "extract.py"), hytale.Extractor, 0600); err != nil {

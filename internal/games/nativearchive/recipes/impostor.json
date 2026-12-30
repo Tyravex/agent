@@ -1,0 +1,41 @@
+{
+  "id": "impostor",
+  "eggKey": "tyravex.impostor.vanilla",
+  "name": "Among Us - Impostor",
+  "memoryMb": 512,
+  "diskMb": 512,
+  "binary": "Impostor.Server",
+  "directory": ".",
+  "init": true,
+  "dotnetMajor": 10,
+  "args": [],
+  "ports": [
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 22023,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "matchmaking-http",
+      "protocol": "tcp",
+      "containerPort": 22023,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Application started.",
+  "upstream": "https://github.com/Impostor/Impostor",
+  "artifact": {
+    "url": "https://github.com/Impostor/Impostor/releases/download/v1.10.10/Impostor-Server_1.10.10_linux-x64.tar.gz",
+    "bytes": 649809,
+    "sha256": "39362bc4fe5f09098fb60140be8ea55ca05a4c020a06a2a6e594269b71b0905d",
+    "format": "tar.gz",
+    "maxEntries": 32,
+    "maxUnpackedBytes": 4194304
+  }
+}
