@@ -76,12 +76,15 @@ class BoundedReader:
 
 
 def member_name(member):
-    name = member.name
+    return safe_member_name(member.name, member.isdir())
+
+
+def safe_member_name(name, is_directory):
     if name.startswith("./"):
         name = name[2:]
-    if name in ("", ".") and member.isdir():
+    if name in ("", ".") and is_directory:
         return None
-    name = name.rstrip("/") if member.isdir() else name
+    name = name.rstrip("/") if is_directory else name
     parts = name.split("/")
     if (not name or len(name.encode("utf-8")) > 240 or "\\" in name or ":" in name
         or any(part in ("", ".", "..") for part in parts)
@@ -111,6 +114,12 @@ class XzReader:
 
 def extract_verified(archive_path, destination, artifact, binary):
     """Reject links/special entries and write only new regular files in a private staging tree."""
+    if artifact["format"] == "zip":
+        # The embedded runner already defines this helper; local Python tests import its owning module.
+        extractor = globals().get("extract_zip_verified")
+        if extractor is None:
+            from extraction_zip import extract_zip_verified as extractor
+        return extractor(archive_path, destination, artifact, binary, safe_member_name)
     seen = set()
     count = total = 0
     with archive_path.open("rb") as compressed:
@@ -178,7 +187,7 @@ def install(recipe, root=Path("/app")):
     # Staging on the service volume makes the final rename atomic. It never removes an existing world.
     with tempfile.TemporaryDirectory(prefix=".native-install-", dir=root) as temporary:
         temporary = Path(temporary)
-        artifact = temporary / "artifact.tar.bz2"
+        artifact = temporary / "artifact.bin"
         download(recipe["artifact"], artifact)
         staging = temporary / "project"
         staging.mkdir(mode=0o700)

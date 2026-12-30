@@ -40,7 +40,7 @@ func TestArchiveSecurityBoundary(t *testing.T) {
 	if err != nil {
 		t.Fatal("Python required for native archive security verification")
 	}
-	command := exec.Command(python, "-B", "install_test.py")
+	command := exec.Command(python, "-B", "-m", "unittest", "install_test", "extraction_zip_test")
 	if out, err := command.CombinedOutput(); err != nil {
 		t.Fatalf("archive boundary failed: %v %s", err, out)
 	}

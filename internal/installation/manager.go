@@ -384,6 +384,10 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		restartPolicy = "no"
 	}
 	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", restartPolicy, "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())
+	// This container option is owned by a reviewed compiled recipe, never by catalog input.
+	if recipe, ok := nativearchive.Lookup(payload.Egg.Key); ok && recipe.Init {
+		create = append(create, "--init")
+	}
 	if recipe, ok := nativearchive.Lookup(payload.Egg.Key); ok && recipe.Terminal {
 		create = append(create, "--tty")
 	}

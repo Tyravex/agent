@@ -1,0 +1,58 @@
+{
+  "id": "kissmp",
+  "eggKey": "tyravex.kissmp.vanilla",
+  "name": "KissMP Server",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "linux/kissmp-server",
+  "directory": "linux",
+  "args": [],
+  "init": true,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 3698,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex KissMP",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Server is running!",
+  "upstream": "https://github.com/TheHellBox/KISS-multiplayer/blob/v0.8.0/docs/src/srv_hosting/hosting.md",
+  "artifact": {
+    "url": "https://github.com/TheHellBox/KISS-multiplayer/releases/download/v0.8.0/KissMP_v0.8.0.zip",
+    "bytes": 23342449,
+    "sha256": "b0de0d10608e892e2a10faf8fba53177c9dd5a46a2ade5025848bfd59be1a05d",
+    "format": "zip",
+    "maxEntries": 32,
+    "maxUnpackedBytes": 100663296
+  }
+}
