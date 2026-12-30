@@ -137,6 +137,23 @@ class ArchiveBoundaryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             installer.extract_verified(path, self.root, {**policy, "maxUnpackedBytes":1024}, "bin/server")
 
+    def test_gzip_is_bounded_and_rejects_bad_crc_truncation_and_trailing_data(self):
+        import gzip
+        source=self.artifact([("bin/server",tarfile.REGTYPE)])
+        tar_bytes=bz2.decompress(source.read_bytes());valid=gzip.compress(tar_bytes)
+        path=self.root/'input.tar.gz';path.write_bytes(valid)
+        policy={**self.recipe['artifact'],'format':'tar.gz'}
+        target=self.root/'gzip-valid';target.mkdir();installer.extract_verified(path,target,policy,'bin/server')
+        self.assertEqual((target/'bin/server').read_bytes(),b'test')
+        corrupted=bytearray(valid);corrupted[-8]^=1
+        for index,content in enumerate([valid[:-8],bytes(corrupted),valid+b'trailing']):
+            path.write_bytes(content);target=self.root/('gzip-bad-'+str(index));target.mkdir()
+            with self.assertRaises((ValueError,EOFError,gzip.BadGzipFile)):
+                installer.extract_verified(path,target,policy,'bin/server')
+        path.write_bytes(gzip.compress(b'x'*1000000))
+        with self.assertRaises(ValueError):
+            installer.extract_verified(path,self.root,{**policy,'maxUnpackedBytes':1024},'bin/server')
+
     def test_only_reviewed_https_hosts_are_allowed(self):
         for url in ("file:///etc/passwd", "http://github.com/x", "https://github.com.evil.test/x", "https://user@github.com/x", "https://github.com:8443/x", "https://127.0.0.1/x"):
             with self.assertRaises(ValueError):

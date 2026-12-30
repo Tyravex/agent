@@ -3,6 +3,7 @@
 No installer or post-install shell script from the archive is ever executed.
 """
 import bz2
+import gzip
 import hashlib
 import io
 import json
@@ -21,7 +22,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 def trusted_url(url):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.hostname not in {
-        "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com"
+        "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com", "builds.cuberite.org"
     } or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment):
         raise ValueError("NATIVE_ARTIFACT_HOST_INVALID")
     return url
@@ -123,7 +124,8 @@ def extract_verified(archive_path, destination, artifact, binary):
     seen = set()
     count = total = 0
     with archive_path.open("rb") as compressed:
-        source = XzReader(compressed) if artifact["format"] == "tar.xz" else bz2.BZ2File(compressed)
+        source = (XzReader(compressed) if artifact["format"] == "tar.xz" else
+                  gzip.GzipFile(fileobj=compressed) if artifact["format"] == "tar.gz" else bz2.BZ2File(compressed))
         reader = BoundedReader(source, artifact["maxUnpackedBytes"])
         with tarfile.open(fileobj=reader, mode="r|") as archive:
             for member in archive:

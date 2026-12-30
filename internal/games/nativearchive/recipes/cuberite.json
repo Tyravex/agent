@@ -1,0 +1,52 @@
+{
+  "id": "cuberite",
+  "eggKey": "tyravex.cuberite.vanilla",
+  "name": "Cuberite",
+  "memoryMb": 1024,
+  "diskMb": 1024,
+  "binary": "Cuberite",
+  "directory": ".",
+  "args": [
+    "--detached",
+    "--no-output-buffering",
+    "--no-log-file"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "tcp",
+      "containerPort": 25565,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Cuberite",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "20",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 100
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Startup complete",
+  "readySaveDirectory": "world",
+  "upstream": "https://book.cuberite.org/",
+  "artifact": {
+    "url": "https://builds.cuberite.org/job/linux-x86_64/445/artifact/Cuberite.tar.gz",
+    "bytes": 4964571,
+    "sha256": "929293822b419c631493d7502b31f3fa04ba82deef82c79c83dea3316d1e2aae",
+    "format": "tar.gz",
+    "maxEntries": 1024,
+    "maxUnpackedBytes": 33554432
+  }
+}

@@ -339,6 +339,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("native server readiness timeout: %s", output)
 	}
 	waitReady()
+	if archive && recipe.ID == "cuberite" {
+		verifyCuberiteStatus(t, ctx, id, payload.Project.HostPort)
+	}
 	ports, verified, _ := manager.inspectRuntimeNetwork(ctx, id)
 	if !verified || len(ports) != len(recipe.Ports) {
 		t.Fatalf("port inspection failed: %v", ports)
@@ -350,6 +353,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("graceful stop failed: %v", err)
+	}
+	if archive && recipe.ID == "cuberite" {
+		verifyCuberiteSavedWorld(t, ctx, id)
 	}
 	if err := manager.observeStart(ctx, id); err != nil {
 		output, _ := run(ctx, "logs", "--tail", "100", containerName(id))

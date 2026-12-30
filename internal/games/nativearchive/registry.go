@@ -32,9 +32,12 @@ var factorioConfiguration string
 //go:embed configuration/kissmp.py
 var kissmpConfiguration string
 
+//go:embed configuration/cuberite.py
+var cuberiteConfiguration string
+
 // Launcher adds only shared safe file primitives, never user-provided executable code.
 func Launcher() string {
-	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + launchScript
+	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + launchScript
 }
 
 const BaseImage = nativeruntime.BaseImage
@@ -99,7 +102,7 @@ func load() map[string]Recipe {
 			panic(err)
 		}
 		var recipe Recipe
-		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip") || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
+		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip" && recipe.Artifact.Format != "tar.gz") || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
 			panic("invalid compiled native archive recipe")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
