@@ -65,6 +65,19 @@ class MindustryBoundary(unittest.TestCase):
                     extract_jar_verified(archive,target,{'maxEntries':10,'maxUnpackedBytes':limit},'server.jar',safe_member_name)
                 self.assertFalse(any(target.iterdir()))
 
+    def test_limbo_jar_entrypoint_remains_an_explicit_allowlist(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);archive=root/'archive';target=root/'target';target.mkdir()
+            with zipfile.ZipFile(archive,'w') as z:
+                z.writestr('META-INF/MANIFEST.MF','Main-Class: com.loohp.limbo.Limbo\r\n')
+            artifact={'maxEntries':10,'maxUnpackedBytes':1024,'mainClass':'Unknown.Class'}
+            with self.assertRaises(ValueError):
+                extract_jar_verified(archive,target,artifact,'server.jar',safe_member_name)
+            self.assertFalse(any(target.iterdir()))
+            artifact['mainClass']='com.loohp.limbo.Limbo'
+            extract_jar_verified(archive,target,artifact,'server.jar',safe_member_name)
+            self.assertEqual((target/'server.jar').read_bytes(),archive.read_bytes())
+
     def test_linked_save_never_proves_success(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);(root/'config/saves').mkdir(parents=True)

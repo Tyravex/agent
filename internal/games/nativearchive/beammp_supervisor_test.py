@@ -22,4 +22,11 @@ class BeamMPInputTests(unittest.TestCase):
         self.assertEqual(supervise_beammp(Path(sys.executable),['-c',script],ReattachedInput()),0)
 
 
+class ReviewedStopInputTests(unittest.TestCase):
+    def test_limbo_stop_uses_application_line_and_closes_child_pipe(self):
+        from stdin_supervisor import supervise_application
+        script="import sys; assert sys.stdin.read()=='help\\nstop\\n'"
+        self.assertEqual(supervise_application(Path(sys.executable),['-c',script],io.BytesIO(b'help\nstop\n'),stop_command=b'stop'),0)
+
+
 if __name__=='__main__':unittest.main()

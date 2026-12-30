@@ -73,6 +73,8 @@ def launch(recipe):
         configure_gtac(base, directory, replacements, port)
     if recipe["id"] == "mindustry":
         replacements["world"] = configure_mindustry(directory, replacements, port)
+    if recipe["id"] == "limbo":
+        configure_limbo(directory, replacements, port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master|world)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)
@@ -80,6 +82,8 @@ def launch(recipe):
         raise SystemExit(supervise_beammp(binary, arguments))
     if recipe["id"] == "mindustry":
         raise SystemExit(supervise_mindustry(Path("/opt/java/openjdk/bin/java"), arguments, directory))
+    if recipe["id"] == "limbo":
+        raise SystemExit(supervise_application(Path("/opt/java/openjdk/bin/java"), arguments, stop_command=b"stop"))
     os.execv(binary, [str(binary), *arguments])
 
 

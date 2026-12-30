@@ -1,0 +1,59 @@
+{
+  "id": "limbo",
+  "eggKey": "tyravex.limbo.vanilla",
+  "name": "Limbo Minecraft Lobby (ALPHA)",
+  "memoryMb": 512,
+  "diskMb": 512,
+  "binary": "server.jar",
+  "directory": ".",
+  "init": true,
+  "consoleInput": true,
+  "terminal": true,
+  "javaMajor": 21,
+  "args": [
+    "-Xms64M",
+    "-XX:MaxRAMPercentage=70",
+    "-jar",
+    "server.jar",
+    "--nogui"
+  ],
+  "ports": [
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 25565,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Limbo",
+      "secret": false,
+      "maxBytes": 60
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 256
+    }
+  ],
+  "stopCommand": "stop",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Limbo server listening on",
+  "upstream": "https://github.com/LOOHP/Limbo",
+  "artifact": {
+    "url": "https://cdn.modrinth.com/data/gIDqs3gn/versions/ok8llpBH/Limbo-2026.0.6-ALPHA-26.4.1.jar",
+    "bytes": 9051179,
+    "sha256": "b19bfe2f32f7419cba7e4a3f5ca05547939e84a33b30f588415bc38647d15a0a",
+    "format": "jar",
+    "mainClass": "com.loohp.limbo.Limbo",
+    "maxEntries": 8000,
+    "maxUnpackedBytes": 67108864
+  }
+}

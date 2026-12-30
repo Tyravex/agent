@@ -351,6 +351,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("native server readiness timeout: %s", output)
 	}
 	waitReady()
+	if archive && recipe.ID == "limbo" {
+		verifyLimboApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, false)
 	}
@@ -386,6 +389,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("restart after stop failed: %v\n%s", err, output)
 	}
 	waitReady()
+	if archive && recipe.ID == "limbo" {
+		verifyLimboApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, true)
 	}

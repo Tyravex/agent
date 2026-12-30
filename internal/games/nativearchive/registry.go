@@ -47,6 +47,9 @@ var cuberiteConfiguration string
 //go:embed configuration/beammp.py
 var beammpConfiguration string
 
+//go:embed stdin_supervisor.py
+var stdinSupervisor string
+
 //go:embed beammp_supervisor.py
 var beammpSupervisor string
 
@@ -62,9 +65,12 @@ var mindustryConfiguration string
 //go:embed mindustry_supervisor.py
 var mindustrySupervisor string
 
+//go:embed configuration/limbo.py
+var limboConfiguration string
+
 // Launcher adds only shared safe file primitives, never user-provided executable code.
 func Launcher() string {
-	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + beammpSupervisor + "\n" + cs2dConfiguration + "\n" + gtacConfiguration + "\n" + mindustryConfiguration + "\n" + mindustrySupervisor + "\n" + launchScript
+	return nativeruntime.BoundedFiles + "\n" + factorioConfiguration + "\n" + kissmpConfiguration + "\n" + cuberiteConfiguration + "\n" + beammpConfiguration + "\n" + stdinSupervisor + "\n" + beammpSupervisor + "\n" + cs2dConfiguration + "\n" + gtacConfiguration + "\n" + mindustryConfiguration + "\n" + mindustrySupervisor + "\n" + limboConfiguration + "\n" + launchScript
 }
 
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
@@ -79,13 +85,15 @@ func LauncherFor(recipe Recipe) string {
 	case "cuberite":
 		configuration = cuberiteConfiguration
 	case "beammp":
-		configuration = beammpConfiguration + "\n" + beammpSupervisor
+		configuration = beammpConfiguration + "\n" + stdinSupervisor + "\n" + beammpSupervisor
 	case "cs2d":
 		configuration = cs2dConfiguration
 	case "gtac":
 		configuration = gtacConfiguration
 	case "mindustry":
 		configuration = mindustryConfiguration + "\n" + mindustrySupervisor
+	case "limbo":
+		configuration = limboConfiguration + "\n" + stdinSupervisor
 	}
 	return nativeruntime.BoundedFiles + "\n" + configuration + "\n" + launchScript
 }
@@ -111,6 +119,7 @@ type Variable struct {
 }
 type Artifact struct {
 	URL              string `json:"url"`
+	MainClass        string `json:"mainClass,omitempty"`
 	SHA256           string `json:"sha256"`
 	Bytes            int64  `json:"bytes"`
 	Format           string `json:"format"`
@@ -159,11 +168,14 @@ func load() map[string]Recipe {
 		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip" && recipe.Artifact.Format != "tar.gz" && recipe.Artifact.Format != "elf" && recipe.Artifact.Format != "jar") || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
 			panic("invalid compiled native archive recipe")
 		}
-		if recipe.StopCommand != "" && ((recipe.ID != "beammp" && recipe.ID != "mindustry") || recipe.StopCommand != "exit" || !recipe.ConsoleInput) {
+		if recipe.StopCommand != "" && (!recipe.ConsoleInput || (recipe.ID == "limbo" && recipe.StopCommand != "stop") || (recipe.ID != "limbo" && ((recipe.ID != "beammp" && recipe.ID != "mindustry") || recipe.StopCommand != "exit"))) {
 			panic("unreviewed native shutdown command")
 		}
-		if recipe.JavaMajor != 0 && (recipe.ID != "mindustry" || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
+		if recipe.JavaMajor != 0 && ((recipe.ID != "mindustry" && recipe.ID != "limbo") || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
 			panic("unreviewed Java runtime")
+		}
+		if recipe.Artifact.MainClass != "" && (recipe.ID != "limbo" || recipe.Artifact.MainClass != "com.loohp.limbo.Limbo") {
+			panic("unreviewed Java entrypoint")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
 			panic("duplicate compiled recipe")
