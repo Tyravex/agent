@@ -83,6 +83,8 @@ def launch(recipe):
         configure_openmp(directory, replacements, port)
     if recipe["id"] == "luanti":
         configure_luanti(directory, replacements, port)
+    if recipe["id"] == "sauerbraten":
+        configure_sauerbraten(base, directory, replacements, port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master|world)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)

@@ -469,6 +469,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "luanti" {
 		verifyLuantiApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "sauerbraten" {
+		verifySauerbratenApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, false)
 	}
@@ -508,6 +511,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "luanti" {
 		verifyLuantiNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "sauerbraten" {
+		verifySauerbratenNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteSavedWorld(t, ctx, id)
 	}
@@ -533,6 +539,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "luanti" {
 		verifyLuantiApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "sauerbraten" {
+		verifySauerbratenApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, true)
@@ -560,6 +569,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "luanti" {
 		verifyLuantiNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "sauerbraten" {
+		verifySauerbratenNormalExit(t, ctx, id)
 	}
 	if recipe.ID == "rust" {
 		verifyRustScheduledWipe(t, ctx, manager, id)

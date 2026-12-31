@@ -80,6 +80,9 @@ var openmpConfiguration string
 //go:embed configuration/luanti.py
 var luantiConfiguration string
 
+//go:embed configuration/sauerbraten.py
+var sauerbratenConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -107,6 +110,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = openmpConfiguration + "\n" + stdinSupervisor
 	case "luanti":
 		configuration = luantiConfiguration
+	case "sauerbraten":
+		configuration = sauerbratenConfiguration
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -269,6 +274,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "luanti" && (regexp.MustCompile(`[\x00-\x1f\x7f\x{0085}\x{2028}\x{2029}]`).MatchString(result["SERVER_NAME"]) || strings.Contains(result["SERVER_NAME"], `"""`) || strings.TrimSpace(result["SERVER_NAME"]) == "{") {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "sauerbraten" && (result["SERVER_NAME"] == "" || regexp.MustCompile(`[\x00-\x1f\x7f\x{0085}\x{2028}\x{2029}^"$@;\[\]()]`).MatchString(result["SERVER_NAME"]) || (result["ADMIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{16,64}$`).MatchString(result["ADMIN_PASSWORD"]))) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "mindustry" && regexp.MustCompile(`[\x00-\x1f\x7f,]`).MatchString(result["SERVER_NAME"]) {

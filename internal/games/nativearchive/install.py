@@ -9,6 +9,7 @@ import io
 import json
 import lzma
 import os
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
@@ -21,9 +22,13 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 def trusted_url(url):
     parsed = urlsplit(url)
-    if (parsed.scheme != "https" or parsed.hostname not in {
+    # Official SourceForge artifacts may redirect to one reviewed mirror label.
+    # Reject lookalike domains, nested subdomains and non-HTTPS redirects.
+    sourceforge = parsed.hostname == "downloads.sourceforge.net" or bool(
+        re.fullmatch(r"[a-z0-9-]+\.dl\.sourceforge\.net", parsed.hostname or ""))
+    if (parsed.scheme != "https" or (not sourceforge and parsed.hostname not in {
         "github.com", "codeload.github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com", "builds.cuberite.org", "www.unrealsoftware.de", "gtaconnected.com", "cdn.modrinth.com"
-    } or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment):
+    }) or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment):
         raise ValueError("NATIVE_ARTIFACT_HOST_INVALID")
     return url
 

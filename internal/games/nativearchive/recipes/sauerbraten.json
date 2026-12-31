@@ -1,0 +1,72 @@
+{
+  "id": "sauerbraten",
+  "eggKey": "tyravex.sauerbraten.vanilla",
+  "name": "Cube 2: Sauerbraten",
+  "memoryMb": 512,
+  "diskMb": 3072,
+  "binary": "sauerbraten/bin_unix/linux_64_server",
+  "directory": "sauerbraten",
+  "args": [],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 28785,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 28786,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Sauerbraten",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 30,
+  "readyPattern": "dedicated server started, waiting for clients",
+  "terminal": true,
+  "upstream": "https://sauerbraten.org/docs/config.html",
+  "artifact": {
+    "url": "https://downloads.sourceforge.net/project/sauerbraten/sauerbraten/2020_11_29/sauerbraten_2020_12_29_linux.tar.bz2",
+    "sha256": "cdba7c4a47cefd30d0afdd6a912199a1384319cf1619923cb7189e72e468be70",
+    "bytes": 985823440,
+    "format": "tar.bz2",
+    "maxEntries": 11000,
+    "maxUnpackedBytes": 1200000000
+  },
+  "init": true
+}
