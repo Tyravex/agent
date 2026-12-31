@@ -316,6 +316,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "left-4-dead-2" && os.Getenv("TYRAVEX_L4D2_TEST_MODE") != "" {
 		values["GAME_MODE"] = os.Getenv("TYRAVEX_L4D2_TEST_MODE")
 	}
+	if recipe.ID == "project-zomboid" {
+		values["ADMIN_PASSWORD"] = "isolated-dummy-password"
+	}
 	for _, field := range recipe.Variables {
 		payload.Variables = append(payload.Variables, protocol.ServiceInstallVariable{Key: field.Name, Required: false})
 	}
@@ -464,6 +467,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "necesse" {
 		verifyNecesseApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if recipe.ID == "project-zomboid" {
+		verifyProjectZomboidApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if recipe.ID == "garrys-mod" {
 		verifyGarrysModApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
@@ -530,6 +536,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "necesse" {
 		verifyNecesseNormalExit(t, ctx, manager, id)
 	}
+	if recipe.ID == "project-zomboid" {
+		verifyProjectZomboidNormalExit(t, ctx, id)
+	}
 	if recipe.ID == "garrys-mod" {
 		verifyGarrysModNormalExit(t, ctx, id)
 	}
@@ -570,6 +579,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "necesse" {
 		verifyNecesseApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if recipe.ID == "project-zomboid" {
+		verifyProjectZomboidApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if recipe.ID == "garrys-mod" {
 		verifyGarrysModApplication(t, ctx, manager, id, payload.Project.HostPort, true)
@@ -624,6 +636,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "necesse" {
 		verifyNecesseNormalExit(t, ctx, manager, id)
+	}
+	if recipe.ID == "project-zomboid" {
+		verifyProjectZomboidNormalExit(t, ctx, id)
 	}
 	if recipe.ID == "garrys-mod" {
 		verifyGarrysModNormalExit(t, ctx, id)

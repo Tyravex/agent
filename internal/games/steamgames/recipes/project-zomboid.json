@@ -1,0 +1,108 @@
+{
+  "id": "project-zomboid",
+  "eggKey": "tyravex.projectzomboid.vanilla",
+  "name": "Project Zomboid",
+  "appId": 380870,
+  "memoryMb": 4096,
+  "diskMb": 16384,
+  "binary": "jre64/bin/java",
+  "directory": ".",
+  "configuration": "project-zomboid",
+  "consoleInput": true,
+  "terminal": true,
+  "libraryDirectories": [
+    "linux64",
+    "jre64/lib"
+  ],
+  "args": [
+    "--enable-native-access=ALL-UNNAMED",
+    "-Djava.awt.headless=true",
+    "-Djava.io.tmpdir=/app/project/data/native-tmp",
+    "-Duser.home=/app/project/data",
+    "-Xms256M",
+    "-XX:MaxRAMPercentage=60.0",
+    "-XX:ActiveProcessorCount=2",
+    "-Dzomboid.steam=1",
+    "-Dzomboid.znetlog=1",
+    "-Djava.library.path=linux64/",
+    "-Djava.security.egd=file:/dev/urandom",
+    "-XX:-OmitStackTraceInFastThrow",
+    "-cp",
+    "java/.:java/projectzomboid.jar",
+    "zombie.network.GameServer",
+    "-cachedir=/app/project/data",
+    "-servername",
+    "{{env:WORLD_NAME}}",
+    "-adminusername",
+    "admin",
+    "-adminpassword",
+    "{{env:ADMIN_PASSWORD}}",
+    "-port",
+    "{{port:game}}",
+    "-udpport",
+    "{{port:direct}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 16261,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "direct",
+      "protocol": "udp",
+      "containerPort": 16262,
+      "hostOffset": 1,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "WORLD_NAME",
+      "default": "Tyravex",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 128
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "PUBLIC",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "PAUSE_WHEN_EMPTY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "stopCommand": "quit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "SERVER STARTED",
+  "upstream": "https://pzwiki.net/wiki/Dedicated_server"
+}

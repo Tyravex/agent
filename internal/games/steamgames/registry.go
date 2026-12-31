@@ -205,6 +205,10 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			}
 		}
 	}
+	// Never allow a world stem to escape its save directory or install a default administrator password.
+	if r.ID == "project-zomboid" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`).MatchString(result["WORLD_NAME"]) || len(result["ADMIN_PASSWORD"]) < 8) {
+		return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+	}
 	return result, nil
 }
 
@@ -231,7 +235,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -244,7 +248,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" {
+	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
@@ -274,6 +278,10 @@ func (r Recipe) InstallScript() string {
 	// Pin the original game's native depot even if Steam cached another platform preference.
 	if r.ID == "left-4-dead" && r.AppID == 222840 {
 		updates = "+@sSteamCmdForcePlatformType linux +app_update 222840 validate"
+	}
+	// Keep this first recipe on the reviewed public Linux branch, regardless of earlier Steam preferences.
+	if r.ID == "project-zomboid" && r.AppID == 380870 {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 380870 -beta public validate"
 	}
 	verification := ""
 	if r.ID == "left-4-dead-2" && r.AppID == 222860 || r.ID == "left-4-dead" && r.AppID == 222840 {
