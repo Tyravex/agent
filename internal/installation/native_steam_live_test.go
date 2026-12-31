@@ -315,6 +315,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "powernukkitx" {
 		values["ACCEPT_LICENSE"] = "true"
 	}
+	if recipe.ID == "jc3mp" {
+		values["JOIN_PASSWORD"] = "isolated-jc3mp-1234"
+	}
 	if recipe.ID == "openrct2" {
 		values["JOIN_PASSWORD"] = "isolated-openrct2-1234"
 	}
@@ -410,6 +413,20 @@ except Exception:print('WAIT')
 				ready = e == nil && strings.TrimSpace(result) == "GTAC_READY"
 			}
 
+			// The current JC3MP build opens its Steam query socket but does not
+			// answer standard A2S_INFO in isolated acceptance. Require its real
+			// Steam connection and native HTTP package listener instead.
+			if !archive && recipe.ID == "jc3mp" {
+				ready = ready && strings.Contains(output, "Connected to Steam successfully")
+				probe := `import urllib.request,urllib.error,sys
+try:
+ with urllib.request.urlopen('http://127.0.0.1:'+sys.argv[1]+'/',timeout=2) as response:print('JC3MP_HTTP_READY' if response.status==200 else 'WAIT')
+except urllib.error.HTTPError as error:print('JC3MP_HTTP_READY' if error.code==404 else 'WAIT')
+except Exception:print('WAIT')
+`
+				result, err := run(ctx, "exec", containerName(id), "python3", "-c", probe, strconv.Itoa(payload.Project.HostPort+3))
+				ready = ready && err == nil && strings.TrimSpace(result) == "JC3MP_HTTP_READY"
+			}
 			if recipe.ReadyProbe == "a2s" {
 				queryPort := payload.Project.HostPort
 				for _, binding := range recipe.Ports {
@@ -546,6 +563,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "puck" {
 		verifyPuckApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if !archive && recipe.ID == "jc3mp" {
+		verifyJC3MPApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -640,6 +660,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "puck" {
 		verifyPuckNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "jc3mp" {
+		verifyJC3MPNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
@@ -719,6 +742,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if !archive && recipe.ID == "jc3mp" {
+		verifyJC3MPApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -800,6 +826,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckNormalExit(t, ctx, id)
+	}
+	if !archive && recipe.ID == "jc3mp" {
+		verifyJC3MPNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)

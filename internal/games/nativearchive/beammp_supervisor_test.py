@@ -2,7 +2,8 @@ import io
 from pathlib import Path
 import sys
 import unittest
-from beammp_supervisor import supervise_beammp
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from nativearchive.beammp_supervisor import supervise_beammp
 
 
 class BeamMPInputTests(unittest.TestCase):
@@ -24,7 +25,7 @@ class BeamMPInputTests(unittest.TestCase):
 
 class ReviewedStopInputTests(unittest.TestCase):
     def test_limbo_stop_uses_application_line_and_closes_child_pipe(self):
-        from stdin_supervisor import supervise_application
+        from nativeruntime.stdin_supervisor import supervise_application
         script="import sys; assert sys.stdin.read()=='help\\nstop\\n'"
         self.assertEqual(supervise_application(Path(sys.executable),['-c',script],io.BytesIO(b'help\nstop\n'),stop_command=b'stop'),0)
 

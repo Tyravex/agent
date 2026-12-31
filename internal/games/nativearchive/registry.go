@@ -50,8 +50,7 @@ var cuberiteConfiguration string
 //go:embed configuration/beammp.py
 var beammpConfiguration string
 
-//go:embed stdin_supervisor.py
-var stdinSupervisor string
+var stdinSupervisor = nativeruntime.StdinSupervisor
 
 //go:embed beammp_supervisor.py
 var beammpSupervisor string

@@ -14,3 +14,6 @@ var Dockerfile []byte
 
 //go:embed bounded_file.py
 var BoundedFiles string
+
+//go:embed stdin_supervisor.py
+var StdinSupervisor string

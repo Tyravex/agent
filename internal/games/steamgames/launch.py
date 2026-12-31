@@ -64,4 +64,6 @@ os.chdir(directory)
 # execv preserves signal delivery and never invokes a shell with user-provided arguments.
 if recipe.get('configuration') == 'rust':
     launch_rust(binary, arguments)
+if recipe['id'] == 'jc3mp':
+    raise SystemExit(supervise_application(binary, arguments, stop_command=b'quit', stop_aliases=(b'exit',), signal_command=b'quit'))
 os.execv(str(binary), [str(binary)] + arguments)

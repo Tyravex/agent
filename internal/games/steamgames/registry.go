@@ -233,6 +233,16 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 	if r.ID == "operation-harsh-doorstop" && !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) {
 		return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
 	}
+	if r.ID == "jc3mp" {
+		if strings.TrimSpace(result["SERVER_NAME"]) == "" || (result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,64}$`).MatchString(result["JOIN_PASSWORD"])) {
+			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+		}
+		for _, c := range result["SERVER_NAME"] {
+			if c < 32 || c == 127 || c == 133 || c == 0x2028 || c == 0x2029 {
+				return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+			}
+		}
+	}
 	return result, nil
 }
 
@@ -259,7 +269,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -272,7 +282,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
+	if recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
@@ -283,6 +293,9 @@ func LauncherFor(recipe Recipe) string {
 			panic(err)
 		}
 		common = append(common, helper...)
+	}
+	if recipe.ID == "jc3mp" {
+		common = append(common, []byte("\n"+nativeruntime.StdinSupervisor)...)
 	}
 	return string(common) + "\n" + string(handler) + "\nconfigure_native_game = " + function + "\n" + launchScript
 }
@@ -319,6 +332,9 @@ func (r Recipe) InstallScript() string {
 	if r.ID == "operation-harsh-doorstop" && r.AppID == 950900 {
 		updates = "+@sSteamCmdForcePlatformType linux +app_update 950900 -beta public validate"
 	}
+	if r.ID == "jc3mp" && r.AppID == 619960 {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 619960 -beta public validate"
+	}
 	verification := ""
 	if r.ID == "left-4-dead-2" && r.AppID == 222860 || r.ID == "left-4-dead" && r.AppID == 222840 {
 		verification = "test \"$(od -An -tx1 -N4 /app/project/srcds_linux | tr -d ' \\n')\" = 7f454c46"
@@ -331,6 +347,9 @@ func (r Recipe) InstallScript() string {
 	}
 	if r.ID == "operation-harsh-doorstop" && r.AppID == 950900 {
 		verification = "test \"$(od -An -tx1 -N4 /app/project/HarshDoorstop/Binaries/Linux/HarshDoorstopServer-Linux-Shipping | tr -d ' \\n')\" = 7f454c46"
+	}
+	if r.ID == "jc3mp" && r.AppID == 619960 {
+		verification = `test "$(od -An -tx1 -N5 /app/project/Server | tr -d ' \n')" = 7f454c4602`
 	}
 	if r.SteamMod == "cstrike" {
 		// HLDS may expose partial depots after one pass. Repeat only this fixed application, then verify the mod.
