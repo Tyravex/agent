@@ -101,6 +101,9 @@ var cloneHeroConfiguration string
 //go:embed configuration/powernukkitx.py
 var powernukkitxConfiguration string
 
+//go:embed configuration/openra.py
+var openraConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -138,6 +141,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = cloneHeroConfiguration
 	case "powernukkitx":
 		configuration = powernukkitxConfiguration + "\n" + stdinSupervisor
+	case "openra":
+		configuration = openraConfiguration
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -232,7 +237,7 @@ func load() map[string]Recipe {
 		if recipe.Artifact.MainClass != "" && mainClasses[recipe.ID] != recipe.Artifact.MainClass {
 			panic("unreviewed Java entrypoint")
 		}
-		if recipe.DotnetMajor != 0 && (recipe.ID != "impostor" || recipe.DotnetMajor != 10 || recipe.Artifact.Format != "tar.gz" || recipe.JavaMajor != 0) {
+		if recipe.DotnetMajor != 0 && ((recipe.ID != "impostor" && recipe.ID != "openra") || recipe.DotnetMajor != 10 || (recipe.ID == "impostor" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "openra" && recipe.Artifact.Format != "tar.bz2") || recipe.JavaMajor != 0) {
 			panic("unreviewed .NET runtime")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
@@ -323,6 +328,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "powernukkitx" && (result["ACCEPT_LICENSE"] != "true" || strings.TrimSpace(result["SERVER_NAME"]) == "") {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "openra" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || (result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,64}$`).MatchString(result["JOIN_PASSWORD"]))) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

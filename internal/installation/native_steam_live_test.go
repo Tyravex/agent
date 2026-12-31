@@ -312,6 +312,12 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "powernukkitx" {
 		values["ACCEPT_LICENSE"] = "true"
 	}
+	if recipe.ID == "openra" {
+		values["JOIN_PASSWORD"] = "isolated-openra-1234"
+		if mod := os.Getenv("TYRAVEX_OPENRA_TEST_MOD"); mod != "" {
+			values["GAME_MOD"] = mod
+		}
+	}
 	// Exercise reviewed factories through the real payload, never through an executable config script.
 	if recipe.ID == "quake-live" && os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY") != "" {
 		values["FACTORY"] = os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY")
@@ -537,6 +543,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "openra" {
+		verifyOpenRAApplication(t, ctx, id, payload.Project.HostPort, values["GAME_MOD"], false)
+	}
 	if archive && recipe.ID == "powernukkitx" {
 		verifyPowerNukkitXApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
@@ -622,6 +631,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "openra" {
+		verifyOpenRANormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "powernukkitx" {
 		verifyPowerNukkitXNormalExit(t, ctx, id)
 	}
@@ -692,6 +704,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "openra" {
+		verifyOpenRAApplication(t, ctx, id, payload.Project.HostPort, values["GAME_MOD"], true)
 	}
 	if archive && recipe.ID == "powernukkitx" {
 		verifyPowerNukkitXApplication(t, ctx, manager, id, payload.Project.HostPort, true)
@@ -764,6 +779,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "openra" {
+		verifyOpenRANormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "powernukkitx" {
 		verifyPowerNukkitXNormalExit(t, ctx, id)

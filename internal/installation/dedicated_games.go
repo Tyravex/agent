@@ -9,6 +9,7 @@ import (
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
+	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"maps"
@@ -114,6 +115,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = dotnet10.Image, dotnet10.Label, dotnet10.Dockerfile
 	}
+	if archive && recipe.ID == "openra" {
+		if err := m.prepareReviewedGameImage(ctx, p, dotnet10.Image, dotnet10.Label, dotnet10.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = openraRuntime.Image, openraRuntime.Label, openraRuntime.Dockerfile
+	}
 	if archive && recipe.ID == "openmp" {
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
 			return err
@@ -141,6 +148,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), dockerfile, 0600); err != nil {
 		return err
 	}
+	if label == openraRuntime.Label {
+		if err = os.WriteFile(filepath.Join(directory, "source.py"), openraRuntime.SourceBuilder, 0600); err != nil {
+			return err
+		}
+	}
 	if label == dotnet10.Label {
 		if err = os.WriteFile(filepath.Join(directory, "install.py"), dotnet10.Installer, 0600); err != nil {
 			return err
@@ -166,7 +178,11 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		}
 		installCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 		defer cancel()
-		_, err = m.helperWithInputs(installCtx, p, "native-install", nativearchive.RuntimeImage, "python3", "", nil, "-c", nativearchive.InstallScript, string(raw))
+		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
+		if recipe.ID == "openra" {
+			image, script = openraRuntime.Image, openraRuntime.Installer
+		}
+		_, err = m.helperWithInputs(installCtx, p, "native-install", image, "python3", "", nil, "-c", script, string(raw))
 		return err
 	}
 	image, script := sevendaystodie.RuntimeImage, sevendaystodie.InstallScript

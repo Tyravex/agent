@@ -1,0 +1,93 @@
+{
+  "id": "openra",
+  "eggKey": "tyravex.openra.vanilla",
+  "name": "OpenRA (Red Alert / Tiberian Dawn / Dune 2000)",
+  "memoryMb": 1024,
+  "diskMb": 1024,
+  "binary": "bin/OpenRA.Server.dll",
+  "directory": ".",
+  "dotnetMajor": 10,
+  "init": true,
+  "consoleInput": false,
+  "args": [
+    "Engine.EngineDir=/app/project",
+    "Engine.SupportDir=/app/.native-openra/{GAME_MOD}",
+    "Game.Mod={GAME_MOD}",
+    "Server.Name={SERVER_NAME}",
+    "Server.ListenPort={game}",
+    "Server.AdvertiseOnline={ADVERTISE_ONLINE}",
+    "Server.AdvertiseOnLocalNetwork=false",
+    "Server.DiscoverNatDevices=false",
+    "Server.EnableGeoIP=false",
+    "Server.ShareAnonymizedIPs=false",
+    "Server.QueryMapRepository=false",
+    "Server.EnableSingleplayer={ENABLE_SINGLEPLAYER}",
+    "Server.RecordReplays=false"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "tcp",
+      "containerPort": 1234,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "GAME_MOD",
+      "default": "ra",
+      "secret": false,
+      "maxBytes": 3,
+      "choices": [
+        "ra",
+        "cnc",
+        "d2k"
+      ]
+    },
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex OpenRA",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "ADVERTISE_ONLINE",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "ENABLE_SINGLEPLAYER",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 30,
+  "readyPattern": "Starting dedicated server for mod:",
+  "upstream": "https://github.com/OpenRA/OpenRA",
+  "artifact": {
+    "url": "https://github.com/OpenRA/OpenRA/releases/download/playtest-20261026/OpenRA-playtest-20261026-source.tar.bz2",
+    "sha256": "72d51efe388542954caccec90309a044564ebe7811b9acdfaef904400f11ea16",
+    "bytes": 36820794,
+    "format": "tar.bz2",
+    "maxEntries": 5000,
+    "maxUnpackedBytes": 134217728
+  }
+}

@@ -93,6 +93,8 @@ def launch(recipe):
         configure_clone_hero(base, directory, replacements, port)
     if recipe["id"] == "powernukkitx":
         configure_powernukkitx(base, directory, replacements, port)
+    if recipe["id"] == "openra":
+        configure_openra(base, replacements, port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master|world)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)
@@ -106,6 +108,9 @@ def launch(recipe):
         raise SystemExit(supervise_application(binary, arguments, stop_command=b"exit"))
     if recipe["id"] == "multi-theft-auto":
         raise SystemExit(supervise_mta(binary, arguments))
+    if recipe["id"] == "openra":
+        dotnet = Path("/opt/tyravex/dotnet/dotnet")
+        os.execv(dotnet, [str(dotnet), str(binary), *arguments])
     os.execv(binary, [str(binary), *arguments])
 
 

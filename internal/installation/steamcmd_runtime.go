@@ -7,6 +7,7 @@ import (
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
+	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/steamcmd"
@@ -66,6 +67,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		}
 		if recipe.ID == "openmp" {
 			return openmpRuntime.Image
+		}
+		if recipe.ID == "openra" {
+			return openraRuntime.Image
 		}
 		if recipe.DotnetMajor == 10 {
 			return dotnet10.Image
