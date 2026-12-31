@@ -262,6 +262,10 @@ func LauncherFor(recipe Recipe) string {
 func (r Recipe) InstallScript() string {
 	// The app ID is a compiled integer. No catalog or user text is interpolated into shell code.
 	updates := fmt.Sprintf("+app_update %d validate", r.AppID)
+	// Steam retains an earlier beta selection; explicitly return this reviewed server to stable.
+	if r.ID == "garrys-mod" && r.AppID == 4020 {
+		updates = "+app_update 4020 -beta public validate"
+	}
 	verification := ""
 	if r.SteamMod == "cstrike" {
 		// HLDS may expose partial depots after one pass. Repeat only this fixed application, then verify the mod.

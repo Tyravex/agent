@@ -1,0 +1,80 @@
+{
+  "id": "garrys-mod",
+  "eggKey": "tyravex.garrysmod.vanilla",
+  "name": "Garry's Mod",
+  "appId": 4020,
+  "memoryMb": 1024,
+  "diskMb": 8192,
+  "binary": "srcds_linux",
+  "directory": ".",
+  "terminal": true,
+  "libraryDirectories": [
+    "bin",
+    "garrysmod/bin"
+  ],
+  "args": [
+    "-game",
+    "garrysmod",
+    "-console",
+    "-strictportbind",
+    "-ip",
+    "0.0.0.0",
+    "-port",
+    "{{port:game}}",
+    "-nohltv",
+    "+gamemode",
+    "sandbox",
+    "+map",
+    "{{env:STARTUP_MAP}}",
+    "+maxplayers",
+    "{{env:MAX_PLAYERS}}",
+    "+sv_lan",
+    "{{env:LAN_ONLY}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "STARTUP_MAP",
+      "default": "gm_construct",
+      "secret": false,
+      "maxBytes": 32,
+      "choices": [
+        "gm_construct",
+        "gm_flatgrass"
+      ]
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "1",
+      "secret": false,
+      "maxBytes": 1,
+      "choices": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "consoleInput": true,
+  "stopCommand": "quit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "",
+  "upstream": "https://wiki.facepunch.com/gmod/Downloading_a_Dedicated_Server",
+  "readyProbe": "a2s"
+}
