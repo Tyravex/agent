@@ -6,6 +6,7 @@ import (
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
+	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"github.com/Tyravex/agent/internal/transport/protocol"
@@ -59,6 +60,9 @@ func (m *Manager) installSteam(ctx context.Context, payload protocol.ServiceInst
 
 func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 	if recipe, ok := nativearchive.Lookup(payload.Egg.Key); ok {
+		if recipe.ID == "openmp" {
+			return openmpRuntime.Image
+		}
 		if recipe.DotnetMajor == 10 {
 			return dotnet10.Image
 		}

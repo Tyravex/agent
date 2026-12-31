@@ -8,6 +8,7 @@ import (
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
+	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"maps"
 	"os"
@@ -105,6 +106,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 			return err
 		}
 		image, label, dockerfile = dotnet10.Image, dotnet10.Label, dotnet10.Dockerfile
+	}
+	if archive && recipe.ID == "openmp" {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = openmpRuntime.Image, openmpRuntime.Label, openmpRuntime.Dockerfile
 	}
 	return m.prepareReviewedGameImage(ctx, p, image, label, dockerfile)
 }

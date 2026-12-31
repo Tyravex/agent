@@ -79,6 +79,8 @@ def launch(recipe):
         configure_impostor(directory, os.environ.get("TYRAVEX_GAME_ADVERTISED_IP", ""), port)
     if recipe["id"] == "nanolimbo":
         configure_nanolimbo(directory, replacements, port)
+    if recipe["id"] == "openmp":
+        configure_openmp(directory, replacements, port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master|world)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)
@@ -88,6 +90,8 @@ def launch(recipe):
         raise SystemExit(supervise_mindustry(Path("/opt/java/openjdk/bin/java"), arguments, directory))
     if recipe["id"] in ("limbo", "nanolimbo"):
         raise SystemExit(supervise_application(Path("/opt/java/openjdk/bin/java"), arguments, stop_command=b"stop"))
+    if recipe["id"] == "openmp":
+        raise SystemExit(supervise_application(binary, arguments, stop_command=b"exit"))
     os.execv(binary, [str(binary), *arguments])
 
 

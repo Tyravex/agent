@@ -1,0 +1,61 @@
+{
+  "id": "openmp",
+  "eggKey": "tyravex.openmp.vanilla",
+  "name": "open.mp (GTA San Andreas)",
+  "memoryMb": 256,
+  "diskMb": 512,
+  "binary": "Server/omp-server",
+  "directory": "Server",
+  "args": [],
+  "ports": [
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex open.mp",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "20",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 30,
+  "readyPattern": "Legacy Network started on",
+  "upstream": "https://open.mp/docs/server/Installation",
+  "artifact": {
+    "url": "https://github.com/openmultiplayer/open.mp/releases/download/v1.6.7.3218/open.mp-linux-x86.tar.gz",
+    "bytes": 32109734,
+    "sha256": "0f7bfe70bb68ea780fe24a910b69412046e53d10feb65a9d4a9de8ff1f7f1329",
+    "format": "tar.gz",
+    "maxEntries": 128,
+    "maxUnpackedBytes": 134217728
+  },
+  "init": true,
+  "consoleInput": true,
+  "stopCommand": "exit",
+  "terminal": true
+}

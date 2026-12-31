@@ -74,6 +74,9 @@ var nanolimboConfiguration string
 //go:embed configuration/impostor.py
 var impostorConfiguration string
 
+//go:embed configuration/openmp.py
+var openmpConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -97,6 +100,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = limboConfiguration + "\n" + stdinSupervisor
 	case "nanolimbo":
 		configuration = nanolimboConfiguration + "\n" + stdinSupervisor
+	case "openmp":
+		configuration = openmpConfiguration + "\n" + stdinSupervisor
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -175,7 +180,7 @@ func load() map[string]Recipe {
 			panic("invalid compiled native archive recipe")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "beammp": "exit", "mindustry": "exit"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
