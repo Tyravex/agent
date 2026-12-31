@@ -29,6 +29,9 @@ func minecraftExtensionEngine(root *os.Root) string {
 
 // Software identity and extension policy share precedence across mixed loader namespaces.
 func minecraftArchiveEngine(archive *zip.Reader) string {
+	if isQuiltLauncher(archive) {
+		return "quilt"
+	}
 	markers := map[string]bool{}
 	for _, entry := range archive.File {
 		name := strings.ToLower(entry.Name)
@@ -59,7 +62,7 @@ func extensionKindForEngine(engine string) string {
 	switch engine {
 	case "paper", "spigot", "purpur", "velocity", "bungeecord":
 		return "plugin"
-	case "fabric", "forge", "neoforge":
+	case "fabric", "forge", "neoforge", "quilt":
 		return "mod"
 	}
 	return ""

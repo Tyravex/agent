@@ -16,7 +16,7 @@ func Prepare(root *os.Root, artifact Artifact) error {
 	if err := artifact.Validate(); err != nil {
 		return err
 	}
-	if artifact.Engine != "spigot" && artifact.Engine != "forge" && artifact.Engine != "neoforge" {
+	if artifact.Engine != "spigot" && artifact.Engine != "forge" && artifact.Engine != "neoforge" && artifact.Engine != "quilt" {
 		return nil
 	}
 	if err := root.Rename("server.jar", "installer.jar"); err != nil {
@@ -35,6 +35,9 @@ func Prepare(root *os.Root, artifact Artifact) error {
 	if artifact.Engine == "spigot" {
 		args = []string{"-XX:MaxRAMPercentage=75.0", "-jar", "installer.jar", "--rev", artifact.GameVersion, "--compile", "spigot", "--output-dir", ".", "--final-name", "server.jar"}
 	}
+	if artifact.Engine == "quilt" {
+		args = []string{"-XX:MaxRAMPercentage=75.0", "-jar", "installer.jar", "install", "server", artifact.GameVersion, artifact.Version, "--download-server", "--install-dir=" + root.Name()}
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Minute)
 	defer cancel()
 	command := exec.CommandContext(ctx, "java", args...)
@@ -51,6 +54,27 @@ func Prepare(root *os.Root, artifact Artifact) error {
 	// Compiler output may contain unbounded upstream diagnostics. Return a stable code, not raw logs.
 	if err := command.Run(); err != nil {
 		return errors.New("SOFTWARE_INSTALLER_FAILED")
+	}
+	if artifact.Engine == "quilt" {
+		corrupt, err := quiltCorruptLibraries(root)
+		if err != nil {
+			return errors.New("SOFTWARE_STAGE_INVALID")
+		}
+		if len(corrupt) > 0 {
+			// Retry this verified installer once after removing only its corrupt, regular library files.
+			for _, name := range corrupt {
+				if err := root.Remove(name); err != nil {
+					return err
+				}
+			}
+			retry := exec.CommandContext(ctx, "java", args...)
+			retry.Dir, retry.Env, retry.Stdout, retry.Stderr = command.Dir, command.Env, log, log
+			isolateInstaller(retry)
+			if err := retry.Run(); err != nil {
+				return errors.New("SOFTWARE_INSTALLER_FAILED")
+			}
+		}
+		return finalizeQuiltStage(root)
 	}
 	if artifact.Engine == "spigot" {
 		info, err := root.Lstat("server.jar")

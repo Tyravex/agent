@@ -49,6 +49,9 @@ func publishMinecraftCompanions(root *os.Root, stageID string) error {
 	if json.Unmarshal(body, &artifact) != nil || artifact.Validate() != nil {
 		return ErrPath
 	}
+	if artifact.Engine == "quilt" {
+		return publishQuiltCompanion(root, directory)
+	}
 	if artifact.Engine != "forge" {
 		return nil
 	}

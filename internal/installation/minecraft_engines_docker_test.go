@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	dockerRuntime "github.com/Tyravex/agent/internal/runtime/docker"
 	"github.com/Tyravex/agent/internal/software"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"net"
@@ -79,6 +80,7 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			}
 			manager.workspaceBinary = os.Getenv("TYRAVEX_WORKSPACE_HELPER")
 			manager.ConfigureWorkspaceRunner(run)
+			manager.ConfigureConsoleInput(dockerRuntime.NewRuntime().RunServiceInput)
 			manager.settleInterval = 100 * time.Millisecond
 			if err := manager.Install(ctx, p, map[string]string{}); err != nil {
 				diagnostic, _ := run(ctx, "container", "run", "--rm", "--network", "none", "--read-only", "--label", "dev.tyravex.node="+node, "--mount", "type=volume,source="+volumeName(node)+",target=/data,readonly", "busybox:1.37", "sh", "-c", "tail -60 /data/project/.tyravex-installer.log 2>/dev/null || true")
@@ -87,6 +89,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			identity, identityErr := manager.detectSoftware(ctx, manager.states[node], "11111111-2222-3333-4444-555555555555", true)
 			if identityErr != nil || !identity.OK || identity.Data["engine"] != artifact.Engine {
 				t.Fatalf("engine identity: %#v %v", identity, identityErr)
+			}
+			if artifact.Engine == "quilt" {
+				prepareQuiltAcceptance(t, ctx, node)
 			}
 			if err := manager.StartConfigured(ctx, p, map[string]string{}, nil); err != nil {
 				t.Fatal("start", err)
@@ -106,15 +111,27 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 				}
 				t.Fatal("server did not become ready", logs)
 			}
+			if artifact.Engine == "quilt" {
+				verifyQuiltAcceptance(t, ctx, node, p.Project.HostPort, false)
+			}
 			if err := manager.Stop(ctx, node); err != nil {
 				t.Fatal("stop", err)
+			}
+			if artifact.Engine == "quilt" {
+				verifyQuiltNormalExit(t, ctx, node)
 			}
 			// Start again from the persisted recipe, not from a mutable upstream alias.
 			if err := manager.StartConfigured(ctx, p, map[string]string{}, nil); err != nil {
 				t.Fatal("restart", err)
 			}
+			if artifact.Engine == "quilt" {
+				verifyQuiltAcceptance(t, ctx, node, p.Project.HostPort, true)
+			}
 			if err := manager.Stop(ctx, node); err != nil {
 				t.Fatal("second stop", err)
+			}
+			if artifact.Engine == "quilt" {
+				verifyQuiltNormalExit(t, ctx, node)
 			}
 			t.Log(artifact.Engine + " installed, reached Done, stopped and started again")
 		})

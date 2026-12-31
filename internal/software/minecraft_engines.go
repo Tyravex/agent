@@ -14,6 +14,11 @@ func (a Artifact) validateAdditionalEngine() error {
 	}
 	expected := ""
 	switch a.Engine {
+	case "quilt":
+		if !regexp.MustCompile(`^\d+\.\d+\.\d+$`).MatchString(a.Installer) || !regexp.MustCompile(`^\d+\.\d+\.\d+$`).MatchString(a.Version) || a.Loader != a.Version || a.Bytes > 32*1048576 {
+			return errors.New("SOFTWARE_ARTIFACT_INVALID")
+		}
+		expected = fmt.Sprintf("https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-installer/%s/quilt-installer-%s.jar", a.Installer, a.Installer)
 	case "purpur":
 		if !regexp.MustCompile(`^\d+$`).MatchString(a.Version) {
 			return errors.New("SOFTWARE_ARTIFACT_INVALID")

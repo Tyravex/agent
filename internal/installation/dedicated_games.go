@@ -191,6 +191,9 @@ func (m *Manager) stopDedicatedGame(ctx context.Context, id string) error {
 		return nil
 	}
 	p := state.Configuration
+	if isQuiltProject(*p) {
+		return m.stopNativeGame(ctx, id, "", "stop", 60)
+	}
 	if recipe, ok := nativearchive.Lookup(p.Egg.Key); ok {
 		return m.stopNativeGame(ctx, id, recipe.StopSignal, recipe.StopCommand, recipe.StopTimeoutSeconds)
 	}

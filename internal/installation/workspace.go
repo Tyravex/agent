@@ -72,7 +72,7 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 			if err != nil {
 				return result, err
 			}
-			if request.SoftwareArtifact.Engine == "spigot" || request.SoftwareArtifact.Engine == "forge" || request.SoftwareArtifact.Engine == "neoforge" {
+			if request.SoftwareArtifact.Engine == "spigot" || request.SoftwareArtifact.Engine == "forge" || request.SoftwareArtifact.Engine == "neoforge" || request.SoftwareArtifact.Engine == "quilt" {
 				args = append(args, "--cap-add", "SETUID", "--cap-add", "SETGID", "--cap-add", "FOWNER")
 			}
 		}
