@@ -209,6 +209,16 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 	if r.ID == "project-zomboid" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`).MatchString(result["WORLD_NAME"]) || len(result["ADMIN_PASSWORD"]) < 8) {
 		return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
 	}
+	if r.ID == "puck" {
+		if strings.TrimSpace(result["SERVER_NAME"]) == "" {
+			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+		}
+		for _, c := range result["SERVER_NAME"] {
+			if c < 32 || c == 127 || c == 133 || c == 0x2028 || c == 0x2029 {
+				return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+			}
+		}
+	}
 	return result, nil
 }
 
@@ -235,7 +245,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -248,7 +258,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" {
+	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
@@ -283,9 +293,16 @@ func (r Recipe) InstallScript() string {
 	if r.ID == "project-zomboid" && r.AppID == 380870 {
 		updates = "+@sSteamCmdForcePlatformType linux +app_update 380870 -beta public validate"
 	}
+	// Puck's pre-release branch is not part of this reviewed stock-server contract.
+	if r.ID == "puck" && r.AppID == 3481440 {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 3481440 -beta public validate"
+	}
 	verification := ""
 	if r.ID == "left-4-dead-2" && r.AppID == 222860 || r.ID == "left-4-dead" && r.AppID == 222840 {
 		verification = "test \"$(od -An -tx1 -N4 /app/project/srcds_linux | tr -d ' \\n')\" = 7f454c46"
+	}
+	if r.ID == "puck" && r.AppID == 3481440 {
+		verification = "test \"$(od -An -tx1 -N4 /app/project/Puck | tr -d ' \\n')\" = 7f454c46"
 	}
 	if r.SteamMod == "cstrike" {
 		// HLDS may expose partial depots after one pass. Repeat only this fixed application, then verify the mod.

@@ -1,0 +1,70 @@
+{
+  "id": "puck",
+  "eggKey": "tyravex.puck.vanilla",
+  "name": "Puck",
+  "appId": 3481440,
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "Puck",
+  "directory": ".",
+  "configuration": "puck",
+  "consoleInput": false,
+  "terminal": true,
+  "libraryDirectories": [
+    "."
+  ],
+  "args": [
+    "-batchmode",
+    "-nographics",
+    "--serverConfigPath",
+    "/app/project/server_config.json",
+    "--musicPath",
+    "/app/.puck-no-music"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 30609,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "browser",
+      "protocol": "tcp",
+      "containerPort": 30609,
+      "hostOffset": 0,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Puck",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "12",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 2,
+      "max": 12
+    },
+    {
+      "name": "PUBLIC",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 45,
+  "readyPattern": "Scene load event completed on server",
+  "upstream": "https://store.steampowered.com/app/2994020/Puck/"
+}
