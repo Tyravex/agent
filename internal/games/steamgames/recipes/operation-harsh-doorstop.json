@@ -1,0 +1,65 @@
+{
+  "id": "operation-harsh-doorstop",
+  "eggKey": "tyravex.operationharshdoorstop.vanilla",
+  "name": "Operation: Harsh Doorstop",
+  "appId": 950900,
+  "memoryMb": 2048,
+  "diskMb": 10240,
+  "binary": "HarshDoorstop/Binaries/Linux/HarshDoorstopServer-Linux-Shipping",
+  "directory": ".",
+  "configuration": "operation-harsh-doorstop",
+  "consoleInput": false,
+  "terminal": true,
+  "libraryDirectories": [
+    "HarshDoorstop/Binaries/Linux"
+  ],
+  "args": [
+    "AAS-TestMap?MaxPlayers={{env:MAX_PLAYERS}}",
+    "-SteamServerName={{env:SERVER_NAME}}",
+    "-Port={{port:game}}",
+    "-QueryPort={{port:query}}",
+    "-MULTIHOME=0.0.0.0",
+    "-log",
+    "-NoCrashDialog",
+    "-unattended",
+    "-NoSound",
+    "-nosplash"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 7778,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex OHD",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 1,
+      "min": 1,
+      "max": 8
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Bringing World",
+  "readyProbe": "a2s",
+  "upstream": "https://store.steampowered.com/app/736590/Operation_Harsh_Doorstop/"
+}

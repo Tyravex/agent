@@ -442,7 +442,14 @@ except Exception:print('WAIT')
 					if recipe.ID == "powernukkitx" && binding.Protocol == "udp" {
 						continue
 					}
-					if binding.Purpose == "game" {
+					// OHD's stock SteamNetDriver negotiates gameplay transport through Steam.
+					// The native A2S socket is observable on an empty server; verify that
+					// socket here, and game-port allocation separately in the OHD check.
+					// A LAN socket-only fallback disables A2S and is not this profile.
+					if !archive && recipe.ID == "operation-harsh-doorstop" && binding.Purpose == "game" {
+						continue
+					}
+					if binding.Purpose == "game" || (!archive && recipe.ID == "operation-harsh-doorstop" && binding.Purpose == "query") {
 						targets = append(targets, struct {
 							Protocol string `json:"protocol"`
 							Port     int    `json:"port"`
@@ -520,6 +527,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "insurgency-sandstorm" {
 		verifySandstormApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
+	if !archive && recipe.ID == "operation-harsh-doorstop" {
+		verifyOHDApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckApplication(t, ctx, id, payload.Project.HostPort, false)
@@ -603,6 +613,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		verifySandstormNormalExit(t, ctx, id)
 		prepareSandstormOwnerRestart(t, ctx, id)
 	}
+	if !archive && recipe.ID == "operation-harsh-doorstop" {
+		verifyOHDNormalExit(t, ctx, id)
+	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckNormalExit(t, ctx, id)
 	}
@@ -670,6 +683,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "insurgency-sandstorm" {
 		verifySandstormApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if !archive && recipe.ID == "operation-harsh-doorstop" {
+		verifyOHDApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -739,6 +755,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "insurgency-sandstorm" {
 		verifySandstormNormalExit(t, ctx, id)
+	}
+	if !archive && recipe.ID == "operation-harsh-doorstop" {
+		verifyOHDNormalExit(t, ctx, id)
 	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckNormalExit(t, ctx, id)

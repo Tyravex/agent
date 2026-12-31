@@ -229,6 +229,10 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			}
 		}
 	}
+	// Unreal reparses argv: constrain quoted server names before launch, not just shell escaping.
+	if r.ID == "operation-harsh-doorstop" && !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) {
+		return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+	}
 	return result, nil
 }
 
@@ -255,7 +259,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -311,6 +315,10 @@ func (r Recipe) InstallScript() string {
 	if r.ID == "insurgency-sandstorm" && r.AppID == 581330 {
 		updates = "+@sSteamCmdForcePlatformType linux +app_update 581330 -beta public validate"
 	}
+	// Only the public native dedicated depot is reviewed; no client or Windows fallback.
+	if r.ID == "operation-harsh-doorstop" && r.AppID == 950900 {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 950900 -beta public validate"
+	}
 	verification := ""
 	if r.ID == "left-4-dead-2" && r.AppID == 222860 || r.ID == "left-4-dead" && r.AppID == 222840 {
 		verification = "test \"$(od -An -tx1 -N4 /app/project/srcds_linux | tr -d ' \\n')\" = 7f454c46"
@@ -320,6 +328,9 @@ func (r Recipe) InstallScript() string {
 	}
 	if r.ID == "insurgency-sandstorm" && r.AppID == 581330 {
 		verification = "test \"$(od -An -tx1 -N4 /app/project/Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping | tr -d ' \\n')\" = 7f454c46"
+	}
+	if r.ID == "operation-harsh-doorstop" && r.AppID == 950900 {
+		verification = "test \"$(od -An -tx1 -N4 /app/project/HarshDoorstop/Binaries/Linux/HarshDoorstopServer-Linux-Shipping | tr -d ' \\n')\" = 7f454c46"
 	}
 	if r.SteamMod == "cstrike" {
 		// HLDS may expose partial depots after one pass. Repeat only this fixed application, then verify the mod.
