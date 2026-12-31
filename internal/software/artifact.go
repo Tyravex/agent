@@ -37,8 +37,11 @@ func (a Artifact) Validate() error {
 		} else if !regexp.MustCompile(`^b\d+$`).MatchString(a.Version) || a.URL != "https://github.com/SpigotMC/BungeeCord/releases/download/build/"+a.Version+"/BungeeCord.jar" {
 			return errors.New("SOFTWARE_ARTIFACT_INVALID")
 		}
-	case "paper":
+	case "paper", "folia":
 		if !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(a.SHA256) || a.Bytes < 1 || a.Bytes > 512*1048576 || u.Host != "fill-data.papermc.io" || u.RawPath != "" || !regexp.MustCompile(`^/v1/objects/`+regexp.QuoteMeta(a.SHA256)+`/[A-Za-z0-9_.+\-]+\.jar$`).MatchString(u.Path) || strings.Contains(u.Path, "/../") {
+			return errors.New("SOFTWARE_ARTIFACT_INVALID")
+		}
+		if a.Engine == "folia" && (!valid.MatchString(a.GameVersion) || !regexp.MustCompile(`^\d+$`).MatchString(a.Version) || !strings.HasSuffix(a.URL, "/folia-"+a.GameVersion+"-"+a.Version+".jar")) {
 			return errors.New("SOFTWARE_ARTIFACT_INVALID")
 		}
 	case "fabric":

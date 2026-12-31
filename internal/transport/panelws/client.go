@@ -251,7 +251,7 @@ func (c *Client) connect(
 			for _, recipe := range steamgames.All() {
 				capabilities = append(capabilities, steamgames.Capability(recipe))
 			}
-			capabilities = append(capabilities, "service.minecraft.v1", "service.minecraft.engines.v1", "service.minecraft.quilt.v1", "service.minecraft.proxy.v1", "service.steamcmd.valheim.v1", "service.steamcmd.sevendaystodie.v1", "service.hytale.v1")
+			capabilities = append(capabilities, "service.minecraft.v1", "service.minecraft.engines.v1", "service.minecraft.quilt.v1", "service.minecraft.folia.v1", "service.minecraft.proxy.v1", "service.steamcmd.valheim.v1", "service.steamcmd.sevendaystodie.v1", "service.hytale.v1")
 		}
 	}
 	if provider, ok := executor.(interface{ OperationsEnabled() bool }); ok && provider.OperationsEnabled() {

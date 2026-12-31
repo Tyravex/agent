@@ -93,6 +93,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "quilt" {
 				prepareQuiltAcceptance(t, ctx, node)
 			}
+			if artifact.Engine == "folia" {
+				prepareFoliaAcceptance(t, ctx, node)
+			}
 			if err := manager.StartConfigured(ctx, p, map[string]string{}, nil); err != nil {
 				t.Fatal("start", err)
 			}
@@ -114,11 +117,17 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "quilt" {
 				verifyQuiltAcceptance(t, ctx, node, p.Project.HostPort, false)
 			}
+			if artifact.Engine == "folia" {
+				verifyFoliaAcceptance(t, ctx, node, p.Project.HostPort, false)
+			}
 			if err := manager.Stop(ctx, node); err != nil {
 				t.Fatal("stop", err)
 			}
 			if artifact.Engine == "quilt" {
 				verifyQuiltNormalExit(t, ctx, node)
+			}
+			if artifact.Engine == "folia" {
+				verifyFoliaNormalExit(t, ctx, node)
 			}
 			// Start again from the persisted recipe, not from a mutable upstream alias.
 			if err := manager.StartConfigured(ctx, p, map[string]string{}, nil); err != nil {
@@ -127,11 +136,17 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "quilt" {
 				verifyQuiltAcceptance(t, ctx, node, p.Project.HostPort, true)
 			}
+			if artifact.Engine == "folia" {
+				verifyFoliaAcceptance(t, ctx, node, p.Project.HostPort, true)
+			}
 			if err := manager.Stop(ctx, node); err != nil {
 				t.Fatal("second stop", err)
 			}
 			if artifact.Engine == "quilt" {
 				verifyQuiltNormalExit(t, ctx, node)
+			}
+			if artifact.Engine == "folia" {
+				verifyFoliaNormalExit(t, ctx, node)
 			}
 			t.Log(artifact.Engine + " installed, reached Done, stopped and started again")
 		})

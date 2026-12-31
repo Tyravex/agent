@@ -380,7 +380,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		create = append(create, "--label", "dev.tyravex.transfer="+transfer)
 	}
 	restartPolicy := "unless-stopped"
-	if payload.Project.Kind == "hytale" || payload.Catalog.Startup.Mode == "steam-game" || payload.Project.Kind == "native-game" || isQuiltProject(payload) {
+	if payload.Project.Kind == "hytale" || payload.Catalog.Startup.Mode == "steam-game" || payload.Project.Kind == "native-game" || usesMinecraftApplicationStop(payload) {
 		restartPolicy = "no"
 	}
 	create = append(create, "--label", "dev.tyravex.fingerprint="+fingerprint, "--interactive", "--restart", restartPolicy, "--user", "1000:1000", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/app,volume-nocopy", "--workdir", directory, "--env", "HOME=/tmp", "--env-file", environment.Name())

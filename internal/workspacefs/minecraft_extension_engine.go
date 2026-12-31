@@ -32,6 +32,12 @@ func minecraftArchiveEngine(archive *zip.Reader) string {
 	if isQuiltLauncher(archive) {
 		return "quilt"
 	}
+	// Official Folia bundles its distinct API while sharing the Paperclip bootstrap.
+	for _, entry := range archive.File {
+		if strings.HasPrefix(entry.Name, "META-INF/libraries/dev/folia/folia-api/") && strings.HasSuffix(entry.Name, ".jar") {
+			return "folia"
+		}
+	}
 	markers := map[string]bool{}
 	for _, entry := range archive.File {
 		name := strings.ToLower(entry.Name)

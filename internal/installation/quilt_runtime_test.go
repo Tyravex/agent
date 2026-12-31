@@ -9,7 +9,7 @@ import (
 
 func TestQuiltStopRequiresOnlyFixedApplicationCommand(t *testing.T) {
 	payload := protocol.ServiceInstallPayloadV2{Project: protocol.ServiceGitProject{Kind: "minecraft", SoftwareArtifact: &software.Artifact{Engine: "quilt"}}}
-	if !isQuiltProject(payload) {
+	if !usesMinecraftApplicationStop(payload) {
 		t.Fatal("Quilt stop not selected")
 	}
 	m := &Manager{states: map[string]State{"test": {Configuration: &payload}}, run: func(_ context.Context, args ...string) (string, error) {
