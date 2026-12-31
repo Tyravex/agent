@@ -1,0 +1,57 @@
+{
+  "id": "rimworld-together",
+  "eggKey": "tyravex.rimworld.together",
+  "name": "RimWorld Together",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "RTServer",
+  "directory": ".",
+  "args": [],
+  "ports": [
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 25555,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex RimWorld Together",
+      "secret": false,
+      "maxBytes": 40
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 128
+    }
+  ],
+  "init": true,
+  "terminal": true,
+  "consoleInput": true,
+  "stopCommand": "quit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Listening for users at",
+  "upstream": "https://github.com/RimWorld-Together/Rimworld-Together",
+  "artifact": {
+    "url": "https://github.com/RimWorld-Together/Rimworld-Together/releases/download/26.12.24.1/Server-linux-x64.zip",
+    "sha256": "c5d512fa983553dfc0e998302e978d67e47d99e11541c2d673cea0a80141c820",
+    "bytes": 31693771,
+    "format": "zip",
+    "maxEntries": 4,
+    "maxUnpackedBytes": 100663296
+  }
+}

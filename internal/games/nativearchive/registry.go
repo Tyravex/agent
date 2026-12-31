@@ -83,6 +83,9 @@ var luantiConfiguration string
 //go:embed configuration/sauerbraten.py
 var sauerbratenConfiguration string
 
+//go:embed configuration/rimworld-together.py
+var rimworldTogetherConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -112,6 +115,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = luantiConfiguration
 	case "sauerbraten":
 		configuration = sauerbratenConfiguration
+	case "rimworld-together":
+		configuration = rimworldTogetherConfiguration
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -190,7 +195,7 @@ func load() map[string]Recipe {
 			panic("invalid compiled native archive recipe")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
@@ -277,6 +282,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "sauerbraten" && (result["SERVER_NAME"] == "" || regexp.MustCompile(`[\x00-\x1f\x7f\x{0085}\x{2028}\x{2029}^"$@;\[\]()]`).MatchString(result["SERVER_NAME"]) || (result["ADMIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{16,64}$`).MatchString(result["ADMIN_PASSWORD"]))) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "rimworld-together" && (strings.TrimSpace(result["SERVER_NAME"]) == "" || len([]byte(result["JOIN_PASSWORD"])) < 12) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "mindustry" && regexp.MustCompile(`[\x00-\x1f\x7f,]`).MatchString(result["SERVER_NAME"]) {
