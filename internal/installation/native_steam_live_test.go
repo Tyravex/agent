@@ -518,6 +518,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "sauerbraten" {
 		verifySauerbratenApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if !archive && recipe.ID == "insurgency-sandstorm" {
+		verifySandstormApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -596,6 +599,10 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "sauerbraten" {
 		verifySauerbratenNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "insurgency-sandstorm" {
+		verifySandstormNormalExit(t, ctx, id)
+		prepareSandstormOwnerRestart(t, ctx, id)
+	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckNormalExit(t, ctx, id)
 	}
@@ -660,6 +667,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "sauerbraten" {
 		verifySauerbratenApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if !archive && recipe.ID == "insurgency-sandstorm" {
+		verifySandstormApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -726,6 +736,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "sauerbraten" {
 		verifySauerbratenNormalExit(t, ctx, id)
+	}
+	if !archive && recipe.ID == "insurgency-sandstorm" {
+		verifySandstormNormalExit(t, ctx, id)
 	}
 	if !archive && recipe.ID == "puck" {
 		verifyPuckNormalExit(t, ctx, id)

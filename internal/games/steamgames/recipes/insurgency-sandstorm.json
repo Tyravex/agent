@@ -1,0 +1,64 @@
+{
+  "id": "insurgency-sandstorm",
+  "eggKey": "tyravex.insurgency.sandstorm",
+  "name": "Insurgency: Sandstorm",
+  "appId": 581330,
+  "memoryMb": 2048,
+  "diskMb": 8192,
+  "binary": "Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping",
+  "directory": ".",
+  "configuration": "insurgency-sandstorm",
+  "consoleInput": false,
+  "terminal": true,
+  "libraryDirectories": [
+    "Insurgency/Binaries/Linux"
+  ],
+  "args": [
+    "Farmhouse?Scenario=Scenario_Farmhouse_Checkpoint_Security?MaxPlayers={{env:MAX_PLAYERS}}",
+    "-Port={{port:game}}",
+    "-QueryPort={{port:query}}",
+    "-log",
+    "-NoCrashDialog",
+    "-unattended",
+    "-NoSound",
+    "-nosplash",
+    "-LogCmds=LogPros off,LogRedstoneSocket off,LogVOIP off,LogRedstoneVoiceChat off,LogRedstoneVoiceChatLib off"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27102,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 27103,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Sandstorm",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 1,
+      "min": 1,
+      "max": 8
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Bringing World",
+  "readyProbe": "a2s",
+  "upstream": "https://mod.io/g/insurgencysandstorm/r/server-admin-guide"
+}

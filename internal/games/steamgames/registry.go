@@ -219,6 +219,16 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			}
 		}
 	}
+	if r.ID == "insurgency-sandstorm" {
+		if strings.TrimSpace(result["SERVER_NAME"]) == "" {
+			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+		}
+		for _, c := range result["SERVER_NAME"] {
+			if c < 32 || c == 127 || c == 133 || c == 0x2028 || c == 0x2029 {
+				return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+			}
+		}
+	}
 	return result, nil
 }
 
@@ -245,7 +255,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -258,7 +268,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" {
+	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
@@ -297,12 +307,19 @@ func (r Recipe) InstallScript() string {
 	if r.ID == "puck" && r.AppID == 3481440 {
 		updates = "+@sSteamCmdForcePlatformType linux +app_update 3481440 -beta public validate"
 	}
+	// Sandstorm's reviewed native dedicated server is App 581330, not the game client.
+	if r.ID == "insurgency-sandstorm" && r.AppID == 581330 {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 581330 -beta public validate"
+	}
 	verification := ""
 	if r.ID == "left-4-dead-2" && r.AppID == 222860 || r.ID == "left-4-dead" && r.AppID == 222840 {
 		verification = "test \"$(od -An -tx1 -N4 /app/project/srcds_linux | tr -d ' \\n')\" = 7f454c46"
 	}
 	if r.ID == "puck" && r.AppID == 3481440 {
 		verification = "test \"$(od -An -tx1 -N4 /app/project/Puck | tr -d ' \\n')\" = 7f454c46"
+	}
+	if r.ID == "insurgency-sandstorm" && r.AppID == 581330 {
+		verification = "test \"$(od -An -tx1 -N4 /app/project/Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping | tr -d ' \\n')\" = 7f454c46"
 	}
 	if r.SteamMod == "cstrike" {
 		// HLDS may expose partial depots after one pass. Repeat only this fixed application, then verify the mod.
