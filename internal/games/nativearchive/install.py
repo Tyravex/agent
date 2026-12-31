@@ -22,7 +22,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 def trusted_url(url):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.hostname not in {
-        "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com", "builds.cuberite.org", "www.unrealsoftware.de", "gtaconnected.com", "cdn.modrinth.com"
+        "github.com", "codeload.github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com", "builds.cuberite.org", "www.unrealsoftware.de", "gtaconnected.com", "cdn.modrinth.com"
     } or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment):
         raise ValueError("NATIVE_ARTIFACT_HOST_INVALID")
     return url
@@ -145,6 +145,15 @@ def extract_verified(archive_path, destination, artifact, binary):
                 count += 1
                 if count > artifact["maxEntries"]:
                     raise ValueError("NATIVE_ARCHIVE_ENTRY_LIMIT")
+                # This exact pinned headless build contains an unused compatibility
+                # alias. Omit it; no link is ever materialized or followed.
+                if (artifact['sha256'] == '4ef7232b6b20303e595820b8fa33f3e71c74e0952fc6defeb7bdd45ae449114c'
+                        and binary == 'luanti/bin/luantiserver' and member.issym()
+                        and member.name == 'luanti/bin/minetestserver' and member.linkname == 'luantiserver'):
+                    if member.name in seen:
+                        raise ValueError('NATIVE_ARCHIVE_DUPLICATE_PATH')
+                    seen.add(member.name)
+                    continue
                 if not (member.isdir() or member.isreg()) or member.issparse():
                     raise ValueError("NATIVE_ARCHIVE_TYPE_INVALID")
                 name = member_name(member)
@@ -209,13 +218,25 @@ def install(recipe, root=Path("/app")):
         extract_verified(artifact, staging, recipe["artifact"], recipe["binary"])
         support = recipe.get("supportArtifact")
         if support:
-            if recipe["id"] != "cs2d":
+            if recipe["id"] not in ("cs2d", "luanti"):
                 raise ValueError("NATIVE_ARTIFACT_SUPPORT_INVALID")
             # Both independent digests must pass in the same private staging tree before the atomic rename.
             supporting = temporary / "support.zip"
             download(support, supporting)
-            extract_verified(supporting, staging, support, "CS2D")
-            os.chmod(staging / "CS2D", 0o644)
+            if recipe['id'] == 'cs2d':
+                extract_verified(supporting, staging, support, "CS2D")
+                os.chmod(staging / "CS2D", 0o644)
+            elif recipe['id'] == 'luanti':
+                # Both reviewed packages commit together. The game archive is data
+                # until normal application start; no downloaded installer runs.
+                prefix = 'minetest_game-2617ea9081882955f16a98bb0298fab656e351eb'
+                game_staging = temporary / 'game'
+                game_staging.mkdir(mode=0o700)
+                extract_verified(supporting, game_staging, support, prefix + '/game.conf')
+                os.chmod(game_staging / prefix / 'game.conf', 0o644)
+                os.rename(game_staging / prefix, staging / 'luanti/games/minetest_game')
+            else:
+                raise ValueError('NATIVE_ARCHIVE_SUPPORT_UNSUPPORTED')
         empty_project(project)
         os.chmod(staging, 0o755)
         # Linux refuses to replace a non-empty directory if an owner writes after the preceding check.

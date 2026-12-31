@@ -245,7 +245,7 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	})
 	entry := recipe.Binary
 	payload := protocol.ServiceInstallPayloadV2{FormatVersion: 2, ServiceID: id, JobID: "job-native-live", NodeID: node, Egg: protocol.ServiceInstallEgg{ID: "egg-test", Key: key, Version: "1.0.0"}, Resources: protocol.ServiceInstallResources{MemoryMB: recipe.MemoryMB, CPUPercent: func() int64 {
-		if recipe.ID == "nanolimbo" || recipe.ID == "openmp" {
+		if recipe.ID == "nanolimbo" || recipe.ID == "openmp" || recipe.ID == "luanti" {
 			return 25
 		}
 		return 100
@@ -401,6 +401,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "openmp" {
 		verifyOpenMPApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "luanti" {
+		verifyLuantiApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, false)
 	}
@@ -434,6 +437,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "openmp" {
 		verifyOpenMPNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "luanti" {
+		verifyLuantiNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteSavedWorld(t, ctx, id)
 	}
@@ -453,6 +459,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "openmp" {
 		verifyOpenMPApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "luanti" {
+		verifyLuantiApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, true)
@@ -474,6 +483,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "openmp" {
 		verifyOpenMPNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "luanti" {
+		verifyLuantiNormalExit(t, ctx, id)
 	}
 	if archive {
 		t.Log("NATIVE_ARCHIVE_LIVE_OK " + recipe.ID)

@@ -1,0 +1,77 @@
+{
+  "id": "luanti",
+  "eggKey": "tyravex.luanti.minetest",
+  "name": "Luanti - Minetest Game",
+  "memoryMb": 256,
+  "diskMb": 512,
+  "binary": "luanti/bin/luantiserver",
+  "directory": "luanti",
+  "init": true,
+  "args": [
+    "--config",
+    "/app/project/luanti/minetest.conf",
+    "--world",
+    "/app/project/luanti/world",
+    "--gameid",
+    "minetest_game",
+    "--port",
+    "{game}",
+    "--logfile",
+    ""
+  ],
+  "ports": [
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 30000,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Luanti",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 30,
+  "readyPattern": "listening on 0.0.0.0:",
+  "upstream": "https://docs.luanti.org/for-server-hosts/setup/linux/",
+  "artifact": {
+    "url": "https://github.com/rollerozxa/luantiserver/releases/download/5.18.0/luantiserver-5.18.0-x86_64.tar.gz",
+    "bytes": 2697648,
+    "sha256": "4ef7232b6b20303e595820b8fa33f3e71c74e0952fc6defeb7bdd45ae449114c",
+    "format": "tar.gz",
+    "maxEntries": 256,
+    "maxUnpackedBytes": 16777216
+  },
+  "supportArtifact": {
+    "url": "https://codeload.github.com/luanti-org/minetest_game/zip/2617ea9081882955f16a98bb0298fab656e351eb",
+    "bytes": 3333022,
+    "sha256": "674c682d964f32dd80f44d22493e61aafb4e2dcf6d23c76ad5a8b9838b17cb39",
+    "format": "zip",
+    "maxEntries": 2048,
+    "maxUnpackedBytes": 16777216
+  }
+}
