@@ -8,6 +8,7 @@ import (
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
+	mcgalaxyRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/mcgalaxy"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
 	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
@@ -122,6 +123,9 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = openraRuntime.Image, openraRuntime.Label, openraRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "mcgalaxy" {
+		image, label, dockerfile = mcgalaxyRuntime.Image, mcgalaxyRuntime.Label, mcgalaxyRuntime.Dockerfile
+	}
 	if archive && recipe.ID == "openrct2" {
 		image, label, dockerfile = openrct2Runtime.Image, openrct2Runtime.Label, openrct2Runtime.Dockerfile
 	}
@@ -162,6 +166,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 			return err
 		}
 	}
+	if label == mcgalaxyRuntime.Label {
+		if err = os.WriteFile(filepath.Join(directory, "source.py"), mcgalaxyRuntime.SourceBuilder, 0600); err != nil {
+			return err
+		}
+	}
 	if label == dotnet10.Label {
 		if err = os.WriteFile(filepath.Join(directory, "install.py"), dotnet10.Installer, 0600); err != nil {
 			return err
@@ -193,6 +202,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		}
 		if recipe.ID == "openrct2" {
 			image, script = openrct2Runtime.Image, openrct2Runtime.Installer
+		}
+		if recipe.ID == "mcgalaxy" {
+			image, script = mcgalaxyRuntime.Image, mcgalaxyRuntime.Installer
 		}
 		_, err = m.helperWithInputs(installCtx, p, "native-install", image, "python3", "", nil, "-c", script, string(raw))
 		return err

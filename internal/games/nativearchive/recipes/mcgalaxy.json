@@ -1,0 +1,77 @@
+{
+  "id": "mcgalaxy",
+  "eggKey": "tyravex.classicube.mcgalaxy",
+  "name": "ClassiCube - MCGalaxy",
+  "memoryMb": 512,
+  "diskMb": 512,
+  "binary": "MCGalaxyCLI_standalone6",
+  "directory": ".",
+  "args": [],
+  "init": true,
+  "consoleInput": true,
+  "dotnetMajor": 10,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "tcp",
+      "containerPort": 25565,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex ClassiCube",
+      "secret": false,
+      "maxBytes": 48
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "WORLD_NAME",
+      "default": "main",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "ADVERTISE_ONLINE",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "USE_WHITELIST",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "false",
+        "true"
+      ]
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopCommand": "/shutdown 1",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Finished setting up server",
+  "upstream": "https://github.com/ClassiCube/MCGalaxy",
+  "artifact": {
+    "url": "https://codeload.github.com/ClassiCube/MCGalaxy/tar.gz/refs/tags/1.9.5.5",
+    "sha256": "f5e62a8c0d826babd8aae960e32592f16428eeb6ed20d2ed5f148cf91463a78d",
+    "bytes": 4229672,
+    "format": "tar.gz",
+    "maxEntries": 2000,
+    "maxUnpackedBytes": 33554432
+  }
+}

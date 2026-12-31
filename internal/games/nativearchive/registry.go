@@ -110,6 +110,12 @@ var openrct2Configuration string
 //go:embed openrct2_supervisor.py
 var openrct2Supervisor string
 
+//go:embed configuration/mcgalaxy.py
+var mcgalaxyConfiguration string
+
+//go:embed configuration/mcgalaxy_level.py
+var mcgalaxyLevel string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -147,6 +153,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = cloneHeroConfiguration
 	case "powernukkitx":
 		configuration = powernukkitxConfiguration + "\n" + stdinSupervisor
+	case "mcgalaxy":
+		configuration = mcgalaxyLevel + "\n" + mcgalaxyConfiguration
 	case "openrct2":
 		configuration = openrct2Configuration + "\n" + openrct2Supervisor
 	case "openra":
@@ -231,7 +239,7 @@ func load() map[string]Recipe {
 			panic("invalid compiled native archive recipe")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "mcgalaxy": "/shutdown 1"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
@@ -245,7 +253,7 @@ func load() map[string]Recipe {
 		if recipe.Artifact.MainClass != "" && mainClasses[recipe.ID] != recipe.Artifact.MainClass {
 			panic("unreviewed Java entrypoint")
 		}
-		if recipe.DotnetMajor != 0 && ((recipe.ID != "impostor" && recipe.ID != "openra") || recipe.DotnetMajor != 10 || (recipe.ID == "impostor" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "openra" && recipe.Artifact.Format != "tar.bz2") || recipe.JavaMajor != 0) {
+		if recipe.DotnetMajor != 0 && ((recipe.ID != "impostor" && recipe.ID != "openra" && recipe.ID != "mcgalaxy") || recipe.DotnetMajor != 10 || (recipe.ID == "impostor" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "openra" && recipe.Artifact.Format != "tar.bz2") || (recipe.ID == "mcgalaxy" && recipe.Artifact.Format != "tar.gz") || recipe.JavaMajor != 0) {
 			panic("unreviewed .NET runtime")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
@@ -342,6 +350,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "openrct2" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || (result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,64}$`).MatchString(result["JOIN_PASSWORD"]))) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "mcgalaxy" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,47}$`).MatchString(result["SERVER_NAME"]) || !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`).MatchString(result["WORLD_NAME"])) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

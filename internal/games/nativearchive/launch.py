@@ -97,6 +97,10 @@ def launch(recipe):
         configure_openra(base, replacements, port)
     if recipe["id"] == "openrct2":
         replacements["world"] = configure_openrct2(base, replacements, port)
+    if recipe["id"] == "mcgalaxy":
+        # Upstream replaces properties on save; newly written identity/config files must stay private.
+        os.umask(0o077)
+        configure_mcgalaxy(base, replacements, port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master|world)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)
