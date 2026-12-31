@@ -316,6 +316,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "left-4-dead-2" && os.Getenv("TYRAVEX_L4D2_TEST_MODE") != "" {
 		values["GAME_MODE"] = os.Getenv("TYRAVEX_L4D2_TEST_MODE")
 	}
+	if recipe.ID == "multi-theft-auto" {
+		values["SERVER_PASSWORD"] = "isolated-dummy-mta-password"
+	}
 	if recipe.ID == "rimworld-together" {
 		values["JOIN_PASSWORD"] = "isolated-dummy-rwt-password"
 	}
@@ -509,6 +512,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "multi-theft-auto" {
+		verifyMTAApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, false)
 	}
@@ -575,6 +581,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "multi-theft-auto" {
+		verifyMTANormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteSavedWorld(t, ctx, id)
 	}
@@ -627,6 +636,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "multi-theft-auto" {
+		verifyMTAApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, true)
@@ -681,6 +693,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "multi-theft-auto" {
+		verifyMTANormalExit(t, ctx, id)
 	}
 	if recipe.ID == "rust" {
 		verifyRustScheduledWipe(t, ctx, manager, id)

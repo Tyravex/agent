@@ -27,7 +27,7 @@ def trusted_url(url):
     sourceforge = parsed.hostname == "downloads.sourceforge.net" or bool(
         re.fullmatch(r"[a-z0-9-]+\.dl\.sourceforge\.net", parsed.hostname or ""))
     if (parsed.scheme != "https" or (not sourceforge and parsed.hostname not in {
-        "github.com", "codeload.github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com", "builds.cuberite.org", "www.unrealsoftware.de", "gtaconnected.com", "cdn.modrinth.com"
+        "github.com", "codeload.github.com", "linux.multitheftauto.com", "mirror.multitheftauto.com", "mirror-cdn.multitheftauto.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "ddnet.org", "factorio.com", "dl.factorio.com", "builds.cuberite.org", "www.unrealsoftware.de", "gtaconnected.com", "cdn.modrinth.com"
     }) or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment):
         raise ValueError("NATIVE_ARTIFACT_HOST_INVALID")
     return url
@@ -222,7 +222,12 @@ def install(recipe, root=Path("/app")):
         staging.mkdir(mode=0o700)
         extract_verified(artifact, staging, recipe["artifact"], recipe["binary"])
         support = recipe.get("supportArtifact")
-        if support:
+        if recipe["id"] == "multi-theft-auto":
+            helper = globals().get("install_mta_packages")
+            if helper is None:
+                from mta_install import install_mta_packages as helper
+            helper(recipe, temporary, staging, download, extract_verified)
+        elif support:
             if recipe["id"] not in ("cs2d", "luanti"):
                 raise ValueError("NATIVE_ARTIFACT_SUPPORT_INVALID")
             # Both independent digests must pass in the same private staging tree before the atomic rename.

@@ -29,8 +29,11 @@ var jarExtraction string
 //go:embed cs2d_download.py
 var cs2dDownload string
 
+//go:embed mta_install.py
+var mtaInstaller string
+
 // InstallScript embeds reviewed extraction helpers so the container needs no project imports.
-var InstallScript = jarExtraction + "\n" + zipExtraction + "\n" + elfExtraction + "\n" + cs2dDownload + "\n" + installScript
+var InstallScript = jarExtraction + "\n" + zipExtraction + "\n" + elfExtraction + "\n" + cs2dDownload + "\n" + mtaInstaller + "\n" + installScript
 
 //go:embed launch.py
 var launchScript string
@@ -86,6 +89,12 @@ var sauerbratenConfiguration string
 //go:embed configuration/rimworld-together.py
 var rimworldTogetherConfiguration string
 
+//go:embed configuration/multi-theft-auto.py
+var mtaConfiguration string
+
+//go:embed mta_supervisor.py
+var mtaSupervisor string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -117,6 +126,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = sauerbratenConfiguration
 	case "rimworld-together":
 		configuration = rimworldTogetherConfiguration
+	case "multi-theft-auto":
+		configuration = mtaConfiguration + "\n" + mtaSupervisor
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -152,29 +163,30 @@ type Artifact struct {
 	MaxUnpackedBytes int64  `json:"maxUnpackedBytes"`
 }
 type Recipe struct {
-	DotnetMajor        int        `json:"dotnetMajor,omitempty"`
-	JavaMajor          int        `json:"javaMajor,omitempty"`
-	Init               bool       `json:"init,omitempty"`
-	ConsoleInput       bool       `json:"consoleInput,omitempty"`
-	Terminal           bool       `json:"terminal,omitempty"`
-	ID                 string     `json:"id"`
-	EggKey             string     `json:"eggKey"`
-	Name               string     `json:"name"`
-	MemoryMB           int64      `json:"memoryMb"`
-	DiskMB             int64      `json:"diskMb"`
-	Binary             string     `json:"binary"`
-	Directory          string     `json:"directory"`
-	Args               []string   `json:"args"`
-	Ports              []Port     `json:"ports"`
-	Variables          []Variable `json:"variables"`
-	StopCommand        string     `json:"stopCommand,omitempty"`
-	StopSignal         string     `json:"stopSignal"`
-	StopTimeoutSeconds int        `json:"stopTimeoutSeconds"`
-	ReadySaveDirectory string     `json:"readySaveDirectory,omitempty"`
-	ReadyPattern       string     `json:"readyPattern"`
-	Upstream           string     `json:"upstream"`
-	Artifact           Artifact   `json:"artifact"`
-	SupportArtifact    *Artifact  `json:"supportArtifact,omitempty"`
+	DotnetMajor           int        `json:"dotnetMajor,omitempty"`
+	JavaMajor             int        `json:"javaMajor,omitempty"`
+	Init                  bool       `json:"init,omitempty"`
+	ConsoleInput          bool       `json:"consoleInput,omitempty"`
+	Terminal              bool       `json:"terminal,omitempty"`
+	ID                    string     `json:"id"`
+	EggKey                string     `json:"eggKey"`
+	Name                  string     `json:"name"`
+	MemoryMB              int64      `json:"memoryMb"`
+	DiskMB                int64      `json:"diskMb"`
+	Binary                string     `json:"binary"`
+	Directory             string     `json:"directory"`
+	Args                  []string   `json:"args"`
+	Ports                 []Port     `json:"ports"`
+	Variables             []Variable `json:"variables"`
+	StopCommand           string     `json:"stopCommand,omitempty"`
+	StopSignal            string     `json:"stopSignal"`
+	StopTimeoutSeconds    int        `json:"stopTimeoutSeconds"`
+	ReadySaveDirectory    string     `json:"readySaveDirectory,omitempty"`
+	ReadyPattern          string     `json:"readyPattern"`
+	Upstream              string     `json:"upstream"`
+	Artifact              Artifact   `json:"artifact"`
+	SupportArtifact       *Artifact  `json:"supportArtifact,omitempty"`
+	ConfigurationArtifact *Artifact  `json:"configurationArtifact,omitempty"`
 }
 
 var recipes = load()
@@ -195,9 +207,12 @@ func load() map[string]Recipe {
 			panic("invalid compiled native archive recipe")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
+		}
+		if recipe.ConfigurationArtifact != nil && recipe.ID != "multi-theft-auto" {
+			panic("unreviewed configuration artifact")
 		}
 		if recipe.JavaMajor != 0 && ((recipe.ID != "mindustry" && recipe.ID != "limbo" && recipe.ID != "nanolimbo") || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
 			panic("unreviewed Java runtime")
@@ -285,6 +300,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "rimworld-together" && (strings.TrimSpace(result["SERVER_NAME"]) == "" || len([]byte(result["JOIN_PASSWORD"])) < 12) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "multi-theft-auto" && strings.TrimSpace(result["SERVER_NAME"]) == "" {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "mindustry" && regexp.MustCompile(`[\x00-\x1f\x7f,]`).MatchString(result["SERVER_NAME"]) {

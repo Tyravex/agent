@@ -1,0 +1,101 @@
+{
+  "id": "multi-theft-auto",
+  "eggKey": "tyravex.multitheftauto.vanilla",
+  "name": "Multi Theft Auto: San Andreas",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "multitheftauto_linux_x64/mta-server64",
+  "directory": "multitheftauto_linux_x64",
+  "args": [
+    "-n",
+    "-t",
+    "-u"
+  ],
+  "ports": [
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 22003,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "resource-http",
+      "protocol": "tcp",
+      "containerPort": 22005,
+      "hostOffset": 2,
+      "purpose": "game"
+    },
+    {
+      "name": "ase-query",
+      "protocol": "udp",
+      "containerPort": 22126,
+      "hostOffset": 123,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex MTA",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "SERVER_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "init": true,
+  "terminal": true,
+  "consoleInput": true,
+  "stopCommand": "shutdown",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Server started and is ready to accept connections!",
+  "upstream": "https://linux.multitheftauto.com/",
+  "artifact": {
+    "url": "https://linux.multitheftauto.com/dl/multitheftauto_linux_x64.tar.gz",
+    "sha256": "3258833f4f3b70e229841df6179ced37e65c50d461635402dc84553887893774",
+    "bytes": 12777771,
+    "format": "tar.gz",
+    "maxEntries": 32,
+    "maxUnpackedBytes": 50331648
+  },
+  "supportArtifact": {
+    "url": "https://mirror.multitheftauto.com/mtasa/resources/mtasa-resources-latest.zip",
+    "sha256": "e169afabef6b897f66d384c29aff41fedab4c22143e9adad05343236c9077622",
+    "bytes": 6228354,
+    "format": "zip",
+    "maxEntries": 4096,
+    "maxUnpackedBytes": 33554432
+  },
+  "configurationArtifact": {
+    "url": "https://linux.multitheftauto.com/dl/baseconfig.tar.gz",
+    "sha256": "161beb7823bc77df9952339e6e7048c61a426bd186ff6313e1e50b3b61804465",
+    "bytes": 11372,
+    "format": "tar.gz",
+    "maxEntries": 16,
+    "maxUnpackedBytes": 65536
+  }
+}

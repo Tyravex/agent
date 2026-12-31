@@ -40,7 +40,7 @@ func TestArchiveSecurityBoundary(t *testing.T) {
 	if err != nil {
 		t.Fatal("Python required for native archive security verification")
 	}
-	command := exec.Command(python, "-B", "-m", "unittest", "install_test", "extraction_zip_test", "extraction_elf_test", "configuration.beammp_test", "beammp_supervisor_test", "cs2d_download_test", "configuration.cs2d_test", "support_artifact_test", "configuration.gtac_test", "mindustry_test", "configuration.limbo_test", "configuration.nanolimbo_test", "configuration.nanolimbo_boundary_test", "configuration.impostor_test", "configuration.rimworld_together_test", "runtime.dotnet10.install_test")
+	command := exec.Command(python, "-B", "-m", "unittest", "install_test", "extraction_zip_test", "extraction_elf_test", "configuration.beammp_test", "beammp_supervisor_test", "cs2d_download_test", "configuration.cs2d_test", "support_artifact_test", "configuration.gtac_test", "mindustry_test", "configuration.limbo_test", "configuration.nanolimbo_test", "configuration.nanolimbo_boundary_test", "configuration.impostor_test", "configuration.rimworld_together_test", "configuration.mta_test", "mta_install_test", "mta_supervisor_test", "runtime.dotnet10.install_test")
 	if out, err := command.CombinedOutput(); err != nil {
 		t.Fatalf("archive boundary failed: %v %s", err, out)
 	}
