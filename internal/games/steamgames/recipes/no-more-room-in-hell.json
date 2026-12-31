@@ -1,0 +1,109 @@
+{
+  "id": "no-more-room-in-hell",
+  "eggKey": "tyravex.nmrih.vanilla",
+  "name": "No More Room in Hell",
+  "appId": 317670,
+  "memoryMb": 1024,
+  "diskMb": 8192,
+  "binary": "srcds_linux",
+  "directory": ".",
+  "terminal": true,
+  "libraryDirectories": [
+    "bin",
+    "nmrih/bin"
+  ],
+  "args": [
+    "-game",
+    "nmrih",
+    "-console",
+    "-strictportbind",
+    "-ip",
+    "0.0.0.0",
+    "-port",
+    "{{port:game}}",
+    "-nohltv",
+    "+map",
+    "{{env:STARTUP_MAP}}",
+    "+maxplayers",
+    "{{env:MAX_PLAYERS}}",
+    "+sv_lan",
+    "{{env:LAN_ONLY}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "STARTUP_MAP",
+      "default": "nmo_broadway",
+      "secret": false,
+      "maxBytes": 32,
+      "choices": [
+        "nmo_anxiety",
+        "nmo_asylum",
+        "nmo_boardwalk",
+        "nmo_broadway",
+        "nmo_broadway2",
+        "nmo_brooklyn",
+        "nmo_cabin",
+        "nmo_chinatown",
+        "nmo_cleopas",
+        "nmo_fema",
+        "nmo_junction",
+        "nmo_lakeside",
+        "nmo_quarantine",
+        "nmo_rockpit",
+        "nmo_shelter",
+        "nmo_shoreline",
+        "nmo_suzhou",
+        "nmo_toxteth",
+        "nmo_toxtethdark",
+        "nmo_underground",
+        "nmo_zephyr",
+        "nms_arpley",
+        "nms_camilla",
+        "nms_campblood",
+        "nms_drugstore",
+        "nms_favela",
+        "nms_flooded",
+        "nms_isolated",
+        "nms_laundry",
+        "nms_midwest",
+        "nms_northway",
+        "nms_notld",
+        "nms_ransack",
+        "nms_silence"
+      ]
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 1,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "1",
+      "secret": false,
+      "maxBytes": 1,
+      "choices": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "consoleInput": true,
+  "stopCommand": "quit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Initialized Workshop for game server.",
+  "upstream": "https://wiki.nomoreroominhell.com/Dedicated_Server_Setup"
+}
