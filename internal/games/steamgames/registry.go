@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 )
 
 //go:embed recipes/*.json
@@ -36,31 +37,39 @@ type PortRange struct {
 	Maximum int `json:"maximum"`
 }
 
+type Profile struct {
+	ID         string `json:"id"`
+	Name       string `json:"name"`
+	Automation string `json:"automation,omitempty"`
+}
+
 type Recipe struct {
-	PrimaryPortRange   *PortRange `json:"primaryPortRange,omitempty"`
-	ReadyProbe         string     `json:"readyProbe,omitempty"`
-	Terminal           bool       `json:"terminal,omitempty"`
-	LibraryDirectories []string   `json:"libraryDirectories,omitempty"`
-	StopCommand        string     `json:"stopCommand,omitempty"`
-	ConsoleInput       bool       `json:"consoleInput,omitempty"`
-	Configuration      string     `json:"configuration,omitempty"`
-	ID                 string     `json:"id"`
-	EggKey             string     `json:"eggKey"`
-	Name               string     `json:"name"`
-	SteamMod           string     `json:"steamMod,omitempty"`
-	AppID              int        `json:"appId"`
-	MemoryMB           int64      `json:"memoryMb"`
-	DiskMB             int64      `json:"diskMb"`
-	Binary             string     `json:"binary"`
-	Directory          string     `json:"directory"`
-	Args               []string   `json:"args"`
-	Ports              []Port     `json:"ports"`
-	Variables          []Variable `json:"variables"`
-	StopSignal         string     `json:"stopSignal"`
-	StopTimeoutSeconds int        `json:"stopTimeoutSeconds"`
-	ReadySaveDirectory string     `json:"readySaveDirectory,omitempty"`
-	ReadyPattern       string     `json:"readyPattern"`
-	Upstream           string     `json:"upstream"`
+	Profiles              []Profile  `json:"profiles,omitempty"`
+	PrimaryPortRange      *PortRange `json:"primaryPortRange,omitempty"`
+	ReadyProbe            string     `json:"readyProbe,omitempty"`
+	Terminal              bool       `json:"terminal,omitempty"`
+	LibraryDirectories    []string   `json:"libraryDirectories,omitempty"`
+	StopCommand           string     `json:"stopCommand,omitempty"`
+	ConsoleInput          bool       `json:"consoleInput,omitempty"`
+	Configuration         string     `json:"configuration,omitempty"`
+	ID                    string     `json:"id"`
+	EggKey                string     `json:"eggKey"`
+	Name                  string     `json:"name"`
+	SteamMod              string     `json:"steamMod,omitempty"`
+	InstallTimeoutSeconds int        `json:"installTimeoutSeconds,omitempty"`
+	AppID                 int        `json:"appId"`
+	MemoryMB              int64      `json:"memoryMb"`
+	DiskMB                int64      `json:"diskMb"`
+	Binary                string     `json:"binary"`
+	Directory             string     `json:"directory"`
+	Args                  []string   `json:"args"`
+	Ports                 []Port     `json:"ports"`
+	Variables             []Variable `json:"variables"`
+	StopSignal            string     `json:"stopSignal"`
+	StopTimeoutSeconds    int        `json:"stopTimeoutSeconds"`
+	ReadySaveDirectory    string     `json:"readySaveDirectory,omitempty"`
+	ReadyPattern          string     `json:"readyPattern"`
+	Upstream              string     `json:"upstream"`
 }
 
 var recipes = load()
@@ -80,6 +89,9 @@ func load() map[string]Recipe {
 		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || recipe.AppID < 1 || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.MemoryMB < 128 || recipe.DiskMB < 1 {
 			panic("invalid built-in Steam recipe")
 		}
+		if recipe.InstallTimeoutSeconds != 0 && (recipe.InstallTimeoutSeconds < 60 || recipe.InstallTimeoutSeconds > 7200) {
+			panic("invalid compiled installation timeout")
+		}
 		if recipe.SteamMod != "" && (recipe.AppID != 90 || recipe.SteamMod != "cstrike") {
 			panic("unreviewed Steam mod")
 		}
@@ -92,6 +104,19 @@ func load() map[string]Recipe {
 		result[recipe.EggKey] = recipe
 	}
 	return result
+}
+
+// Profile IDs are allowlisted by the compiled recipe; automation remains disabled until separately configured.
+func (r Recipe) ValidProfile(id *string) bool {
+	if id == nil {
+		return true
+	}
+	for _, profile := range r.Profiles {
+		if profile.ID == *id {
+			return true
+		}
+	}
+	return false
 }
 func Lookup(key string) (Recipe, bool) { recipe, ok := recipes[key]; return recipe, ok }
 func All() []Recipe {
@@ -124,6 +149,14 @@ func (r Recipe) LastPort() int {
 }
 
 var digits = regexp.MustCompile(`^[0-9]+$`)
+
+// InstallTimeout is trusted recipe metadata, not a remote extension of execution time.
+func (r Recipe) InstallTimeout() time.Duration {
+	if r.InstallTimeoutSeconds != 0 {
+		return time.Duration(r.InstallTimeoutSeconds) * time.Second
+	}
+	return 30 * time.Minute
+}
 
 func (r Recipe) Environment(values map[string]string) (map[string]string, error) {
 	result := map[string]string{}
@@ -194,7 +227,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -207,7 +240,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" {
+	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)

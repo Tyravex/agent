@@ -153,7 +153,7 @@ func ValidateServiceInstallPayloadV2(value ServiceInstallPayloadV2) error {
 		firstPort := 1024
 		if managed {
 			firstPort = recipe.FirstPort()
-			if p.AppID != recipe.AppID || value.Catalog.Startup.Entrypoint == nil || *value.Catalog.Startup.Entrypoint != recipe.Binary {
+			if !recipe.ValidProfile(value.Catalog.ProfileID) || p.AppID != recipe.AppID || value.Catalog.Startup.Entrypoint == nil || *value.Catalog.Startup.Entrypoint != recipe.Binary {
 				return errors.New("native Steam recipe mismatch")
 			}
 			key, mode, memory, disk, lastPort = recipe.EggKey, "steam-game", recipe.MemoryMB, recipe.DiskMB, recipe.LastPort()

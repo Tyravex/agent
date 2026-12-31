@@ -62,4 +62,6 @@ else:
     os.environ['LD_LIBRARY_PATH'] = '/app/.steam-home/.steam/sdk64:/app/.steam-home/.steam/sdk32:' + str(base) + ':' + str(binary.parent)
 os.chdir(directory)
 # execv preserves signal delivery and never invokes a shell with user-provided arguments.
+if recipe.get('configuration') == 'rust':
+    launch_rust(binary, arguments)
 os.execv(str(binary), [str(binary)] + arguments)

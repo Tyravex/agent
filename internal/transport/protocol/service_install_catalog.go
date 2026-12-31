@@ -72,7 +72,7 @@ func ValidateServiceInstallCatalog(value ServiceInstallCatalog) error {
 	}
 	if value.Install.Mode == "steamcmd" {
 		if value.Startup.Mode == "steam-game" {
-			if value.Install.PackageManager != "none" || value.Startup.Entrypoint == nil || !regexp.MustCompile(`^[A-Za-z0-9_./-]{1,160}$`).MatchString(*value.Startup.Entrypoint) || strings.HasPrefix(*value.Startup.Entrypoint, "/") || strings.Contains(*value.Startup.Entrypoint, "..") || value.ProfileID != nil || value.RuntimeVersion != nil {
+			if value.Install.PackageManager != "none" || value.Startup.Entrypoint == nil || !regexp.MustCompile(`^[A-Za-z0-9_./-]{1,160}$`).MatchString(*value.Startup.Entrypoint) || strings.HasPrefix(*value.Startup.Entrypoint, "/") || strings.Contains(*value.Startup.Entrypoint, "..") || (value.ProfileID != nil && !catalogProfile.MatchString(*value.ProfileID)) || value.RuntimeVersion != nil {
 				return errors.New("invalid native Steam catalog")
 			}
 			return nil

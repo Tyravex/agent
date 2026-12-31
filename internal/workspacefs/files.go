@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"errors"
+	"github.com/Tyravex/agent/internal/games/rustserver"
 	"github.com/Tyravex/agent/internal/minecraft"
 	mctools "github.com/Tyravex/agent/internal/minecraft/tools"
 	"github.com/Tyravex/agent/internal/minecraftproxy"
@@ -143,6 +144,9 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 		return nil, err
 	}
 	defer data.Close()
+	if req.Operation == "rust.console" {
+		return rustserver.Command(data, req.Args.Command)
+	}
 	if req.FullVolume {
 		if !strings.HasPrefix(req.Operation, "backup.") {
 			return nil, ErrPath
@@ -176,6 +180,9 @@ func Run(dataDirectory, backupDirectory string, req Request) (map[string]any, er
 
 	if strings.HasPrefix(req.Operation, "backup.") {
 		return runBackup(root, backupDirectory, req)
+	}
+	if req.Operation == "rust.wipe" {
+		return runRustWipe(root, backupDirectory, req)
 	}
 	if req.Operation == "proxy.install" {
 		return installMinecraftProxy(root, req)

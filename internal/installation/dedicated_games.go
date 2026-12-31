@@ -171,7 +171,11 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 	}
 	values = maps.Clone(values)
 	values["TYRAVEX_DISK_MB"] = strconv.FormatInt(p.Resources.DiskMB, 10)
-	installCtx, cancel := context.WithTimeout(ctx, 30*time.Minute)
+	timeout := 30 * time.Minute
+	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
+		timeout = recipe.InstallTimeout()
+	}
+	installCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	if _, err := m.helperWithInputs(installCtx, p, "game-install", image, "/bin/sh", "", values, "-c", script); err != nil {
 		return err

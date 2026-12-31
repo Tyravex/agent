@@ -74,6 +74,27 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	id := fmt.Sprintf("egg-live-%d", time.Now().UnixNano())
 	t.Log("OWNED_NATIVE_ACCEPTANCE_SERVICE_ID=" + id)
 	node := "egg-expansion-test-node"
+	// Opt-in retry reuses only a previous disposable test volume, never a service volume.
+	if reused := os.Getenv("TYRAVEX_NATIVE_REUSE_TEST_ID"); reused != "" {
+		suffix := strings.TrimPrefix(reused, "egg-live-")
+		if len(suffix) != 19 || "egg-live-"+suffix != reused {
+			t.Fatal("invalid disposable retry ID")
+		}
+		if _, err := strconv.ParseUint(suffix, 10, 64); err != nil {
+			t.Fatal("invalid disposable retry ID")
+		}
+		raw, err := exec.Command("docker", "volume", "inspect", volumeName(reused)).Output()
+		var objects []struct{ Labels map[string]string }
+		if err != nil || json.Unmarshal(raw, &objects) != nil || len(objects) != 1 || objects[0].Labels["dev.tyravex.node"] != node || objects[0].Labels["dev.tyravex.service"] != reused {
+			t.Fatal("retry volume ownership mismatch")
+		}
+		if exec.Command("docker", "container", "inspect", containerName(reused)).Run() == nil {
+			t.Fatal("previous runtime has not been cleaned up")
+		}
+		id = reused
+		t.Log("REUSED_OWNED_NATIVE_TEST_VOLUME=" + volumeName(id))
+	}
+
 	budget, err := strconv.ParseUint(os.Getenv("TYRAVEX_GAME_TEST_DOWNLOAD_BUDGET"), 10, 64)
 	if err != nil || budget < 1 {
 		t.Fatal("explicit download budget required")
@@ -108,6 +129,12 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 				}
 			}
 			args[len(args)-1] = "mkdir -p /app/project; cp -R /test-cache/project/. /app/project/; " + args[len(args)-1]
+		}
+		if recipe.ID == "rust" && len(args) > 1 && args[0] == "container" && args[1] == "stop" {
+			state, err := exec.CommandContext(ctx, "docker", "inspect", "--format", "{{.State.Running}}", containerName(id)).Output()
+			if err != nil || strings.TrimSpace(string(state)) != "false" {
+				return "", fmt.Errorf("Rust stop would signal a running process")
+			}
 		}
 		cmd := exec.CommandContext(ctx, "docker", args...)
 		var name string
@@ -181,7 +208,18 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 		t.Fatal(err)
 	}
 	manager.ConfigureConsoleInput(dockerRuntime.NewRuntime().RunServiceInput)
-	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Minute)
+	if recipe.ID == "rust" {
+		manager.workspaceBinary = os.Getenv("TYRAVEX_WORKSPACE_HELPER")
+		if !manager.WorkspaceEnabled() {
+			t.Fatal("Rust acceptance requires the built workspace helper")
+		}
+	}
+	timeout := 40 * time.Minute
+	if !archive {
+		reviewed, _ := steamgames.Lookup(key)
+		timeout = reviewed.InstallTimeout() + 15*time.Minute
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	t.Cleanup(func() {
 		cleanup, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -280,9 +318,33 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if archive && recipe.ID == "ddnet" {
 		values["RCON_PASSWORD"] = "tyravex-isolated-dummy-rcon"
 	}
-	if err := manager.Install(ctx, payload, values); err != nil {
+	if os.Getenv("TYRAVEX_NATIVE_REUSE_TEST_ID") != "" {
+		// The earlier real Install completed before test-artifact copying was interrupted.
+		// Explicit test-only reconstruction must not weaken production volume reconciliation.
+		if archive {
+			t.Fatal("archive retry is not supported by this acceptance path")
+		}
+		if err := protocol.ValidateServiceInstallPayloadV2(payload); err != nil {
+			t.Fatal(err)
+		}
+		if err := validateDedicatedGame(payload, values, true); err != nil {
+			t.Fatal(err)
+		}
+		fingerprint := "isolated-owned-volume-acceptance"
+		state := State{ServiceID: id, NodeID: node, Fingerprint: fingerprint, Image: payload.Runtime.Image, DiskMB: payload.Resources.DiskMB, Configuration: &payload, Ready: true, Prepared: true}
+		if err := manager.setState(state); err != nil {
+			t.Fatal(err)
+		}
+		if err := manager.installDedicatedGame(ctx, payload, values); err != nil {
+			t.Fatalf("official depot revalidation failed: %v", err)
+		}
+		if err := manager.createRuntime(ctx, payload, values, fingerprint); err != nil {
+			t.Fatalf("current runtime creation failed: %v", err)
+		}
+	} else if err := manager.Install(ctx, payload, values); err != nil {
 		t.Fatalf("actual installation failed: %v", err)
 	}
+
 	if os.Getenv("TYRAVEX_NATIVE_STEAM_SAVE_CACHE") == "1" {
 		saveNativeLiveCache(t, ctx, id, node, recipe.ID)
 	}
@@ -331,7 +393,7 @@ query=bytes([255,255,255,255,84])+b'Source Engine Query'+bytes([0])
 try:
  with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as channel:
   channel.settimeout(1)
-  endpoint=('127.0.0.1',int(sys.argv[1]))
+  endpoint=(socket.gethostbyname(socket.gethostname()) if len(sys.argv)>2 and sys.argv[2]=='black-mesa' else '127.0.0.1',int(sys.argv[1]))
   channel.sendto(query,endpoint);data,_=channel.recvfrom(65535)
   if data[:5]==bytes([255,255,255,255,65]):
    channel.sendto(query+data[5:9],endpoint);data,_=channel.recvfrom(65535)
@@ -339,7 +401,7 @@ try:
   print('A2S_READY')
 except Exception:print('WAIT')
 `
-				state, err := run(ctx, "exec", containerName(id), "python3", "-c", probe, strconv.Itoa(queryPort))
+				state, err := run(ctx, "exec", containerName(id), "python3", "-c", probe, strconv.Itoa(queryPort), recipe.ID)
 				ready = err == nil && strings.TrimSpace(state) == "A2S_READY"
 			}
 
@@ -389,6 +451,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("native server readiness timeout: %s", output)
 	}
 	waitReady()
+	if recipe.ID == "rust" {
+		verifyRustApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "impostor" {
 		verifyImpostorApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -431,6 +496,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("graceful stop failed: %v", err)
 	}
+	if recipe.ID == "rust" {
+		verifyRustNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "nanolimbo" {
 		verifyNanoLimboNormalExit(t, ctx, id)
 	}
@@ -448,6 +516,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 		t.Fatalf("restart after stop failed: %v\n%s", err, output)
 	}
 	waitReady()
+	if recipe.ID == "rust" {
+		verifyRustApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
 	if archive && recipe.ID == "impostor" {
 		verifyImpostorApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
@@ -478,6 +549,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("final graceful stop failed: %v", err)
 	}
+	if recipe.ID == "rust" {
+		verifyRustNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "nanolimbo" {
 		verifyNanoLimboNormalExit(t, ctx, id)
 	}
@@ -486,6 +560,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "luanti" {
 		verifyLuantiNormalExit(t, ctx, id)
+	}
+	if recipe.ID == "rust" {
+		verifyRustScheduledWipe(t, ctx, manager, id)
 	}
 	if archive {
 		t.Log("NATIVE_ARCHIVE_LIVE_OK " + recipe.ID)
@@ -511,12 +588,11 @@ func saveNativeLiveCache(t *testing.T, ctx context.Context, id, node, recipeID s
 		if json.Unmarshal(existing, &objects) != nil || len(objects) != 1 || objects[0].Labels["dev.tyravex.task"] != "egg-expansion-cache" {
 			t.Fatal("cache destination ownership mismatch")
 		}
-		return
 	}
 	if out, err := exec.CommandContext(ctx, "docker", "volume", "create", "--label", "dev.tyravex.task=egg-expansion-cache", cache).CombinedOutput(); err != nil {
 		t.Fatalf("create owned cache: %v %s", err, out)
 	}
-	args := []string{"run", "--rm", "--network", "none", "--memory", "256m", "--pids-limit", "32", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", "--user", "0:0", "--mount", "type=volume,source=" + volumeName(id) + ",target=/source,readonly", "--mount", "type=volume,source=" + cache + ",target=/cache", "--entrypoint", "sh", steamgames.RuntimeImage, "-c", "mkdir -p /cache/project; cp -R /source/project/. /cache/project/"}
+	args := []string{"run", "--rm", "--label", "dev.tyravex.node=" + node, "--label", "dev.tyravex.service=" + id, "--network", "none", "--memory", "2g", "--memory-swap", "2g", "--pids-limit", "32", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", "--user", "0:0", "--mount", "type=volume,source=" + volumeName(id) + ",target=/source,readonly", "--mount", "type=volume,source=" + cache + ",target=/cache", "--entrypoint", "sh", steamgames.RuntimeImage, "-c", "rm -rf /cache/project; mkdir -p /cache/project; cp -R /source/project/. /cache/project/"}
 	if out, err := exec.CommandContext(ctx, "docker", args...).CombinedOutput(); err != nil {
 		t.Fatalf("copy owned cache: %v %s", err, out)
 	}

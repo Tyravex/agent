@@ -1,0 +1,104 @@
+{
+  "id": "rust",
+  "eggKey": "tyravex.rust.vanilla",
+  "name": "Rust",
+  "appId": 258550,
+  "memoryMb": 12288,
+  "diskMb": 25600,
+  "installTimeoutSeconds": 3600,
+  "binary": "RustDedicated",
+  "directory": ".",
+  "configuration": "rust",
+  "args": [
+    "-batchmode",
+    "-nographics",
+    "+server.identity",
+    "tyravex",
+    "+server.ip",
+    "0.0.0.0",
+    "+server.port",
+    "{{port:game}}",
+    "+server.queryport",
+    "{{port:query}}",
+    "+server.hostname",
+    "{{env:SERVER_NAME}}",
+    "+server.maxplayers",
+    "{{env:MAX_PLAYERS}}",
+    "+server.seed",
+    "{{env:WORLD_SEED}}",
+    "+server.worldsize",
+    "{{env:WORLD_SIZE}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 28015,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 28016,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Rust",
+      "secret": false,
+      "maxBytes": 100
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "10",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 500
+    },
+    {
+      "name": "WORLD_SEED",
+      "default": "1234",
+      "secret": false,
+      "maxBytes": 10,
+      "min": 0,
+      "max": 2147483647
+    },
+    {
+      "name": "WORLD_SIZE",
+      "default": "1000",
+      "secret": false,
+      "maxBytes": 4,
+      "min": 1000,
+      "max": 6000
+    }
+  ],
+  "consoleInput": true,
+  "stopCommand": "quit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Server startup complete",
+  "readySaveDirectory": "server/tyravex",
+  "upstream": "https://wiki.facepunch.com/rust/Creating-a-server",
+  "profiles": [
+    {
+      "id": "standard",
+      "name": "Standard"
+    },
+    {
+      "id": "auto-wipe",
+      "name": "Auto Wipe",
+      "automation": "rust-wipe",
+      "artwork": {
+        "banner": {
+          "path": "artwork/rust/auto-wipe.png",
+          "sha256": "e9367e7f5d86ddfb45db764e005cda30077ec1a4d4ff014bf58f62a951eb8add"
+        }
+      }
+    }
+  ]
+}

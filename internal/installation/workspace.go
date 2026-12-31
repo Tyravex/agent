@@ -36,7 +36,7 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 		return result, err
 	}
 	defer func() { _ = os.Remove(filepath.Join(directory, "request.json")); _ = os.Remove(directory) }()
-	if strings.HasPrefix(request.Operation, "backup.") {
+	if strings.HasPrefix(request.Operation, "backup.") || request.Operation == "rust.wipe" {
 		request.BackupDefaultProvider = m.backupProvider
 		if m.backupResticBinary != "" {
 			request.ResticBinary = "/tyravex-restic"
@@ -77,11 +77,14 @@ func (m *Manager) workspaceHelper(ctx context.Context, payload protocol.ServiceI
 			}
 		}
 	}
+	if request.Operation == "rust.console" && payload.Egg.Key == "tyravex.rust.vanilla" {
+		network = "container:" + containerName(payload.ServiceID)
+	}
 	if strings.HasPrefix(request.Operation, "minecraft.") && request.Operation != "minecraft.install" && request.MinecraftLive {
 		network = "container:" + containerName(payload.ServiceID)
 	}
 	args = append(args, "--label", "dev.tyravex.job="+requestID, "--network", network, "--user", "0:0", "--cap-add", "CHOWN", "--cap-add", "DAC_OVERRIDE", "--mount", "type=volume,source="+volumeName(payload.ServiceID)+",target=/data,volume-nocopy", "--mount", "type=bind,source="+directory+",target=/request,readonly", "--mount", "type=bind,source="+m.workspaceBinary+",target=/tyravex-helper,readonly")
-	if strings.HasPrefix(request.Operation, "backup.") {
+	if strings.HasPrefix(request.Operation, "backup.") || request.Operation == "rust.wipe" {
 		if m.backupResticBinary != "" {
 			args = append(args, "--mount", "type=bind,source="+m.backupResticBinary+",target=/tyravex-restic,readonly")
 		}
@@ -182,7 +185,7 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 		return result, errors.New("SERVICE_TRANSFER_ACTIVE")
 	}
 	timeout := 120 * time.Second
-	if request.Operation == "software.apply" || strings.HasPrefix(request.Operation, "backup.") {
+	if request.Operation == "software.apply" || request.Operation == "rust.wipe" || strings.HasPrefix(request.Operation, "backup.") {
 		timeout = 900 * time.Second
 	}
 	if strings.HasPrefix(request.Operation, "runtime.") {
@@ -229,6 +232,17 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 	if (request.Operation == "backup.create" || request.Operation == "backup.restore") && strings.TrimSpace(running) == "true" {
 		return result, errors.New("STOP_SERVICE_FOR_BACKUP")
 	}
+	if request.Operation == "rust.wipe" {
+		if state.Configuration.Egg.Key != "tyravex.rust.vanilla" || state.Configuration.Catalog.ProfileID == nil || *state.Configuration.Catalog.ProfileID != "auto-wipe" {
+			return result, errors.New("RUST_WIPE_PROFILE_REQUIRED")
+		}
+		if strings.TrimSpace(running) != "false" {
+			return result, errors.New("STOP_SERVICE_FOR_BACKUP")
+		}
+		if !request.Args.Force || (request.Args.Path != "map" && request.Args.Path != "map-and-blueprints") {
+			return result, errors.New("RUST_WIPE_SCOPE_INVALID")
+		}
+	}
 	if request.Operation == "runtime.console" || request.Operation == "runtime.input" {
 		return m.runtimeConsole(ctx, state, request, strings.TrimSpace(running) == "true")
 	}
@@ -246,7 +260,7 @@ func (m *Manager) Workspace(ctx context.Context, request protocol.WorkspaceReque
 		return protocol.WorkspaceResult{OK: true, Data: map[string]any{"publishedPorts": ports, "portsVerified": verified, "measuredAt": time.Now().UTC().Format(time.RFC3339)}}, nil
 	}
 	helper := workspacefs.Request{Operation: request.Operation, Args: request.Args, MaxBytes: state.DiskMB * 1048576, ProjectDirectory: state.Configuration.Project.Subdirectory, StartupMode: state.Configuration.Catalog.Startup.Mode, PackageManager: state.Configuration.Catalog.Install.PackageManager}
-	if helper.MaxBytes > 2*1024*1024*1024 {
+	if request.Operation != "rust.wipe" && helper.MaxBytes > 2*1024*1024*1024 {
 		helper.MaxBytes = 2 * 1024 * 1024 * 1024
 	}
 	if state.Configuration.Catalog.Startup.Entrypoint != nil {

@@ -19,6 +19,7 @@ func (m *Manager) ConfigureConsoleInput(input func(context.Context, string, stri
 }
 
 func (m *Manager) runtimeConsole(ctx context.Context, state State, request protocol.WorkspaceRequest, running bool) (protocol.WorkspaceResult, error) {
+	rust := state.Configuration.Egg.Key == "tyravex.rust.vanilla"
 	minecraft := state.Configuration.Project.Kind == "minecraft"
 	supported, transport, reason := minecraft, "rcon", "RCON_INPUT"
 	if request.Operation == "runtime.console" && minecraft {
@@ -64,6 +65,9 @@ func (m *Manager) runtimeConsole(ctx context.Context, state State, request proto
 		supported = false
 		reason = "STDIN_NOT_ENABLED"
 	}
+	if rust {
+		supported, transport, reason = m.WorkspaceEnabled(), "webrcon", "APPLICATION_INPUT"
+	}
 	if request.Operation == "runtime.console" {
 		if supported && !running {
 			reason = "STOPPED"
@@ -84,6 +88,9 @@ func (m *Manager) runtimeConsole(ctx context.Context, state State, request proto
 	}
 	if !supported {
 		return protocol.WorkspaceResult{}, errors.New("CONSOLE_STDIN_NOT_ENABLED")
+	}
+	if rust {
+		return m.workspaceHelper(ctx, *state.Configuration, request.RequestID, workspacefs.Request{Operation: "rust.console", Args: workspacefs.Args{Command: input}})
 	}
 	if sevenDays {
 		response, err := m.command(ctx, "exec", containerName(request.ServiceID), "python3", "-c", sevendaystodie.ConsoleScript, input)
