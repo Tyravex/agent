@@ -98,6 +98,9 @@ var mtaSupervisor string
 //go:embed configuration/clone-hero.py
 var cloneHeroConfiguration string
 
+//go:embed configuration/powernukkitx.py
+var powernukkitxConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -133,6 +136,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = mtaConfiguration + "\n" + mtaSupervisor
 	case "clone-hero":
 		configuration = cloneHeroConfiguration
+	case "powernukkitx":
+		configuration = powernukkitxConfiguration + "\n" + stdinSupervisor
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -152,6 +157,7 @@ type Port struct {
 type Variable struct {
 	Name     string   `json:"name"`
 	Default  string   `json:"default"`
+	Required bool     `json:"required,omitempty"`
 	Secret   bool     `json:"secret"`
 	MaxBytes int      `json:"maxBytes"`
 	Choices  []string `json:"choices,omitempty"`
@@ -212,17 +218,17 @@ func load() map[string]Recipe {
 			panic("invalid compiled native archive recipe")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
 		if recipe.ConfigurationArtifact != nil && recipe.ID != "multi-theft-auto" {
 			panic("unreviewed configuration artifact")
 		}
-		if recipe.JavaMajor != 0 && ((recipe.ID != "mindustry" && recipe.ID != "limbo" && recipe.ID != "nanolimbo") || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
+		if recipe.JavaMajor != 0 && ((recipe.ID != "mindustry" && recipe.ID != "limbo" && recipe.ID != "nanolimbo" && recipe.ID != "powernukkitx") || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
 			panic("unreviewed Java runtime")
 		}
-		mainClasses := map[string]string{"limbo": "com.loohp.limbo.Limbo", "nanolimbo": "ua.nanit.limbo.NanoLimbo"}
+		mainClasses := map[string]string{"limbo": "com.loohp.limbo.Limbo", "nanolimbo": "ua.nanit.limbo.NanoLimbo", "powernukkitx": "org.powernukkitx.JarStart"}
 		if recipe.Artifact.MainClass != "" && mainClasses[recipe.ID] != recipe.Artifact.MainClass {
 			panic("unreviewed Java entrypoint")
 		}
@@ -261,7 +267,7 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		if !ok {
 			value = field.Default
 		}
-		if len(value) > field.MaxBytes || strings.ContainsAny(value, "\r\n\x00") {
+		if field.Required && value == "" || len(value) > field.MaxBytes || strings.ContainsAny(value, "\r\n\x00") {
 			return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 		}
 		if field.Min != nil || field.Max != nil {
@@ -314,6 +320,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "mindustry" && regexp.MustCompile(`[\x00-\x1f\x7f,]`).MatchString(result["SERVER_NAME"]) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "powernukkitx" && (result["ACCEPT_LICENSE"] != "true" || strings.TrimSpace(result["SERVER_NAME"]) == "") {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

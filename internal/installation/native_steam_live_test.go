@@ -309,6 +309,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if recipe.ID == "powernukkitx" {
+		values["ACCEPT_LICENSE"] = "true"
+	}
 	// Exercise reviewed factories through the real payload, never through an executable config script.
 	if recipe.ID == "quake-live" && os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY") != "" {
 		values["FACTORY"] = os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY")
@@ -433,6 +436,12 @@ except Exception:print('WAIT')
 					Port     int    `json:"port"`
 				}{}
 				for _, binding := range recipe.Ports {
+					// NetherNet allocates UDP peers on demand; an empty world exposes
+					// TCP signalling. Test its real listener, then verify fixed UDP
+					// configuration separately; client media remains a deployment check.
+					if recipe.ID == "powernukkitx" && binding.Protocol == "udp" {
+						continue
+					}
 					if binding.Purpose == "game" {
 						targets = append(targets, struct {
 							Protocol string `json:"protocol"`
@@ -515,6 +524,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "powernukkitx" {
+		verifyPowerNukkitXApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
@@ -590,6 +602,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "powernukkitx" {
+		verifyPowerNukkitXNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherNormalExit(t, ctx, id)
 	}
@@ -651,6 +666,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "powernukkitx" {
+		verifyPowerNukkitXApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherApplication(t, ctx, manager, id, payload.Project.HostPort, true)
@@ -714,6 +732,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "powernukkitx" {
+		verifyPowerNukkitXNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherNormalExit(t, ctx, id)

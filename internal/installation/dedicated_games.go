@@ -9,6 +9,7 @@ import (
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
+	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"maps"
 	"os"
@@ -100,6 +101,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 			return err
 		}
 		image, label, dockerfile = javaRuntime.Image, javaRuntime.Label, javaRuntime.Dockerfile
+	}
+	if archive && recipe.ID == "powernukkitx" {
+		if err := m.prepareReviewedGameImage(ctx, p, javaRuntime.Image, javaRuntime.Label, javaRuntime.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = pnxRuntime.Image, pnxRuntime.Label, pnxRuntime.Dockerfile
 	}
 	if archive && recipe.DotnetMajor == 10 {
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {

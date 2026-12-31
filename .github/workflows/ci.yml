@@ -46,6 +46,10 @@ jobs:
             exit 1
           fi
 
+      - name: Install reviewed YAML test dependency (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-yaml=6.0.1-2build2
+
       - name: Go vet
         run: go vet ./...
 

@@ -1,0 +1,83 @@
+{
+  "id": "powernukkitx",
+  "eggKey": "tyravex.powernukkitx.vanilla",
+  "name": "PowerNukkitX (Bedrock)",
+  "memoryMb": 1024,
+  "diskMb": 1024,
+  "binary": "server.jar",
+  "directory": ".",
+  "javaMajor": 21,
+  "init": true,
+  "terminal": true,
+  "consoleInput": true,
+  "args": [
+    "-Djava.io.tmpdir=/app/.native-powernukkitx/tmp",
+    "-Xms64M",
+    "-XX:MaxRAMPercentage=60",
+    "-XX:ActiveProcessorCount=2",
+    "-jar",
+    "server.jar",
+    "--accept-license",
+    "--skip-setup",
+    "--language",
+    "eng",
+    "--disable-ansi"
+  ],
+  "ports": [
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 19132,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 19132,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex PowerNukkitX",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "20",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "name": "ACCEPT_LICENSE",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "false",
+        "true"
+      ],
+      "required": true
+    }
+  ],
+  "stopCommand": "stop",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 90,
+  "readyPattern": "For help, type",
+  "upstream": "https://github.com/PowerNukkitX/PowerNukkitX",
+  "artifact": {
+    "url": "https://github.com/PowerNukkitX/PowerNukkitX/releases/download/3.0.8/powernukkitx.jar",
+    "sha256": "f8cbc33827b05d449b1186f8474fb515a76cf13440a11301cd4134f1ab902da5",
+    "bytes": 94186993,
+    "format": "jar",
+    "mainClass": "org.powernukkitx.JarStart",
+    "maxEntries": 45000,
+    "maxUnpackedBytes": 268435456
+  }
+}
