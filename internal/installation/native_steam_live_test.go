@@ -309,6 +309,10 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	// Exercise reviewed factories through the real payload, never through an executable config script.
+	if recipe.ID == "quake-live" && os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY") != "" {
+		values["FACTORY"] = os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY")
+	}
 	for _, field := range recipe.Variables {
 		payload.Variables = append(payload.Variables, protocol.ServiceInstallVariable{Key: field.Name, Required: false})
 	}
@@ -460,6 +464,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "no-more-room-in-hell" {
 		verifyNMRIHApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if recipe.ID == "quake-live" {
+		verifyQuakeLiveApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "impostor" {
 		verifyImpostorApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -514,6 +521,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "no-more-room-in-hell" {
 		verifyNMRIHNormalExit(t, ctx, id)
 	}
+	if recipe.ID == "quake-live" {
+		verifyQuakeLiveNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "nanolimbo" {
 		verifyNanoLimboNormalExit(t, ctx, id)
 	}
@@ -542,6 +552,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "no-more-room-in-hell" {
 		verifyNMRIHApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if recipe.ID == "quake-live" {
+		verifyQuakeLiveApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "impostor" {
 		verifyImpostorApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -584,6 +597,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "no-more-room-in-hell" {
 		verifyNMRIHNormalExit(t, ctx, id)
+	}
+	if recipe.ID == "quake-live" {
+		verifyQuakeLiveNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "nanolimbo" {
 		verifyNanoLimboNormalExit(t, ctx, id)
