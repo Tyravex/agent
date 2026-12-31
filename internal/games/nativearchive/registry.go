@@ -68,6 +68,9 @@ var mindustrySupervisor string
 //go:embed configuration/limbo.py
 var limboConfiguration string
 
+//go:embed configuration/nanolimbo.py
+var nanolimboConfiguration string
+
 //go:embed configuration/impostor.py
 var impostorConfiguration string
 
@@ -92,6 +95,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = mindustryConfiguration + "\n" + mindustrySupervisor
 	case "limbo":
 		configuration = limboConfiguration + "\n" + stdinSupervisor
+	case "nanolimbo":
+		configuration = nanolimboConfiguration + "\n" + stdinSupervisor
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -169,13 +174,16 @@ func load() map[string]Recipe {
 		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip" && recipe.Artifact.Format != "tar.gz" && recipe.Artifact.Format != "elf" && recipe.Artifact.Format != "jar") || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
 			panic("invalid compiled native archive recipe")
 		}
-		if recipe.StopCommand != "" && (!recipe.ConsoleInput || (recipe.ID == "limbo" && recipe.StopCommand != "stop") || (recipe.ID != "limbo" && ((recipe.ID != "beammp" && recipe.ID != "mindustry") || recipe.StopCommand != "exit"))) {
+		// Shutdown commands are selected only by compiled application identity.
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "beammp": "exit", "mindustry": "exit"}
+		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
-		if recipe.JavaMajor != 0 && ((recipe.ID != "mindustry" && recipe.ID != "limbo") || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
+		if recipe.JavaMajor != 0 && ((recipe.ID != "mindustry" && recipe.ID != "limbo" && recipe.ID != "nanolimbo") || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
 			panic("unreviewed Java runtime")
 		}
-		if recipe.Artifact.MainClass != "" && (recipe.ID != "limbo" || recipe.Artifact.MainClass != "com.loohp.limbo.Limbo") {
+		mainClasses := map[string]string{"limbo": "com.loohp.limbo.Limbo", "nanolimbo": "ua.nanit.limbo.NanoLimbo"}
+		if recipe.Artifact.MainClass != "" && mainClasses[recipe.ID] != recipe.Artifact.MainClass {
 			panic("unreviewed Java entrypoint")
 		}
 		if recipe.DotnetMajor != 0 && (recipe.ID != "impostor" || recipe.DotnetMajor != 10 || recipe.Artifact.Format != "tar.gz" || recipe.JavaMajor != 0) {

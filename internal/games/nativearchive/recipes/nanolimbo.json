@@ -1,0 +1,59 @@
+{
+  "id": "nanolimbo",
+  "eggKey": "tyravex.nanolimbo.vanilla",
+  "name": "NanoLimbo",
+  "memoryMb": 256,
+  "diskMb": 128,
+  "binary": "server.jar",
+  "directory": ".",
+  "init": true,
+  "consoleInput": true,
+  "terminal": true,
+  "javaMajor": 21,
+  "args": [
+    "-Xms16M",
+    "-XX:MaxRAMPercentage=50",
+    "-XX:ActiveProcessorCount=1",
+    "-jar",
+    "server.jar"
+  ],
+  "ports": [
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 25565,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex NanoLimbo",
+      "secret": false,
+      "maxBytes": 60
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 256
+    }
+  ],
+  "stopCommand": "stop",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Server started on",
+  "upstream": "https://github.com/Nan1t/NanoLimbo",
+  "artifact": {
+    "url": "https://github.com/Nan1t/NanoLimbo/releases/download/v1.14.0/NanoLimbo.jar",
+    "bytes": 5447859,
+    "sha256": "5d821d704271022dff02db6480be35852b071454677c5002a6bc2f022c995113",
+    "format": "jar",
+    "mainClass": "ua.nanit.limbo.NanoLimbo",
+    "maxEntries": 8000,
+    "maxUnpackedBytes": 67108864
+  }
+}

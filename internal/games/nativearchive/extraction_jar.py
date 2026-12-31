@@ -29,7 +29,7 @@ def extract_jar_verified(archive_path, destination, artifact, binary, validate_n
             raise ValueError('NATIVE_ARCHIVE_MANIFEST_INVALID')
         data = archive.read(manifest).replace(b'\r\n', b'\n').replace(b'\r', b'\n')
         main = artifact.get('mainClass', 'mindustry.server.ServerLauncher')
-        if main not in ('mindustry.server.ServerLauncher', 'com.loohp.limbo.Limbo') or sum(line == ('Main-Class: '+main).encode() for line in data.splitlines()) != 1:
+        if main not in ('mindustry.server.ServerLauncher', 'com.loohp.limbo.Limbo', 'ua.nanit.limbo.NanoLimbo') or sum(line == ('Main-Class: '+main).encode() for line in data.splitlines()) != 1:
             raise ValueError('NATIVE_ARCHIVE_MANIFEST_INVALID')
     if validate_name(binary, False) != 'server.jar':
         raise ValueError('NATIVE_ARCHIVE_BINARY_MISSING')

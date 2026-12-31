@@ -72,6 +72,7 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 		t.Fatal("invalid live recipe metadata")
 	}
 	id := fmt.Sprintf("egg-live-%d", time.Now().UnixNano())
+	t.Log("OWNED_NATIVE_ACCEPTANCE_SERVICE_ID=" + id)
 	node := "egg-expansion-test-node"
 	budget, err := strconv.ParseUint(os.Getenv("TYRAVEX_GAME_TEST_DOWNLOAD_BUDGET"), 10, 64)
 	if err != nil || budget < 1 {
@@ -80,6 +81,19 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	var mu sync.Mutex
 	measured := map[string]uint64{}
 	run := func(ctx context.Context, args ...string) (string, error) {
+		// Low-impact acceptance can require existing images and refuse accidental pulls/builds.
+		if os.Getenv("TYRAVEX_NATIVE_TEST_CACHED_IMAGES_ONLY") == "1" && len(args) > 0 {
+			// The production manager refreshes pinned images. Offline acceptance instead
+			// verifies the same image locally and never invokes the registry.
+			if len(args) == 3 && args[0] == "image" && args[1] == "pull" {
+				args = []string{"image", "inspect", args[2]}
+			} else if args[0] == "pull" || args[0] == "build" || (args[0] == "image" && len(args) > 1 && (args[1] == "pull" || args[1] == "build")) {
+				return "", fmt.Errorf("test requires already cached images")
+			}
+			if len(args) > 1 && args[0] == "container" && (args[1] == "run" || args[1] == "create") {
+				args = append(args[:2], append([]string{"--pull", "never"}, args[2:]...)...)
+			}
+		}
 		// Reuse only this task's labeled, read-only download cache; Steam still validates the official files.
 		if os.Getenv("TYRAVEX_NATIVE_STEAM_CACHE") == "1" && len(args) > 1 && args[0] == "container" && args[1] == "run" && strings.Contains(strings.Join(args, " "), "+app_update") {
 			cache := "tyravex-egg-cache-" + recipe.ID
@@ -179,6 +193,15 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 			_ = os.WriteFile(os.Getenv("TYRAVEX_GAME_FAILURE_LOG"), logs, 0600)
 		}
 		for _, kind := range []string{"container", "volume"} {
+			// Keep successful disposable data until the corresponding Egg is published.
+			if kind == "volume" && os.Getenv("TYRAVEX_NATIVE_RETAIN_TEST_VOLUME") == "1" {
+				t.Log("RETAINED_NATIVE_TEST_VOLUME=" + volumeName(id))
+				continue
+			}
+			if kind == "volume" && t.Failed() && os.Getenv("TYRAVEX_NATIVE_RETAIN_FAILED_VOLUME") == "1" {
+				t.Log("RETAINED_NATIVE_TEST_VOLUME=" + volumeName(id))
+				continue
+			}
 			name := containerName(id)
 			if kind == "volume" {
 				name = volumeName(id)
@@ -221,9 +244,21 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 		t.Logf("NATIVE_STEAM_DOWNLOAD_BYTES=%d", total)
 	})
 	entry := recipe.Binary
-	payload := protocol.ServiceInstallPayloadV2{FormatVersion: 2, ServiceID: id, JobID: "job-native-live", NodeID: node, Egg: protocol.ServiceInstallEgg{ID: "egg-test", Key: key, Version: "1.0.0"}, Resources: protocol.ServiceInstallResources{MemoryMB: recipe.MemoryMB, CPUPercent: 100, DiskMB: recipe.DiskMB}, Catalog: protocol.ServiceInstallCatalog{WorkingDirectory: "/app", Install: protocol.ServiceCatalogInstall{Mode: "steamcmd", PackageManager: "none"}, Startup: protocol.ServiceCatalogStartup{Mode: "steam-game", Entrypoint: &entry}}, Project: protocol.ServiceGitProject{Kind: "steam", AppID: recipe.AppID, HostPort: func() int {
+	payload := protocol.ServiceInstallPayloadV2{FormatVersion: 2, ServiceID: id, JobID: "job-native-live", NodeID: node, Egg: protocol.ServiceInstallEgg{ID: "egg-test", Key: key, Version: "1.0.0"}, Resources: protocol.ServiceInstallResources{MemoryMB: recipe.MemoryMB, CPUPercent: func() int64 {
+		if recipe.ID == "nanolimbo" {
+			return 25
+		}
+		return 100
+	}(), DiskMB: recipe.DiskMB}, Catalog: protocol.ServiceInstallCatalog{WorkingDirectory: "/app", Install: protocol.ServiceCatalogInstall{Mode: "steamcmd", PackageManager: "none"}, Startup: protocol.ServiceCatalogStartup{Mode: "steam-game", Entrypoint: &entry}}, Project: protocol.ServiceGitProject{Kind: "steam", AppID: recipe.AppID, HostPort: func() int {
 		if recipe.PrimaryPortRange != nil {
 			return recipe.PrimaryPortRange.Minimum + 1
+		}
+		if raw := os.Getenv("TYRAVEX_NATIVE_GAME_TEST_PORT"); raw != "" {
+			port, err := strconv.Atoi(raw)
+			if err != nil || port < 1024 || port > 65520 {
+				t.Fatal("invalid explicit test port")
+			}
+			return port
 		}
 		return 32170
 	}(), HostIP: "127.0.0.1", Subdirectory: "."}, DiskPolicy: "MONITORED_STOP", Variables: []protocol.ServiceInstallVariable{}}
@@ -360,6 +395,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "limbo" {
 		verifyLimboApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "nanolimbo" {
+		verifyNanoLimboApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, false)
 	}
@@ -387,6 +425,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("graceful stop failed: %v", err)
 	}
+	if archive && recipe.ID == "nanolimbo" {
+		verifyNanoLimboNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteSavedWorld(t, ctx, id)
 	}
@@ -400,6 +441,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "limbo" {
 		verifyLimboApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "nanolimbo" {
+		verifyNanoLimboApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "mindustry" {
 		verifyMindustryApplication(t, ctx, manager, id, true)
@@ -415,6 +459,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if err := manager.Stop(ctx, id); err != nil {
 		t.Fatalf("final graceful stop failed: %v", err)
+	}
+	if archive && recipe.ID == "nanolimbo" {
+		verifyNanoLimboNormalExit(t, ctx, id)
 	}
 	if archive {
 		t.Log("NATIVE_ARCHIVE_LIVE_OK " + recipe.ID)
