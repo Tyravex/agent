@@ -104,6 +104,12 @@ var powernukkitxConfiguration string
 //go:embed configuration/openra.py
 var openraConfiguration string
 
+//go:embed configuration/openrct2.py
+var openrct2Configuration string
+
+//go:embed openrct2_supervisor.py
+var openrct2Supervisor string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -141,6 +147,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = cloneHeroConfiguration
 	case "powernukkitx":
 		configuration = powernukkitxConfiguration + "\n" + stdinSupervisor
+	case "openrct2":
+		configuration = openrct2Configuration + "\n" + openrct2Supervisor
 	case "openra":
 		configuration = openraConfiguration
 	case "impostor":
@@ -223,7 +231,7 @@ func load() map[string]Recipe {
 			panic("invalid compiled native archive recipe")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
@@ -331,6 +339,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "openra" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || (result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,64}$`).MatchString(result["JOIN_PASSWORD"]))) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "openrct2" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || (result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,64}$`).MatchString(result["JOIN_PASSWORD"]))) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

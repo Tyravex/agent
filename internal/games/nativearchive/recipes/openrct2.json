@@ -1,0 +1,88 @@
+{
+  "id": "openrct2",
+  "eggKey": "tyravex.openrct2.vanilla",
+  "name": "OpenRCT2",
+  "memoryMb": 1024,
+  "diskMb": 1024,
+  "binary": "bin/openrct2-cli",
+  "directory": ".",
+  "init": true,
+  "consoleInput": true,
+  "args": [
+    "host",
+    "{world}",
+    "--headless",
+    "--verbose",
+    "--port",
+    "{game}",
+    "--address",
+    "0.0.0.0",
+    "--user-data-path",
+    "/app/project/userdata",
+    "--openrct2-data-path",
+    "/app/project/share/openrct2"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "tcp",
+      "containerPort": 11753,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex OpenRCT2",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "ADVERTISE_ONLINE",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "PAUSE_EMPTY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Listening for clients on",
+  "upstream": "https://github.com/OpenRCT2/OpenRCT2",
+  "artifact": {
+    "url": "https://codeload.github.com/OpenRCT2/OpenRCT2/tar.gz/refs/tags/v0.5.8",
+    "sha256": "5a62a2e18f04603ced27b8f12453e7af23a190f6e4a4e715042808d2eb3eafd6",
+    "bytes": 31488389,
+    "format": "tar.gz",
+    "maxEntries": 16000,
+    "maxUnpackedBytes": 134217728
+  }
+}

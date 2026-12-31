@@ -10,6 +10,7 @@ import (
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
 	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
+	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	"maps"
@@ -121,6 +122,9 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = openraRuntime.Image, openraRuntime.Label, openraRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "openrct2" {
+		image, label, dockerfile = openrct2Runtime.Image, openrct2Runtime.Label, openrct2Runtime.Dockerfile
+	}
 	if archive && recipe.ID == "openmp" {
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
 			return err
@@ -153,6 +157,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 			return err
 		}
 	}
+	if label == openrct2Runtime.Label {
+		if err = os.WriteFile(filepath.Join(directory, "source.py"), openrct2Runtime.SourceBuilder, 0600); err != nil {
+			return err
+		}
+	}
 	if label == dotnet10.Label {
 		if err = os.WriteFile(filepath.Join(directory, "install.py"), dotnet10.Installer, 0600); err != nil {
 			return err
@@ -181,6 +190,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
 		if recipe.ID == "openra" {
 			image, script = openraRuntime.Image, openraRuntime.Installer
+		}
+		if recipe.ID == "openrct2" {
+			image, script = openrct2Runtime.Image, openrct2Runtime.Installer
 		}
 		_, err = m.helperWithInputs(installCtx, p, "native-install", image, "python3", "", nil, "-c", script, string(raw))
 		return err

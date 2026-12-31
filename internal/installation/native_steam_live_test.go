@@ -102,6 +102,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	var mu sync.Mutex
 	measured := map[string]uint64{}
 	run := func(ctx context.Context, args ...string) (string, error) {
+		if len(args) >= 2 && args[0] == "container" && args[1] == "create" {
+			return dockerRuntime.NewRuntime().RunManagedCommand(ctx, args...)
+		}
 		// Low-impact acceptance can require existing images and refuse accidental pulls/builds.
 		if os.Getenv("TYRAVEX_NATIVE_TEST_CACHED_IMAGES_ONLY") == "1" && len(args) > 0 {
 			// The production manager refreshes pinned images. Offline acceptance instead
@@ -311,6 +314,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	values := map[string]string{}
 	if recipe.ID == "powernukkitx" {
 		values["ACCEPT_LICENSE"] = "true"
+	}
+	if recipe.ID == "openrct2" {
+		values["JOIN_PASSWORD"] = "isolated-openrct2-1234"
 	}
 	if recipe.ID == "openra" {
 		values["JOIN_PASSWORD"] = "isolated-openra-1234"
@@ -543,6 +549,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "openrct2" {
+		verifyOpenRCT2Application(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "openra" {
 		verifyOpenRAApplication(t, ctx, id, payload.Project.HostPort, values["GAME_MOD"], false)
 	}
@@ -631,6 +640,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "openrct2" {
+		verifyOpenRCT2NormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "openra" {
 		verifyOpenRANormalExit(t, ctx, id)
 	}
@@ -704,6 +716,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "openrct2" {
+		verifyOpenRCT2Application(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "openra" {
 		verifyOpenRAApplication(t, ctx, id, payload.Project.HostPort, values["GAME_MOD"], true)
@@ -779,6 +794,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "openrct2" {
+		verifyOpenRCT2NormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "openra" {
 		verifyOpenRANormalExit(t, ctx, id)
