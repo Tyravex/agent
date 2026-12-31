@@ -266,7 +266,15 @@ func (r Recipe) InstallScript() string {
 	if r.ID == "garrys-mod" && r.AppID == 4020 {
 		updates = "+app_update 4020 -beta public validate"
 	}
+	// Steam's free-to-download platform metadata currently requires a Windows download pass.
+	// Those files are never executed: the subsequent Linux validation and ELF checks are mandatory.
+	if r.ID == "left-4-dead-2" && r.AppID == 222860 {
+		updates = "+@sSteamCmdForcePlatformType windows +app_update 222860 validate +@sSteamCmdForcePlatformType linux +app_update 222860 validate"
+	}
 	verification := ""
+	if r.ID == "left-4-dead-2" && r.AppID == 222860 {
+		verification = "test \"$(od -An -tx1 -N4 /app/project/srcds_linux | tr -d ' \\n')\" = 7f454c46"
+	}
 	if r.SteamMod == "cstrike" {
 		// HLDS may expose partial depots after one pass. Repeat only this fixed application, then verify the mod.
 		updates = "+app_set_config 90 mod cstrike +app_update 90 validate +app_update 90 validate +app_update 90 validate"

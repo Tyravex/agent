@@ -313,6 +313,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "quake-live" && os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY") != "" {
 		values["FACTORY"] = os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY")
 	}
+	if recipe.ID == "left-4-dead-2" && os.Getenv("TYRAVEX_L4D2_TEST_MODE") != "" {
+		values["GAME_MODE"] = os.Getenv("TYRAVEX_L4D2_TEST_MODE")
+	}
 	for _, field := range recipe.Variables {
 		payload.Variables = append(payload.Variables, protocol.ServiceInstallVariable{Key: field.Name, Required: false})
 	}
@@ -397,7 +400,7 @@ query=bytes([255,255,255,255,84])+b'Source Engine Query'+bytes([0])
 try:
  with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as channel:
   channel.settimeout(1)
-  endpoint=(socket.gethostbyname(socket.gethostname()) if len(sys.argv)>2 and sys.argv[2] in ('black-mesa','garrys-mod') else '127.0.0.1',int(sys.argv[1]))
+  endpoint=(socket.gethostbyname(socket.gethostname()) if len(sys.argv)>2 and sys.argv[2] in ('black-mesa','garrys-mod','left-4-dead-2') else '127.0.0.1',int(sys.argv[1]))
   channel.sendto(query,endpoint);data,_=channel.recvfrom(65535)
   if data[:5]==bytes([255,255,255,255,65]):
    channel.sendto(query+data[5:9],endpoint);data,_=channel.recvfrom(65535)
@@ -464,6 +467,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "garrys-mod" {
 		verifyGarrysModApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if recipe.ID == "left-4-dead-2" {
+		verifyLeft4Dead2Application(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if recipe.ID == "no-more-room-in-hell" {
 		verifyNMRIHApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
@@ -524,6 +530,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "garrys-mod" {
 		verifyGarrysModNormalExit(t, ctx, id)
 	}
+	if recipe.ID == "left-4-dead-2" {
+		verifyLeft4Dead2NormalExit(t, ctx, id)
+	}
 	if recipe.ID == "no-more-room-in-hell" {
 		verifyNMRIHNormalExit(t, ctx, id)
 	}
@@ -558,6 +567,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "garrys-mod" {
 		verifyGarrysModApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if recipe.ID == "left-4-dead-2" {
+		verifyLeft4Dead2Application(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if recipe.ID == "no-more-room-in-hell" {
 		verifyNMRIHApplication(t, ctx, manager, id, payload.Project.HostPort, true)
@@ -606,6 +618,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "garrys-mod" {
 		verifyGarrysModNormalExit(t, ctx, id)
+	}
+	if recipe.ID == "left-4-dead-2" {
+		verifyLeft4Dead2NormalExit(t, ctx, id)
 	}
 	if recipe.ID == "no-more-room-in-hell" {
 		verifyNMRIHNormalExit(t, ctx, id)

@@ -1,0 +1,86 @@
+{
+  "id": "left-4-dead-2",
+  "eggKey": "tyravex.left4dead2.vanilla",
+  "name": "Left 4 Dead 2",
+  "appId": 222860,
+  "memoryMb": 1024,
+  "diskMb": 16384,
+  "binary": "srcds_linux",
+  "directory": ".",
+  "terminal": true,
+  "libraryDirectories": [
+    "bin",
+    "left4dead2/bin"
+  ],
+  "args": [
+    "-game",
+    "left4dead2",
+    "-console",
+    "-strictportbind",
+    "-ip",
+    "0.0.0.0",
+    "-port",
+    "{{port:game}}",
+    "-nohltv",
+    "+sv_lan",
+    "{{env:LAN_ONLY}}",
+    "+sv_allow_lobby_connect_only",
+    "0",
+    "+sv_gametypes",
+    "{{env:GAME_MODE}}",
+    "+mp_gamemode",
+    "{{env:GAME_MODE}}",
+    "+map",
+    "{{env:STARTUP_MAP}}",
+    "{{env:GAME_MODE}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "STARTUP_MAP",
+      "default": "c1m1_hotel",
+      "secret": false,
+      "maxBytes": 32,
+      "choices": [
+        "c1m1_hotel",
+        "c2m1_highway"
+      ]
+    },
+    {
+      "name": "GAME_MODE",
+      "default": "coop",
+      "secret": false,
+      "maxBytes": 8,
+      "choices": [
+        "coop",
+        "realism",
+        "versus"
+      ]
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "1",
+      "secret": false,
+      "maxBytes": 1,
+      "choices": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "consoleInput": true,
+  "stopCommand": "quit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "",
+  "upstream": "https://developer.valvesoftware.com/wiki/Left_4_Dead_2/Dedicated_Server",
+  "readyProbe": "a2s"
+}
