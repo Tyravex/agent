@@ -1,0 +1,68 @@
+{
+  "id": "clone-hero",
+  "eggKey": "tyravex.clonehero.vanilla",
+  "name": "Clone Hero Standalone Server",
+  "memoryMb": 512,
+  "diskMb": 512,
+  "binary": "build/linux-x64/Server",
+  "directory": "build/linux-x64",
+  "args": [
+    "--name",
+    "{SERVER_NAME}",
+    "--address",
+    "0.0.0.0",
+    "--port",
+    "{game}",
+    "--instanceCount",
+    "1",
+    "--nopass"
+  ],
+  "ports": [
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 14242,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Clone Hero",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "4",
+      "secret": false,
+      "maxBytes": 1,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "name": "MAX_SPECTATORS",
+      "default": "4",
+      "secret": false,
+      "maxBytes": 1,
+      "min": 0,
+      "max": 4
+    }
+  ],
+  "init": true,
+  "terminal": true,
+  "consoleInput": false,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 30,
+  "readyPattern": "Server running...",
+  "upstream": "https://clonehero.net/",
+  "artifact": {
+    "url": "https://github.com/clonehero-game/releases/releases/download/v1.1.0.6169-final/CloneHero-StandaloneServer.zip",
+    "sha256": "8247ac9e0830acbb1f938893b56c907ba3febfacfc77a5d52d0d40a0fbae93b2",
+    "bytes": 71728916,
+    "format": "zip",
+    "maxEntries": 32,
+    "maxUnpackedBytes": 201326592
+  }
+}

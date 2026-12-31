@@ -509,6 +509,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "sauerbraten" {
 		verifySauerbratenApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "clone-hero" {
+		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
@@ -578,6 +581,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "sauerbraten" {
 		verifySauerbratenNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "clone-hero" {
+		verifyCloneHeroNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherNormalExit(t, ctx, id)
 	}
@@ -633,6 +639,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "sauerbraten" {
 		verifySauerbratenApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "clone-hero" {
+		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherApplication(t, ctx, manager, id, payload.Project.HostPort, true)
@@ -690,6 +699,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "sauerbraten" {
 		verifySauerbratenNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "clone-hero" {
+		verifyCloneHeroNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "rimworld-together" {
 		verifyRimWorldTogetherNormalExit(t, ctx, id)

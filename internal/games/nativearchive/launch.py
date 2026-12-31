@@ -89,6 +89,8 @@ def launch(recipe):
         configure_rimworld_together(base, directory, replacements, port)
     if recipe["id"] == "multi-theft-auto":
         configure_mta(directory, replacements, port)
+    if recipe["id"] == "clone-hero":
+        configure_clone_hero(base, directory, replacements, port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master|world)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
     os.chdir(directory)

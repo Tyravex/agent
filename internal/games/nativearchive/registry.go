@@ -95,6 +95,9 @@ var mtaConfiguration string
 //go:embed mta_supervisor.py
 var mtaSupervisor string
 
+//go:embed configuration/clone-hero.py
+var cloneHeroConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -128,6 +131,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = rimworldTogetherConfiguration
 	case "multi-theft-auto":
 		configuration = mtaConfiguration + "\n" + mtaSupervisor
+	case "clone-hero":
+		configuration = cloneHeroConfiguration
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -303,6 +308,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "multi-theft-auto" && strings.TrimSpace(result["SERVER_NAME"]) == "" {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "clone-hero" && strings.TrimSpace(result["SERVER_NAME"]) == "" {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "mindustry" && regexp.MustCompile(`[\x00-\x1f\x7f,]`).MatchString(result["SERVER_NAME"]) {
