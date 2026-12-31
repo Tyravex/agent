@@ -1,0 +1,75 @@
+{
+  "id": "left-4-dead",
+  "eggKey": "tyravex.left4dead.vanilla",
+  "name": "Left 4 Dead",
+  "appId": 222840,
+  "memoryMb": 1024,
+  "diskMb": 16384,
+  "binary": "srcds_linux",
+  "directory": ".",
+  "terminal": true,
+  "libraryDirectories": [
+    "bin",
+    "left4dead/bin"
+  ],
+  "args": [
+    "-game",
+    "left4dead",
+    "-console",
+    "-strictportbind",
+    "-ip",
+    "0.0.0.0",
+    "-port",
+    "{{port:game}}",
+    "-nohltv",
+    "+sv_lan",
+    "{{env:LAN_ONLY}}",
+    "+sv_allow_lobby_connect_only",
+    "0",
+    "+sv_gametypes",
+    "coop",
+    "+mp_gamemode",
+    "coop",
+    "+map",
+    "{{env:STARTUP_MAP}}",
+    "coop"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "STARTUP_MAP",
+      "default": "l4d_hospital01_apartment",
+      "secret": false,
+      "maxBytes": 40,
+      "choices": [
+        "l4d_hospital01_apartment",
+        "l4d_farm01_hilltop"
+      ]
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "1",
+      "secret": false,
+      "maxBytes": 1,
+      "choices": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "consoleInput": true,
+  "stopCommand": "quit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "",
+  "upstream": "https://developer.valvesoftware.com/wiki/Left_4_Dead_Dedicated_Server",
+  "readyProbe": "a2s"
+}

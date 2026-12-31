@@ -271,8 +271,12 @@ func (r Recipe) InstallScript() string {
 	if r.ID == "left-4-dead-2" && r.AppID == 222860 {
 		updates = "+@sSteamCmdForcePlatformType windows +app_update 222860 validate +@sSteamCmdForcePlatformType linux +app_update 222860 validate"
 	}
+	// Pin the original game's native depot even if Steam cached another platform preference.
+	if r.ID == "left-4-dead" && r.AppID == 222840 {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 222840 validate"
+	}
 	verification := ""
-	if r.ID == "left-4-dead-2" && r.AppID == 222860 {
+	if r.ID == "left-4-dead-2" && r.AppID == 222860 || r.ID == "left-4-dead" && r.AppID == 222840 {
 		verification = "test \"$(od -An -tx1 -N4 /app/project/srcds_linux | tr -d ' \\n')\" = 7f454c46"
 	}
 	if r.SteamMod == "cstrike" {
