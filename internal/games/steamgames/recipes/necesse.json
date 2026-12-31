@@ -1,0 +1,72 @@
+{
+  "id": "necesse",
+  "eggKey": "tyravex.necesse.vanilla",
+  "name": "Necesse",
+  "appId": 1169370,
+  "memoryMb": 1024,
+  "diskMb": 2048,
+  "binary": "jre/bin/java",
+  "directory": ".",
+  "configuration": "necesse",
+  "consoleInput": true,
+  "args": [
+    "-Duser.home=/app/project",
+    "-Xms256M",
+    "-XX:MaxRAMPercentage=70.0",
+    "-XX:ActiveProcessorCount=2",
+    "-jar",
+    "Server.jar",
+    "-nogui",
+    "-localdir",
+    "-world",
+    "{{env:WORLD_NAME}}",
+    "-port",
+    "{{port:game}}",
+    "-slots",
+    "{{env:MAX_PLAYERS}}",
+    "-ip",
+    "0.0.0.0"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 14159,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "WORLD_NAME",
+      "default": "Tyravex",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "PAUSE_WHEN_EMPTY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "stopCommand": "stop",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Started server using port",
+  "readySaveDirectory": "saves/worlds",
+  "upstream": "https://necessewiki.com/Multiplayer-Linux",
+  "terminal": true
+}

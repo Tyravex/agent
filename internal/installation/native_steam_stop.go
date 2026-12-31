@@ -37,6 +37,19 @@ func (m *Manager) stopNativeSteamGame(ctx context.Context, id string, recipe ste
 		}
 		return m.verifyRustShutdown(ctx, id)
 	}
+	if recipe.ID == "necesse" {
+		running, err := m.command(ctx, "container", "inspect", "--format", "{{.State.Running}}", containerName(id))
+		if err != nil {
+			return err
+		}
+		if strings.TrimSpace(running) != "true" {
+			return nil
+		}
+		if err := m.stopNativeGame(ctx, id, recipe.StopSignal, recipe.StopCommand, recipe.StopTimeoutSeconds); err != nil {
+			return err
+		}
+		return m.verifyNecesseShutdown(ctx, id)
+	}
 	return m.stopNativeGame(ctx, id, recipe.StopSignal, recipe.StopCommand, recipe.StopTimeoutSeconds)
 }
 

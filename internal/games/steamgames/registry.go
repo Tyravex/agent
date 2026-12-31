@@ -95,7 +95,7 @@ func load() map[string]Recipe {
 		if recipe.SteamMod != "" && (recipe.AppID != 90 || recipe.SteamMod != "cstrike") {
 			panic("unreviewed Steam mod")
 		}
-		if recipe.StopCommand != "" && ((recipe.StopCommand != "quit" && !(recipe.ID == "dont-starve-together" && recipe.AppID == 343050 && recipe.StopCommand == "c_shutdown()")) || !recipe.ConsoleInput) {
+		if recipe.StopCommand != "" && ((recipe.StopCommand != "quit" && !(recipe.ID == "necesse" && recipe.AppID == 1169370 && recipe.StopCommand == "stop") && !(recipe.ID == "dont-starve-together" && recipe.AppID == 343050 && recipe.StopCommand == "c_shutdown()")) || !recipe.ConsoleInput) {
 			panic("unreviewed Steam stop command")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
@@ -190,6 +190,10 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
 		}
 	}
+	// World names are file stems, not owner-provided paths or launcher flags.
+	if r.ID == "necesse" && !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`).MatchString(result["WORLD_NAME"]) {
+		return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+	}
 	if r.ID == "dont-starve-together" {
 		token := result["CLUSTER_TOKEN"]
 		if result["LAN_ONLY"] == "false" && token == "" {
@@ -227,7 +231,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -240,7 +244,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" {
+	if recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)

@@ -454,6 +454,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "rust" {
 		verifyRustApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if recipe.ID == "necesse" {
+		verifyNecesseApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "impostor" {
 		verifyImpostorApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -502,6 +505,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "rust" {
 		verifyRustNormalExit(t, ctx, id)
 	}
+	if recipe.ID == "necesse" {
+		verifyNecesseNormalExit(t, ctx, manager, id)
+	}
 	if archive && recipe.ID == "nanolimbo" {
 		verifyNanoLimboNormalExit(t, ctx, id)
 	}
@@ -524,6 +530,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	waitReady()
 	if recipe.ID == "rust" {
 		verifyRustApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if recipe.ID == "necesse" {
+		verifyNecesseApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "impostor" {
 		verifyImpostorApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -560,6 +569,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "rust" {
 		verifyRustNormalExit(t, ctx, id)
+	}
+	if recipe.ID == "necesse" {
+		verifyNecesseNormalExit(t, ctx, manager, id)
 	}
 	if archive && recipe.ID == "nanolimbo" {
 		verifyNanoLimboNormalExit(t, ctx, id)
