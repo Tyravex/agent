@@ -355,6 +355,10 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "jc3mp" {
 		values["JOIN_PASSWORD"] = "isolated-jc3mp-1234"
 	}
+	if recipe.ID == "neverwinter-nights-ee" {
+		values["MODULE_NAME"] = "tyravex_test"
+		values["JOIN_PASSWORD"] = "IsolatedNwnJoin1234"
+	}
 	if recipe.ID == "openrct2" {
 		values["JOIN_PASSWORD"] = "isolated-openrct2-1234"
 	}
@@ -419,6 +423,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if os.Getenv("TYRAVEX_NATIVE_STEAM_SAVE_CACHE") == "1" {
 		saveNativeLiveCache(t, ctx, id, node, recipe.ID)
 	}
+	if archive && recipe.ID == "neverwinter-nights-ee" {
+		prepareNWNTestModule(t, ctx, id)
+	}
 	// A server that immediately exceeds its advertised disk minimum is not installable support.
 	if err := manager.checkDisk(ctx, id); err != nil {
 		t.Fatalf("installed volume exceeds the reviewed minimum or cannot be measured: %v", err)
@@ -440,6 +447,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 				t.Fatal("RCON credential leaked to game logs")
 			}
 			ready := recipe.ReadyPattern != "" && strings.Contains(output, recipe.ReadyPattern)
+			if archive && recipe.ID == "neverwinter-nights-ee" {
+				ready = ready || strings.Contains(output, "Server: Saved game loaded")
+			}
 			if !archive && recipe.ID == "nuclear-option" {
 				ready = ready && strings.Contains(output, "Steam Game Server logged on successfully.")
 			}
@@ -640,6 +650,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "lac-online" {
 		verifyLACOnlineApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "neverwinter-nights-ee" {
+		verifyNWNApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -770,6 +783,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "lac-online" {
 		verifyLACOnlineNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "neverwinter-nights-ee" {
+		verifyNWNNormalExit(t, ctx, id)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)
 	}
@@ -885,6 +901,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "lac-online" {
 		verifyLACOnlineApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "neverwinter-nights-ee" {
+		verifyNWNApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1002,6 +1021,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "lac-online" {
 		verifyLACOnlineNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "neverwinter-nights-ee" {
+		verifyNWNNormalExit(t, ctx, id)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)

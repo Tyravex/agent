@@ -118,6 +118,12 @@ var mcgalaxyLevel string
 //go:embed configuration/lac-online.py
 var lacOnlineConfiguration string
 
+//go:embed configuration/neverwinter-nights-ee.py
+var nwnConfiguration string
+
+//go:embed nwn_supervisor.py
+var nwnSupervisor string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -163,6 +169,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = openraConfiguration
 	case "lac-online":
 		configuration = lacOnlineConfiguration
+	case "neverwinter-nights-ee":
+		configuration = nwnConfiguration + "\n" + strings.Split(stdinSupervisor, "\ndef supervise_application(")[0] + "\n" + nwnSupervisor
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -243,7 +251,7 @@ func load() map[string]Recipe {
 			panic("invalid compiled native archive recipe")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "mcgalaxy": "/shutdown 1"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
@@ -361,6 +369,11 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 	}
 	if r.ID == "lac-online" {
 		if err := validateLACOnlineEnvironment(result); err != nil {
+			return nil, err
+		}
+	}
+	if r.ID == "neverwinter-nights-ee" {
+		if err := validateNWNEnvironment(result); err != nil {
 			return nil, err
 		}
 	}

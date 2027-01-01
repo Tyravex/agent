@@ -105,6 +105,8 @@ def launch(recipe):
         configure_lac_online(base, replacements, port)
     # One regex pass prevents placeholder-like user text from being expanded a second time.
     arguments = [re.sub(r"\{([A-Z_]+|game|master|world)\}", lambda match: replacements[match[1]], argument) for argument in recipe["args"]]
+    if recipe["id"] == "neverwinter-nights-ee":
+        arguments = configure_nwn(base, replacements, port)
     os.chdir(directory)
     if recipe["id"] == "beammp":
         raise SystemExit(supervise_beammp(binary, arguments))
@@ -118,6 +120,8 @@ def launch(recipe):
         raise SystemExit(supervise_mta(binary, arguments))
     if recipe["id"] == "openrct2":
         raise SystemExit(supervise_openrct2(binary, arguments, directory))
+    if recipe["id"] == "neverwinter-nights-ee":
+        raise SystemExit(supervise_nwn(binary, arguments, base, replacements))
     if recipe["id"] == "openra":
         dotnet = Path("/opt/tyravex/dotnet/dotnet")
         os.execv(dotnet, [str(dotnet), str(binary), *arguments])
@@ -127,6 +131,9 @@ def launch(recipe):
 if __name__ == "__main__":
     try:
         launch(json.loads(sys.argv[1]))
-    except Exception:
+    except Exception as error:
+        # Only closed, non-secret recovery codes may reach the console.
+        if str(error) in ("NATIVE_NWN_MODULE_REQUIRED", "NATIVE_NWN_CHECKPOINT_MISMATCH", "NATIVE_NWN_CHECKPOINT_SLOT_IN_USE", "NATIVE_NWN_CHECKPOINT_REQUIRES_RECOVERY"):
+            print(str(error), file=sys.stderr)
         print("NATIVE_GAME_START_FAILED", file=sys.stderr)
         raise SystemExit(1)

@@ -1,0 +1,85 @@
+{
+  "id": "neverwinter-nights-ee",
+  "eggKey": "tyravex.neverwinter.nights.enhanced",
+  "name": "Neverwinter Nights: Enhanced Edition",
+  "memoryMb": 2048,
+  "diskMb": 2048,
+  "binary": "bin/linux-x86/nwserver-linux",
+  "directory": "bin/linux-x86",
+  "args": [],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 5121,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "MODULE_NAME",
+      "default": "module",
+      "required": true,
+      "secret": false,
+      "maxBytes": 16
+    },
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex NWN Server",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "name": "AUTOSAVE_MINUTES",
+      "default": "5",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 60
+    },
+    {
+      "name": "ADVERTISE_ONLINE",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": ["true", "false"]
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "DM_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "consoleInput": true,
+  "terminal": true,
+  "init": true,
+  "stopCommand": "quit",
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 90,
+  "readyPattern": "Server: Module loaded",
+  "upstream": "https://nwn.beamdog.net/downloads/",
+  "artifact": {
+    "url": "https://nwn.beamdog.net/downloads/nwnee-dedicated-8193.37-17.zip",
+    "sha256": "e46444749cbd1f8238802b8c6d603ba8ed9252e6f1f835f2b5bd4933db6b96f3",
+    "bytes": 64780418,
+    "format": "zip",
+    "maxEntries": 64,
+    "maxUnpackedBytes": 402653184
+  }
+}
