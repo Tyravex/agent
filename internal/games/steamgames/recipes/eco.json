@@ -1,0 +1,83 @@
+{
+  "id": "eco",
+  "eggKey": "tyravex.eco.vanilla",
+  "name": "Eco",
+  "appId": 739590,
+  "memoryMb": 8192,
+  "diskMb": 8192,
+  "binary": "EcoServer",
+  "directory": ".",
+  "configuration": "eco",
+  "libraryDirectories": ["linux64"],
+  "args": ["-nogui"],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 3000,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "web",
+      "protocol": "tcp",
+      "containerPort": 3001,
+      "hostOffset": 1,
+      "purpose": "http"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Eco",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "WORLD_NAME",
+      "default": "Game",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "SLG_TOKEN",
+      "default": "",
+      "secret": true,
+      "maxBytes": 512
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": ["true", "false"]
+    },
+    {
+      "name": "ADVERTISE_ONLINE",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": ["true", "false"]
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 180,
+  "readyPattern": "Server is ready, accepting player connections",
+  "readyProbe": "eco-http",
+  "upstream": "https://wiki.play.eco/en/Server_on_Linux"
+}

@@ -12,6 +12,7 @@ import (
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	"github.com/Tyravex/agent/internal/games/steamgames"
+	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"os"
@@ -87,7 +88,10 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		}
 		return nativearchive.RuntimeImage
 	}
-	if _, ok := steamgames.Lookup(payload.Egg.Key); ok {
+	if recipe, ok := steamgames.Lookup(payload.Egg.Key); ok {
+		if recipe.ID == "eco" && recipe.AppID == 739590 {
+			return ecoRuntime.Image
+		}
 		return steamgames.RuntimeImage
 	}
 	if payload.Project.Kind == "hytale" {

@@ -71,6 +71,8 @@ if recipe.get('configuration') == 'rust':
     launch_rust(binary, arguments)
 if recipe['id'] == 'jc3mp':
     raise SystemExit(supervise_application(binary, arguments, stop_command=b'quit', stop_aliases=(b'exit',), signal_command=b'quit'))
+if recipe['id'] == 'eco':
+    raise SystemExit(launch_eco(binary, arguments, os.environ))
 if recipe['id'] == 'satisfactory':
     raise SystemExit(launch_satisfactory(binary, arguments, base))
 if recipe['id'] == 'renown':

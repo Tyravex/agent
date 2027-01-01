@@ -372,6 +372,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		return errors.New("environment staging failed")
 	}
 	create := append([]string{"container", "create", "--name", containerName(payload.ServiceID)}, m.common(payload.ServiceID, payload.Resources)...)
+	create = reviewedNativeProcessLimit(create, payload)
 	m.mu.Lock()
 	transfer := m.states[payload.ServiceID].TransferID
 	role := m.states[payload.ServiceID].TransferRole

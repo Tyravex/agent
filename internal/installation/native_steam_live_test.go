@@ -312,6 +312,11 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if recipe.ID == "eco" {
+		values["LAN_ONLY"] = "true"
+		values["MAX_PLAYERS"] = "4"
+		values["JOIN_PASSWORD"] = "IsolatedEcoJoin1234"
+	}
 	if recipe.ID == "satisfactory" {
 		values["ADMIN_PASSWORD"] = "IsolatedSatisfactoryAdmin1234"
 		values["JOIN_PASSWORD"] = "IsolatedSatisfactoryJoin1234"
@@ -472,6 +477,17 @@ except Exception:print('WAIT')
 `
 				result, err := run(ctx, "exec", containerName(id), "python3", "-c", probe, strconv.Itoa(payload.Project.HostPort))
 				ready = ready && err == nil && strings.TrimSpace(result) == "RISING_HTTP_READY"
+			}
+
+			if !archive && recipe.ID == "eco" {
+				probe := `import http.client,json,sys
+try:
+ p=int(sys.argv[1]);c=http.client.HTTPConnection('127.0.0.1',p+1,timeout=2);c.request('GET','/info');r=c.getresponse();data=json.loads(r.read(1048576));c.close();assert r.status==200 and data['Description']=='Tyravex Eco' and data['WebPort']==p+1 and data['HasPassword'] and data['OnlinePlayers']==0 and isinstance(data['Version'],str) and data['Version']
+ print('ECO_HTTP_READY')
+except Exception:print('WAIT')
+`
+				result, e := run(ctx, "exec", containerName(id), "python3", "-B", "-c", probe, strconv.Itoa(payload.Project.HostPort))
+				ready = ready && e == nil && strings.TrimSpace(result) == "ECO_HTTP_READY"
 			}
 			if recipe.ReadyProbe == "a2s" {
 				queryPort := payload.Project.HostPort
@@ -651,6 +667,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "satisfactory" {
 		verifySatisfactoryApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if !archive && recipe.ID == "eco" {
+		verifyEcoApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -778,6 +797,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "satisfactory" {
 		verifySatisfactoryNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "eco" {
+		verifyEcoNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
@@ -890,6 +912,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "satisfactory" {
 		verifySatisfactoryApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if !archive && recipe.ID == "eco" {
+		verifyEcoApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1004,6 +1029,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "satisfactory" {
 		verifySatisfactoryNormalExit(t, ctx, id)
+	}
+	if !archive && recipe.ID == "eco" {
+		verifyEcoNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)

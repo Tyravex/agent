@@ -14,6 +14,7 @@ import (
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	"github.com/Tyravex/agent/internal/games/steamgames"
+	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	"maps"
 	"os"
 	"path/filepath"
@@ -94,6 +95,13 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 	recipe, archive := nativearchive.Lookup(p.Egg.Key)
 	if _, ok := steamgames.Lookup(p.Egg.Key); ok || archive {
 		image, label, dockerfile = steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile
+	}
+
+	if steam, ok := steamgames.Lookup(p.Egg.Key); ok && steam.ID == "eco" && steam.AppID == 739590 {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = ecoRuntime.Image, ecoRuntime.Label, ecoRuntime.Dockerfile
 	}
 	if p.Project.Kind == "hytale" {
 		image, label, dockerfile = hytale.RuntimeImage, "hytale-v1", hytale.Dockerfile
