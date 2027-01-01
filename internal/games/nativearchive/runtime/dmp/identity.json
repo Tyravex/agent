@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "dfb2befda106207c985b0033f98215c1a1d1b205",
+  "targetFramework": "net10.0",
+  "protocol": 54,
+  "messageLimitBytes": 8388608,
+  "maximumArrayElements": 65536,
+  "sources": [
+    {
+      "repository": "godarklight/DarkMultiPlayer",
+      "commit": "dfb2befda106207c985b0033f98215c1a1d1b205",
+      "bytes": 292694,
+      "sha256": "1a18462e794a088744257ad63f22e768628c5dac889e524cd24ffa00792d6db7"
+    },
+    {
+      "repository": "godarklight/MessageStream2",
+      "commit": "d2d4b3062e8a42752d801d770a54e97cdd9e5bfc",
+      "bytes": 14178,
+      "sha256": "688532de1899cdec388271783f1f44df70281ecdc4d08a7b18f109c4d57a54e7"
+    },
+    {
+      "repository": "godarklight/SettingsParser",
+      "commit": "0a1c1e1666bf94a9069acf1967e64d2679dc27a2",
+      "bytes": 9170,
+      "sha256": "a4fd51b79101c4aa0002b26524d0e6f5cbc5de07ef7fd0014da45d22339f114a"
+    },
+    {
+      "repository": "godarklight/UDPMeshLib",
+      "commit": "b422f43df58b366300c142b1c4d3a3375565781f",
+      "bytes": 19297,
+      "sha256": "37d1000d6e11af0faa71abfe13df0fbebca72fd01e29c12c7e1e330fdb0e4449"
+    }
+  ],
+  "projects": [
+    "Server/Server.csproj",
+    "Common/Common.csproj",
+    "External/UDPMeshLib/UDPMeshLib/UDPMeshLib.csproj",
+    "External/MessageStream2/MessageStream2/MessageStream2.csproj",
+    "External/SettingsParser/SettingsParser/SettingsParser.csproj"
+  ]
+}

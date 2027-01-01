@@ -8,6 +8,7 @@ import (
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
 	clusterioRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/clusterio"
+	dmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/dmp"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	mcgalaxyRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/mcgalaxy"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
@@ -126,14 +127,19 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = dotnet10.Image, dotnet10.Label, dotnet10.Dockerfile
 	}
-	if archive && recipe.ID == "openra" {
+	if archive && (recipe.ID == "openra" || recipe.ID == "mcgalaxy" || recipe.ID == "dmp") {
 		if err := m.prepareReviewedGameImage(ctx, p, dotnet10.Image, dotnet10.Label, dotnet10.Dockerfile); err != nil {
 			return err
 		}
+	}
+	if archive && recipe.ID == "openra" {
 		image, label, dockerfile = openraRuntime.Image, openraRuntime.Label, openraRuntime.Dockerfile
 	}
 	if archive && recipe.ID == "mcgalaxy" {
 		image, label, dockerfile = mcgalaxyRuntime.Image, mcgalaxyRuntime.Label, mcgalaxyRuntime.Dockerfile
+	}
+	if archive && recipe.ID == "dmp" {
+		image, label, dockerfile = dmpRuntime.Image, dmpRuntime.Label, dmpRuntime.Dockerfile
 	}
 	if archive && recipe.ID == "clusterio" {
 		image, label, dockerfile = clusterioRuntime.Image, clusterioRuntime.Label, clusterioRuntime.Dockerfile
@@ -167,6 +173,21 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 	defer os.RemoveAll(directory)
 	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), dockerfile, 0600); err != nil {
 		return err
+	}
+	if label == dmpRuntime.Label {
+		entries, e := dmpRuntime.BuildFiles.ReadDir(".")
+		if e != nil {
+			return e
+		}
+		for _, entry := range entries {
+			data, e := dmpRuntime.BuildFiles.ReadFile(entry.Name())
+			if e != nil {
+				return e
+			}
+			if e = os.WriteFile(filepath.Join(directory, entry.Name()), data, 0600); e != nil {
+				return e
+			}
+		}
 	}
 	if label == clusterioRuntime.Label {
 		entries, e := clusterioRuntime.BuildFiles.ReadDir(".")
@@ -224,6 +245,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		installCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 		defer cancel()
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
+		if recipe.ID == "dmp" {
+			image, script = dmpRuntime.Image, dmpRuntime.Installer
+		}
 		if recipe.ID == "clusterio" {
 			image, script = clusterioRuntime.Image, clusterioRuntime.Installer
 		}

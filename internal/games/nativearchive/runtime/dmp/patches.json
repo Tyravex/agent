@@ -1,0 +1,112 @@
+[
+  {
+    "path": "Common/Common.cs",
+    "before": "public const int MAX_MESSAGE_SIZE = 1024 * 1024 * 1024;",
+    "after": "// Bound native message and compression buffers to this managed service.\n        public const int MAX_MESSAGE_SIZE = 8 * 1024 * 1024;"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "            byte[] returnBytes = new byte[length];\n            if ((inputStream.Position + length) > inputStream.Length)",
+    "after": "            // Validate an untrusted count before allocation, including overflow and truncation.\n            if (length < 0 || length > 8 * 1024 * 1024 || length > inputStream.Length - inputStream.Position)\n            {\n                throw new IOException(\"Managed message length is invalid\");\n            }\n            byte[] returnBytes = new byte[length];\n            if ((inputStream.Position + length) > inputStream.Length)"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "                length -= inputStream.Read(returnBytes, returnBytes.Length - length, length);",
+    "after": "                int read = inputStream.Read(returnBytes, returnBytes.Length - length, length);\n                if (read == 0) throw new EndOfStreamException();\n                length -= read;"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadBool(Stream inputStream)",
+    "after": "        private static int ReadArrayCount(Stream inputStream, int minimumBytes)\n        {\n            int count = (int)ReadInt(inputStream);\n            if (count < 0 || count > 65536 || count > (inputStream.Length - inputStream.Position) / minimumBytes)\n                throw new IOException(\"Managed array length is invalid\");\n            return count;\n        }\n\n        internal static object ReadBool(Stream inputStream)"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadBoolArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadBoolArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 1);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadCharArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadCharArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 2);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadDecimalArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadDecimalArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 16);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadDoubleArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadDoubleArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 8);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadFloatArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadFloatArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 4);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadIntArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadIntArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 4);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadUIntArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadUIntArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 4);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadLongArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadLongArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 8);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadULongArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadULongArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 8);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadShortArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadShortArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 2);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadUShortArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadUShortArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 2);"
+  },
+  {
+    "path": "External/MessageStream2/MessageStream2/Readers.cs",
+    "before": "        internal static object ReadStringArray(Stream inputStream)\n        {\n            int arrayLength = (int)ReadInt(inputStream);",
+    "after": "        internal static object ReadStringArray(Stream inputStream)\n        {\n            int arrayLength = ReadArrayCount(inputStream, 4);"
+  },
+  {
+    "path": "Server/Messages/SplitMessage.cs",
+    "before": "                    client.receiveSplitMessage.data = new byte[mr.Read<int>()];",
+    "after": "                    int length = mr.Read<int>();\n                    if (length <= 0 || length >= Common.MAX_MESSAGE_SIZE)\n                        throw new System.IO.IOException(\"Managed split length is invalid\");\n                    client.receiveSplitMessage.data = new byte[length];"
+  },
+  {
+    "path": "Server/ClientHandler.cs",
+    "before": "            ClientObject newClientObject = new ClientObject();",
+    "after": "            // Admission precedes per-connection buffers and threads.\n            if (clients.Count >= Math.Min(64, Settings.settingsStore.maxPlayers + 8))\n            {\n                newClientConnection.Close();\n                return;\n            }\n            ClientObject newClientObject = new ClientObject();"
+  },
+  {
+    "path": "Server/Main.cs",
+    "before": "                commandThread.Start();",
+    "after": "                // Console input may block; shutdown must not abort a managed thread.\n                commandThread.IsBackground = true;\n                commandThread.Start();"
+  },
+  {
+    "path": "Server/Main.cs",
+    "before": "                commandThread.Abort();",
+    "after": "                // A native shutdown command leaves the input loop; Ctrl+C may leave a blocked reader.\n                // Bound that join, finish the client shutdown and exit the dedicated process normally.\n                commandThread.Join(1000);"
+  },
+  {
+    "path": "Server/Settings.cs",
+    "before": "Path.Combine(Server.configDirectory, \"Settings.txt\")",
+    "after": "Path.Combine(\"/app/.native-dmp\", \"Settings.txt\")"
+  },
+  {
+    "path": "Server/WhitelistSystem.cs",
+    "before": "Path.Combine(AppDomain.CurrentDomain.BaseDirectory, \"DMPWhitelist.txt\")",
+    "after": "Path.Combine(Server.configDirectory, \"whitelisted-players.txt\")"
+  }
+]

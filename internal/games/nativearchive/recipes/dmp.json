@@ -1,0 +1,93 @@
+{
+  "id": "dmp",
+  "eggKey": "tyravex.kerbal.darkmultiplayer",
+  "name": "Kerbal Space Program - DarkMultiPlayer",
+  "memoryMb": 1024,
+  "diskMb": 1024,
+  "binary": "bin/dmp",
+  "directory": ".",
+  "args": [],
+  "init": true,
+  "consoleInput": true,
+  "dotnetMajor": 10,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "tcp",
+      "containerPort": 6702,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "mesh",
+      "protocol": "udp",
+      "containerPort": 6702,
+      "hostOffset": 0,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex DarkMultiPlayer",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "GAME_MODE",
+      "default": "SANDBOX",
+      "secret": false,
+      "maxBytes": 7,
+      "choices": ["SANDBOX", "SCIENCE", "CAREER"]
+    },
+    {
+      "name": "WARP_MODE",
+      "default": "SUBSPACE",
+      "secret": false,
+      "maxBytes": 15,
+      "choices": [
+        "SUBSPACE",
+        "SUBSPACE_SIMPLE",
+        "MCW_FORCE",
+        "MCW_VOTE",
+        "MCW_LOWEST",
+        "NONE"
+      ]
+    },
+    {
+      "name": "DIFFICULTY",
+      "default": "NORMAL",
+      "secret": false,
+      "maxBytes": 8,
+      "choices": ["EASY", "NORMAL", "MODERATE", "HARD", "CUSTOM"]
+    },
+    {
+      "name": "WHITELIST_ENABLED",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": ["true", "false"]
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopCommand": "/shutdown",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Ready!",
+  "upstream": "https://github.com/godarklight/DarkMultiPlayer",
+  "artifact": {
+    "url": "https://codeload.github.com/godarklight/DarkMultiPlayer/zip/dfb2befda106207c985b0033f98215c1a1d1b205",
+    "sha256": "1a18462e794a088744257ad63f22e768628c5dac889e524cd24ffa00792d6db7",
+    "bytes": 292694,
+    "format": "zip",
+    "maxEntries": 2000,
+    "maxUnpackedBytes": 52428800
+  }
+}

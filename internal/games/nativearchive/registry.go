@@ -127,6 +127,9 @@ var nwnSupervisor string
 //go:embed clusterio_supervisor.py
 var clusterioSupervisor string
 
+//go:embed configuration/dmp.py
+var dmpConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -136,6 +139,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = factorioConfiguration
 	case "clusterio":
 		configuration = clusterioSupervisor
+	case "dmp":
+		configuration = dmpConfiguration + "\n" + stdinSupervisor
 	case "kissmp":
 		configuration = kissmpConfiguration
 	case "cuberite":
@@ -256,7 +261,7 @@ func load() map[string]Recipe {
 			panic("invalid compiled native archive recipe")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
@@ -270,7 +275,7 @@ func load() map[string]Recipe {
 		if recipe.Artifact.MainClass != "" && mainClasses[recipe.ID] != recipe.Artifact.MainClass {
 			panic("unreviewed Java entrypoint")
 		}
-		if recipe.DotnetMajor != 0 && ((recipe.ID != "impostor" && recipe.ID != "openra" && recipe.ID != "mcgalaxy") || recipe.DotnetMajor != 10 || (recipe.ID == "impostor" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "openra" && recipe.Artifact.Format != "tar.bz2") || (recipe.ID == "mcgalaxy" && recipe.Artifact.Format != "tar.gz") || recipe.JavaMajor != 0) {
+		if recipe.DotnetMajor != 0 && ((recipe.ID != "impostor" && recipe.ID != "openra" && recipe.ID != "mcgalaxy" && recipe.ID != "dmp") || recipe.DotnetMajor != 10 || (recipe.ID == "impostor" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "openra" && recipe.Artifact.Format != "tar.bz2") || (recipe.ID == "mcgalaxy" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "dmp" && recipe.Artifact.Format != "zip") || recipe.JavaMajor != 0) {
 			panic("unreviewed .NET runtime")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
@@ -386,6 +391,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		if !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || result["LAN_ONLY"] == "false" && (result["FACTORIO_USERNAME"] == "" || result["FACTORIO_TOKEN"] == "") {
 			return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 		}
+	}
+	if r.ID == "dmp" && !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil
 }
