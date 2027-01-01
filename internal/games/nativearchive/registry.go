@@ -115,6 +115,9 @@ var mcgalaxyConfiguration string
 //go:embed configuration/mcgalaxy_level.py
 var mcgalaxyLevel string
 
+//go:embed configuration/lac-online.py
+var lacOnlineConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -158,6 +161,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = openrct2Configuration + "\n" + openrct2Supervisor
 	case "openra":
 		configuration = openraConfiguration
+	case "lac-online":
+		configuration = lacOnlineConfiguration
 	case "impostor":
 		configuration = impostorConfiguration
 	}
@@ -353,6 +358,11 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 	}
 	if r.ID == "mcgalaxy" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,47}$`).MatchString(result["SERVER_NAME"]) || !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`).MatchString(result["WORLD_NAME"])) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "lac-online" {
+		if err := validateLACOnlineEnvironment(result); err != nil {
+			return nil, err
+		}
 	}
 	return result, nil
 }

@@ -1,0 +1,98 @@
+{
+  "id": "lac-online",
+  "eggKey": "tyravex.lac.online",
+  "name": "Los Angeles Crimes Online",
+  "memoryMb": 1024,
+  "diskMb": 1024,
+  "binary": "LAC_Linux_v2.0.1.x86_64",
+  "directory": ".",
+  "args": [
+    "-batchmode",
+    "-nographics",
+    "-disable-audio",
+    "-logFile",
+    "-"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "STARTUP_MAP",
+      "default": "TrainFacility",
+      "secret": false,
+      "maxBytes": 32,
+      "choices": [
+        "City",
+        "Garage",
+        "RagdollParty",
+        "TrainFacility",
+        "ZombieSurvival",
+        "NewTerrainRamps",
+        "Island",
+        "CarSoccer"
+      ]
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "ADMIN_CODE",
+      "default": "",
+      "secret": true,
+      "maxBytes": 16
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "RP_USERNAME",
+      "default": "HOST",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "RP_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "ADVERTISE_ONLINE",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "[NetworkManager] Server scene changed:",
+  "upstream": "https://lacrimesonline.com/builds/",
+  "artifact": {
+    "url": "https://lacrimesonline.com/builds/LAC_Linux_v2.0.1.zip",
+    "sha256": "430033ebf3abaae7557f3354cb948864eaed84ce5191e6681f3d9159ae29e21c",
+    "bytes": 153601536,
+    "format": "zip",
+    "maxEntries": 64,
+    "maxUnpackedBytes": 402653184
+  }
+}
