@@ -1,0 +1,98 @@
+{
+  "id": "humanitz",
+  "eggKey": "tyravex.humanitz.vanilla",
+  "name": "HumanitZ",
+  "appId": 2728330,
+  "installBranch": "linuxbranch",
+  "memoryMb": 6144,
+  "diskMb": 4096,
+  "binary": "HumanitZServer/Binaries/Linux/HumanitZServer-Linux-Shipping",
+  "directory": ".",
+  "configuration": "humanitz",
+  "libraryDirectories": [
+    "linux64"
+  ],
+  "args": [
+    "HumanitZServer",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-unattended",
+    "-nosound",
+    "-NoCrashDialog",
+    "-port={{port:game}}",
+    "-queryport={{port:query}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex HumanitZ",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "SAVE_NAME",
+      "default": "",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "SERVER_MODE",
+      "default": "pve",
+      "secret": false,
+      "maxBytes": 3,
+      "choices": [
+        "pve",
+        "pvp"
+      ]
+    },
+    {
+      "name": "MAX_TICK_RATE",
+      "default": "30",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 20,
+      "max": 60
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Bringing World /Game/BattleRoyaleStarterKit/Maps/BattleRoyale_Map_a/BattleRoyale_Map_a",
+  "upstream": "https://humanitz.wiki.gg/wiki/Dedicated_Linux_Server:_Manual_Install"
+}

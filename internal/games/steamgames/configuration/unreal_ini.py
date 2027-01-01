@@ -2,8 +2,10 @@
 import re
 
 
-def _managed_unreal_ini(base, components, filename, resolve):
+def _managed_unreal_ini(base, components, filename, resolve, seed=b""):
     def transform(raw):
+        if not raw:
+            raw = seed
         text = raw.decode("utf-8-sig")
         if any(ord(c) < 32 and c not in "\r\n\t" for c in text) or "\x7f" in text:
             raise ValueError("STEAM_GAME_CONFIGURATION_INVALID")

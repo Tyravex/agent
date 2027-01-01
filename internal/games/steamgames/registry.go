@@ -55,6 +55,7 @@ type Recipe struct {
 	ID                    string     `json:"id"`
 	EggKey                string     `json:"eggKey"`
 	Name                  string     `json:"name"`
+	InstallBranch         string     `json:"installBranch,omitempty"`
 	SteamMod              string     `json:"steamMod,omitempty"`
 	InstallTimeoutSeconds int        `json:"installTimeoutSeconds,omitempty"`
 	AppID                 int        `json:"appId"`
@@ -88,6 +89,9 @@ func load() map[string]Recipe {
 		var recipe Recipe
 		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || recipe.AppID < 1 || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.MemoryMB < 128 || recipe.DiskMB < 1 {
 			panic("invalid built-in Steam recipe")
+		}
+		if !validCompiledInstallBranch(recipe) {
+			panic("unreviewed Steam branch")
 		}
 		if recipe.InstallTimeoutSeconds != 0 && (recipe.InstallTimeoutSeconds < 60 || recipe.InstallTimeoutSeconds > 7200) {
 			panic("invalid compiled installation timeout")
@@ -263,6 +267,11 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			return nil, err
 		}
 	}
+	if r.ID == "humanitz" {
+		if err := validateHumanitzEnvironment(result); err != nil {
+			return nil, err
+		}
+	}
 	return result, nil
 }
 
@@ -289,7 +298,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp", "nuclear-option": "configure_nuclear_option", "longvinter": "configure_longvinter", "mordhau": "configure_mordhau", "renown": "configure_renown"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp", "nuclear-option": "configure_nuclear_option", "longvinter": "configure_longvinter", "mordhau": "configure_mordhau", "renown": "configure_renown", "humanitz": "configure_humanitz"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -302,7 +311,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "renown" || recipe.Configuration == "mordhau" || recipe.Configuration == "longvinter" || recipe.Configuration == "nuclear-option" || recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
+	if recipe.Configuration == "humanitz" || recipe.Configuration == "renown" || recipe.Configuration == "mordhau" || recipe.Configuration == "longvinter" || recipe.Configuration == "nuclear-option" || recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
@@ -314,7 +323,7 @@ func LauncherFor(recipe Recipe) string {
 		}
 		common = append(common, helper...)
 	}
-	if recipe.ID == "mordhau" || recipe.ID == "renown" {
+	if recipe.ID == "humanitz" || recipe.ID == "mordhau" || recipe.ID == "renown" {
 		helper, err := configurationFiles.ReadFile("configuration/unreal_ini.py")
 		if err != nil {
 			panic(err)
@@ -341,7 +350,13 @@ func LauncherFor(recipe Recipe) string {
 
 func (r Recipe) InstallScript() string {
 	// The app ID is a compiled integer. No catalog or user text is interpolated into shell code.
+	if !validCompiledInstallBranch(r) {
+		panic("unreviewed Steam branch")
+	}
 	updates := fmt.Sprintf("+app_update %d validate", r.AppID)
+	if r.ID == "humanitz" && r.AppID == 2728330 && r.InstallBranch == "linuxbranch" {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 2728330 -beta linuxbranch validate"
+	}
 	// Steam retains an earlier beta selection; explicitly return this reviewed server to stable.
 	if r.ID == "garrys-mod" && r.AppID == 4020 {
 		updates = "+app_update 4020 -beta public validate"
@@ -389,6 +404,9 @@ func (r Recipe) InstallScript() string {
 		postInstall = renownMetadataScript()
 	}
 	verification := ""
+	if r.ID == "humanitz" && r.AppID == 2728330 {
+		verification = `test "$(od -An -tx1 -N5 /app/project/HumanitZServer/Binaries/Linux/HumanitZServer-Linux-Shipping | tr -d ' \n')" = 7f454c4602`
+	}
 	if r.ID == "renown" && r.AppID == 1512690 {
 		verification = `test "$(od -An -tx1 -N5 /app/project/Renown_Combat/Binaries/Linux/Renown_CombatServer-Linux-Shipping | tr -d ' \n')" = 7f454c4602`
 	}
