@@ -1,0 +1,98 @@
+{
+  "id": "satisfactory",
+  "eggKey": "tyravex.satisfactory.vanilla",
+  "name": "Satisfactory",
+  "appId": 1690800,
+  "memoryMb": 8192,
+  "diskMb": 16384,
+  "binary": "Engine/Binaries/Linux/FactoryServer-Linux-Shipping",
+  "directory": ".",
+  "configuration": "satisfactory",
+  "libraryDirectories": ["linux64"],
+  "args": [
+    "FactoryGame",
+    "-unattended",
+    "-nosound",
+    "-log",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-Port={{port:game}}",
+    "-ReliablePort={{port:reliable}}",
+    "-ini:Game:[/Script/Engine.GameSession]:MaxPlayers={{env:MAX_PLAYERS}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "reliable",
+      "protocol": "tcp",
+      "containerPort": 7778,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Satisfactory",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "4",
+      "secret": false,
+      "maxBytes": 1,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64,
+      "required": true
+    },
+    {
+      "name": "WORLD_NAME",
+      "default": "Tyravex",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "STARTING_LOCATION",
+      "default": "Grass Fields",
+      "secret": false,
+      "maxBytes": 16,
+      "choices": [
+        "Grass Fields",
+        "Rocky Desert",
+        "Northern Forest",
+        "DuneDesert"
+      ]
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 180,
+  "readyPattern": "TYRAVEX_SATISFACTORY_READY",
+  "upstream": "https://satisfactory.wiki.gg/wiki/Dedicated_servers"
+}
