@@ -29,6 +29,11 @@ func minecraftExtensionEngine(root *os.Root) string {
 
 // Software identity and extension policy share precedence across mixed loader namespaces.
 func minecraftArchiveEngine(archive *zip.Reader) string {
+	for _, file := range archive.File {
+		if file.Name == "io/izzel/arclight/server/Launcher.class" {
+			return "arclight"
+		}
+	}
 	if isQuiltLauncher(archive) {
 		return "quilt"
 	}

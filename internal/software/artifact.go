@@ -54,7 +54,7 @@ func (a Artifact) Validate() error {
 	return nil
 }
 func softwareDownloadHost(a Artifact, host, original string) bool {
-	return host == original || (a.Engine == "spigot" || a.Engine == "bungeecord") && host == "release-assets.githubusercontent.com"
+	return host == original || (a.Engine == "spigot" || a.Engine == "bungeecord" || a.Engine == "arclight") && host == "release-assets.githubusercontent.com"
 }
 func publicIP(ip netip.Addr) bool {
 	ip = ip.Unmap()
@@ -91,7 +91,7 @@ func Download(ctx context.Context, root *os.Root, a Artifact) (string, error) {
 	}}
 	defer transport.CloseIdleConnections()
 	client := &http.Client{Transport: transport, Timeout: 3 * time.Minute, CheckRedirect: func(req *http.Request, via []*http.Request) error {
-		if (a.Engine != "spigot" && a.Engine != "bungeecord") || len(via) > 3 || req.URL.Scheme != "https" || req.URL.User != nil || req.URL.Port() != "" || req.URL.Hostname() != "release-assets.githubusercontent.com" {
+		if (a.Engine != "spigot" && a.Engine != "bungeecord" && a.Engine != "arclight") || len(via) > 3 || req.URL.Scheme != "https" || req.URL.User != nil || req.URL.Port() != "" || req.URL.Hostname() != "release-assets.githubusercontent.com" {
 			return errors.New("SOFTWARE_DOWNLOAD_REDIRECT")
 		}
 		return nil

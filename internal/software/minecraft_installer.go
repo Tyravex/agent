@@ -16,6 +16,9 @@ func Prepare(root *os.Root, artifact Artifact) error {
 	if err := artifact.Validate(); err != nil {
 		return err
 	}
+	if artifact.Engine == "arclight" {
+		return prepareArclight(root, artifact)
+	}
 	if artifact.Engine != "spigot" && artifact.Engine != "forge" && artifact.Engine != "neoforge" && artifact.Engine != "quilt" {
 		return nil
 	}

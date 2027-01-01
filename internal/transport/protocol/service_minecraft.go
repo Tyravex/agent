@@ -17,7 +17,13 @@ func ValidateMinecraftProject(value ServiceInstallPayloadV2) error {
 		value.Catalog.Install.Mode != "minecraft" || value.Catalog.RuntimeVersion == nil || *value.Catalog.RuntimeVersion != strconv.Itoa(project.JavaMajor) {
 		return errors.New("invalid Minecraft project or allocation")
 	}
+	if value.Catalog.ProfileID != nil && (project.SoftwareArtifact == nil || project.SoftwareArtifact.Engine != "arclight" || *value.Catalog.ProfileID != project.SoftwareArtifact.Loader) {
+		return errors.New("invalid Minecraft loader profile")
+	}
 	if project.SoftwareArtifact != nil {
+		if project.SoftwareArtifact.Engine == "arclight" && (value.Egg.Key != "tyravex.minecraft.java.arclight" || project.JavaMajor != 21 || value.Resources.MemoryMB < 4096 || value.Catalog.ProfileID == nil) {
+			return errors.New("invalid Arclight Java, profile or resource allocation")
+		}
 		if project.SoftwareArtifact.Engine == "canvas" && (project.JavaMajor < 25 || value.Resources.MemoryMB < 4096) {
 			return errors.New("invalid Canvas Java or resource allocation")
 		}

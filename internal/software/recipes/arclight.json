@@ -1,0 +1,39 @@
+{
+  "id": "arclight",
+  "release": "FeudalKings/1.0.1",
+  "gameVersion": "1.21.1",
+  "javaMajor": 21,
+  "minimumMemoryMb": 4096,
+  "defaultProfile": "neoforge",
+  "runtimeImage": "eclipse-temurin:21-jdk",
+  "profiles": [
+    {
+      "id": "neoforge",
+      "name": "NeoForge",
+      "loaderVersion": "21.1.192",
+      "artifact": {
+        "engine": "arclight",
+        "version": "neoforge-1.0.1-8ec9529",
+        "gameVersion": "1.21.1",
+        "loader": "neoforge",
+        "url": "https://github.com/IzzelAliz/Arclight/releases/download/FeudalKings/1.0.1/arclight-neoforge-1.21.1-1.0.1-8ec9529.jar",
+        "sha256": "a7ac57eee67c288df3c344e4f35a66d8513d6d0e1300bb58c81667836c2aebe3",
+        "bytes": 7378283
+      }
+    },
+    {
+      "id": "fabric",
+      "name": "Fabric",
+      "loaderVersion": "0.16.14",
+      "artifact": {
+        "engine": "arclight",
+        "version": "fabric-1.0.1-8ec9529",
+        "gameVersion": "1.21.1",
+        "loader": "fabric",
+        "url": "https://github.com/IzzelAliz/Arclight/releases/download/FeudalKings/1.0.1/arclight-fabric-1.21.1-1.0.1-8ec9529.jar",
+        "sha256": "98088835a2671d476895d8cb282f328fec9f0c96d0dffd82236a181348dd3f82",
+        "bytes": 7015459
+      }
+    }
+  ]
+}
