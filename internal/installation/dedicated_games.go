@@ -219,7 +219,12 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 	}
 	image, script := sevendaystodie.RuntimeImage, sevendaystodie.InstallScript
 	if recipe, ok := steamgames.Lookup(p.Egg.Key); ok {
-		image, script = steamgames.RuntimeImage, recipe.InstallScript()
+		var err error
+		script, err = recipe.InstallScriptForProfile(p.Catalog.ProfileID)
+		if err != nil {
+			return err
+		}
+		image = steamgames.RuntimeImage
 	}
 	if p.Project.Kind == "hytale" {
 		image, script = hytale.RuntimeImage, hytale.InstallScript

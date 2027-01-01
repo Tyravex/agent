@@ -312,6 +312,10 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if recipe.ID == "rust" && os.Getenv("TYRAVEX_RUST_STAGING_LIVE") == "1" {
+		profile := "staging"
+		payload.Catalog.ProfileID = &profile
+	}
 	if recipe.ID == "eco" {
 		values["LAN_ONLY"] = "true"
 		values["MAX_PLAYERS"] = "4"

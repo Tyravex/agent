@@ -250,6 +250,7 @@ func (c *Client) connect(
 			}
 			for _, recipe := range steamgames.All() {
 				capabilities = append(capabilities, steamgames.Capability(recipe))
+				capabilities = append(capabilities, steamgames.ProfileCapabilities(recipe)...)
 			}
 			capabilities = append(capabilities, "service.minecraft.v1", "service.minecraft.engines.v1", "service.minecraft.quilt.v1", "service.minecraft.folia.v1", "service.minecraft.canvas.v1", "service.minecraft.arclight.v1", "service.minecraft.proxy.v1", "service.steamcmd.valheim.v1", "service.steamcmd.sevendaystodie.v1", "service.hytale.v1")
 		}

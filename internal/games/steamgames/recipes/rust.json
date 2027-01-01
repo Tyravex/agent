@@ -99,6 +99,16 @@
           "sha256": "e9367e7f5d86ddfb45db764e005cda30077ec1a4d4ff014bf58f62a951eb8add"
         }
       }
+    },
+    {
+      "id": "staging",
+      "name": "Staging",
+      "artwork": {
+        "banner": {
+          "path": "artwork/rust/staging.png",
+          "sha256": "4989d6ae851173a6eed6d013b50f1a52160412a71dcb1e291c3fb3ab496525ff"
+        }
+      }
     }
   ]
 }

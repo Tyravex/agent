@@ -399,6 +399,9 @@ func (r Recipe) InstallScript() string {
 		panic("unreviewed Steam branch")
 	}
 	updates := fmt.Sprintf("+app_update %d validate", r.AppID)
+	if r.ID == "rust" && r.AppID == 258550 {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 258550 -beta public validate"
+	}
 	if r.ID == "humanitz" && r.AppID == 2728330 && r.InstallBranch == "linuxbranch" {
 		updates = "+@sSteamCmdForcePlatformType linux +app_update 2728330 -beta linuxbranch validate"
 	}

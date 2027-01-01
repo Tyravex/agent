@@ -1,6 +1,20 @@
 """Keep Rust control credentials outside the owner's project and public allocations."""
 def configure_rust(recipe,base):
     import json,secrets,re
+    # A profile change cannot silently run binaries installed from a different branch.
+    expected='staging' if recipe.get('selectedProfile')=='staging' else 'public'
+    parent=os.open('/app',os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        try:fd=os.open('.rust-install-branch',os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=parent)
+        except FileNotFoundError:
+            # Existing stable services predate this marker; staging never gets this fallback.
+            if expected!='public':raise ValueError('Rust branch installation required')
+        else:
+            with os.fdopen(fd,'rb') as stream:
+                info=os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_mode&0o077:raise ValueError('invalid Rust installation marker')
+                if stream.read(32)!=(expected+'\n').encode():raise ValueError('Rust branch installation required')
+    finally:os.close(parent)
     primary=int(os.environ['TYRAVEX_GAME_HOST_PORT'])
     if not 1024<=primary<=65534:raise ValueError('invalid allocation')
     # Control listens only in this container's loopback namespace; it is never published.

@@ -55,6 +55,12 @@ func verifyRustScheduledWipe(t *testing.T, ctx context.Context, m *Manager, id s
 	if _, err := m.Workspace(ctx, request); err == nil {
 		t.Fatal("standard profile permitted automatic wipe")
 	}
+	if state.Configuration.Catalog.ProfileID != nil && *state.Configuration.Catalog.ProfileID == "staging" {
+		// Staging is never opted into automated map deletion by this acceptance test.
+		minecraftTestVolumeCommand(t, ctx, id, `test "$(cat /data/.rust-install-branch)" = staging; test -n "$(find /data/project/server/tyravex -maxdepth 1 -name '*.sav' -size +0c -print -quit)"; grep -qi '"betakey"[[:space:]]*"staging"' /data/project/steamapps/appmanifest_258550.acf`)
+		t.Log("RUST_STAGING_BRANCH_SAVE_WIPE_DENIED_OK")
+		return
+	}
 	// Only this disposable test state is changed; real services choose a profile before installation.
 	profile := "auto-wipe"
 	state.Configuration.Catalog.ProfileID = &profile
