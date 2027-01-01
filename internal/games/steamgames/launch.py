@@ -66,4 +66,10 @@ if recipe.get('configuration') == 'rust':
     launch_rust(binary, arguments)
 if recipe['id'] == 'jc3mp':
     raise SystemExit(supervise_application(binary, arguments, stop_command=b'quit', stop_aliases=(b'exit',), signal_command=b'quit'))
+if recipe['id'] == 'renown':
+    try:
+        code = launch_renown(binary, arguments, base)
+    except Exception:
+        raise SystemExit('STEAM_GAME_CONFIGURATION_INVALID') from None
+    raise SystemExit(code)
 os.execv(str(binary), [str(binary)] + arguments)

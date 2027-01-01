@@ -1,0 +1,88 @@
+{
+  "id": "renown",
+  "eggKey": "tyravex.renown.vanilla",
+  "name": "Renown",
+  "appId": 1512690,
+  "memoryMb": 8192,
+  "diskMb": 16384,
+  "binary": "Renown_Combat/Binaries/Linux/Renown_CombatServer-Linux-Shipping",
+  "directory": ".",
+  "configuration": "renown",
+  "libraryDirectories": [
+    "linux64"
+  ],
+  "args": [
+    "Renown_Combat",
+    "-log",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-unattended",
+    "-nosound",
+    "-NoCrashDialog",
+    "-Port={{port:game}}",
+    "-BeaconPort={{port:beacon}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "beacon",
+      "protocol": "udp",
+      "containerPort": 9999,
+      "hostOffset": 1,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Renown",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "SAVE_NAME",
+      "default": "",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "MAX_TICK_RATE",
+      "default": "30",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 20,
+      "max": 60
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Bringing World /Game/Core/Maps/AlgaraIsle/RSurv-AlgaraIsle_p",
+  "upstream": "https://steamdb.info/app/1512690/config/"
+}

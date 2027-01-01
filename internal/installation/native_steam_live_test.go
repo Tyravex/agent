@@ -312,6 +312,10 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if recipe.ID == "renown" {
+		values["JOIN_PASSWORD"] = "IsolatedRenown1234"
+		values["ADMIN_PASSWORD"] = "IsolatedRenownAdmin1234"
+	}
 	if recipe.ID == "mordhau" {
 		values["JOIN_PASSWORD"] = "IsolatedMordhau1234"
 		values["ADMIN_PASSWORD"] = "IsolatedMordhauAdmin1234"
@@ -593,6 +597,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "mordhau" {
 		verifyMordhauApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if !archive && recipe.ID == "renown" {
+		verifyRenownApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -702,6 +709,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "mordhau" {
 		verifyMordhauNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "renown" {
+		verifyRenownNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
@@ -796,6 +806,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "mordhau" {
 		verifyMordhauApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if !archive && recipe.ID == "renown" {
+		verifyRenownApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -893,6 +906,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "mordhau" {
 		verifyMordhauNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "renown" {
+		verifyRenownNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
@@ -917,6 +933,18 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "rust" {
 		verifyRustScheduledWipe(t, ctx, manager, id)
 	}
+	if !archive && recipe.ID == "renown" {
+		if err := manager.observeStart(ctx, id); err != nil {
+			t.Fatal("early-stop test start failed")
+		}
+		time.Sleep(2 * time.Second)
+		if err := manager.Stop(ctx, id); err != nil {
+			t.Fatal("early stop did not complete gracefully")
+		}
+		verifyRenownNormalExit(t, ctx, id)
+		t.Log("RENOWN_EARLY_STOP_DEFERRED_CLEANUP_OK")
+	}
+
 	if archive {
 		t.Log("NATIVE_ARCHIVE_LIVE_OK " + recipe.ID)
 	} else {

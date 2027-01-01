@@ -258,6 +258,11 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			return nil, err
 		}
 	}
+	if r.ID == "renown" {
+		if err := validateRenownEnvironment(result); err != nil {
+			return nil, err
+		}
+	}
 	return result, nil
 }
 
@@ -284,7 +289,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp", "nuclear-option": "configure_nuclear_option", "longvinter": "configure_longvinter", "mordhau": "configure_mordhau"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp", "nuclear-option": "configure_nuclear_option", "longvinter": "configure_longvinter", "mordhau": "configure_mordhau", "renown": "configure_renown"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -297,7 +302,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "mordhau" || recipe.Configuration == "longvinter" || recipe.Configuration == "nuclear-option" || recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
+	if recipe.Configuration == "renown" || recipe.Configuration == "mordhau" || recipe.Configuration == "longvinter" || recipe.Configuration == "nuclear-option" || recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
@@ -309,7 +314,7 @@ func LauncherFor(recipe Recipe) string {
 		}
 		common = append(common, helper...)
 	}
-	if recipe.ID == "mordhau" {
+	if recipe.ID == "mordhau" || recipe.ID == "renown" {
 		helper, err := configurationFiles.ReadFile("configuration/unreal_ini.py")
 		if err != nil {
 			panic(err)
@@ -318,6 +323,18 @@ func LauncherFor(recipe Recipe) string {
 	}
 	if recipe.ID == "jc3mp" {
 		common = append(common, []byte("\n"+nativeruntime.StdinSupervisor)...)
+	}
+	if recipe.ID == "renown" {
+		helper, err := configurationFiles.ReadFile("configuration/renown_vendor.py")
+		if err != nil {
+			panic(err)
+		}
+		common = append(common, helper...)
+		supervisor, err := configurationFiles.ReadFile("configuration/renown_supervisor.py")
+		if err != nil {
+			panic(err)
+		}
+		common = append(common, supervisor...)
 	}
 	return string(common) + "\n" + string(handler) + "\nconfigure_native_game = " + function + "\n" + launchScript
 }
@@ -366,7 +383,16 @@ func (r Recipe) InstallScript() string {
 	if r.ID == "mordhau" && r.AppID == 629800 {
 		updates = "+app_update 629800 validate"
 	}
+	postInstall := ""
+	if r.ID == "renown" && r.AppID == 1512690 {
+		updates = "+app_update 1512690 validate"
+		postInstall = renownMetadataScript()
+	}
 	verification := ""
+	if r.ID == "renown" && r.AppID == 1512690 {
+		verification = `test "$(od -An -tx1 -N5 /app/project/Renown_Combat/Binaries/Linux/Renown_CombatServer-Linux-Shipping | tr -d ' \n')" = 7f454c4602`
+	}
+
 	if r.ID == "mordhau" && r.AppID == 629800 {
 		verification = `test "$(od -An -tx1 -N5 /app/project/Mordhau/Binaries/Linux/MordhauServer-Linux-Shipping | tr -d ' \n')" = 7f454c4602`
 	}
@@ -407,5 +433,6 @@ chmod u+x /app/project/%s
 mkdir -p /app/.steam-home/.steam/sdk64 /app/.steam-home/.steam/sdk32
 cp /app/.steamcmd/linux64/steamclient.so /app/.steam-home/.steam/sdk64/steamclient.so
 cp /app/.steamcmd/linux32/steamclient.so /app/.steam-home/.steam/sdk32/steamclient.so
-`, updates, verification, r.Binary, r.Binary)
+%s
+`, updates, verification, r.Binary, r.Binary, postInstall)
 }
