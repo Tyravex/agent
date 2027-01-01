@@ -1,0 +1,7 @@
+{
+  "clusterio": "2.1.2",
+  "node": "24.24.0",
+  "factorio": "2.1.28",
+  "lockSha256": "32699261674ec8a8b88375e942a77506ce20380ee09e9c91a4c6f0bd81dd19d5",
+  "packageSha256": "e95413c66865e75334658bac9671b5ab1a80e0cb67397e001448f70d5d6f7666"
+}

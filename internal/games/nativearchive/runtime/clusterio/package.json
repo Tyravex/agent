@@ -1,0 +1,11 @@
+{
+  "name": "tyravex-clusterio-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reviewed Clusterio controller and local host dependency plan",
+  "dependencies": {
+    "@clusterio/controller": "2.1.2",
+    "@clusterio/host": "2.1.2",
+    "@clusterio/ctl": "2.1.2"
+  }
+}

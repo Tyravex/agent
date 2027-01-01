@@ -108,6 +108,8 @@ def launch(recipe):
     if recipe["id"] == "neverwinter-nights-ee":
         arguments = configure_nwn(base, replacements, port)
     os.chdir(directory)
+    if recipe["id"] == "clusterio":
+        raise SystemExit(supervise_clusterio(base, replacements, port))
     if recipe["id"] == "beammp":
         raise SystemExit(supervise_beammp(binary, arguments))
     if recipe["id"] == "mindustry":

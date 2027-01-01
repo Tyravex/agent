@@ -1,0 +1,89 @@
+{
+  "id": "clusterio",
+  "eggKey": "tyravex.clusterio.standalone",
+  "name": "Clusterio Standalone",
+  "memoryMb": 3072,
+  "diskMb": 4096,
+  "binary": "bin/clusterio",
+  "directory": ".",
+  "args": [],
+  "init": true,
+  "consoleInput": false,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 34197,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "web",
+      "protocol": "tcp",
+      "containerPort": 34198,
+      "hostOffset": 1,
+      "purpose": "http"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Clusterio",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 3,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": ["true", "false"]
+    },
+    {
+      "name": "SERVER_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 128
+    },
+    {
+      "name": "FACTORIO_USERNAME",
+      "default": "",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "FACTORIO_TOKEN",
+      "default": "",
+      "secret": true,
+      "maxBytes": 256
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 180,
+  "readyPattern": "CLUSTERIO_STANDALONE_READY",
+  "upstream": "https://github.com/clusterio/clusterio",
+  "artifact": {
+    "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+    "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+    "bytes": 32331820,
+    "format": "tar.xz",
+    "maxEntries": 8000,
+    "maxUnpackedBytes": 536870912
+  },
+  "supportArtifact": {
+    "url": "https://factorio.com/get-download/2.1.28/headless/linux64",
+    "sha256": "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb",
+    "bytes": 62999124,
+    "format": "tar.xz",
+    "maxEntries": 8000,
+    "maxUnpackedBytes": 536870912
+  }
+}

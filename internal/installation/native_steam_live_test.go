@@ -657,6 +657,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "neverwinter-nights-ee" {
 		verifyNWNApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "clusterio" {
+		verifyClusterioApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -790,6 +793,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "neverwinter-nights-ee" {
 		verifyNWNNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "clusterio" {
+		verifyClusterioNormalExit(t, ctx, id)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)
 	}
@@ -908,6 +914,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "neverwinter-nights-ee" {
 		verifyNWNApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "clusterio" {
+		verifyClusterioApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1028,6 +1037,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "neverwinter-nights-ee" {
 		verifyNWNNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "clusterio" {
+		verifyClusterioNormalExit(t, ctx, id)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)

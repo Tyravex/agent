@@ -124,6 +124,9 @@ var nwnConfiguration string
 //go:embed nwn_supervisor.py
 var nwnSupervisor string
 
+//go:embed clusterio_supervisor.py
+var clusterioSupervisor string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -131,6 +134,8 @@ func LauncherFor(recipe Recipe) string {
 	switch recipe.ID {
 	case "factorio":
 		configuration = factorioConfiguration
+	case "clusterio":
+		configuration = clusterioSupervisor
 	case "kissmp":
 		configuration = kissmpConfiguration
 	case "cuberite":
@@ -375,6 +380,11 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 	if r.ID == "neverwinter-nights-ee" {
 		if err := validateNWNEnvironment(result); err != nil {
 			return nil, err
+		}
+	}
+	if r.ID == "clusterio" {
+		if !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || result["LAN_ONLY"] == "false" && (result["FACTORIO_USERNAME"] == "" || result["FACTORIO_TOKEN"] == "") {
+			return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 		}
 	}
 	return result, nil

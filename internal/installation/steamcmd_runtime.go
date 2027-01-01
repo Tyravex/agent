@@ -5,6 +5,7 @@ import (
 	"errors"
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
+	clusterioRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/clusterio"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	mcgalaxyRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/mcgalaxy"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
@@ -76,6 +77,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		}
 		if recipe.ID == "mcgalaxy" {
 			return mcgalaxyRuntime.Image
+		}
+		if recipe.ID == "clusterio" {
+			return clusterioRuntime.Image
 		}
 		if recipe.ID == "openrct2" {
 			return openrct2Runtime.Image

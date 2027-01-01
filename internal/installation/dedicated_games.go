@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
+	clusterioRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/clusterio"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	mcgalaxyRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/mcgalaxy"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
@@ -134,6 +135,9 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 	if archive && recipe.ID == "mcgalaxy" {
 		image, label, dockerfile = mcgalaxyRuntime.Image, mcgalaxyRuntime.Label, mcgalaxyRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "clusterio" {
+		image, label, dockerfile = clusterioRuntime.Image, clusterioRuntime.Label, clusterioRuntime.Dockerfile
+	}
 	if archive && recipe.ID == "openrct2" {
 		image, label, dockerfile = openrct2Runtime.Image, openrct2Runtime.Label, openrct2Runtime.Dockerfile
 	}
@@ -163,6 +167,21 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 	defer os.RemoveAll(directory)
 	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), dockerfile, 0600); err != nil {
 		return err
+	}
+	if label == clusterioRuntime.Label {
+		entries, e := clusterioRuntime.BuildFiles.ReadDir(".")
+		if e != nil {
+			return e
+		}
+		for _, entry := range entries {
+			data, e := clusterioRuntime.BuildFiles.ReadFile(entry.Name())
+			if e != nil {
+				return e
+			}
+			if e = os.WriteFile(filepath.Join(directory, entry.Name()), data, 0600); e != nil {
+				return e
+			}
+		}
 	}
 	if label == openraRuntime.Label {
 		if err = os.WriteFile(filepath.Join(directory, "source.py"), openraRuntime.SourceBuilder, 0600); err != nil {
@@ -205,6 +224,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		installCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 		defer cancel()
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
+		if recipe.ID == "clusterio" {
+			image, script = clusterioRuntime.Image, clusterioRuntime.Installer
+		}
 		if recipe.ID == "openra" {
 			image, script = openraRuntime.Image, openraRuntime.Installer
 		}
