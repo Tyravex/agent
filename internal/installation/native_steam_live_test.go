@@ -403,6 +403,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 				t.Fatal("RCON credential leaked to game logs")
 			}
 			ready := recipe.ReadyPattern != "" && strings.Contains(output, recipe.ReadyPattern)
+			if !archive && recipe.ID == "nuclear-option" {
+				ready = ready && strings.Contains(output, "Steam Game Server logged on successfully.")
+			}
 			if archive && recipe.ID == "gtac" {
 				probe := `import http.client,sys
 try:
@@ -465,6 +468,11 @@ except Exception:print('WAIT')
 					Port     int    `json:"port"`
 				}{}
 				for _, binding := range recipe.Ports {
+					// Nuclear Option exposes its query socket while waiting for players;
+					// require that real socket and Steam readiness, without claiming a player join.
+					if !archive && recipe.ID == "nuclear-option" && binding.Purpose == "game" {
+						continue
+					}
 					// NetherNet allocates UDP peers on demand; an empty world exposes
 					// TCP signalling. Test its real listener, then verify fixed UDP
 					// configuration separately; client media remains a deployment check.
@@ -478,7 +486,7 @@ except Exception:print('WAIT')
 					if !archive && recipe.ID == "operation-harsh-doorstop" && binding.Purpose == "game" {
 						continue
 					}
-					if binding.Purpose == "game" || (!archive && recipe.ID == "operation-harsh-doorstop" && binding.Purpose == "query") {
+					if binding.Purpose == "game" || (!archive && (recipe.ID == "operation-harsh-doorstop" || recipe.ID == "nuclear-option") && binding.Purpose == "query") {
 						targets = append(targets, struct {
 							Protocol string `json:"protocol"`
 							Port     int    `json:"port"`
@@ -568,6 +576,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "lac-online" {
 		verifyLACOnlineApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
+	if !archive && recipe.ID == "nuclear-option" {
+		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
@@ -669,6 +680,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "lac-online" {
 		verifyLACOnlineNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "nuclear-option" {
+		verifyNuclearOptionNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
@@ -754,6 +768,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "lac-online" {
 		verifyLACOnlineApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if !archive && recipe.ID == "nuclear-option" {
+		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -841,6 +858,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "lac-online" {
 		verifyLACOnlineNormalExit(t, ctx, id)
+	}
+	if !archive && recipe.ID == "nuclear-option" {
+		verifyNuclearOptionNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)

@@ -1,0 +1,86 @@
+{
+  "id": "nuclear-option",
+  "eggKey": "tyravex.nuclearoption.vanilla",
+  "name": "Nuclear Option",
+  "appId": 3930080,
+  "memoryMb": 2048,
+  "diskMb": 4096,
+  "binary": "NuclearOptionServer.x86_64",
+  "directory": ".",
+  "configuration": "nuclear-option",
+  "libraryDirectories": [
+    "linux64"
+  ],
+  "args": [
+    "-batchmode",
+    "-nographics",
+    "-disable-audio",
+    "-logFile",
+    "-",
+    "-limitframerate",
+    "{{env:FPS_LIMIT}}",
+    "-DedicatedServer",
+    "/app/project/DedicatedServerConfig.json"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 7778,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Nuclear Option",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "ADVERTISE_ONLINE",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "FPS_LIMIT",
+      "default": "30",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 10,
+      "max": 60
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "[DedicatedServerManager] Waiting for Players before loading next map",
+  "upstream": "https://github.com/Shockfront-Studios/Nuclear-Option-Server-Tools/blob/main/DedicatedServerGuide.md"
+}
