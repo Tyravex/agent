@@ -1,0 +1,6773 @@
+[
+  {
+    "app": "90",
+    "depot": "4",
+    "manifest": "8690279432129063737",
+    "allFiles": 23,
+    "selectedFiles": 9,
+    "selectedBytes": 14528031,
+    "excludedAudioFiles": 0,
+    "files": [
+      {
+        "bytes": 395639,
+        "sha1": "2f78e3e0a82039e2042a9028933adf7638bc2aae",
+        "flags": 0,
+        "path": "filesystem_stdio.so"
+      },
+      {
+        "bytes": 107274,
+        "sha1": "6b17b670c3946712b33688744edad8f6614896f7",
+        "flags": 32,
+        "path": "hlds_linux"
+      },
+      {
+        "bytes": 4383138,
+        "sha1": "2684c2542fac129dca349bbe703e359df7defb83",
+        "flags": 0,
+        "path": "libsteam.so"
+      },
+      {
+        "bytes": 76032,
+        "sha1": "18b3440cbec98dad022e739d9356ada18855e56b",
+        "flags": 0,
+        "path": "libsteam_api.so"
+      },
+      {
+        "bytes": 474299,
+        "sha1": "4e75f9adec33157fd65f13a71ca4dd47e6cb9d29",
+        "flags": 0,
+        "path": "libtier0.so"
+      },
+      {
+        "bytes": 441221,
+        "sha1": "23b67542ccdb0ade991463c5baf77e87b4ab2d38",
+        "flags": 0,
+        "path": "libvstdlib.so"
+      },
+      {
+        "bytes": 6773862,
+        "sha1": "1625a3c981f3fdf93f7a22f404d841e871d37cfd",
+        "flags": 0,
+        "path": "valve/dlls/hl.so"
+      },
+      {
+        "bytes": 976013,
+        "sha1": "343b8263aaa778b0c3832f90796c37454db7b779",
+        "flags": 0,
+        "path": "vgui.so"
+      },
+      {
+        "bytes": 900553,
+        "sha1": "2913178da509225f48d13a2a849ec6b2db8fc33a",
+        "flags": 0,
+        "path": "vgui2.so"
+      }
+    ]
+  },
+  {
+    "app": "90",
+    "depot": "11",
+    "manifest": "4720911300072406946",
+    "allFiles": 1197,
+    "selectedFiles": 494,
+    "selectedBytes": 124865840,
+    "excludedAudioFiles": 382,
+    "files": [
+      {
+        "bytes": 48456,
+        "sha1": "3462a26c8933c38c48a07ddffb433619c252b488",
+        "flags": 0,
+        "path": "cstrike/ajawad.wad"
+      },
+      {
+        "bytes": 2108,
+        "sha1": "6b3beb12b1f5705af8736434f5fad39663727a67",
+        "flags": 2,
+        "path": "cstrike/autobuy.txt"
+      },
+      {
+        "bytes": 129636,
+        "sha1": "009147e7d741325066bb5b0cf9956d373c051d52",
+        "flags": 0,
+        "path": "cstrike/cached.wad"
+      },
+      {
+        "bytes": 7706996,
+        "sha1": "7d85373170eb7d8875e38bb0081f499f0eed0828",
+        "flags": 0,
+        "path": "cstrike/chateau.wad"
+      },
+      {
+        "bytes": 6900,
+        "sha1": "e3dc27da7eafa26cb6ea5bba336a3c94d380c8f5",
+        "flags": 0,
+        "path": "cstrike/classes/ak47.res"
+      },
+      {
+        "bytes": 1567,
+        "sha1": "0d623f4cfe4588e0f2bafb8c5198d65a1d55abf3",
+        "flags": 0,
+        "path": "cstrike/classes/arctic.res"
+      },
+      {
+        "bytes": 6889,
+        "sha1": "2979ee02565bd0e3436225d9fde8161a7b491e7d",
+        "flags": 0,
+        "path": "cstrike/classes/aug.res"
+      },
+      {
+        "bytes": 1585,
+        "sha1": "a0ef3a0d764d22e06177fe253821b53779eef48c",
+        "flags": 0,
+        "path": "cstrike/classes/autoselect_ct.res"
+      },
+      {
+        "bytes": 1583,
+        "sha1": "b3cb6c9d278e20c4dc469adf09df862f3ee152d6",
+        "flags": 0,
+        "path": "cstrike/classes/autoselect_t.res"
+      },
+      {
+        "bytes": 6889,
+        "sha1": "feb4035fb015ee5340437e7ef1c0243f19cdfd55",
+        "flags": 0,
+        "path": "cstrike/classes/awp.res"
+      },
+      {
+        "bytes": 354,
+        "sha1": "4e33ea4a87136f0d1fbc484b4a2dec7dcb76e19b",
+        "flags": 0,
+        "path": "cstrike/classes/cancelbutton.res"
+      },
+      {
+        "bytes": 667,
+        "sha1": "780eed5f7a966671a91f963ae7220bb01f97237c",
+        "flags": 0,
+        "path": "cstrike/classes/default.res"
+      },
+      {
+        "bytes": 2334,
+        "sha1": "8f5409e66b07c293baa5425ec039538e1c28c89d",
+        "flags": 0,
+        "path": "cstrike/classes/defuser.res"
+      },
+      {
+        "bytes": 7520,
+        "sha1": "15404e523b83812ca53bd0c16af96423461c3b2f",
+        "flags": 0,
+        "path": "cstrike/classes/deserteagle.res"
+      },
+      {
+        "bytes": 7467,
+        "sha1": "e19a14490ba39d815c337bdc4866a7915f787f57",
+        "flags": 0,
+        "path": "cstrike/classes/elites.res"
+      },
+      {
+        "bytes": 674,
+        "sha1": "21a3df632f4452cd89b2121ebc8d0696f915e432",
+        "flags": 0,
+        "path": "cstrike/classes/equipment.res"
+      },
+      {
+        "bytes": 6911,
+        "sha1": "be92b72e6a2fdb4830b120a121d6de1761ee8aa4",
+        "flags": 0,
+        "path": "cstrike/classes/famas.res"
+      },
+      {
+        "bytes": 7498,
+        "sha1": "e792eafce5d12d5c3d6f6412683b4856fbcd4415",
+        "flags": 0,
+        "path": "cstrike/classes/fiveseven.res"
+      },
+      {
+        "bytes": 2346,
+        "sha1": "e565f65043ffe35b3b35b65a37dc174308256a3d",
+        "flags": 0,
+        "path": "cstrike/classes/flashbang.res"
+      },
+      {
+        "bytes": 6911,
+        "sha1": "efa3910430fed64f669cd28e67f1ab122153ee2f",
+        "flags": 0,
+        "path": "cstrike/classes/g3sg1.res"
+      },
+      {
+        "bytes": 6911,
+        "sha1": "45a26163e2209f0a0dbf90774f3aa67d8f21dfb6",
+        "flags": 0,
+        "path": "cstrike/classes/galil.res"
+      },
+      {
+        "bytes": 1559,
+        "sha1": "06a34bf7ff6ed501dcefcdcf22eb0d5c2d1cc113",
+        "flags": 0,
+        "path": "cstrike/classes/gign.res"
+      },
+      {
+        "bytes": 7458,
+        "sha1": "2e45a1d447aaef67f1e4968ee0a5a288f4b50122",
+        "flags": 0,
+        "path": "cstrike/classes/glock18.res"
+      },
+      {
+        "bytes": 1559,
+        "sha1": "fb511e8f836135e083ac6617f8a99ac2b6e4479b",
+        "flags": 0,
+        "path": "cstrike/classes/gsg9.res"
+      },
+      {
+        "bytes": 1575,
+        "sha1": "18ac63b78f8757e7538c50c54b6a2899a8eeaa1c",
+        "flags": 0,
+        "path": "cstrike/classes/guerilla.res"
+      },
+      {
+        "bytes": 2346,
+        "sha1": "439ff2b1bd756cfb101c088b2f3d8107355a37a3",
+        "flags": 0,
+        "path": "cstrike/classes/hegrenade.res"
+      },
+      {
+        "bytes": 2334,
+        "sha1": "3e1b66ada5596ebc99ca0c0b3a66e8d4d5e6cb6c",
+        "flags": 0,
+        "path": "cstrike/classes/kevlar.res"
+      },
+      {
+        "bytes": 2360,
+        "sha1": "20609722d579dbba7adf0aee5f899342a86726be",
+        "flags": 0,
+        "path": "cstrike/classes/kevlar_helmet.res"
+      },
+      {
+        "bytes": 1559,
+        "sha1": "a5bb8bf6182986ce4a4065fcf212231400e56cbd",
+        "flags": 0,
+        "path": "cstrike/classes/leet.res"
+      },
+      {
+        "bytes": 7445,
+        "sha1": "38530cde1006338686dca98abdb27bd64a6c31db",
+        "flags": 0,
+        "path": "cstrike/classes/m249.res"
+      },
+      {
+        "bytes": 6854,
+        "sha1": "b3042c3f4ccd5c74e4095afc75b35a3b87e3b822",
+        "flags": 0,
+        "path": "cstrike/classes/m3.res"
+      },
+      {
+        "bytes": 6876,
+        "sha1": "0564a1fc09d8c5057770a877ae8818f26e954d2d",
+        "flags": 0,
+        "path": "cstrike/classes/m4a1.res"
+      },
+      {
+        "bytes": 7456,
+        "sha1": "bd49387dedba240efc52601418dafa09abaa93d6",
+        "flags": 0,
+        "path": "cstrike/classes/mac10.res"
+      },
+      {
+        "bytes": 684,
+        "sha1": "7afcad132357120e8dfc4ca78d541aec52e766f6",
+        "flags": 0,
+        "path": "cstrike/classes/machineguns.res"
+      },
+      {
+        "bytes": 1602,
+        "sha1": "332420d9bf89ed605ff0dc1028ecb0d328116382",
+        "flags": 0,
+        "path": "cstrike/classes/militia.res"
+      },
+      {
+        "bytes": 7432,
+        "sha1": "731ef927f99da00a5cd4a029246ac39a7bce0203",
+        "flags": 0,
+        "path": "cstrike/classes/mp5.res"
+      },
+      {
+        "bytes": 2356,
+        "sha1": "facfdbf66ab78c399e5107ff9909f8ba67463285",
+        "flags": 0,
+        "path": "cstrike/classes/nightvision.res"
+      },
+      {
+        "bytes": 1205,
+        "sha1": "661590ed24bdc5ea5c13412f8b7e8fa4a70b1e6c",
+        "flags": 0,
+        "path": "cstrike/classes/not_available.res"
+      },
+      {
+        "bytes": 7443,
+        "sha1": "5561c96247f2a05dc1beb6e7c049055cde370f7f",
+        "flags": 0,
+        "path": "cstrike/classes/p228.res"
+      },
+      {
+        "bytes": 7434,
+        "sha1": "485a7fa0f044438d4cdc6f0445c132421f14d1dd",
+        "flags": 0,
+        "path": "cstrike/classes/p90.res"
+      },
+      {
+        "bytes": 661,
+        "sha1": "50bd2779e34e050b592ab2fa018aa28078a044f9",
+        "flags": 0,
+        "path": "cstrike/classes/pistols.res"
+      },
+      {
+        "bytes": 684,
+        "sha1": "f0579b81eb30d5f112a3d5cbe6e3f37811a8e41f",
+        "flags": 0,
+        "path": "cstrike/classes/primaryammo.res"
+      },
+      {
+        "bytes": 659,
+        "sha1": "aa0f3e2c02e36ba5ff48c3dffc5e62839df15fb5",
+        "flags": 0,
+        "path": "cstrike/classes/rifles.res"
+      },
+      {
+        "bytes": 1555,
+        "sha1": "34273af678f615311259d4af7f944570ae3c6896",
+        "flags": 0,
+        "path": "cstrike/classes/sas.res"
+      },
+      {
+        "bytes": 6887,
+        "sha1": "20a5b9629f5b7b2edf69946bc2e09bbb91ea121e",
+        "flags": 0,
+        "path": "cstrike/classes/scout.res"
+      },
+      {
+        "bytes": 664,
+        "sha1": "bf3e89c35a8724419ced935f80457adecf724129",
+        "flags": 0,
+        "path": "cstrike/classes/secammo.res"
+      },
+      {
+        "bytes": 6887,
+        "sha1": "8ac0bb393183bfeeb0695df0a993bc9b2f6c1f09",
+        "flags": 0,
+        "path": "cstrike/classes/sg550.res"
+      },
+      {
+        "bytes": 6887,
+        "sha1": "15ecb7430d080f4060aa980eca9df90d9c228ad0",
+        "flags": 0,
+        "path": "cstrike/classes/sg552.res"
+      },
+      {
+        "bytes": 2336,
+        "sha1": "c44329e6117bdd3a4ba945750657dff318b39aaf",
+        "flags": 0,
+        "path": "cstrike/classes/shield.res"
+      },
+      {
+        "bytes": 664,
+        "sha1": "eb0bb8d7d4b01afa0f78560bbf0a42e579524a8b",
+        "flags": 0,
+        "path": "cstrike/classes/shotguns.res"
+      },
+      {
+        "bytes": 2360,
+        "sha1": "6c5bd3e8fa0f12b3d20e97425e31f0d3d00795cd",
+        "flags": 0,
+        "path": "cstrike/classes/smokegrenade.res"
+      },
+      {
+        "bytes": 1606,
+        "sha1": "6862622c0f73e857209fe8bf078a3bcc9f0e6667",
+        "flags": 0,
+        "path": "cstrike/classes/spetsnaz.res"
+      },
+      {
+        "bytes": 699,
+        "sha1": "162e7feec8fefd5100db7a6c256e4cc1c1f00fdf",
+        "flags": 0,
+        "path": "cstrike/classes/submachineguns.res"
+      },
+      {
+        "bytes": 1567,
+        "sha1": "4528ef51732be988bcbda19082867eacbc5b8c1d",
+        "flags": 0,
+        "path": "cstrike/classes/terror.res"
+      },
+      {
+        "bytes": 7434,
+        "sha1": "16b3d8938a4864f45378d6bc9272cbf587340172",
+        "flags": 0,
+        "path": "cstrike/classes/tmp.res"
+      },
+      {
+        "bytes": 7456,
+        "sha1": "ddc9cb3f5541c99325eb81288be39634ca4725cd",
+        "flags": 0,
+        "path": "cstrike/classes/ump45.res"
+      },
+      {
+        "bytes": 1563,
+        "sha1": "73c7f79115ff1a855ade59a7f0d4325e019b1d9e",
+        "flags": 0,
+        "path": "cstrike/classes/urban.res"
+      },
+      {
+        "bytes": 7452,
+        "sha1": "aa6284d1a2daa7bbe96024e6e37411133775a5b5",
+        "flags": 0,
+        "path": "cstrike/classes/usp45.res"
+      },
+      {
+        "bytes": 6898,
+        "sha1": "b35bb9b6b1f1af91f8f28f2a582463a0b174ea62",
+        "flags": 0,
+        "path": "cstrike/classes/xm1014.res"
+      },
+      {
+        "bytes": 8597,
+        "sha1": "3abab1c98b01dc84f48e94a625993d9dc390fe51",
+        "flags": 0,
+        "path": "cstrike/commandmenu.txt"
+      },
+      {
+        "bytes": 3701,
+        "sha1": "71aa66d07288f4ba0dedeac6ad01cba819de60b0",
+        "flags": 1,
+        "path": "cstrike/config.cfg"
+      },
+      {
+        "bytes": 161368,
+        "sha1": "3e08d66de214dabe69ca6770fff2f8397253bdbf",
+        "flags": 0,
+        "path": "cstrike/cstraining.wad"
+      },
+      {
+        "bytes": 2681364,
+        "sha1": "9d9299bf140678f9c53cfde8ed53fe0aed019365",
+        "flags": 0,
+        "path": "cstrike/cstrike.wad"
+      },
+      {
+        "bytes": 2911764,
+        "sha1": "099e681ba16889cb4367b0ee7fa0e4f21147a9a6",
+        "flags": 0,
+        "path": "cstrike/cs_747.wad"
+      },
+      {
+        "bytes": 517360,
+        "sha1": "e81a083f7b32f2c55e3bea6bf2e2dc656f02aa48",
+        "flags": 0,
+        "path": "cstrike/cs_assault.wad"
+      },
+      {
+        "bytes": 5832260,
+        "sha1": "fef843f5072dc4f24ddb5190689e5516c69260f2",
+        "flags": 0,
+        "path": "cstrike/cs_bdog.wad"
+      },
+      {
+        "bytes": 1812356,
+        "sha1": "ac99b4489b4bd59f96fe14da096cddfb6b15e6b6",
+        "flags": 0,
+        "path": "cstrike/cs_cbble.wad"
+      },
+      {
+        "bytes": 1055884,
+        "sha1": "451e5f25feb2091ee7dbca5a89556dfddb7eaedf",
+        "flags": 0,
+        "path": "cstrike/cs_dust.wad"
+      },
+      {
+        "bytes": 8211980,
+        "sha1": "96e9a678f439564c286fed20756f5d1e79668372",
+        "flags": 0,
+        "path": "cstrike/cs_havana.wad"
+      },
+      {
+        "bytes": 3405860,
+        "sha1": "5f0035491166645babc817eb005578b5cc08445b",
+        "flags": 0,
+        "path": "cstrike/cs_office.wad"
+      },
+      {
+        "bytes": 960012,
+        "sha1": "fa3645c164cf8eb3c258715da9eea002b7cdcc4b",
+        "flags": 0,
+        "path": "cstrike/decals.wad"
+      },
+      {
+        "bytes": 12190,
+        "sha1": "d247df645c202ea1808f8fa99f6b8cb63e2fac23",
+        "flags": 0,
+        "path": "cstrike/delta.lst"
+      },
+      {
+        "bytes": 4410248,
+        "sha1": "d6193e6361c8838f310bfbdc2a2903863ee01f96",
+        "flags": 0,
+        "path": "cstrike/de_airstrip.wad"
+      },
+      {
+        "bytes": 1305468,
+        "sha1": "b79a75fb992663dd3219633d080afb2656ed79ca",
+        "flags": 0,
+        "path": "cstrike/de_aztec.wad"
+      },
+      {
+        "bytes": 5514532,
+        "sha1": "af8408cd2a3a139630ab97512bcfe9fc3755d430",
+        "flags": 0,
+        "path": "cstrike/de_piranesi.wad"
+      },
+      {
+        "bytes": 4187008,
+        "sha1": "193b281173b71ca3000247089c7a597681f03125",
+        "flags": 0,
+        "path": "cstrike/de_storm.wad"
+      },
+      {
+        "bytes": 620486,
+        "sha1": "1beeab30bcfe1c578ff2a23ab0874190edd3f685",
+        "flags": 0,
+        "path": "cstrike/de_vertigo.wad"
+      },
+      {
+        "bytes": 11698689,
+        "sha1": "35423ee394b96003fdd59b152b4324cfb6fae1db",
+        "flags": 0,
+        "path": "cstrike/dlls/cs.so"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/ak47.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/aug.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/awp.sc"
+      },
+      {
+        "bytes": 10,
+        "sha1": "503bfdbda6caec6fed3681753d205870747b8218",
+        "flags": 0,
+        "path": "cstrike/events/createexplo.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/createsmoke.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/deagle.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/decal_reset.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/elite_left.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/elite_right.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/famas.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/fiveseven.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/g3sg1.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/galil.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/glock18.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/knife.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/m249.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/m3.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/m4a1.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/mac10.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/mp5n.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/p228.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/p90.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/scout.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/sg550.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/sg552.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/tmp.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/ump45.sc"
+      },
+      {
+        "bytes": 11,
+        "sha1": "554eaebf267f8aaceb4e9b18e28dfa5131168a09",
+        "flags": 0,
+        "path": "cstrike/events/usp.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/vehicle.sc"
+      },
+      {
+        "bytes": 9,
+        "sha1": "86b8dd77a055a3d1d154022492ed7d7e4ca371a5",
+        "flags": 0,
+        "path": "cstrike/events/xm1014.sc"
+      },
+      {
+        "bytes": 1777,
+        "sha1": "a24ee08adac19a605bc02d631b74647536e22404",
+        "flags": 0,
+        "path": "cstrike/GameServerConfig.vdf"
+      },
+      {
+        "bytes": 2536,
+        "sha1": "18f8f51e437618e8b7337897a05c1ab1ac01a19e",
+        "flags": 0,
+        "path": "cstrike/gfx/shell/kb_act.lst"
+      },
+      {
+        "bytes": 1261,
+        "sha1": "8a6777bf978c4a89c8a00ec3ba7ee583853e63e3",
+        "flags": 0,
+        "path": "cstrike/gfx/shell/kb_def.lst"
+      },
+      {
+        "bytes": 1856328,
+        "sha1": "a563abbdac3484279f08639e294203cf4779cf34",
+        "flags": 0,
+        "path": "cstrike/itsitaly.wad"
+      },
+      {
+        "bytes": 354,
+        "sha1": "c002f5226e5154562b35c11a80bee6c3c2c2a611",
+        "flags": 2,
+        "path": "cstrike/liblist.gam"
+      },
+      {
+        "bytes": 431,
+        "sha1": "ccb9d115d0959be4f50e40551f70a98abdc4c3f2",
+        "flags": 0,
+        "path": "cstrike/listenserver.cfg"
+      },
+      {
+        "bytes": 183,
+        "sha1": "2749608a128510ef53b81f05f7062084eaf9dcd7",
+        "flags": 1,
+        "path": "cstrike/mapcycle.txt"
+      },
+      {
+        "bytes": 577,
+        "sha1": "dca0a21ab71c77deb59e77a1d90d1cf397ae8d3a",
+        "flags": 0,
+        "path": "cstrike/maps/as_oilrig.txt"
+      },
+      {
+        "bytes": 453,
+        "sha1": "23b8ba7c7ff5c2d0e0e54a69c749eed5a5a405be",
+        "flags": 0,
+        "path": "cstrike/maps/cs_747.txt"
+      },
+      {
+        "bytes": 387,
+        "sha1": "5492462d56562450cd0a731b62a5d5a836d4e474",
+        "flags": 0,
+        "path": "cstrike/maps/cs_assault.txt"
+      },
+      {
+        "bytes": 364,
+        "sha1": "c80a916e16259d1cee60821e4c20f8b4a0f6a087",
+        "flags": 0,
+        "path": "cstrike/maps/cs_backalley.txt"
+      },
+      {
+        "bytes": 237,
+        "sha1": "edac397d20b6326eb160ee9cff041f7def6aaecb",
+        "flags": 0,
+        "path": "cstrike/maps/cs_estate.txt"
+      },
+      {
+        "bytes": 413,
+        "sha1": "1a28cf969e61b6a425bfe16c3514307fce6c517c",
+        "flags": 0,
+        "path": "cstrike/maps/cs_havana.txt"
+      },
+      {
+        "bytes": 377,
+        "sha1": "d286027554d61a4471501bdf5b9d58de1cb73fc2",
+        "flags": 0,
+        "path": "cstrike/maps/cs_italy.txt"
+      },
+      {
+        "bytes": 347,
+        "sha1": "18f915ee2feb4af74f51669c7da0a749153a9b9a",
+        "flags": 0,
+        "path": "cstrike/maps/cs_militia.txt"
+      },
+      {
+        "bytes": 385,
+        "sha1": "860b6d7d2152838489de11185421f48fb4e73e3b",
+        "flags": 0,
+        "path": "cstrike/maps/cs_office.txt"
+      },
+      {
+        "bytes": 335,
+        "sha1": "0a2203c0dc26437d4bf4eaa1de4d779a91855b71",
+        "flags": 0,
+        "path": "cstrike/maps/cs_siege.txt"
+      },
+      {
+        "bytes": 372,
+        "sha1": "cb8387fdbed52d80a4b4238a3095ba2f98e12da8",
+        "flags": 0,
+        "path": "cstrike/maps/default.res"
+      },
+      {
+        "bytes": 377,
+        "sha1": "0c8467eea6cffcfd7566cd9b9b3c0391f196d495",
+        "flags": 0,
+        "path": "cstrike/maps/de_airstrip.txt"
+      },
+      {
+        "bytes": 280,
+        "sha1": "800d7619263aed7647622d10688415da87a1a26e",
+        "flags": 0,
+        "path": "cstrike/maps/de_aztec.txt"
+      },
+      {
+        "bytes": 454,
+        "sha1": "a2227c07bc38ef80df9ff9a99d4bc1b2457a165c",
+        "flags": 0,
+        "path": "cstrike/maps/de_cbble.txt"
+      },
+      {
+        "bytes": 2693,
+        "sha1": "73020ec1a98611abf371a11d9f1e999d699e5113",
+        "flags": 0,
+        "path": "cstrike/maps/de_cbble_detail.txt"
+      },
+      {
+        "bytes": 402,
+        "sha1": "6f18c12205f1346b6e71d597ff0ae916786887b4",
+        "flags": 0,
+        "path": "cstrike/maps/de_chateau.txt"
+      },
+      {
+        "bytes": 415,
+        "sha1": "e5e0f8eafb5725fef57134d30764da4d39e19553",
+        "flags": 0,
+        "path": "cstrike/maps/de_dust.txt"
+      },
+      {
+        "bytes": 2057288,
+        "sha1": "3fdf3ac2cdf46fa3d3659019a6306ef9f6cfae70",
+        "flags": 0,
+        "path": "cstrike/maps/de_dust2.bsp"
+      },
+      {
+        "bytes": 452,
+        "sha1": "6c2755a957644eea12a78aa41329412a590b4087",
+        "flags": 0,
+        "path": "cstrike/maps/de_dust2.txt"
+      },
+      {
+        "bytes": 386,
+        "sha1": "d105e5e7f4f9a67618d285945223b8e7aa34824b",
+        "flags": 0,
+        "path": "cstrike/maps/de_inferno.txt"
+      },
+      {
+        "bytes": 386,
+        "sha1": "de1ce0d0dbcd80000edbe4ce061100ca277847ab",
+        "flags": 0,
+        "path": "cstrike/maps/de_nuke.txt"
+      },
+      {
+        "bytes": 569,
+        "sha1": "965ee4c30d37542945053b06fbb1e024baa502f4",
+        "flags": 0,
+        "path": "cstrike/maps/de_piranesi.txt"
+      },
+      {
+        "bytes": 367,
+        "sha1": "e62441dde1ff39802787d7999db5b0dedeb05e1f",
+        "flags": 0,
+        "path": "cstrike/maps/de_prodigy.txt"
+      },
+      {
+        "bytes": 477,
+        "sha1": "a90240b6c2ddb96418f15435cd9efa6641657a3d",
+        "flags": 0,
+        "path": "cstrike/maps/de_storm.res"
+      },
+      {
+        "bytes": 475,
+        "sha1": "be6a55b573fe0e43e12a7c2b404cc4572eef158c",
+        "flags": 0,
+        "path": "cstrike/maps/de_storm.txt"
+      },
+      {
+        "bytes": 775,
+        "sha1": "cdaeac889278c8f3f391f8bdc47b4b0f241fbf52",
+        "flags": 0,
+        "path": "cstrike/maps/de_survivor.txt"
+      },
+      {
+        "bytes": 350,
+        "sha1": "94478828141dfca0c43ecd051e6233ebb3dbd8d5",
+        "flags": 0,
+        "path": "cstrike/maps/de_torn.txt"
+      },
+      {
+        "bytes": 332,
+        "sha1": "a670733bd462a2c5abeeec9393e65ca60d414864",
+        "flags": 0,
+        "path": "cstrike/maps/de_train.txt"
+      },
+      {
+        "bytes": 343,
+        "sha1": "d7f734c861981e6b891961a89c5a077478fde444",
+        "flags": 0,
+        "path": "cstrike/maps/de_vertigo.txt"
+      },
+      {
+        "bytes": 16092,
+        "sha1": "78861b98e5e81e9cbdfaa58346852b0beab92cc8",
+        "flags": 0,
+        "path": "cstrike/models/arcticorange.mdl"
+      },
+      {
+        "bytes": 153804,
+        "sha1": "ff23de154eedfbe0e697d9330e27db099ab26699",
+        "flags": 0,
+        "path": "cstrike/models/arcticorangeT.mdl"
+      },
+      {
+        "bytes": 35268,
+        "sha1": "ced85f2bff60ff7de0049105f88711ce07471446",
+        "flags": 0,
+        "path": "cstrike/models/bag.mdl"
+      },
+      {
+        "bytes": 79064,
+        "sha1": "825d4d07401249e43f162e94e9442cc12f4591d5",
+        "flags": 0,
+        "path": "cstrike/models/bigtree.mdl"
+      },
+      {
+        "bytes": 68904,
+        "sha1": "52041567fb53c03d5af4c646707b46d76e7f0c0a",
+        "flags": 0,
+        "path": "cstrike/models/bush.mdl"
+      },
+      {
+        "bytes": 31936,
+        "sha1": "d4f5f6de45ce7475457fbac789e8ce9e5d98b9f7",
+        "flags": 0,
+        "path": "cstrike/models/chick.mdl"
+      },
+      {
+        "bytes": 64236,
+        "sha1": "0b1843fc066b534407891a37a4be636943a4e4fa",
+        "flags": 0,
+        "path": "cstrike/models/conveyor1.mdl"
+      },
+      {
+        "bytes": 63528,
+        "sha1": "a2a404f2ff0e61c8cec22ec258375b4934e957c5",
+        "flags": 0,
+        "path": "cstrike/models/conveyor2.mdl"
+      },
+      {
+        "bytes": 67004,
+        "sha1": "6de75b4c2fb0cf6886f7eafa2413ce1efaf99de6",
+        "flags": 0,
+        "path": "cstrike/models/conveyor3.mdl"
+      },
+      {
+        "bytes": 66884,
+        "sha1": "d21bd8653dfbdc020a61275296e49e76acf823f2",
+        "flags": 0,
+        "path": "cstrike/models/conveyor_turn.mdl"
+      },
+      {
+        "bytes": 85240,
+        "sha1": "402a670bf1f36d91e742981a88a8edfd558bf609",
+        "flags": 0,
+        "path": "cstrike/models/dummyguerilla.mdl"
+      },
+      {
+        "bytes": 5288,
+        "sha1": "88be0b3d5714148e9535cf1c2949fa18f102076e",
+        "flags": 0,
+        "path": "cstrike/models/feather.mdl"
+      },
+      {
+        "bytes": 22040,
+        "sha1": "25f5bee86336d09a6be0e38916dd712301eadedd",
+        "flags": 0,
+        "path": "cstrike/models/fern.mdl"
+      },
+      {
+        "bytes": 23352,
+        "sha1": "6a3d1fdee8b34accffb52d2f858fe38e786b8d3c",
+        "flags": 0,
+        "path": "cstrike/models/grass.mdl"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "bb007f7b7937ccac253e2277039026ec2a5f47c6",
+        "flags": 0,
+        "path": "cstrike/models/grass_01.spr"
+      },
+      {
+        "bytes": 858340,
+        "sha1": "ca732f35bca142c3d4ed5533e687942589aa73a4",
+        "flags": 0,
+        "path": "cstrike/models/guerilla.mdl"
+      },
+      {
+        "bytes": 23032,
+        "sha1": "b6a07644c4ac4fe6087c2bafd43e6b309f290065",
+        "flags": 0,
+        "path": "cstrike/models/head.mdl"
+      },
+      {
+        "bytes": 434908,
+        "sha1": "f11526c33e9383c0ceb3eae52191a09c6c22ecc5",
+        "flags": 0,
+        "path": "cstrike/models/hostage.mdl"
+      },
+      {
+        "bytes": 64052,
+        "sha1": "2593187e821b4b839698bd445cf2766c1fced66d",
+        "flags": 0,
+        "path": "cstrike/models/hostage01.mdl"
+      },
+      {
+        "bytes": 64408,
+        "sha1": "2ae016b03214bd77cfedc8018bd0271e5ce13cfa",
+        "flags": 0,
+        "path": "cstrike/models/hostage02.mdl"
+      },
+      {
+        "bytes": 54108,
+        "sha1": "7b0e096815b749be6a2c4ef06e52ed28bce0281a",
+        "flags": 0,
+        "path": "cstrike/models/hostage03.mdl"
+      },
+      {
+        "bytes": 64596,
+        "sha1": "90f87939e7eca2cf6f302352da62a22bf10703a9",
+        "flags": 0,
+        "path": "cstrike/models/hostage04.mdl"
+      },
+      {
+        "bytes": 63728,
+        "sha1": "2f5f776dec6cf53a7ed080332a0b5742546a8672",
+        "flags": 0,
+        "path": "cstrike/models/hostage05.mdl"
+      },
+      {
+        "bytes": 52988,
+        "sha1": "4c89435133c237bee33ff8ede1dcd0a242670459",
+        "flags": 0,
+        "path": "cstrike/models/hostage06.mdl"
+      },
+      {
+        "bytes": 62184,
+        "sha1": "eb0821a28218be1c243be7f3be5aba6f617b2aad",
+        "flags": 0,
+        "path": "cstrike/models/hostage07.mdl"
+      },
+      {
+        "bytes": 8468,
+        "sha1": "f7302ddd352b70e21f26ff5d57bd9c65d6775e27",
+        "flags": 0,
+        "path": "cstrike/models/hostage08.mdl"
+      },
+      {
+        "bytes": 23664,
+        "sha1": "4893d864b18e9755f46c224526dfa3726d6b1f86",
+        "flags": 0,
+        "path": "cstrike/models/lv_bottle.mdl"
+      },
+      {
+        "bytes": 16092,
+        "sha1": "78861b98e5e81e9cbdfaa58346852b0beab92cc8",
+        "flags": 0,
+        "path": "cstrike/models/orange.mdl"
+      },
+      {
+        "bytes": 153804,
+        "sha1": "282bacc14bff72671057a8ec708497e317c5144a",
+        "flags": 0,
+        "path": "cstrike/models/oranget.mdl"
+      },
+      {
+        "bytes": 71068,
+        "sha1": "8b66f866f0009cfe58c8cfc9196377c42782f40a",
+        "flags": 0,
+        "path": "cstrike/models/pallet.mdl"
+      },
+      {
+        "bytes": 112232,
+        "sha1": "dc99bc142bf99f2dd7cf7062ebf5dea9c0e4b61f",
+        "flags": 0,
+        "path": "cstrike/models/pallet_with_bags.mdl"
+      },
+      {
+        "bytes": 113200,
+        "sha1": "5f51b6d1aeacc190e07556181fa31455304e7604",
+        "flags": 0,
+        "path": "cstrike/models/pallet_with_bags2.mdl"
+      },
+      {
+        "bytes": 73364,
+        "sha1": "39202e4606ab01e75dfd7dd2c34c38009b3f8df4",
+        "flags": 0,
+        "path": "cstrike/models/palmtree.mdl"
+      },
+      {
+        "bytes": 278036,
+        "sha1": "a7dc5edc21a07e8b9028121db6a2aca57fd51456",
+        "flags": 0,
+        "path": "cstrike/models/PG-150.mdl"
+      },
+      {
+        "bytes": 67724,
+        "sha1": "c82a05f850ac73c0a829414579e5ec2bdd906570",
+        "flags": 0,
+        "path": "cstrike/models/pi_bush.mdl"
+      },
+      {
+        "bytes": 21724,
+        "sha1": "b18ee12b8872c651a28f9ac58203fdd3d6626152",
+        "flags": 0,
+        "path": "cstrike/models/pi_fern.mdl"
+      },
+      {
+        "bytes": 28288,
+        "sha1": "f2cc88796a93c652f209bf3d82190bcf59f93690",
+        "flags": 0,
+        "path": "cstrike/models/pi_outlamp1.mdl"
+      },
+      {
+        "bytes": 20948,
+        "sha1": "e0a3ab58ddff2b3285988de6a6efa3ad69170717",
+        "flags": 0,
+        "path": "cstrike/models/pi_shrub.mdl"
+      },
+      {
+        "bytes": 29484,
+        "sha1": "01488a6e824637ec514ebb8268fb4cd8481406f3",
+        "flags": 0,
+        "path": "cstrike/models/pi_stlamp.mdl"
+      },
+      {
+        "bytes": 74592,
+        "sha1": "c1552a2906d951d0901ffb532ab6a5110a37303b",
+        "flags": 0,
+        "path": "cstrike/models/pi_tree.mdl"
+      },
+      {
+        "bytes": 312360,
+        "sha1": "18dd0d28bd13987b4e2f472d8a34bc3d39e1028b",
+        "flags": 0,
+        "path": "cstrike/models/pi_tree1.mdl"
+      },
+      {
+        "bytes": 376320,
+        "sha1": "6af356f56c235cefa74d8fd1eff26c6e5b8e8065",
+        "flags": 0,
+        "path": "cstrike/models/pi_tree2.mdl"
+      },
+      {
+        "bytes": 255240,
+        "sha1": "82a91e55dcadfa24583c22d00acc0af48424cdc9",
+        "flags": 0,
+        "path": "cstrike/models/pi_tree3.mdl"
+      },
+      {
+        "bytes": 75084,
+        "sha1": "c4e23957f98e8d46b936a1baa77f2f8ac70c5151",
+        "flags": 0,
+        "path": "cstrike/models/pi_treeb.mdl"
+      },
+      {
+        "bytes": 20568,
+        "sha1": "26bad56971443cd4935e58c880b0ff6ea7297091",
+        "flags": 0,
+        "path": "cstrike/models/pi_twig.mdl"
+      },
+      {
+        "bytes": 2329328,
+        "sha1": "37ff26b8601b2983a67ff85634ed64dc5fa56cdb",
+        "flags": 0,
+        "path": "cstrike/models/player.mdl"
+      },
+      {
+        "bytes": 2395944,
+        "sha1": "7a903e11d9a421eb5971c87f8bc96db0038fcae8",
+        "flags": 0,
+        "path": "cstrike/models/player/arctic/arctic.mdl"
+      },
+      {
+        "bytes": 2329328,
+        "sha1": "37ff26b8601b2983a67ff85634ed64dc5fa56cdb",
+        "flags": 0,
+        "path": "cstrike/models/player/gign/gign.mdl"
+      },
+      {
+        "bytes": 2333832,
+        "sha1": "e9aba3831c104b6bb1a5c8d24edd619adcab01a0",
+        "flags": 0,
+        "path": "cstrike/models/player/gsg9/gsg9.mdl"
+      },
+      {
+        "bytes": 2341764,
+        "sha1": "9bfebc572fe8745de00d1a3cebae16c9e7ccb549",
+        "flags": 0,
+        "path": "cstrike/models/player/guerilla/guerilla.mdl"
+      },
+      {
+        "bytes": 2401992,
+        "sha1": "5d8435ab3ee7178063b0295fc0cebbcbd659501c",
+        "flags": 0,
+        "path": "cstrike/models/player/leet/leet.mdl"
+      },
+      {
+        "bytes": 2388900,
+        "sha1": "9cd3a189728255f6ee8a4fba7e2b62ee2a4db63b",
+        "flags": 0,
+        "path": "cstrike/models/player/sas/sas.mdl"
+      },
+      {
+        "bytes": 2340680,
+        "sha1": "2cb48c4e51ccbaafb9096e7fe090e0a55fbc1d7c",
+        "flags": 0,
+        "path": "cstrike/models/player/terror/terror.mdl"
+      },
+      {
+        "bytes": 2329144,
+        "sha1": "caef3b124ce3d7f76551ceb230289bf1ffa5e901",
+        "flags": 0,
+        "path": "cstrike/models/player/urban/urban.mdl"
+      },
+      {
+        "bytes": 2175676,
+        "sha1": "fd8960fac667fafb6b2dd88740dd7dbadc2372b3",
+        "flags": 0,
+        "path": "cstrike/models/player/vip/vip.mdl"
+      },
+      {
+        "bytes": 72320,
+        "sha1": "4dffa2f6d35007027e1a612245fcc7811589a842",
+        "flags": 0,
+        "path": "cstrike/models/pred_plant.mdl"
+      },
+      {
+        "bytes": 7404,
+        "sha1": "48783ba9712452f406205037178c96fa8f595349",
+        "flags": 0,
+        "path": "cstrike/models/pshell.mdl"
+      },
+      {
+        "bytes": 39204,
+        "sha1": "8f1dfd0d9864299003c7d38d85edc181318add4a",
+        "flags": 0,
+        "path": "cstrike/models/p_ak47.mdl"
+      },
+      {
+        "bytes": 39792,
+        "sha1": "426074ea1ce59070738b7b1c1a0eede55d67d852",
+        "flags": 0,
+        "path": "cstrike/models/p_aug.mdl"
+      },
+      {
+        "bytes": 23316,
+        "sha1": "83f7f11f7b106a814f8f92db1775074fbd97f756",
+        "flags": 0,
+        "path": "cstrike/models/p_awp.mdl"
+      },
+      {
+        "bytes": 25760,
+        "sha1": "8ab56245b1b1ee847b37abedd0705d28f60b1432",
+        "flags": 0,
+        "path": "cstrike/models/p_c4.mdl"
+      },
+      {
+        "bytes": 22180,
+        "sha1": "7a050ca9c1b9e3c4bf20cf1c3986dc940700f8b1",
+        "flags": 0,
+        "path": "cstrike/models/p_deagle.mdl"
+      },
+      {
+        "bytes": 26088,
+        "sha1": "f9670ef8b6275cadfe6ec0b989e5a7588ccd3474",
+        "flags": 0,
+        "path": "cstrike/models/p_elite.mdl"
+      },
+      {
+        "bytes": 24368,
+        "sha1": "52d6efaf25bf40760efe3b2c8be47c2a2062a9f6",
+        "flags": 0,
+        "path": "cstrike/models/p_famas.mdl"
+      },
+      {
+        "bytes": 21600,
+        "sha1": "cab93219ac84e7b2216327c65b78d95fe29c47c9",
+        "flags": 0,
+        "path": "cstrike/models/p_fiveseven.mdl"
+      },
+      {
+        "bytes": 25836,
+        "sha1": "46f4fa96eeca6edd88c30fb2848f24fdb563fed6",
+        "flags": 0,
+        "path": "cstrike/models/p_flashbang.mdl"
+      },
+      {
+        "bytes": 23760,
+        "sha1": "c0ca4e498522b9fb4a70a33c08c6cdd1a94badab",
+        "flags": 0,
+        "path": "cstrike/models/p_g3sg1.mdl"
+      },
+      {
+        "bytes": 25152,
+        "sha1": "52abaa6c76c28d6fe2bcd5634393da3d34cf4537",
+        "flags": 0,
+        "path": "cstrike/models/p_galil.mdl"
+      },
+      {
+        "bytes": 13588,
+        "sha1": "e0a8f137dd48f106080bad9a7eba51e4f2bfe212",
+        "flags": 0,
+        "path": "cstrike/models/p_glock18.mdl"
+      },
+      {
+        "bytes": 25836,
+        "sha1": "69c4a73c97ab4408db39494aac6c60d1f6c0ae49",
+        "flags": 0,
+        "path": "cstrike/models/p_hegrenade.mdl"
+      },
+      {
+        "bytes": 63632,
+        "sha1": "21ae2aaecb34d09d22cf711b11fbc7e572b4e766",
+        "flags": 0,
+        "path": "cstrike/models/p_knife.mdl"
+      },
+      {
+        "bytes": 22912,
+        "sha1": "80713c6b73ed7b7db16a4cc8b05d14b649f63a31",
+        "flags": 0,
+        "path": "cstrike/models/p_m249.mdl"
+      },
+      {
+        "bytes": 23008,
+        "sha1": "7e807f9bd85a4962f0f2f3ada954a45df2d6d290",
+        "flags": 0,
+        "path": "cstrike/models/p_m3.mdl"
+      },
+      {
+        "bytes": 19068,
+        "sha1": "eab9a96c6942caf1b625d4162a36d836b3ccda56",
+        "flags": 0,
+        "path": "cstrike/models/p_m3super90.mdl"
+      },
+      {
+        "bytes": 23332,
+        "sha1": "a2984ecbf584ce00fe7abd88823c9b998f6c622b",
+        "flags": 0,
+        "path": "cstrike/models/p_m4a1.mdl"
+      },
+      {
+        "bytes": 44532,
+        "sha1": "604cf8fbb2d62a7abe7790a35f17b509d204bf72",
+        "flags": 0,
+        "path": "cstrike/models/p_mac10.mdl"
+      },
+      {
+        "bytes": 28180,
+        "sha1": "ce232afc3ea65c3e23c37e7e1560ec6c1bcd9af6",
+        "flags": 0,
+        "path": "cstrike/models/p_mp5.mdl"
+      },
+      {
+        "bytes": 21660,
+        "sha1": "6c0908e15d66e4abc1016066aba76d46d354d693",
+        "flags": 0,
+        "path": "cstrike/models/p_p228.mdl"
+      },
+      {
+        "bytes": 38716,
+        "sha1": "6cb448b1f3744b5994532741e183964c2abcddb7",
+        "flags": 0,
+        "path": "cstrike/models/p_p90.mdl"
+      },
+      {
+        "bytes": 22032,
+        "sha1": "f02f3b7bf7eb5fcc9e55f31ce9e89ce4377a8ebd",
+        "flags": 0,
+        "path": "cstrike/models/p_scout.mdl"
+      },
+      {
+        "bytes": 40288,
+        "sha1": "7c0de604704263c1141078f7de5e6ddff3feb6b2",
+        "flags": 0,
+        "path": "cstrike/models/p_sg550.mdl"
+      },
+      {
+        "bytes": 40116,
+        "sha1": "302ee2747d00f9f44d7e18cf37dd230771bb65b8",
+        "flags": 0,
+        "path": "cstrike/models/p_sg552.mdl"
+      },
+      {
+        "bytes": 93388,
+        "sha1": "7dc6c8fc1e0b5137eba978270bbda60d28d0e147",
+        "flags": 0,
+        "path": "cstrike/models/p_shield.mdl"
+      },
+      {
+        "bytes": 25836,
+        "sha1": "53dd126bdcfb3bd313885d9bd44531d020efe1a8",
+        "flags": 0,
+        "path": "cstrike/models/p_smokegrenade.mdl"
+      },
+      {
+        "bytes": 22388,
+        "sha1": "94ff1f8ad4983b9e5ee91c3a6b4b306255093030",
+        "flags": 0,
+        "path": "cstrike/models/p_tmp.mdl"
+      },
+      {
+        "bytes": 39888,
+        "sha1": "aa5b44ae916d32907f49f18925e3be31bf5631c3",
+        "flags": 0,
+        "path": "cstrike/models/p_ump45.mdl"
+      },
+      {
+        "bytes": 38536,
+        "sha1": "34c5b24c0f7d8b1d6606c8a6653be7998fc3e132",
+        "flags": 0,
+        "path": "cstrike/models/p_usp.mdl"
+      },
+      {
+        "bytes": 23832,
+        "sha1": "d0e3d9846b18b01d0af0aa311e6969dc8671fc5c",
+        "flags": 0,
+        "path": "cstrike/models/p_xm1014.mdl"
+      },
+      {
+        "bytes": 169384,
+        "sha1": "72ee83ba9f08795cc29560f333b4cf22a094f8c1",
+        "flags": 0,
+        "path": "cstrike/models/qloader.mdl"
+      },
+      {
+        "bytes": 217100,
+        "sha1": "b73554a99f795b222328a6028e947bb9d2602b56",
+        "flags": 0,
+        "path": "cstrike/models/qtruck.mdl"
+      },
+      {
+        "bytes": 9772,
+        "sha1": "705ee733096f816ee949bd438ca267616fd12db6",
+        "flags": 0,
+        "path": "cstrike/models/rshell.mdl"
+      },
+      {
+        "bytes": 9804,
+        "sha1": "43fd00242f0fc4637acd3a1e45e248649d0328c0",
+        "flags": 0,
+        "path": "cstrike/models/rshell_big.mdl"
+      },
+      {
+        "bytes": 102312,
+        "sha1": "b8c7b73bd5ef5d7944497e50e03dd09bf92b3375",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_deagle.mdl"
+      },
+      {
+        "bytes": 101736,
+        "sha1": "59463cd370ec0b221f160d8a97260f5693531c52",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_fiveseven.mdl"
+      },
+      {
+        "bytes": 103664,
+        "sha1": "de20735660274ad7768dbb58dc7309d1ca8d35a4",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_flashbang.mdl"
+      },
+      {
+        "bytes": 93720,
+        "sha1": "77c731b714b0ffc0a5994468f574ec3ddf1e1e7f",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_glock18.mdl"
+      },
+      {
+        "bytes": 103664,
+        "sha1": "11faec3c28aafed114483039159faac4e4ae1061",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_hegrenade.mdl"
+      },
+      {
+        "bytes": 95612,
+        "sha1": "4c4746dcf307423b901c33a688cb00b9cbe61725",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_knife.mdl"
+      },
+      {
+        "bytes": 101732,
+        "sha1": "3b652bbc40a17ba86627d248dc0855c8bbe3e405",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_p228.mdl"
+      },
+      {
+        "bytes": 103664,
+        "sha1": "e192ad10fede26d55476b4ed3262acd44aa10794",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_smokegrenade.mdl"
+      },
+      {
+        "bytes": 118672,
+        "sha1": "9feeb1f52c2b9233f5cb1e0d1e9a4dbb32bbfe9a",
+        "flags": 0,
+        "path": "cstrike/models/shield/p_shield_usp.mdl"
+      },
+      {
+        "bytes": 311280,
+        "sha1": "434418d2b89b41b7653f2705fe95bb458b0a2271",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_deagle.mdl"
+      },
+      {
+        "bytes": 313236,
+        "sha1": "78546b4638a5f367287a73f6a74154f42a6ea965",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_fiveseven.mdl"
+      },
+      {
+        "bytes": 325256,
+        "sha1": "b1798775d0e074bbb06eefb41a8fe4cb16ffd15b",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_flashbang.mdl"
+      },
+      {
+        "bytes": 303636,
+        "sha1": "51016253247f760eca21d856235a6399e3761ebd",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_glock18.mdl"
+      },
+      {
+        "bytes": 325256,
+        "sha1": "ab2739c45bce803ebb46424319c4c6deef42c2ed",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_hegrenade.mdl"
+      },
+      {
+        "bytes": 493444,
+        "sha1": "29077b576a74ded624b6286b8d258620dc39ce12",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_knife.mdl"
+      },
+      {
+        "bytes": 302296,
+        "sha1": "ad1e85efea17596c4b5aa8daceadcbb2c7b39a99",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_p228.mdl"
+      },
+      {
+        "bytes": 325256,
+        "sha1": "1bf5e9557ffd9a8f88c085d2540019eb2383c137",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_smokegrenade.mdl"
+      },
+      {
+        "bytes": 328464,
+        "sha1": "c60b047dcec0d2341418f5b21b8d033dcaf5a0dd",
+        "flags": 0,
+        "path": "cstrike/models/shield/v_shield_usp.mdl"
+      },
+      {
+        "bytes": 22360,
+        "sha1": "68d66212c195b33352b62911b65cd530eb8650d6",
+        "flags": 0,
+        "path": "cstrike/models/support1.mdl"
+      },
+      {
+        "bytes": 23380,
+        "sha1": "5082259e226514a3879fed30873648a157032dc7",
+        "flags": 0,
+        "path": "cstrike/models/support2.mdl"
+      },
+      {
+        "bytes": 23592,
+        "sha1": "09a381b1dac1d5a167e8498123fcbfe63b5cd9ac",
+        "flags": 0,
+        "path": "cstrike/models/support3.mdl"
+      },
+      {
+        "bytes": 217100,
+        "sha1": "b73554a99f795b222328a6028e947bb9d2602b56",
+        "flags": 0,
+        "path": "cstrike/models/truck.mdl"
+      },
+      {
+        "bytes": 295128,
+        "sha1": "78b11cdbda7d42b00234ad8de1065ce6e6a48f33",
+        "flags": 0,
+        "path": "cstrike/models/v_ak47.mdl"
+      },
+      {
+        "bytes": 235288,
+        "sha1": "9d5080600208d8b4790bbdc7c0afb71dcc62ff1a",
+        "flags": 0,
+        "path": "cstrike/models/v_aug.mdl"
+      },
+      {
+        "bytes": 315856,
+        "sha1": "83666266eaa14932e295895837eb291480e1e5a5",
+        "flags": 0,
+        "path": "cstrike/models/v_awp.mdl"
+      },
+      {
+        "bytes": 193812,
+        "sha1": "9fd4c47e5af8dc8bca1fb173baec61098c174715",
+        "flags": 0,
+        "path": "cstrike/models/v_c4.mdl"
+      },
+      {
+        "bytes": 238528,
+        "sha1": "3d29fbbe24c52f32596e2ead2816887831a32529",
+        "flags": 0,
+        "path": "cstrike/models/v_deagle.mdl"
+      },
+      {
+        "bytes": 282524,
+        "sha1": "56c917419e932face8f72ea9c18b16b0d5c80a55",
+        "flags": 0,
+        "path": "cstrike/models/v_elite.mdl"
+      },
+      {
+        "bytes": 237108,
+        "sha1": "c73cdc7297b478cd1351bde0b03124fa47a4e4d6",
+        "flags": 0,
+        "path": "cstrike/models/v_famas.mdl"
+      },
+      {
+        "bytes": 247348,
+        "sha1": "8c120ca539272dc2a708a122eff15833068246f9",
+        "flags": 0,
+        "path": "cstrike/models/v_fiveseven.mdl"
+      },
+      {
+        "bytes": 245788,
+        "sha1": "081a45083ef3a7f8f419df3f2b0b1876fea50513",
+        "flags": 0,
+        "path": "cstrike/models/v_flashbang.mdl"
+      },
+      {
+        "bytes": 312200,
+        "sha1": "dee90825e2d6b51127f84dc038eae1b9f227faf8",
+        "flags": 0,
+        "path": "cstrike/models/v_g3sg1.mdl"
+      },
+      {
+        "bytes": 244052,
+        "sha1": "e9290344ed908997530b0197248188b66f0e5fd8",
+        "flags": 0,
+        "path": "cstrike/models/v_galil.mdl"
+      },
+      {
+        "bytes": 249084,
+        "sha1": "364e7915f8a1fc7de0f5e822272a91bdc21c4627",
+        "flags": 0,
+        "path": "cstrike/models/v_glock18.mdl"
+      },
+      {
+        "bytes": 245788,
+        "sha1": "e7d540e67dfde72cd1d314323bc597d4cf6f1a2d",
+        "flags": 0,
+        "path": "cstrike/models/v_hegrenade.mdl"
+      },
+      {
+        "bytes": 443472,
+        "sha1": "c3e802187762adcd9a85eae91681e11190cb3bf2",
+        "flags": 0,
+        "path": "cstrike/models/v_knife.mdl"
+      },
+      {
+        "bytes": 163476,
+        "sha1": "0a00c91f9e281c5323d2ee03ee12ef822d95f272",
+        "flags": 0,
+        "path": "cstrike/models/v_knife_r.mdl"
+      },
+      {
+        "bytes": 257268,
+        "sha1": "99d7c96e5493b26636c342a5c639198ffc5a939c",
+        "flags": 0,
+        "path": "cstrike/models/v_m249.mdl"
+      },
+      {
+        "bytes": 260208,
+        "sha1": "83e7a90308a793ce8ac97814b6b03b6bdad81584",
+        "flags": 0,
+        "path": "cstrike/models/v_m3.mdl"
+      },
+      {
+        "bytes": 377212,
+        "sha1": "0bd69a5ad2915a619d6f9b0191d7db7cfae6969b",
+        "flags": 0,
+        "path": "cstrike/models/v_m4a1.mdl"
+      },
+      {
+        "bytes": 242784,
+        "sha1": "ef0a5653c7edf3036e43bd7e41010abb3f224319",
+        "flags": 0,
+        "path": "cstrike/models/v_mac10.mdl"
+      },
+      {
+        "bytes": 277576,
+        "sha1": "41fc55645fbe0b162c0bb05e1023c0f39d115070",
+        "flags": 0,
+        "path": "cstrike/models/v_mp5.mdl"
+      },
+      {
+        "bytes": 234624,
+        "sha1": "afebddea896306fad565223ac226b0ca283437d6",
+        "flags": 0,
+        "path": "cstrike/models/v_p228.mdl"
+      },
+      {
+        "bytes": 276704,
+        "sha1": "fab1e091383c8550958ca1ae5f32b9f773231f29",
+        "flags": 0,
+        "path": "cstrike/models/v_p90.mdl"
+      },
+      {
+        "bytes": 293688,
+        "sha1": "b722eaed6b135ca52be2a2442598a6c0bc72cc88",
+        "flags": 0,
+        "path": "cstrike/models/v_scout.mdl"
+      },
+      {
+        "bytes": 348444,
+        "sha1": "ec4148eb830cb219fb6ef323f091b4a9d8368893",
+        "flags": 0,
+        "path": "cstrike/models/v_sg550.mdl"
+      },
+      {
+        "bytes": 325240,
+        "sha1": "44f79b61f953065ee0790e02a8b8e2c521b54ca6",
+        "flags": 0,
+        "path": "cstrike/models/v_sg552.mdl"
+      },
+      {
+        "bytes": 306524,
+        "sha1": "02e741fd69940efb50c7fc9f2c4476fb8122a946",
+        "flags": 0,
+        "path": "cstrike/models/v_shield_r.mdl"
+      },
+      {
+        "bytes": 245788,
+        "sha1": "1673f0443450076d97f767baa9d385ad57724239",
+        "flags": 0,
+        "path": "cstrike/models/v_smokegrenade.mdl"
+      },
+      {
+        "bytes": 235904,
+        "sha1": "3f276eb33a05b3abc0b0ea42848220e9604d4237",
+        "flags": 0,
+        "path": "cstrike/models/v_tmp.mdl"
+      },
+      {
+        "bytes": 320172,
+        "sha1": "11c7c411e6c596d4beef70e24b2d9d7f315fe3d2",
+        "flags": 0,
+        "path": "cstrike/models/v_ump45.mdl"
+      },
+      {
+        "bytes": 323336,
+        "sha1": "be76bb31dfe531aff746e8cbaeecb23df03ca9a3",
+        "flags": 0,
+        "path": "cstrike/models/v_usp.mdl"
+      },
+      {
+        "bytes": 248212,
+        "sha1": "6e141dd03ca99c64d2265b24425901a018a59cbb",
+        "flags": 0,
+        "path": "cstrike/models/v_xm1014.mdl"
+      },
+      {
+        "bytes": 29912,
+        "sha1": "793e78b3af86ab63bb134cc8a070350bb3a5ec97",
+        "flags": 0,
+        "path": "cstrike/models/winebottle.mdl"
+      },
+      {
+        "bytes": 37596,
+        "sha1": "4e6c0ef661916a04d1110c367905caecebd91ff7",
+        "flags": 0,
+        "path": "cstrike/models/w_ak47.mdl"
+      },
+      {
+        "bytes": 21272,
+        "sha1": "f41e8942a54ea395aabb81bffd9c99cada299852",
+        "flags": 0,
+        "path": "cstrike/models/w_assault.mdl"
+      },
+      {
+        "bytes": 38184,
+        "sha1": "c6b7b1c23b50d06fd37bde258020db39ef4f7baf",
+        "flags": 0,
+        "path": "cstrike/models/w_aug.mdl"
+      },
+      {
+        "bytes": 21676,
+        "sha1": "13e742b67692df84f3a345070bda250d539767dd",
+        "flags": 0,
+        "path": "cstrike/models/w_awp.mdl"
+      },
+      {
+        "bytes": 18104,
+        "sha1": "9eecad75ff2b4b8f4cc591fa4c8bc5a1f0a9d8fc",
+        "flags": 0,
+        "path": "cstrike/models/w_backpack.mdl"
+      },
+      {
+        "bytes": 23992,
+        "sha1": "5be1a832be0ad027f311b350bf0b34ef2f04657e",
+        "flags": 0,
+        "path": "cstrike/models/w_c4.mdl"
+      },
+      {
+        "bytes": 20572,
+        "sha1": "90c5889249d76b01ecf79a9bffea1829132eaee6",
+        "flags": 0,
+        "path": "cstrike/models/w_deagle.mdl"
+      },
+      {
+        "bytes": 23584,
+        "sha1": "c405667ddc9bb9eef6d4d631891b204369054196",
+        "flags": 0,
+        "path": "cstrike/models/w_elite.mdl"
+      },
+      {
+        "bytes": 22916,
+        "sha1": "9f140cdc85f22fa9b8a55895a87442e5363e80f1",
+        "flags": 0,
+        "path": "cstrike/models/w_famas.mdl"
+      },
+      {
+        "bytes": 19992,
+        "sha1": "842f4c3c993d008de73ea862686a0ba1d733a0a8",
+        "flags": 0,
+        "path": "cstrike/models/w_fiveseven.mdl"
+      },
+      {
+        "bytes": 24104,
+        "sha1": "0d790f1ed6b58d0c69b118da522649788c7204c3",
+        "flags": 0,
+        "path": "cstrike/models/w_flashbang.mdl"
+      },
+      {
+        "bytes": 22120,
+        "sha1": "55d5002aec0ae0fc369d95e6bd7de6e72f6af769",
+        "flags": 0,
+        "path": "cstrike/models/w_g3sg1.mdl"
+      },
+      {
+        "bytes": 23668,
+        "sha1": "6f1d50752ac79589c3d5015f4f73b264ed36184e",
+        "flags": 0,
+        "path": "cstrike/models/w_galil.mdl"
+      },
+      {
+        "bytes": 11980,
+        "sha1": "8c9231be9c41b9ae71067f196774f1e8b0289b91",
+        "flags": 0,
+        "path": "cstrike/models/w_glock18.mdl"
+      },
+      {
+        "bytes": 24104,
+        "sha1": "8b10fbd1ac72d026df68dcea963b30df97561248",
+        "flags": 0,
+        "path": "cstrike/models/w_hegrenade.mdl"
+      },
+      {
+        "bytes": 21272,
+        "sha1": "f41e8942a54ea395aabb81bffd9c99cada299852",
+        "flags": 0,
+        "path": "cstrike/models/w_kevlar.mdl"
+      },
+      {
+        "bytes": 35960,
+        "sha1": "5fdfb29b61b80dd87c1e20f14bdb392655970c42",
+        "flags": 0,
+        "path": "cstrike/models/w_knife.mdl"
+      },
+      {
+        "bytes": 21272,
+        "sha1": "44632cb4fbad0e97a46386c4867b8fc747ad6d72",
+        "flags": 0,
+        "path": "cstrike/models/w_m249.mdl"
+      },
+      {
+        "bytes": 21456,
+        "sha1": "c5130ec45439d9ee725d2de09d05f457ad34585a",
+        "flags": 0,
+        "path": "cstrike/models/w_m3.mdl"
+      },
+      {
+        "bytes": 21780,
+        "sha1": "d52fd7510d4ea8e359a822af151ae6326beef6cd",
+        "flags": 0,
+        "path": "cstrike/models/w_m4a1.mdl"
+      },
+      {
+        "bytes": 42956,
+        "sha1": "d25943dad9b7e024d002c25287052e7c33ddcb8c",
+        "flags": 0,
+        "path": "cstrike/models/w_mac10.mdl"
+      },
+      {
+        "bytes": 24884,
+        "sha1": "c233c8d972cd4793a97cc08a19087fc679e33994",
+        "flags": 0,
+        "path": "cstrike/models/w_mp5.mdl"
+      },
+      {
+        "bytes": 20084,
+        "sha1": "a7e43bc476d1f5d9544fda6237044237b2dc011e",
+        "flags": 0,
+        "path": "cstrike/models/w_p228.mdl"
+      },
+      {
+        "bytes": 37108,
+        "sha1": "26b6cfdd3effc2057e54d482ab3f934ef64685d2",
+        "flags": 0,
+        "path": "cstrike/models/w_p90.mdl"
+      },
+      {
+        "bytes": 20480,
+        "sha1": "acb0ca8574606a3314a2ba75279e11344e77d3ce",
+        "flags": 0,
+        "path": "cstrike/models/w_scout.mdl"
+      },
+      {
+        "bytes": 38648,
+        "sha1": "96d978744523aa4af05dc66c941e9ee6275f9f0f",
+        "flags": 0,
+        "path": "cstrike/models/w_sg550.mdl"
+      },
+      {
+        "bytes": 38508,
+        "sha1": "489e3b63e7d257b63ac01bad1f7fe582ff5ec970",
+        "flags": 0,
+        "path": "cstrike/models/w_sg552.mdl"
+      },
+      {
+        "bytes": 80336,
+        "sha1": "1377dfee3f05708d273c58a8ce43536895249a67",
+        "flags": 0,
+        "path": "cstrike/models/w_shield.mdl"
+      },
+      {
+        "bytes": 24104,
+        "sha1": "5e28c3bfa57d9b51ecccc1ea7b991be0c6b12e06",
+        "flags": 0,
+        "path": "cstrike/models/w_smokegrenade.mdl"
+      },
+      {
+        "bytes": 7752,
+        "sha1": "d9fc80484ea28a95ca6527a2d2ca81e78ce032bb",
+        "flags": 0,
+        "path": "cstrike/models/w_thighpack.mdl"
+      },
+      {
+        "bytes": 20780,
+        "sha1": "3104752ce2936ec1e23fbe14be1e3d13fb4cb8f6",
+        "flags": 0,
+        "path": "cstrike/models/w_tmp.mdl"
+      },
+      {
+        "bytes": 38280,
+        "sha1": "8e055719b69b2427f27db34a5d7734b80a2555b4",
+        "flags": 0,
+        "path": "cstrike/models/w_ump45.mdl"
+      },
+      {
+        "bytes": 36924,
+        "sha1": "deaf9f3ef52b08d7dd1d85b92098f8b3b32b482a",
+        "flags": 0,
+        "path": "cstrike/models/w_usp.mdl"
+      },
+      {
+        "bytes": 22224,
+        "sha1": "1d64c6d19f1ad4cd01b65e89d6cde69c97725e79",
+        "flags": 0,
+        "path": "cstrike/models/w_xm1014.mdl"
+      },
+      {
+        "bytes": 697,
+        "sha1": "99d75d63dc81752de48e71890f8f11788101dbf6",
+        "flags": 1,
+        "path": "cstrike/motd.txt"
+      },
+      {
+        "bytes": 147184,
+        "sha1": "51895ed95dad5bb15ced5427c159688c13b5c9c9",
+        "flags": 0,
+        "path": "cstrike/n0th1ng.wad"
+      },
+      {
+        "bytes": 179,
+        "sha1": "aaff0efa38f52226373b3bf60ddfa809e7a9e01d",
+        "flags": 0,
+        "path": "cstrike/overviews/as_oilrig.txt"
+      },
+      {
+        "bytes": 170,
+        "sha1": "2e841c93e975b3a87592f30eb61f8baacde8a59c",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_747.txt"
+      },
+      {
+        "bytes": 174,
+        "sha1": "bfe7b0b538ce090d570965127510ec2373e877eb",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_assault.txt"
+      },
+      {
+        "bytes": 183,
+        "sha1": "0656229fec2f32dc73bd913b24360db787ddddf8",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_backalley.txt"
+      },
+      {
+        "bytes": 178,
+        "sha1": "61e380e0b5e724b8bedbae79d608f8249605b711",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_estate.txt"
+      },
+      {
+        "bytes": 168,
+        "sha1": "c042a644d1854fa7bcd9f66d4486cde051ad801c",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_havana.txt"
+      },
+      {
+        "bytes": 175,
+        "sha1": "08426b8d90f91bdc64e337921e989132361e6eb4",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_italy.txt"
+      },
+      {
+        "bytes": 179,
+        "sha1": "5094e710761192c5b4e48dfea75d1e9cd46aa236",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_militia.txt"
+      },
+      {
+        "bytes": 474,
+        "sha1": "41e6d080419ca35aa57ff0ebd2b5d3ddd42d94a5",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_office.txt"
+      },
+      {
+        "bytes": 175,
+        "sha1": "2dc4ec6aa19fa3025348a592aeb3f013006987d8",
+        "flags": 0,
+        "path": "cstrike/overviews/cs_siege.txt"
+      },
+      {
+        "bytes": 182,
+        "sha1": "af1823eef0009b81a9be40bf3260775b9da6e0a7",
+        "flags": 0,
+        "path": "cstrike/overviews/de_airstrip.txt"
+      },
+      {
+        "bytes": 175,
+        "sha1": "618ecb58f6a94f82230bc2de7df7deaf10ef15f8",
+        "flags": 0,
+        "path": "cstrike/overviews/de_aztec.txt"
+      },
+      {
+        "bytes": 175,
+        "sha1": "297df36984a513fd3e602431f6ede388ca5ebc53",
+        "flags": 0,
+        "path": "cstrike/overviews/de_cbble.txt"
+      },
+      {
+        "bytes": 184,
+        "sha1": "c3be2f72a2cb3c699176652b81677c37d2cf1ace",
+        "flags": 0,
+        "path": "cstrike/overviews/de_chateau.txt"
+      },
+      {
+        "bytes": 173,
+        "sha1": "55932fe4fe82cc46998d5eef348ffe7a60cfbaf7",
+        "flags": 0,
+        "path": "cstrike/overviews/de_dust.txt"
+      },
+      {
+        "bytes": 176,
+        "sha1": "17449fe36109e8f5b7ab0174a1ee58b8906aff59",
+        "flags": 0,
+        "path": "cstrike/overviews/de_dust2.txt"
+      },
+      {
+        "bytes": 177,
+        "sha1": "b2db439bd5b0e6334751cf7a8ea02d135c711db3",
+        "flags": 0,
+        "path": "cstrike/overviews/de_inferno.txt"
+      },
+      {
+        "bytes": 173,
+        "sha1": "64fe10e290e365dbb39380e4671122dce23cba10",
+        "flags": 0,
+        "path": "cstrike/overviews/de_nuke.txt"
+      },
+      {
+        "bytes": 177,
+        "sha1": "96305f99272c5cdb4d66e7a11b04398f13314f40",
+        "flags": 0,
+        "path": "cstrike/overviews/de_piranesi.txt"
+      },
+      {
+        "bytes": 180,
+        "sha1": "49ab1b307a96c242a35d98e05cfb4a955799ca17",
+        "flags": 0,
+        "path": "cstrike/overviews/de_prodigy.txt"
+      },
+      {
+        "bytes": 174,
+        "sha1": "00595c40b668531e678253b83270d11473906306",
+        "flags": 0,
+        "path": "cstrike/overviews/de_storm.txt"
+      },
+      {
+        "bytes": 180,
+        "sha1": "0cac8381742d56c4900450ec342f7e3fda487ef1",
+        "flags": 0,
+        "path": "cstrike/overviews/de_survivor.txt"
+      },
+      {
+        "bytes": 171,
+        "sha1": "50ac47bacc4b7853c1865aee60e33296f4c566a4",
+        "flags": 0,
+        "path": "cstrike/overviews/de_torn.txt"
+      },
+      {
+        "bytes": 173,
+        "sha1": "5afd4d10dc82eea81ff7ec671282be57a87a2113",
+        "flags": 0,
+        "path": "cstrike/overviews/de_train.txt"
+      },
+      {
+        "bytes": 181,
+        "sha1": "0fd0e892dd39ec46b7e09e98751f3b3572ece42d",
+        "flags": 0,
+        "path": "cstrike/overviews/de_vertigo.txt"
+      },
+      {
+        "bytes": 34340,
+        "sha1": "a7e213b5c79ccaa69f616ac4bc327ae61e02a513",
+        "flags": 0,
+        "path": "cstrike/prodigy.wad"
+      },
+      {
+        "bytes": 29433,
+        "sha1": "e74d68c3ab1c240b03a7707f7519a8d987a38277",
+        "flags": 0,
+        "path": "cstrike/readme.txt"
+      },
+      {
+        "bytes": 1550,
+        "sha1": "8cde804f6be99f76c8471e3a9f1bae72509ca675",
+        "flags": 2,
+        "path": "cstrike/rebuy.txt"
+      },
+      {
+        "bytes": 20125,
+        "sha1": "19d509d683f8be3d214e58586e9f2e52d44252a8",
+        "flags": 0,
+        "path": "cstrike/resource/ClientScheme.res"
+      },
+      {
+        "bytes": 1660,
+        "sha1": "e065b1acd4d0bde8d63ea22f21568745a7877724",
+        "flags": 0,
+        "path": "cstrike/resource/CreateMultiplayerGameGameplayPage.res"
+      },
+      {
+        "bytes": 4080,
+        "sha1": "d50ba0b40ad4fa3d8799b8233de48c4b03c246a9",
+        "flags": 0,
+        "path": "cstrike/resource/CreateMultiplayerGameServerPage.res"
+      },
+      {
+        "bytes": 176790,
+        "sha1": "c909b2202e2418bb3e8907bd194f555c069a7cf7",
+        "flags": 0,
+        "path": "cstrike/resource/cstrike_english.txt"
+      },
+      {
+        "bytes": 776,
+        "sha1": "8064ccc84b334bc4cf0d59626c56de69a073af08",
+        "flags": 0,
+        "path": "cstrike/resource/GameMenu.res"
+      },
+      {
+        "bytes": 11206,
+        "sha1": "eb5a6ecef54e463368ff00f4420cf87877b12697",
+        "flags": 0,
+        "path": "cstrike/resource/OptionsSubMultiplayer.res"
+      },
+      {
+        "bytes": 2241,
+        "sha1": "0e04f2bcbe1373ede74660c359ffcd31c2d99fcc",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BackgroundPanel.res"
+      },
+      {
+        "bytes": 1940,
+        "sha1": "404b6c8c632df9e1ad1d2a3a185076a7c5900501",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BottomSpectator.res"
+      },
+      {
+        "bytes": 3466,
+        "sha1": "980a96a1055c217fbd5b4eaaab682c03dea7c6ae",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyEquipment.res"
+      },
+      {
+        "bytes": 4585,
+        "sha1": "f181e6d668531477909f6dd3cc0955fb4300523f",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyEquipment_CT.res"
+      },
+      {
+        "bytes": 3767,
+        "sha1": "5310f2e909d8bc68450d7334c973859814a42332",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyEquipment_TER.res"
+      },
+      {
+        "bytes": 1733,
+        "sha1": "9599f48d23c3e69e3f6c8825cfb41b36003f3cad",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyMachineguns_CT.res"
+      },
+      {
+        "bytes": 1754,
+        "sha1": "619ef9c056ae5c74fd209f4cc916fc349d26659a",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyMachineguns_TER.res"
+      },
+      {
+        "bytes": 550,
+        "sha1": "c8df946b372f87c33353b79c608b7402888abb69",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyMenu.res"
+      },
+      {
+        "bytes": 3328,
+        "sha1": "b987d26b77b263ca9ca4f8017bbe3ea715d060d1",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyPistols_CT.res"
+      },
+      {
+        "bytes": 3275,
+        "sha1": "1f9fda9cec572d16f8b6121845ea8e03f716b7df",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyPistols_TER.res"
+      },
+      {
+        "bytes": 3725,
+        "sha1": "268ca06b05cb179a94db12b347cc6443aa473e13",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyRifles_CT.res"
+      },
+      {
+        "bytes": 3734,
+        "sha1": "ce53bf116a6f6b26087690e9e37cd16333c2d97d",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyRifles_TER.res"
+      },
+      {
+        "bytes": 2078,
+        "sha1": "8f6518789ae9599ed17c9b02f43b3ccf1e55e21e",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyShotguns_CT.res"
+      },
+      {
+        "bytes": 2135,
+        "sha1": "692c61ff56dc59ced2c6bc1721ed51cf9585ad6f",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuyShotguns_TER.res"
+      },
+      {
+        "bytes": 2905,
+        "sha1": "c13d136e6c1aa136f85bfa052629816969e5fc1d",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuySubMachineguns_CT.res"
+      },
+      {
+        "bytes": 2927,
+        "sha1": "077d6192426efc4af854c487ffec3c61576bcf8f",
+        "flags": 0,
+        "path": "cstrike/resource/UI/BuySubMachineguns_TER.res"
+      },
+      {
+        "bytes": 4295,
+        "sha1": "0e67e3688b8af0372c6d4e6bfb362986f8f87c30",
+        "flags": 0,
+        "path": "cstrike/resource/UI/Classmenu_CT.res"
+      },
+      {
+        "bytes": 4319,
+        "sha1": "4a947c8e452b76455acfa037f7ad7155e77bb1ee",
+        "flags": 0,
+        "path": "cstrike/resource/UI/Classmenu_TER.res"
+      },
+      {
+        "bytes": 5779,
+        "sha1": "d2d616af9e32b84d1654d308736212a304c4f938",
+        "flags": 0,
+        "path": "cstrike/resource/UI/MainBuyMenu.res"
+      },
+      {
+        "bytes": 1290,
+        "sha1": "430e1f9ad405b45b418b80016639e14d5049afa2",
+        "flags": 0,
+        "path": "cstrike/resource/UI/MOTD.res"
+      },
+      {
+        "bytes": 916,
+        "sha1": "b68a5ef5070a8ce2f7c360f0da57b714679c6baa",
+        "flags": 0,
+        "path": "cstrike/resource/UI/ScoreBoard.res"
+      },
+      {
+        "bytes": 3946,
+        "sha1": "18bfc36fe072e50081c7e43f12fb1ef2e79efb34",
+        "flags": 0,
+        "path": "cstrike/resource/UI/Spectator.res"
+      },
+      {
+        "bytes": 3690,
+        "sha1": "b9ef0cccfeb388a80870c167a8c11f20a22623d8",
+        "flags": 0,
+        "path": "cstrike/resource/UI/Teammenu.res"
+      },
+      {
+        "bytes": 465,
+        "sha1": "385573952f0576134a111206db89bd24002070a0",
+        "flags": 1,
+        "path": "cstrike/server.cfg"
+      },
+      {
+        "bytes": 1176,
+        "sha1": "d06c295f663b94eb2fa752afc264ac1310409f64",
+        "flags": 0,
+        "path": "cstrike/spectatormenu.txt"
+      },
+      {
+        "bytes": 755,
+        "sha1": "1d983a2093f65c5d1f3966a4d892a2a4e33a551e",
+        "flags": 0,
+        "path": "cstrike/spectcammenu.txt"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "0951db795d01eaf6b0edc1b553c398173b147b1e",
+        "flags": 0,
+        "path": "cstrike/sprites/3dmflaora.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "c8bf1f18edabbea0f7c3f40bab3f5fa621a8a2f4",
+        "flags": 0,
+        "path": "cstrike/sprites/3dmflared.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "7ae4956db80412caa881d355616219a7594c0af7",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud1.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "b0a4a197c69ead70d4ba5362e43f01b5c1eed062",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud10.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "db0f8663eb2963412bc05fdcbc8eec6c2a72d4ba",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud11.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "a09bd18706764b4cd78f1ca411bc7fe1b94e0862",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud12.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "9ea3063174c1c964e565567ea72e6084084ee6f0",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud13.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "925585c77a47fdba4ef36423dc1d3b19e655b7e1",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud14.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "8041dc08b7455ff66b5dd68252e39b84fd490b5d",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud15.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "5fa68b5f886fd232cf4bf7e5015d9f0b80cdf4b5",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud16.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "b47d74eabe6a8a1c3ec6c186a4dbddd0a15daea8",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud17.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "6175fa1dc18d15eb636f12145559e99eb8444600",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud18.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "a90805d8fdff8247a0ee944ea2e79cf1bd315b65",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud19.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "46a1e5e27a6ba7f5f080a1542ddd372cc5282552",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud2.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "a67cf12ccb4b660c66c6ed5d2085650f88ec6626",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud20.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "f23f02b40c3842c9b59d8063ba6d44a525fb482e",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud3.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "c87a7cd1e29338aec28f6c5f96405dca270f3240",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud4.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "f8efa2b3cdc58eefa5eed1a329ac1d95389b2ca0",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud5.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "f23f02b40c3842c9b59d8063ba6d44a525fb482e",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud6.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "09939bf8151b2aa688fb2ca8f32cb420624aa9c8",
+        "flags": 0,
+        "path": "cstrike/sprites/640hud7.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "a66fd6d899712f237bf29e4a69b22544bb0e4b21",
+        "flags": 0,
+        "path": "cstrike/sprites/black_smoke1.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "37a5f980d600d9640e725a53ce9ae91376f63aa2",
+        "flags": 0,
+        "path": "cstrike/sprites/black_smoke2.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "b6ea11907a1b6c5508d69d8a10eee2c9a12f6c36",
+        "flags": 0,
+        "path": "cstrike/sprites/black_smoke3.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "b6ea11907a1b6c5508d69d8a10eee2c9a12f6c36",
+        "flags": 0,
+        "path": "cstrike/sprites/black_smoke4.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "4054622d85356abb4619259ea7233ed63b37c384",
+        "flags": 0,
+        "path": "cstrike/sprites/c4.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "4b6e21d4059e1b7d0d63999a1ed66c23ac31b66c",
+        "flags": 0,
+        "path": "cstrike/sprites/ch_sniper.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "86527d3de7740685676a0c38da2c429a2fa3a33d",
+        "flags": 0,
+        "path": "cstrike/sprites/ch_sniper2.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "47613b5c5381014cc6199e87fe274677bfbb492b",
+        "flags": 0,
+        "path": "cstrike/sprites/defuser.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "2878837385a14a8598d01a255bba4219c2f12552",
+        "flags": 0,
+        "path": "cstrike/sprites/effects/rain.spr"
+      },
+      {
+        "bytes": 197658,
+        "sha1": "cc381bd51fad43e8ae2fefe3837892c8a624a3e1",
+        "flags": 0,
+        "path": "cstrike/sprites/effects/rainsplash.spr"
+      },
+      {
+        "bytes": 62550,
+        "sha1": "ac91da31e1c2e440a8e0660c2b641a46a1e295f2",
+        "flags": 0,
+        "path": "cstrike/sprites/effects/ripple.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "f7310c12e6a21442d6ffd5695495c47b86ed2d3a",
+        "flags": 0,
+        "path": "cstrike/sprites/effects/snowflake.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "12aec5ae31e3c29eb16edd38cc541df4072ba858",
+        "flags": 0,
+        "path": "cstrike/sprites/fast_wallpuff1.spr"
+      },
+      {
+        "bytes": 9042,
+        "sha1": "d353279ad1a0701f6f754021f7e9b4199511f636",
+        "flags": 0,
+        "path": "cstrike/sprites/gas_puff_01.spr"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "bb007f7b7937ccac253e2277039026ec2a5f47c6",
+        "flags": 0,
+        "path": "cstrike/sprites/grass_01.spr"
+      },
+      {
+        "bytes": 33598,
+        "sha1": "6662a33ca727e0af84e48ce2c62e969fffbd3946",
+        "flags": 0,
+        "path": "cstrike/sprites/grass_03.spr"
+      },
+      {
+        "bytes": 7218,
+        "sha1": "1c86d70ee5a1e3f4affa3a5498b2e70542b564fa",
+        "flags": 0,
+        "path": "cstrike/sprites/hud.txt"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "1678167ee73917369292dad2429774134182904f",
+        "flags": 0,
+        "path": "cstrike/sprites/ibackpack.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "bdacca3830023033040f120b1798b14e029deed5",
+        "flags": 0,
+        "path": "cstrike/sprites/ic4.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "850cca23c90c95dc339f0c8041058c1cc04c1f19",
+        "flags": 0,
+        "path": "cstrike/sprites/ihostage.spr"
+      },
+      {
+        "bytes": 9022,
+        "sha1": "68ab77d6d0aff2f47d3c8e7be1e7be4689b56337",
+        "flags": 0,
+        "path": "cstrike/sprites/ikgrass1.spr"
+      },
+      {
+        "bytes": 9022,
+        "sha1": "2d8cd6e8f7de37f27803a8240633ab61ddd89e82",
+        "flags": 0,
+        "path": "cstrike/sprites/ikgrass2.spr"
+      },
+      {
+        "bytes": 9022,
+        "sha1": "442b43ab5e3fb64a7b0bc073c4ad3340ee6ad79e",
+        "flags": 0,
+        "path": "cstrike/sprites/ikgrass3.spr"
+      },
+      {
+        "bytes": 9022,
+        "sha1": "1a8d7196e1467cd430b9c579f16ee1903dad7dcb",
+        "flags": 0,
+        "path": "cstrike/sprites/ikgrass4.spr"
+      },
+      {
+        "bytes": 9022,
+        "sha1": "c3795c7ba8ff661f255acb029194803920b5a5bb",
+        "flags": 0,
+        "path": "cstrike/sprites/ikgrass5.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "ab0cd2075406ae48a3a88294bcb3f0361b4692b9",
+        "flags": 0,
+        "path": "cstrike/sprites/iplayerc4.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "0baeb32d781659e0fee61446f50b62dab26f97b6",
+        "flags": 0,
+        "path": "cstrike/sprites/iplayervip.spr"
+      },
+      {
+        "bytes": 9042,
+        "sha1": "0aa06453ba7abb7b5757a0de3ef5accac32a5e14",
+        "flags": 0,
+        "path": "cstrike/sprites/ledglow.spr"
+      },
+      {
+        "bytes": 49982,
+        "sha1": "051032c1abe65c042eb00cdd5784996b4380ea20",
+        "flags": 0,
+        "path": "cstrike/sprites/left.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "609084853d10c33c14fddd63a99f5cc684f96e4e",
+        "flags": 0,
+        "path": "cstrike/sprites/left2.spr"
+      },
+      {
+        "bytes": 3134,
+        "sha1": "11d8894e0bedd0ef7ca01869f65c2adf80ee4476",
+        "flags": 0,
+        "path": "cstrike/sprites/muzzleflash1.spr"
+      },
+      {
+        "bytes": 13158,
+        "sha1": "35a20b6742e4bc196cb72cdea1f3f8612b2c25ec",
+        "flags": 0,
+        "path": "cstrike/sprites/muzzleflash2.spr"
+      },
+      {
+        "bytes": 16422,
+        "sha1": "6a5ed8a3a1007c9fe0a89230ad73672b9fa1ba08",
+        "flags": 0,
+        "path": "cstrike/sprites/muzzleflash3.spr"
+      },
+      {
+        "bytes": 3134,
+        "sha1": "3ed3b8532d40b57cf5fe512d762d954077443fa9",
+        "flags": 0,
+        "path": "cstrike/sprites/muzzleflash4.spr"
+      },
+      {
+        "bytes": 79,
+        "sha1": "6aaa3c39e7d801c91148712c6d4fb17b1e92ed15",
+        "flags": 0,
+        "path": "cstrike/sprites/observer.txt"
+      },
+      {
+        "bytes": 370050,
+        "sha1": "af7f79803bcd51b6f8bde420402dfe581bb37bb8",
+        "flags": 0,
+        "path": "cstrike/sprites/pistol_smoke1.spr"
+      },
+      {
+        "bytes": 370050,
+        "sha1": "62d923c10fc29c396637be0721215bd041216a87",
+        "flags": 0,
+        "path": "cstrike/sprites/pistol_smoke2.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "8c79e000c3cbcec7b6b7f9a0e99ee1f15a22bea2",
+        "flags": 0,
+        "path": "cstrike/sprites/radar320.spr"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "531aa291e91a64c7e3f79d63576415b2115956e2",
+        "flags": 0,
+        "path": "cstrike/sprites/radar640.spr"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "42aa245d9e120388f9a3a193f9349f28a15a15cd",
+        "flags": 0,
+        "path": "cstrike/sprites/radaropaque640.spr"
+      },
+      {
+        "bytes": 894,
+        "sha1": "63329ee24088336dfbf2d6eafe9fb9c8fccac17f",
+        "flags": 0,
+        "path": "cstrike/sprites/radio.spr"
+      },
+      {
+        "bytes": 370050,
+        "sha1": "38d8564d31e700625ef0ce35cb681f5a6a34e070",
+        "flags": 0,
+        "path": "cstrike/sprites/rifle_smoke1.spr"
+      },
+      {
+        "bytes": 370050,
+        "sha1": "9ca40a01fbb3b9cc260390f066bda02089359e39",
+        "flags": 0,
+        "path": "cstrike/sprites/rifle_smoke2.spr"
+      },
+      {
+        "bytes": 370050,
+        "sha1": "d96ded0ecb174bd06ea9767f870b6e09f7be64f2",
+        "flags": 0,
+        "path": "cstrike/sprites/rifle_smoke3.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "521e3b855acd4e0dfb624c64abf0f872e679be61",
+        "flags": 0,
+        "path": "cstrike/sprites/shadow_circle.spr"
+      },
+      {
+        "bytes": 11250,
+        "sha1": "156133c5e8339cd13e8896ad5a2a644f17ddc1a9",
+        "flags": 0,
+        "path": "cstrike/sprites/smokepuff.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "066b9f7ca2c05ec9c1d03d92e2b8ab0c97283de7",
+        "flags": 0,
+        "path": "cstrike/sprites/sniper_scope.spr"
+      },
+      {
+        "bytes": 148586,
+        "sha1": "3105ed438f2fc35fb4abe3ad87f76251e266539a",
+        "flags": 0,
+        "path": "cstrike/sprites/snow.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "c110ab06987b8a650b58486847c66e919b8c7ebe",
+        "flags": 0,
+        "path": "cstrike/sprites/wall_puff1.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "d72d048d045b317314589914a58e6e070b65abc0",
+        "flags": 0,
+        "path": "cstrike/sprites/wall_puff2.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "aefda79876f55f766c4a2d7535b1ce0d49157734",
+        "flags": 0,
+        "path": "cstrike/sprites/wall_puff3.spr"
+      },
+      {
+        "bytes": 156930,
+        "sha1": "15e8a3f0ee413803dde8ffbbe7578a60e11538bb",
+        "flags": 0,
+        "path": "cstrike/sprites/wall_puff4.spr"
+      },
+      {
+        "bytes": 359,
+        "sha1": "387184796f316acb1dd2cb9ca88ad09e54f2d300",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_ak47.txt"
+      },
+      {
+        "bytes": 207,
+        "sha1": "bb4594b12cd9e93d9105a23558922a1b695f4c8e",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_aug.txt"
+      },
+      {
+        "bytes": 516,
+        "sha1": "873bf45bf5d5d06ca33df93f09bac51245bb5894",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_awp.txt"
+      },
+      {
+        "bytes": 203,
+        "sha1": "30313c2c508ea6b27f1244588d0ffc072b446f2b",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_c4.txt"
+      },
+      {
+        "bytes": 359,
+        "sha1": "666e0795c690a470c97cef87a6fc886924b62d71",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_deagle.txt"
+      },
+      {
+        "bytes": 360,
+        "sha1": "e3fb9d736e1ef13944d43fab671f0151efb365ce",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_elite.txt"
+      },
+      {
+        "bytes": 491,
+        "sha1": "719b03598731e4f4b33d66ca3659b234cd592563",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_famas.txt"
+      },
+      {
+        "bytes": 366,
+        "sha1": "8879ffbb931ad3c3e178f76ac348e95fd293b4c0",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_fiveseven.txt"
+      },
+      {
+        "bytes": 360,
+        "sha1": "5dc20acd0acbfff1e984f1714c31c981caae8e00",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_flashbang.txt"
+      },
+      {
+        "bytes": 518,
+        "sha1": "d3c5c9487929df92de18048e6e698403c4d4bc46",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_g3sg1.txt"
+      },
+      {
+        "bytes": 357,
+        "sha1": "116db2d7ddd99e14ea0544dfc7991288529cb550",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_galil.txt"
+      },
+      {
+        "bytes": 356,
+        "sha1": "19f6a5d4a016f6dbf7bcb6877704ac40e0f2f5c0",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_glock18.txt"
+      },
+      {
+        "bytes": 358,
+        "sha1": "0a3125a0846ca5f0667e856ba1f4234602cc09ef",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_hegrenade.txt"
+      },
+      {
+        "bytes": 355,
+        "sha1": "8d38a9930ece3883df784903c163acbf814fc392",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_knife.txt"
+      },
+      {
+        "bytes": 353,
+        "sha1": "101e72f2c9cc6675fbac5276bced46588b9b4028",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_m249.txt"
+      },
+      {
+        "bytes": 356,
+        "sha1": "2917d74ad511c134818c821ee6c72b8df12e5990",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_m3.txt"
+      },
+      {
+        "bytes": 354,
+        "sha1": "882a86a3ad7e685201479c2b1607cf3e5579c35e",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_m4a1.txt"
+      },
+      {
+        "bytes": 358,
+        "sha1": "5922e15f61261744a40c03ca2110b5b597356b03",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_mac10.txt"
+      },
+      {
+        "bytes": 358,
+        "sha1": "323a7a17d090e7497d356f6498fe3fa8aa5ed530",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_mp5navy.txt"
+      },
+      {
+        "bytes": 361,
+        "sha1": "6e4f24120571feeb0909e937b53c506825c4d984",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_p228.txt"
+      },
+      {
+        "bytes": 362,
+        "sha1": "d131859a0eb746ddcf5d1bc26befde256f50794b",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_p90.txt"
+      },
+      {
+        "bytes": 513,
+        "sha1": "b8ed13f6a99cec7e0a2c97f1558a1c0fa217bfc5",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_scout.txt"
+      },
+      {
+        "bytes": 520,
+        "sha1": "c38778f668d8e7a8323bfa9dfd1700684606d1ef",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_sg550.txt"
+      },
+      {
+        "bytes": 206,
+        "sha1": "648387e36767ecaa8f459c02da826bc0278172d9",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_sg552.txt"
+      },
+      {
+        "bytes": 356,
+        "sha1": "b65417781f0eaa7277078cc1ce02ce5374ea2e3f",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_shield.txt"
+      },
+      {
+        "bytes": 366,
+        "sha1": "161015e0686e548b4fa30cd0753a46cba33e9fe5",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_shieldgun.txt"
+      },
+      {
+        "bytes": 362,
+        "sha1": "13cae127a02b6f464145ec34ac185f9a1b9b5dc6",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_smokegrenade.txt"
+      },
+      {
+        "bytes": 353,
+        "sha1": "fba1c6ee475c7abb06466c466dd4a36a51f8571b",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_tmp.txt"
+      },
+      {
+        "bytes": 360,
+        "sha1": "a56c039a9621a566b1d3e755e9a04fcc6d422e55",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_ump45.txt"
+      },
+      {
+        "bytes": 354,
+        "sha1": "340ced1b5182d4a86519181eb06fba8f68e0839f",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_usp.txt"
+      },
+      {
+        "bytes": 512,
+        "sha1": "3e34943234918ec2b60e15d5e484580de077397c",
+        "flags": 0,
+        "path": "cstrike/sprites/weapon_xm1014.txt"
+      },
+      {
+        "bytes": 43,
+        "sha1": "973cb52a2567d7fc8500e446381af475df2ef2b8",
+        "flags": 0,
+        "path": "cstrike/steam.inf"
+      },
+      {
+        "bytes": 2,
+        "sha1": "b1d5781111d84f7b3fe45a0852e59758cd7a87e5",
+        "flags": 0,
+        "path": "cstrike/steam_appid.txt"
+      },
+      {
+        "bytes": 25390,
+        "sha1": "2b3ab8119a196d68370bbb718b4b7f126f3f6a7c",
+        "flags": 0,
+        "path": "cstrike/titles.txt"
+      },
+      {
+        "bytes": 6783060,
+        "sha1": "2e8635c8c7968cd606e7749d0b05e0908c1445fb",
+        "flags": 0,
+        "path": "cstrike/torntextures.wad"
+      },
+      {
+        "bytes": 1555168,
+        "sha1": "a21862ea47126a4e4c6bb3d255fd81fd3619643f",
+        "flags": 0,
+        "path": "cstrike/tswad.wad"
+      }
+    ]
+  },
+  {
+    "app": "90",
+    "depot": "1",
+    "manifest": "5928322771446233610",
+    "allFiles": 3856,
+    "selectedFiles": 620,
+    "selectedBytes": 71080964,
+    "excludedAudioFiles": 2553,
+    "files": [
+      {
+        "bytes": 1300,
+        "sha1": "079d6e6d3dca371e9f4bd5db886cbae68655b858",
+        "flags": 0,
+        "path": "valve/1024_textscheme.txt"
+      },
+      {
+        "bytes": 1312,
+        "sha1": "bdf0af32c412e2458471d025a570730c24968a45",
+        "flags": 0,
+        "path": "valve/1152_textscheme.txt"
+      },
+      {
+        "bytes": 1300,
+        "sha1": "6e6122f800762e40876c94ffd25a6713e2364c92",
+        "flags": 0,
+        "path": "valve/1280_textscheme.txt"
+      },
+      {
+        "bytes": 1301,
+        "sha1": "31db0577720299e138e3e097bf10226b40514914",
+        "flags": 0,
+        "path": "valve/1600_textscheme.txt"
+      },
+      {
+        "bytes": 2089,
+        "sha1": "70212eef1cf41e064f65750e82f53473d0258878",
+        "flags": 0,
+        "path": "valve/640_textscheme.txt"
+      },
+      {
+        "bytes": 1300,
+        "sha1": "ed1623e1fb132108fdb8cf8acebdccb117e5baa6",
+        "flags": 0,
+        "path": "valve/800_textscheme.txt"
+      },
+      {
+        "bytes": 19,
+        "sha1": "6c2ef9b3a1a490e25f13f2d26f3ec6c4d0ff4aec",
+        "flags": 2,
+        "path": "valve/autoexec.cfg"
+      },
+      {
+        "bytes": 129636,
+        "sha1": "2cc4f8cd6d86ed1e6fb94a3942f85f39627cd522",
+        "flags": 0,
+        "path": "valve/cached.wad"
+      },
+      {
+        "bytes": 1804,
+        "sha1": "f6946d49a594e3c5b58f2d982bfd86da30d27986",
+        "flags": 1,
+        "path": "valve/config.cfg"
+      },
+      {
+        "bytes": 549,
+        "sha1": "0d6e4ddbfc4ec8a34e210d91373b2521d0bb16a5",
+        "flags": 0,
+        "path": "valve/credits.txt"
+      },
+      {
+        "bytes": 924840,
+        "sha1": "dfaae5baa75081f930e3dfed004e4a8efcc1c37d",
+        "flags": 0,
+        "path": "valve/decals.wad"
+      },
+      {
+        "bytes": 1905,
+        "sha1": "a3219f1c904407cff23ab5eeb80a6f4fa9ffe150",
+        "flags": 0,
+        "path": "valve/default.cfg"
+      },
+      {
+        "bytes": 12676,
+        "sha1": "0170daf8a64af88d55dedc80d2389fe9922bc89e",
+        "flags": 0,
+        "path": "valve/delta.lst"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/crossbow1.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/crossbow2.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/crowbar.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/egon_fire.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/egon_stop.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/firehornet.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/gauss.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/gaussspin.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/glock1.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/glock2.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/mp5.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/mp52.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/python.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/rpg.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/shotgun1.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/shotgun2.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/snarkfire.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/train.sc"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "f86d5edad7e5a3e2d994517da5ebd7d748a8c666",
+        "flags": 0,
+        "path": "valve/events/tripfire.sc"
+      },
+      {
+        "bytes": 104034,
+        "sha1": "3bdc2ba931a07052e1e5ae5aad30fe93e3f735db",
+        "flags": 0,
+        "path": "valve/fonts.wad"
+      },
+      {
+        "bytes": 566,
+        "sha1": "92ff809788d99a33f50d6008293d7cb1a9f4ceee",
+        "flags": 0,
+        "path": "valve/GameServerConfig.vdf"
+      },
+      {
+        "bytes": 86608,
+        "sha1": "73aef47a6aa92390d1121adeb150fb4be877893f",
+        "flags": 0,
+        "path": "valve/gfx.wad"
+      },
+      {
+        "bytes": 1864,
+        "sha1": "614028b0409bec8798fb75dc941bff1b2f0ca125",
+        "flags": 0,
+        "path": "valve/gfx/shell/kb_act.lst"
+      },
+      {
+        "bytes": 1060,
+        "sha1": "9970a8eee149e48aa8a7a9f48f80037659eb1a7a",
+        "flags": 0,
+        "path": "valve/gfx/shell/kb_def.lst"
+      },
+      {
+        "bytes": 9506,
+        "sha1": "3a0ed95a1592a09a7afb96814d74747708822e90",
+        "flags": 0,
+        "path": "valve/gfx/shell/kb_keys.lst"
+      },
+      {
+        "bytes": 37914096,
+        "sha1": "f54498897d4a030e124dafae8685003aea34ed31",
+        "flags": 0,
+        "path": "valve/halflife.wad"
+      },
+      {
+        "bytes": 1331,
+        "sha1": "6763eb35bc9c21e75b40bc67462acf0ab6e150b1",
+        "flags": 0,
+        "path": "valve/hw/3Dfx.cfg"
+      },
+      {
+        "bytes": 1312,
+        "sha1": "d5f78af13490769f5865e2f859bb31d14f5d78c8",
+        "flags": 0,
+        "path": "valve/hw/3DfxVoodoo1.cfg"
+      },
+      {
+        "bytes": 1312,
+        "sha1": "d5f78af13490769f5865e2f859bb31d14f5d78c8",
+        "flags": 0,
+        "path": "valve/hw/3DfxVoodoo2.cfg"
+      },
+      {
+        "bytes": 1330,
+        "sha1": "883793fe2f79c484900c2d1f74ed5153ba85021b",
+        "flags": 0,
+        "path": "valve/hw/3Dlabs.cfg"
+      },
+      {
+        "bytes": 157,
+        "sha1": "747dd8606f4df04a3ec9809570dc43b206e8ab57",
+        "flags": 0,
+        "path": "valve/hw/ATIRage128.cfg"
+      },
+      {
+        "bytes": 157,
+        "sha1": "747dd8606f4df04a3ec9809570dc43b206e8ab57",
+        "flags": 0,
+        "path": "valve/hw/ATIRage128d3d.cfg"
+      },
+      {
+        "bytes": 426,
+        "sha1": "58087500d1cad7d3a8b059b81defb1e745a17814",
+        "flags": 0,
+        "path": "valve/hw/d3d.cfg"
+      },
+      {
+        "bytes": 63,
+        "sha1": "6d19d6ecaf2f80d03f0bb5c6b650ac8e652f86f6",
+        "flags": 0,
+        "path": "valve/hw/geforce.cfg"
+      },
+      {
+        "bytes": 32,
+        "sha1": "7866db631ecea57fa2be2e3ac22efa5de4032e8a",
+        "flags": 0,
+        "path": "valve/hw/matrox.cfg"
+      },
+      {
+        "bytes": 100,
+        "sha1": "8c90590adaf91c1317732b27af214edbe9e8ef48",
+        "flags": 0,
+        "path": "valve/hw/nvidiad3d.cfg"
+      },
+      {
+        "bytes": 1219,
+        "sha1": "37f28473f1226dcba50edc0b411998817eaa3b16",
+        "flags": 0,
+        "path": "valve/hw/pcx2.cfg"
+      },
+      {
+        "bytes": 1219,
+        "sha1": "37f28473f1226dcba50edc0b411998817eaa3b16",
+        "flags": 0,
+        "path": "valve/hw/PowerVRSG.cfg"
+      },
+      {
+        "bytes": 1283,
+        "sha1": "09454c5d708e34302681223af2310c6721a23f68",
+        "flags": 0,
+        "path": "valve/hw/riva128.cfg"
+      },
+      {
+        "bytes": 32,
+        "sha1": "61bd1b2720de8ee30a0545ec175ca9cac973052e",
+        "flags": 0,
+        "path": "valve/hw/rivatnt.cfg"
+      },
+      {
+        "bytes": 14,
+        "sha1": "9d8bb70d2226fd10a922090810f234ae8b051e25",
+        "flags": 0,
+        "path": "valve/hw/rivatntd3d.cfg"
+      },
+      {
+        "bytes": 13,
+        "sha1": "135eda4a61d67debf2596bd9fe14bbc7ecb2c8c7",
+        "flags": 0,
+        "path": "valve/language.cfg"
+      },
+      {
+        "bytes": 311,
+        "sha1": "08bd47d9e57c6a2bd78d4623d1951a6058750b04",
+        "flags": 2,
+        "path": "valve/liblist.gam"
+      },
+      {
+        "bytes": 475820,
+        "sha1": "4063e759ede8284b6555e3a2e3a48863f61713d3",
+        "flags": 0,
+        "path": "valve/liquids.wad"
+      },
+      {
+        "bytes": 821,
+        "sha1": "46055e86879de9828e7e950dee6d3a5ded16eb05",
+        "flags": 0,
+        "path": "valve/listenserver.cfg"
+      },
+      {
+        "bytes": 68,
+        "sha1": "95afa2e1d6a1f75299ece44e88eaafbcf45e870a",
+        "flags": 1,
+        "path": "valve/mapcycle.txt"
+      },
+      {
+        "bytes": 5904,
+        "sha1": "8812dfec489a329107a51a14c900f38894e34a48",
+        "flags": 0,
+        "path": "valve/models/abone_template1.mdl"
+      },
+      {
+        "bytes": 92064,
+        "sha1": "4daffc236ade24898dd8c2c1f2d800f423da498e",
+        "flags": 0,
+        "path": "valve/models/aflock.mdl"
+      },
+      {
+        "bytes": 35860,
+        "sha1": "72f82858650af65b5f2d01261795397d7bd91f89",
+        "flags": 0,
+        "path": "valve/models/agibs.mdl"
+      },
+      {
+        "bytes": 152320,
+        "sha1": "63417be563d2fc258ed08ce8384559bb6a1e0bb9",
+        "flags": 0,
+        "path": "valve/models/agrunt.mdl"
+      },
+      {
+        "bytes": 33104,
+        "sha1": "c927c7b22aa26cd95e0d1f017174ddc01f3b6686",
+        "flags": 0,
+        "path": "valve/models/agrunt01.mdl"
+      },
+      {
+        "bytes": 83024,
+        "sha1": "fffb27e5c30a6b91c9877b5e32daec76fc427a43",
+        "flags": 0,
+        "path": "valve/models/agruntt.mdl"
+      },
+      {
+        "bytes": 30872,
+        "sha1": "f7fd4357fa348c17d31da47edab186c816f025cc",
+        "flags": 0,
+        "path": "valve/models/apache.mdl"
+      },
+      {
+        "bytes": 106932,
+        "sha1": "200738a9dc940a0dde3acf3ce7a0578125b44285",
+        "flags": 0,
+        "path": "valve/models/apachet.mdl"
+      },
+      {
+        "bytes": 97764,
+        "sha1": "79813b20412f6e7bb5d76f8e222c67a637663f62",
+        "flags": 0,
+        "path": "valve/models/archer.mdl"
+      },
+      {
+        "bytes": 36024,
+        "sha1": "f34cea82c26e9466a22b821a490f2f6235ea6319",
+        "flags": 0,
+        "path": "valve/models/baby_headcrab.mdl"
+      },
+      {
+        "bytes": 41752,
+        "sha1": "122eb8d50544726737675c4f2bdd37f0b449dfc9",
+        "flags": 0,
+        "path": "valve/models/barnacle.mdl"
+      },
+      {
+        "bytes": 93760,
+        "sha1": "db3198a035f823c150941a629e51ee8f796874fc",
+        "flags": 0,
+        "path": "valve/models/barnaclet.mdl"
+      },
+      {
+        "bytes": 129104,
+        "sha1": "7a22e78b0c8ca3b822f3791e579b6291c122e0e0",
+        "flags": 0,
+        "path": "valve/models/barney.mdl"
+      },
+      {
+        "bytes": 64668,
+        "sha1": "6a34dc22b63c516c03c8003c4509e37c96dee8db",
+        "flags": 0,
+        "path": "valve/models/barney01.mdl"
+      },
+      {
+        "bytes": 61072,
+        "sha1": "e07f6a63399741f5212d3c088ebfd288bb5874aa",
+        "flags": 0,
+        "path": "valve/models/barney02.mdl"
+      },
+      {
+        "bytes": 46656,
+        "sha1": "241d8233a50b99770f33a35abb8333b8969aaeae",
+        "flags": 0,
+        "path": "valve/models/barney03.mdl"
+      },
+      {
+        "bytes": 102604,
+        "sha1": "3122ea33559d8d091399faaf1543a7e0c850ed90",
+        "flags": 0,
+        "path": "valve/models/barneyt.mdl"
+      },
+      {
+        "bytes": 42776,
+        "sha1": "2f172e30bcfe5d98784b99a4163bd531e91d3bea",
+        "flags": 0,
+        "path": "valve/models/base.mdl"
+      },
+      {
+        "bytes": 51176,
+        "sha1": "997da38a239c39be1a337c8835bbe39bf548d1e4",
+        "flags": 0,
+        "path": "valve/models/bigrat.mdl"
+      },
+      {
+        "bytes": 111544,
+        "sha1": "8f72000e03a4f29313943e40e649f8d64abfaa36",
+        "flags": 0,
+        "path": "valve/models/big_mom.mdl"
+      },
+      {
+        "bytes": 214152,
+        "sha1": "06b69c7d8f8397d9a5d16c5c369e537a0e770e2d",
+        "flags": 0,
+        "path": "valve/models/big_momgibs.mdl"
+      },
+      {
+        "bytes": 81260,
+        "sha1": "2aeb72ddf714e98a0b431914b457d52d489f5fdb",
+        "flags": 0,
+        "path": "valve/models/big_momt.mdl"
+      },
+      {
+        "bytes": 27936,
+        "sha1": "b6c502ed948a250a4a92db14e01fda36d41ac9b6",
+        "flags": 0,
+        "path": "valve/models/big_rock.mdl"
+      },
+      {
+        "bytes": 36644,
+        "sha1": "7097a1d37331671e58983ee0a17e87f57c8c2ed8",
+        "flags": 0,
+        "path": "valve/models/bleachbones.mdl"
+      },
+      {
+        "bytes": 46112,
+        "sha1": "b9982ec94805af63ce125b2b66e1ab26a2b111d4",
+        "flags": 0,
+        "path": "valve/models/bm_leg.mdl"
+      },
+      {
+        "bytes": 29316,
+        "sha1": "5126b3718df0caefe32778435e732341fd4f1983",
+        "flags": 0,
+        "path": "valve/models/bm_sack.mdl"
+      },
+      {
+        "bytes": 52600,
+        "sha1": "bbb0761814bcd7af25b10587df3869bfecbc68f9",
+        "flags": 0,
+        "path": "valve/models/bm_shell.mdl"
+      },
+      {
+        "bytes": 18564,
+        "sha1": "c90c26c97f827e286370e1bc1925733c6ea4acbe",
+        "flags": 0,
+        "path": "valve/models/boid.mdl"
+      },
+      {
+        "bytes": 26020,
+        "sha1": "1637f597327d19e1105bb647bad5b96cb6116f4f",
+        "flags": 0,
+        "path": "valve/models/bonegibs.mdl"
+      },
+      {
+        "bytes": 21412,
+        "sha1": "13b1a09bcb32d9b6fb1d747cafba09142382dd72",
+        "flags": 0,
+        "path": "valve/models/bookgibs.mdl"
+      },
+      {
+        "bytes": 45388,
+        "sha1": "d9e835b6623c6f72fb1070e3ffa7fe874accdf5a",
+        "flags": 0,
+        "path": "valve/models/breather.mdl"
+      },
+      {
+        "bytes": 11260,
+        "sha1": "42fc4f9cd3befc57851bea1f1453a04ae54ab8cc",
+        "flags": 0,
+        "path": "valve/models/bskull_template1.mdl"
+      },
+      {
+        "bytes": 333568,
+        "sha1": "a857eb838a83167cb4ff06daa88003b0d4bd5b0b",
+        "flags": 0,
+        "path": "valve/models/bullsquid.mdl"
+      },
+      {
+        "bytes": 32260,
+        "sha1": "7714d4d40cdfa181bf19307956775c73f090ddfc",
+        "flags": 0,
+        "path": "valve/models/bullsquid01.mdl"
+      },
+      {
+        "bytes": 92016,
+        "sha1": "d432535ec21690c28f9ee037025c1f073c1501ef",
+        "flags": 0,
+        "path": "valve/models/bullsquidt.mdl"
+      },
+      {
+        "bytes": 7468,
+        "sha1": "471b4dc101a125bfdc5455645271b36cc2d7a1ed",
+        "flags": 0,
+        "path": "valve/models/cactusgibs.mdl"
+      },
+      {
+        "bytes": 15136,
+        "sha1": "74afc21c34fdcf04820533439b4516362ccb3ada",
+        "flags": 0,
+        "path": "valve/models/can.mdl"
+      },
+      {
+        "bytes": 15032,
+        "sha1": "ec8122647955cd2d2690236f3bbd0794dd836cec",
+        "flags": 0,
+        "path": "valve/models/catwalkgibs.mdl"
+      },
+      {
+        "bytes": 14916,
+        "sha1": "2864aee436e12023c1619aab53372091be577b57",
+        "flags": 0,
+        "path": "valve/models/ceilinggibs.mdl"
+      },
+      {
+        "bytes": 21580,
+        "sha1": "e57b992a4376ecf5cfb01f5de3f6a42cea242938",
+        "flags": 0,
+        "path": "valve/models/chromegibs.mdl"
+      },
+      {
+        "bytes": 84176,
+        "sha1": "1303d8d4f25e68ab47a37e7eeeaeafc86fc40676",
+        "flags": 0,
+        "path": "valve/models/chumtoad.mdl"
+      },
+      {
+        "bytes": 16028,
+        "sha1": "24a639af5a77f5e557abcf9d77fa148bfda43eb0",
+        "flags": 0,
+        "path": "valve/models/cindergibs.mdl"
+      },
+      {
+        "bytes": 14440,
+        "sha1": "6f3a910922defbab24140d4adb630a411023f6b2",
+        "flags": 0,
+        "path": "valve/models/cindergibs_green.mdl"
+      },
+      {
+        "bytes": 14440,
+        "sha1": "c955fff3ff0771b457d4ca92f132b3647dc7baf8",
+        "flags": 0,
+        "path": "valve/models/cindergibs_yellow.mdl"
+      },
+      {
+        "bytes": 34252,
+        "sha1": "8527acd2381e977035cb56be986dab731cb64db4",
+        "flags": 0,
+        "path": "valve/models/computergibs.mdl"
+      },
+      {
+        "bytes": 5456,
+        "sha1": "cb7d5bada62356595def0e3465d009082097ff41",
+        "flags": 0,
+        "path": "valve/models/concretegibs.mdl"
+      },
+      {
+        "bytes": 33192,
+        "sha1": "74f88eda00810405c9cc6ab83ef1f485c2ab8df7",
+        "flags": 0,
+        "path": "valve/models/concrete_gibs.mdl"
+      },
+      {
+        "bytes": 165248,
+        "sha1": "eb93839de457d6041038e271a477c5f3b14b158f",
+        "flags": 0,
+        "path": "valve/models/construction.mdl"
+      },
+      {
+        "bytes": 187652,
+        "sha1": "3066007e672a7799795a8fd22f8de02f0f200a99",
+        "flags": 0,
+        "path": "valve/models/controller.mdl"
+      },
+      {
+        "bytes": 96372,
+        "sha1": "961f41cfcc0f663ba267a6d2063ad5c1de3bbc6e",
+        "flags": 0,
+        "path": "valve/models/controllert.mdl"
+      },
+      {
+        "bytes": 11740,
+        "sha1": "b36c3a05fadba1224854ac02a8040cedf6740ced",
+        "flags": 0,
+        "path": "valve/models/crossbow_bolt.mdl"
+      },
+      {
+        "bytes": 11708,
+        "sha1": "aa0b1371fd13648a614cc0feac387cb27cb2c331",
+        "flags": 0,
+        "path": "valve/models/crystal.mdl"
+      },
+      {
+        "bytes": 155504,
+        "sha1": "377995970b72531f4c75a6e250d5de7b8acaf9de",
+        "flags": 0,
+        "path": "valve/models/dead_osprey.mdl"
+      },
+      {
+        "bytes": 111696,
+        "sha1": "ab1b4740111adc99f368aa4324ed55f15a73bbc8",
+        "flags": 0,
+        "path": "valve/models/doctor.mdl"
+      },
+      {
+        "bytes": 14880,
+        "sha1": "0a8068b0dd1a4d35d9a343548bf5df4842f848a0",
+        "flags": 0,
+        "path": "valve/models/filecabinet.mdl"
+      },
+      {
+        "bytes": 18560,
+        "sha1": "2714bdfca3d8eef39f771d3d7c71dc6a639982a4",
+        "flags": 0,
+        "path": "valve/models/fleshgibs.mdl"
+      },
+      {
+        "bytes": 55552,
+        "sha1": "9f94f2e3aef46d29e61e960abc08453f7478ea0e",
+        "flags": 0,
+        "path": "valve/models/floater.mdl"
+      },
+      {
+        "bytes": 193768,
+        "sha1": "951e4cb03bfc462ec68d38e9017747077ac668c0",
+        "flags": 0,
+        "path": "valve/models/forklift.mdl"
+      },
+      {
+        "bytes": 201488,
+        "sha1": "c796be997708bc41fe9041425fa8908ba8276690",
+        "flags": 0,
+        "path": "valve/models/friendly.mdl"
+      },
+      {
+        "bytes": 7960,
+        "sha1": "46fac575a416356afdb3f8bc0fcb8ee0999b7171",
+        "flags": 0,
+        "path": "valve/models/fungus(large).mdl"
+      },
+      {
+        "bytes": 22928,
+        "sha1": "957d1d0598c7bd0079db345db2006d8e4b755096",
+        "flags": 0,
+        "path": "valve/models/fungus(large)t.mdl"
+      },
+      {
+        "bytes": 7840,
+        "sha1": "ad556c42a6e1219e844dcb11d830c2c9cf8f2221",
+        "flags": 0,
+        "path": "valve/models/fungus(small).mdl"
+      },
+      {
+        "bytes": 22928,
+        "sha1": "957d1d0598c7bd0079db345db2006d8e4b755096",
+        "flags": 0,
+        "path": "valve/models/fungus(small)t.mdl"
+      },
+      {
+        "bytes": 7884,
+        "sha1": "2612e541897831d18bdc0b8d34e48f0ad62b8e31",
+        "flags": 0,
+        "path": "valve/models/fungus.mdl"
+      },
+      {
+        "bytes": 22928,
+        "sha1": "957d1d0598c7bd0079db345db2006d8e4b755096",
+        "flags": 0,
+        "path": "valve/models/fungust.mdl"
+      },
+      {
+        "bytes": 45556,
+        "sha1": "f7f670a9f0f8c76fbf5c5181b16fec86f23a0b3f",
+        "flags": 0,
+        "path": "valve/models/garbagegibs.mdl"
+      },
+      {
+        "bytes": 182172,
+        "sha1": "2c841243fa1d575e6e88408687db02c8bb58d85b",
+        "flags": 0,
+        "path": "valve/models/garg.mdl"
+      },
+      {
+        "bytes": 84780,
+        "sha1": "fce968fc86a719137a8385498ac23fd5039103b0",
+        "flags": 0,
+        "path": "valve/models/gargt.mdl"
+      },
+      {
+        "bytes": 59088,
+        "sha1": "36cccd9e72be642aff762739d8a3f7b86171f470",
+        "flags": 0,
+        "path": "valve/models/gasbag.mdl"
+      },
+      {
+        "bytes": 6112,
+        "sha1": "1854808364e61da3d3ec4e525998d068e2f54ec0",
+        "flags": 0,
+        "path": "valve/models/gib_b_bone.mdl"
+      },
+      {
+        "bytes": 5080,
+        "sha1": "636da423ac7a8c8e6f0f081f4e12828828c1b2c0",
+        "flags": 0,
+        "path": "valve/models/gib_b_gib.mdl"
+      },
+      {
+        "bytes": 21604,
+        "sha1": "64da4bde56365a3d924bd2476814083c40884afa",
+        "flags": 0,
+        "path": "valve/models/gib_hgrunt.mdl"
+      },
+      {
+        "bytes": 6456,
+        "sha1": "c8be2dce25d0755e4272dd673e32ac266c3314fe",
+        "flags": 0,
+        "path": "valve/models/gib_legbone.mdl"
+      },
+      {
+        "bytes": 6392,
+        "sha1": "e5d7707a2d5aa6c6efed92c000b21680c159c570",
+        "flags": 0,
+        "path": "valve/models/gib_lung.mdl"
+      },
+      {
+        "bytes": 21728,
+        "sha1": "2ab49ab541def754c7069a9d62a4ee4f17980a95",
+        "flags": 0,
+        "path": "valve/models/gib_skull.mdl"
+      },
+      {
+        "bytes": 9532,
+        "sha1": "6a1d6a1489217362e30f8633ca205060da5d0ff6",
+        "flags": 0,
+        "path": "valve/models/glassgibs.mdl"
+      },
+      {
+        "bytes": 76028,
+        "sha1": "8a026da4df9fd497cac2c3d368b191f2ad1d5937",
+        "flags": 0,
+        "path": "valve/models/gman.mdl"
+      },
+      {
+        "bytes": 144276,
+        "sha1": "d51d5cd8fcc2e6f5cb415bc66df9dc02e900d085",
+        "flags": 0,
+        "path": "valve/models/gmant.mdl"
+      },
+      {
+        "bytes": 6656,
+        "sha1": "14c1ca787644d6b773ac8ec51e85c9a940932efb",
+        "flags": 0,
+        "path": "valve/models/grenade.mdl"
+      },
+      {
+        "bytes": 2888,
+        "sha1": "fc864e775eb63ced1dc0cc88f376e34175c54cb6",
+        "flags": 0,
+        "path": "valve/models/hair.mdl"
+      },
+      {
+        "bytes": 1672,
+        "sha1": "d8c9d42f86ee8ee6e322426c5f64d2cc28242b52",
+        "flags": 0,
+        "path": "valve/models/hairt.mdl"
+      },
+      {
+        "bytes": 139936,
+        "sha1": "4ea265a067e4a4ea49f49013d9192864bbfaffaf",
+        "flags": 0,
+        "path": "valve/models/hassassin.mdl"
+      },
+      {
+        "bytes": 137148,
+        "sha1": "18626df23368b3416dbb481e2069a83b368460ba",
+        "flags": 0,
+        "path": "valve/models/hassassint.mdl"
+      },
+      {
+        "bytes": 267660,
+        "sha1": "847aee8f46018d8a6c6b9f95c01353f09f0adf28",
+        "flags": 0,
+        "path": "valve/models/hassault.mdl"
+      },
+      {
+        "bytes": 70024,
+        "sha1": "d42160523ee21d5936819388a84998f3f34ee2a4",
+        "flags": 0,
+        "path": "valve/models/headcrab.mdl"
+      },
+      {
+        "bytes": 74500,
+        "sha1": "ce151a2d543ec99a3d28e866be69ca9c416cf5ba",
+        "flags": 0,
+        "path": "valve/models/headcrabt.mdl"
+      },
+      {
+        "bytes": 71168,
+        "sha1": "f7727d11d2186d748a048aba3eaf21fd75807fed",
+        "flags": 0,
+        "path": "valve/models/hgibs.mdl"
+      },
+      {
+        "bytes": 183132,
+        "sha1": "7f7c5255b11932431a33d134d54ee426bf5bded1",
+        "flags": 0,
+        "path": "valve/models/hgrunt.mdl"
+      },
+      {
+        "bytes": 60380,
+        "sha1": "31d5b280a972207745db51de56375aa884c4cfb9",
+        "flags": 0,
+        "path": "valve/models/hgrunt01.mdl"
+      },
+      {
+        "bytes": 62736,
+        "sha1": "867ef3bd250d22cbf40410b1cd1a0d5151172530",
+        "flags": 0,
+        "path": "valve/models/hgrunt02.mdl"
+      },
+      {
+        "bytes": 32312,
+        "sha1": "2fc842cbccfecf284f0ec70dd5e050515589a215",
+        "flags": 0,
+        "path": "valve/models/hgrunt03.mdl"
+      },
+      {
+        "bytes": 132096,
+        "sha1": "3173c72055fe2b323169cf7b110592700ff5bac0",
+        "flags": 0,
+        "path": "valve/models/hgruntt.mdl"
+      },
+      {
+        "bytes": 244592,
+        "sha1": "ec4d996a38952ce7dc2593282e04f177147cb175",
+        "flags": 0,
+        "path": "valve/models/holo.mdl"
+      },
+      {
+        "bytes": 8804,
+        "sha1": "e3999d236e2b043c32397ba53bb1764dc8746b5c",
+        "flags": 0,
+        "path": "valve/models/hornet.mdl"
+      },
+      {
+        "bytes": 116196,
+        "sha1": "f9d4a2d2845cc2e4bc02d828a6d4b22e7634bdd8",
+        "flags": 0,
+        "path": "valve/models/houndeye.mdl"
+      },
+      {
+        "bytes": 54616,
+        "sha1": "4dde2aa99c95dab1fd38a904fbf58a44557ed758",
+        "flags": 0,
+        "path": "valve/models/houndeyet.mdl"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "edbe63e2f96a8c92de1d778bb1ff14076436926a",
+        "flags": 0,
+        "path": "valve/models/hvr.mdl"
+      },
+      {
+        "bytes": 141460,
+        "sha1": "3765f9e51bb355ffc2038359cd0dac4180ee2a8d",
+        "flags": 0,
+        "path": "valve/models/icky.mdl"
+      },
+      {
+        "bytes": 113812,
+        "sha1": "61b2d5f850f7c3772b9f1240c29f9a7049d7ac52",
+        "flags": 0,
+        "path": "valve/models/ickyt.mdl"
+      },
+      {
+        "bytes": 54368,
+        "sha1": "330e1e70fa8ceacd11b20dcaaa8f4097c328bdc8",
+        "flags": 0,
+        "path": "valve/models/in_teleport.mdl"
+      },
+      {
+        "bytes": 145312,
+        "sha1": "413f1aee1f8e217a111bce8e56e0ea2987b8bf34",
+        "flags": 0,
+        "path": "valve/models/islave.mdl"
+      },
+      {
+        "bytes": 61348,
+        "sha1": "9db9810c675f5f61a86d1dcb6d181c0d7b5ad153",
+        "flags": 0,
+        "path": "valve/models/islave01.mdl"
+      },
+      {
+        "bytes": 16140,
+        "sha1": "340072a3f733989ddb6b13efed3f93e297501292",
+        "flags": 0,
+        "path": "valve/models/islave02.mdl"
+      },
+      {
+        "bytes": 73032,
+        "sha1": "326f87c1e1ade97704081dc3a54c4c3f825e193f",
+        "flags": 0,
+        "path": "valve/models/islavet.mdl"
+      },
+      {
+        "bytes": 13248,
+        "sha1": "29df1f61ee5dd6b8c026fed33c065587887f6ed6",
+        "flags": 0,
+        "path": "valve/models/islave_gibs1.mdl"
+      },
+      {
+        "bytes": 160216,
+        "sha1": "c9060f359bd85c0586789c66df19d7334dbbeab6",
+        "flags": 0,
+        "path": "valve/models/kingpin.mdl"
+      },
+      {
+        "bytes": 27728,
+        "sha1": "d763f236ebe453840cb44a16b92d5000695c5525",
+        "flags": 0,
+        "path": "valve/models/leech.mdl"
+      },
+      {
+        "bytes": 7312,
+        "sha1": "e3058c898ef47fe8bb545caa13bbe5361ccd1247",
+        "flags": 0,
+        "path": "valve/models/light.mdl"
+      },
+      {
+        "bytes": 7296,
+        "sha1": "f9d5a14c1f9dfa5545a606e954ef7c11be51d604",
+        "flags": 0,
+        "path": "valve/models/lightt.mdl"
+      },
+      {
+        "bytes": 352548,
+        "sha1": "fb7bef62a65789bdf56ac425492184b600e19eed",
+        "flags": 0,
+        "path": "valve/models/loader.mdl"
+      },
+      {
+        "bytes": 17684,
+        "sha1": "5cfb166cc46f0512326127d787f52977c1cb640f",
+        "flags": 0,
+        "path": "valve/models/mbarrel.mdl"
+      },
+      {
+        "bytes": 20024,
+        "sha1": "6741f16abd834a628c530494f54940616f0fb5e4",
+        "flags": 0,
+        "path": "valve/models/mechgibs.mdl"
+      },
+      {
+        "bytes": 42264,
+        "sha1": "3855b56f992872e9928dd6f9e4672fa564899516",
+        "flags": 0,
+        "path": "valve/models/med_crategibs.mdl"
+      },
+      {
+        "bytes": 20024,
+        "sha1": "53f86d81d19567d13a09c0afa9b6452fe8ddd249",
+        "flags": 0,
+        "path": "valve/models/metalgibs.mdl"
+      },
+      {
+        "bytes": 23272,
+        "sha1": "12d8d36d980f97f58ff3425c82362e667739122f",
+        "flags": 0,
+        "path": "valve/models/metalplategibs.mdl"
+      },
+      {
+        "bytes": 23272,
+        "sha1": "7e3446ab63782f94859709c2d91dd33f983d5f21",
+        "flags": 0,
+        "path": "valve/models/metalplategibs_dark.mdl"
+      },
+      {
+        "bytes": 23272,
+        "sha1": "d603412d17206c14005863225e32c927b8dbe3e4",
+        "flags": 0,
+        "path": "valve/models/metalplategibs_green.mdl"
+      },
+      {
+        "bytes": 58300,
+        "sha1": "2735e47314af1914c6fb7d8dab9ed087365ec759",
+        "flags": 0,
+        "path": "valve/models/mil_crate.mdl"
+      },
+      {
+        "bytes": 58300,
+        "sha1": "2735e47314af1914c6fb7d8dab9ed087365ec759",
+        "flags": 0,
+        "path": "valve/models/mil_crategibs.mdl"
+      },
+      {
+        "bytes": 13876,
+        "sha1": "b962815f8334d9abedc5cad074d0a0881f91de66",
+        "flags": 0,
+        "path": "valve/models/miniturret.mdl"
+      },
+      {
+        "bytes": 49100,
+        "sha1": "18fb47ea5e35b927dd6e1aa25f646a1d16f57c92",
+        "flags": 0,
+        "path": "valve/models/miniturrett.mdl"
+      },
+      {
+        "bytes": 430204,
+        "sha1": "b0edca7d08d8a99ba79642922e7a44ffdccd576f",
+        "flags": 0,
+        "path": "valve/models/nihilanth.mdl"
+      },
+      {
+        "bytes": 36468,
+        "sha1": "e44b387f10cd7f6f685107baac1f315f94e4bc42",
+        "flags": 0,
+        "path": "valve/models/office_gibs.mdl"
+      },
+      {
+        "bytes": 18300,
+        "sha1": "0037aa9a089b3152800959a397e2a31608caaf5c",
+        "flags": 0,
+        "path": "valve/models/osprey.mdl"
+      },
+      {
+        "bytes": 100496,
+        "sha1": "1308d724ef2a38600431ffc043bf2294d1188641",
+        "flags": 0,
+        "path": "valve/models/ospreyt.mdl"
+      },
+      {
+        "bytes": 32308,
+        "sha1": "8b6aac7c72346df5f1d596821a979c769c65d1f4",
+        "flags": 0,
+        "path": "valve/models/osprey_bodygibs.mdl"
+      },
+      {
+        "bytes": 21672,
+        "sha1": "3b45d7b06096eb290390338a514a2f642423d8e7",
+        "flags": 0,
+        "path": "valve/models/osprey_enginegibs.mdl"
+      },
+      {
+        "bytes": 10164,
+        "sha1": "9731ca2fdcfe85b2ac497654e8d47d8612664f1c",
+        "flags": 0,
+        "path": "valve/models/osprey_tailgibs.mdl"
+      },
+      {
+        "bytes": 54368,
+        "sha1": "465ca0d7e4aab0227f1a3928654afc035eacefc4",
+        "flags": 0,
+        "path": "valve/models/out_teleport.mdl"
+      },
+      {
+        "bytes": 7008,
+        "sha1": "14fa5496114ed5165a1e6b902434ce774e3a2548",
+        "flags": 0,
+        "path": "valve/models/pelvis.mdl"
+      },
+      {
+        "bytes": 6788,
+        "sha1": "b54966f29e8114bba31a2e52ca314c7a8b7b52fe",
+        "flags": 0,
+        "path": "valve/models/pipe_bubbles.mdl"
+      },
+      {
+        "bytes": 281324,
+        "sha1": "b088c679b3e4e63aa8e8e8f3fbd399c96ee679d5",
+        "flags": 0,
+        "path": "valve/models/player.mdl"
+      },
+      {
+        "bytes": 350264,
+        "sha1": "632fc8ee75244eec7028ea00481a47ec5b430df2",
+        "flags": 0,
+        "path": "valve/models/player/barney/barney.mdl"
+      },
+      {
+        "bytes": 347604,
+        "sha1": "d7252c816eb9989dd5bf778a24a4248919df6080",
+        "flags": 0,
+        "path": "valve/models/player/gina/Gina.mdl"
+      },
+      {
+        "bytes": 337012,
+        "sha1": "b7c80e1d7410904d22243b8d5c2c321907d1e0a6",
+        "flags": 0,
+        "path": "valve/models/player/gman/Gman.mdl"
+      },
+      {
+        "bytes": 356232,
+        "sha1": "6132f0f72f02679e03faf09a80b567195f348b73",
+        "flags": 0,
+        "path": "valve/models/player/gordon/gordon.mdl"
+      },
+      {
+        "bytes": 327272,
+        "sha1": "54d271319af423704d3bd7832fb9014478fb4dfd",
+        "flags": 0,
+        "path": "valve/models/player/helmet/Helmet.mdl"
+      },
+      {
+        "bytes": 315400,
+        "sha1": "5e53b990a3236633b6d00a0ebc757da0acfbe8eb",
+        "flags": 0,
+        "path": "valve/models/player/hgrunt/Hgrunt.mdl"
+      },
+      {
+        "bytes": 328960,
+        "sha1": "5675242d0fed79cd7bc8c1aa47da39f69f1259e3",
+        "flags": 0,
+        "path": "valve/models/player/recon/recon.mdl"
+      },
+      {
+        "bytes": 305676,
+        "sha1": "90a6fdb8eefdc7277493c8d6551f3c0f6b9ddca0",
+        "flags": 0,
+        "path": "valve/models/player/robo/robo.mdl"
+      },
+      {
+        "bytes": 329588,
+        "sha1": "1b41ac5a3757eee5f67eaedc2e5b0bd5b646b214",
+        "flags": 0,
+        "path": "valve/models/player/scientist/Scientist.mdl"
+      },
+      {
+        "bytes": 292236,
+        "sha1": "4d8e9da71393e64cb812513231fb75333db7f762",
+        "flags": 0,
+        "path": "valve/models/player/zombie/zombie.mdl"
+      },
+      {
+        "bytes": 73776,
+        "sha1": "f78513acfb131edc1b3c124b08c2a116980be486",
+        "flags": 0,
+        "path": "valve/models/playert.mdl"
+      },
+      {
+        "bytes": 75440,
+        "sha1": "b7a95003cdd33a7a88e638891e813307b4b38a84",
+        "flags": 0,
+        "path": "valve/models/protozoa.mdl"
+      },
+      {
+        "bytes": 11696,
+        "sha1": "1a478fbe9e6018d64725a8efbb8badc8add8a9e0",
+        "flags": 0,
+        "path": "valve/models/p_357.mdl"
+      },
+      {
+        "bytes": 14692,
+        "sha1": "50da23ad61b2394afdbba6e96276a5291ccc4904",
+        "flags": 0,
+        "path": "valve/models/p_9mmar.mdl"
+      },
+      {
+        "bytes": 17860,
+        "sha1": "5f8fa0f1408a9c8ee1f43c29f8a43ff7bb745a66",
+        "flags": 0,
+        "path": "valve/models/p_9mmhandgun.mdl"
+      },
+      {
+        "bytes": 42672,
+        "sha1": "dbfe4fcab8c2bdef4c69d3723f74a1fc3beab601",
+        "flags": 0,
+        "path": "valve/models/p_crossbow.mdl"
+      },
+      {
+        "bytes": 4852,
+        "sha1": "900265ffeb753a4fcce0f417815536f3de431eb4",
+        "flags": 0,
+        "path": "valve/models/p_crowbar.mdl"
+      },
+      {
+        "bytes": 46476,
+        "sha1": "085b1e5f5135f3ea8af32ed8f93f02348b4191dd",
+        "flags": 0,
+        "path": "valve/models/p_egon.mdl"
+      },
+      {
+        "bytes": 35116,
+        "sha1": "71e9ae6040216df7f41171a60227cc545b80396f",
+        "flags": 0,
+        "path": "valve/models/p_gauss.mdl"
+      },
+      {
+        "bytes": 17860,
+        "sha1": "37709d1900959497aee0cd7cb06e253c3fb02983",
+        "flags": 0,
+        "path": "valve/models/p_glock.mdl"
+      },
+      {
+        "bytes": 19432,
+        "sha1": "423f98e4ca8361c0098dc767bf3beaeb920deadc",
+        "flags": 0,
+        "path": "valve/models/p_grenade.mdl"
+      },
+      {
+        "bytes": 42296,
+        "sha1": "9dee8398512ca61abd311b52892384ceabbed08c",
+        "flags": 0,
+        "path": "valve/models/p_hgun.mdl"
+      },
+      {
+        "bytes": 41004,
+        "sha1": "0f4ae3c6a01328c91f40135726dbfe5a471b18a5",
+        "flags": 0,
+        "path": "valve/models/p_rpg.mdl"
+      },
+      {
+        "bytes": 17344,
+        "sha1": "68a2167cc84e6708476cb023cad49288d718df19",
+        "flags": 0,
+        "path": "valve/models/p_satchel.mdl"
+      },
+      {
+        "bytes": 5444,
+        "sha1": "edd3546e945ca32202efe4f04df2fba4549a64e1",
+        "flags": 0,
+        "path": "valve/models/p_satchel_radio.mdl"
+      },
+      {
+        "bytes": 13468,
+        "sha1": "8797702012d2416ecfe72d3800622020bdbba7c8",
+        "flags": 0,
+        "path": "valve/models/p_shotgun.mdl"
+      },
+      {
+        "bytes": 25924,
+        "sha1": "1fa77a01e1dd06ce411cd0452cac7aeaf8c27569",
+        "flags": 0,
+        "path": "valve/models/p_squeak.mdl"
+      },
+      {
+        "bytes": 36316,
+        "sha1": "274dadc754eecdea92aebb53cf88c4fc7f5e3401",
+        "flags": 0,
+        "path": "valve/models/p_tripmine.mdl"
+      },
+      {
+        "bytes": 7068,
+        "sha1": "043c1fe1c7c55ad37fc69c4a2979cd0f3f2bc1ad",
+        "flags": 0,
+        "path": "valve/models/rengine.mdl"
+      },
+      {
+        "bytes": 41820,
+        "sha1": "75929fe9670c1d8a12510525dd2119216fc03292",
+        "flags": 0,
+        "path": "valve/models/renginet.mdl"
+      },
+      {
+        "bytes": 10564,
+        "sha1": "b0ed2ec23a54544c8ecd29fcc133feb611dbd87b",
+        "flags": 0,
+        "path": "valve/models/ribcage.mdl"
+      },
+      {
+        "bytes": 4608,
+        "sha1": "230705f023fe2cb651f52f475844fe021038b535",
+        "flags": 0,
+        "path": "valve/models/riblet1.mdl"
+      },
+      {
+        "bytes": 4680,
+        "sha1": "67c6be1eaffc66539fd83fd5fd8700ba7d92151d",
+        "flags": 0,
+        "path": "valve/models/rip.mdl"
+      },
+      {
+        "bytes": 6840,
+        "sha1": "af25691ae0915e3a7d31272997d1177acb7c96d4",
+        "flags": 0,
+        "path": "valve/models/roach.mdl"
+      },
+      {
+        "bytes": 29372,
+        "sha1": "139e7c0a3caffc72259fa5ab16332685d4f20bf2",
+        "flags": 0,
+        "path": "valve/models/rockgibs.mdl"
+      },
+      {
+        "bytes": 17060,
+        "sha1": "eb27a1d876133f5dbbfe2880d32ebcf4558827d2",
+        "flags": 0,
+        "path": "valve/models/rpgrocket.mdl"
+      },
+      {
+        "bytes": 56724,
+        "sha1": "425c9c246c6f2e7a970e265c257431b92ef733b4",
+        "flags": 0,
+        "path": "valve/models/sat_globe.mdl"
+      },
+      {
+        "bytes": 174732,
+        "sha1": "1164923d966d67e0c7bd9bcbd71e030564081aa7",
+        "flags": 0,
+        "path": "valve/models/scientist.mdl"
+      },
+      {
+        "bytes": 64080,
+        "sha1": "b9a12042412a1126b910363cec9e42bca61f4932",
+        "flags": 0,
+        "path": "valve/models/scientist01.mdl"
+      },
+      {
+        "bytes": 64520,
+        "sha1": "7be44f007364382ef6f97da9f5d5e25e44a91fa0",
+        "flags": 0,
+        "path": "valve/models/scientist02.mdl"
+      },
+      {
+        "bytes": 54212,
+        "sha1": "6e31af0b82931c99954561cc5a77fd1f3429ff6e",
+        "flags": 0,
+        "path": "valve/models/scientist03.mdl"
+      },
+      {
+        "bytes": 64580,
+        "sha1": "565c8ca3098275c37357f5d274851065099ee932",
+        "flags": 0,
+        "path": "valve/models/scientist04.mdl"
+      },
+      {
+        "bytes": 62492,
+        "sha1": "29524a3e5286b3ae26d122dd4064e07f4634e069",
+        "flags": 0,
+        "path": "valve/models/scientist05.mdl"
+      },
+      {
+        "bytes": 58032,
+        "sha1": "7bbaa383a936faefaf026029e4953ffb71826b27",
+        "flags": 0,
+        "path": "valve/models/scientist06.mdl"
+      },
+      {
+        "bytes": 60220,
+        "sha1": "8986e583ea47c75a10fb60fe6f7b239207924116",
+        "flags": 0,
+        "path": "valve/models/scientist07.mdl"
+      },
+      {
+        "bytes": 126940,
+        "sha1": "218b15e9e11103bddb00912c211837f7eeb2ce83",
+        "flags": 0,
+        "path": "valve/models/scientistt.mdl"
+      },
+      {
+        "bytes": 44984,
+        "sha1": "048b48edec67b92bb708295dc5a415e8185c6ebb",
+        "flags": 0,
+        "path": "valve/models/scigun.mdl"
+      },
+      {
+        "bytes": 17744,
+        "sha1": "807ceed85150df04fbab1078c3f3b2dffa93dc1f",
+        "flags": 0,
+        "path": "valve/models/sentry.mdl"
+      },
+      {
+        "bytes": 55748,
+        "sha1": "a33c159a79940a2a43254f36215af8416ad96192",
+        "flags": 0,
+        "path": "valve/models/sentryt.mdl"
+      },
+      {
+        "bytes": 8528,
+        "sha1": "56535f3e85b6f94a18661499e69da039176457c1",
+        "flags": 0,
+        "path": "valve/models/shell.mdl"
+      },
+      {
+        "bytes": 6328,
+        "sha1": "3f25523f9d06e3490725b188c34fdd9a2c97bd1e",
+        "flags": 0,
+        "path": "valve/models/shotgunshell.mdl"
+      },
+      {
+        "bytes": 8112,
+        "sha1": "0939571151555496d490d7d1da6eaf33d069ef1e",
+        "flags": 0,
+        "path": "valve/models/shrapnel.mdl"
+      },
+      {
+        "bytes": 55192,
+        "sha1": "e290e25c005670a9613ad8373a806859d05365aa",
+        "flags": 0,
+        "path": "valve/models/skeleton.mdl"
+      },
+      {
+        "bytes": 49604,
+        "sha1": "058ede2437c841e691f0c04d9e8e474a50d776d8",
+        "flags": 0,
+        "path": "valve/models/snapbug.mdl"
+      },
+      {
+        "bytes": 25888,
+        "sha1": "1e37dc35c91aca50d70958fb082aa404bd214986",
+        "flags": 0,
+        "path": "valve/models/sphere.mdl"
+      },
+      {
+        "bytes": 24128,
+        "sha1": "3eee3b1a1af6aec21a5f6b39195ff08dc54bbc0c",
+        "flags": 0,
+        "path": "valve/models/spiggot.mdl"
+      },
+      {
+        "bytes": 8020,
+        "sha1": "41e5b117e8a9eed8b6a0b0b2085623a742e466b6",
+        "flags": 0,
+        "path": "valve/models/spit.mdl"
+      },
+      {
+        "bytes": 8472,
+        "sha1": "3800611562c467a5931038764762106379872aa4",
+        "flags": 0,
+        "path": "valve/models/stealth.mdl"
+      },
+      {
+        "bytes": 19976,
+        "sha1": "fda833c7b3492d8991056a613484276b684266db",
+        "flags": 0,
+        "path": "valve/models/stick.mdl"
+      },
+      {
+        "bytes": 11920,
+        "sha1": "a008296055c81913369d81dd73b876dbb758789f",
+        "flags": 0,
+        "path": "valve/models/stickygib.mdl"
+      },
+      {
+        "bytes": 7792,
+        "sha1": "b52182840ca24203a0b33150f45d2c5f0e8a85c0",
+        "flags": 0,
+        "path": "valve/models/stickygibpink.mdl"
+      },
+      {
+        "bytes": 205936,
+        "sha1": "d5e527215e700e7213ad8f8dea35d809bd6f4a6b",
+        "flags": 0,
+        "path": "valve/models/stukabat.mdl"
+      },
+      {
+        "bytes": 67220,
+        "sha1": "2af273a96edc5a05732a16f5ef264dc7b120945d",
+        "flags": 0,
+        "path": "valve/models/tech_crategibs.mdl"
+      },
+      {
+        "bytes": 11952,
+        "sha1": "aa95262d302766c8191f9870df0ae83efa074119",
+        "flags": 0,
+        "path": "valve/models/teleporter_blue_sprites.mdl"
+      },
+      {
+        "bytes": 9496,
+        "sha1": "0b5813ef7ef4638ea514bf46966d52937688a843",
+        "flags": 0,
+        "path": "valve/models/teleporter_orange_rings.mdl"
+      },
+      {
+        "bytes": 219080,
+        "sha1": "4f688e910dcb13f0378c2c54bbe29c0dff75e98c",
+        "flags": 0,
+        "path": "valve/models/tentacle2.mdl"
+      },
+      {
+        "bytes": 67796,
+        "sha1": "6fa0afdb9b195ce8fcf68df5526e8ed4fe4743ef",
+        "flags": 0,
+        "path": "valve/models/tentacle2t.mdl"
+      },
+      {
+        "bytes": 38148,
+        "sha1": "6ccd3c6738740d6b000545af320233379dd85350",
+        "flags": 0,
+        "path": "valve/models/testsphere.mdl"
+      },
+      {
+        "bytes": 7108,
+        "sha1": "2213f6b75db16caabb6c8a06be14e1e8fa50042c",
+        "flags": 0,
+        "path": "valve/models/tree.mdl"
+      },
+      {
+        "bytes": 30004,
+        "sha1": "59ab96154434b4cbbf7b77eede3a0826c5289aa9",
+        "flags": 0,
+        "path": "valve/models/treet.mdl"
+      },
+      {
+        "bytes": 20916,
+        "sha1": "d02c51c21bdd039fe87f89d9bdfc5ef0e934bc3c",
+        "flags": 0,
+        "path": "valve/models/turret.mdl"
+      },
+      {
+        "bytes": 48500,
+        "sha1": "7a5e36294ffa40c16b65f3c3b0bdfd332b730a61",
+        "flags": 0,
+        "path": "valve/models/turrett.mdl"
+      },
+      {
+        "bytes": 18180,
+        "sha1": "8aef0d80585dc62aa242d0b1f3d8f00d9aa2efa7",
+        "flags": 0,
+        "path": "valve/models/uplant1.mdl"
+      },
+      {
+        "bytes": 3896,
+        "sha1": "d51ab73cb33e1737b86ea0bf6db28aa895bb86ab",
+        "flags": 0,
+        "path": "valve/models/uplant1t.mdl"
+      },
+      {
+        "bytes": 6876,
+        "sha1": "3f8b5db0f3e37664c835e6410506f4c10cef69f7",
+        "flags": 0,
+        "path": "valve/models/uplant2.mdl"
+      },
+      {
+        "bytes": 3896,
+        "sha1": "d51ab73cb33e1737b86ea0bf6db28aa895bb86ab",
+        "flags": 0,
+        "path": "valve/models/uplant2t.mdl"
+      },
+      {
+        "bytes": 8856,
+        "sha1": "d977a19480bf5886ca2e5289d146f79c41e4505b",
+        "flags": 0,
+        "path": "valve/models/uplant3.mdl"
+      },
+      {
+        "bytes": 3896,
+        "sha1": "d51ab73cb33e1737b86ea0bf6db28aa895bb86ab",
+        "flags": 0,
+        "path": "valve/models/uplant3t.mdl"
+      },
+      {
+        "bytes": 13788,
+        "sha1": "d15dc484a7977b78c8eb98e255cd52f300fe7e0b",
+        "flags": 0,
+        "path": "valve/models/ventgibs.mdl"
+      },
+      {
+        "bytes": 145604,
+        "sha1": "b9ee32fd26b2c45adc48c99e411ab63a40d95089",
+        "flags": 0,
+        "path": "valve/models/v_357.mdl"
+      },
+      {
+        "bytes": 103644,
+        "sha1": "a93be27acf4046f92d5b096d813c3360edae6b93",
+        "flags": 0,
+        "path": "valve/models/v_9mmar.mdl"
+      },
+      {
+        "bytes": 134016,
+        "sha1": "fd860513e61ef5470791143f3756f522d5084a12",
+        "flags": 0,
+        "path": "valve/models/v_9mmhandgun.mdl"
+      },
+      {
+        "bytes": 96688,
+        "sha1": "db57aada6e2bc08d4012c485a845c928152c771e",
+        "flags": 0,
+        "path": "valve/models/v_chub.mdl"
+      },
+      {
+        "bytes": 181072,
+        "sha1": "7b973c5ce54394e3e4b92203a987230c9c7cee8f",
+        "flags": 0,
+        "path": "valve/models/v_crossbow.mdl"
+      },
+      {
+        "bytes": 47356,
+        "sha1": "39716840f6471bf4368eb3d9ddcb922fdf472fe0",
+        "flags": 0,
+        "path": "valve/models/v_crowbar.mdl"
+      },
+      {
+        "bytes": 130120,
+        "sha1": "7f2a1361839b922abb2fc44c70786edd1ad2ccb6",
+        "flags": 0,
+        "path": "valve/models/v_egon.mdl"
+      },
+      {
+        "bytes": 148948,
+        "sha1": "881713401586276ffe392d0a9e717d297f4a4024",
+        "flags": 0,
+        "path": "valve/models/v_gauss.mdl"
+      },
+      {
+        "bytes": 88884,
+        "sha1": "9d9599f3e743c02e115941829e41b931b4ff0971",
+        "flags": 0,
+        "path": "valve/models/v_grenade.mdl"
+      },
+      {
+        "bytes": 72908,
+        "sha1": "73ffc7d15ef6bdc2136c9409a5025310bebe0670",
+        "flags": 0,
+        "path": "valve/models/v_hgun.mdl"
+      },
+      {
+        "bytes": 147400,
+        "sha1": "d95399887e9011f1b25e7990ed4aa7f883e51e11",
+        "flags": 0,
+        "path": "valve/models/v_rpg.mdl"
+      },
+      {
+        "bytes": 82180,
+        "sha1": "67606e014ad358a7fdcb2e44be9da4cd42e31e2b",
+        "flags": 0,
+        "path": "valve/models/v_satchel.mdl"
+      },
+      {
+        "bytes": 61472,
+        "sha1": "6040c21e390fcbe0fc8916871ce13912d01ab063",
+        "flags": 0,
+        "path": "valve/models/v_satchel_radio.mdl"
+      },
+      {
+        "bytes": 92316,
+        "sha1": "2e4bbaaa7eac258be5480b9ef69c2c6d260bba60",
+        "flags": 0,
+        "path": "valve/models/v_shotgun.mdl"
+      },
+      {
+        "bytes": 113876,
+        "sha1": "4c63fd7e73f80c56bd5b52866c32c3a6f8509404",
+        "flags": 0,
+        "path": "valve/models/v_squeak.mdl"
+      },
+      {
+        "bytes": 100400,
+        "sha1": "d32b63f341d805ff34c9033f8cb8cf523c9b3280",
+        "flags": 0,
+        "path": "valve/models/v_tripmine.mdl"
+      },
+      {
+        "bytes": 21856,
+        "sha1": "6a33ba0d7d7ae8aeb1fed6739506f2e9903ab9dc",
+        "flags": 0,
+        "path": "valve/models/webgibs.mdl"
+      },
+      {
+        "bytes": 8848,
+        "sha1": "eb2856254bdfec7b7ce16cf98ff00a2d9405f56a",
+        "flags": 0,
+        "path": "valve/models/wetfloorsign_gibs.mdl"
+      },
+      {
+        "bytes": 7028,
+        "sha1": "dbe4e7b002fa18d59f69ea26f64a2cd4cf698e7d",
+        "flags": 0,
+        "path": "valve/models/woodgibs.mdl"
+      },
+      {
+        "bytes": 4852,
+        "sha1": "cb6097ade955fafa9cda58d0b4ca0434c1089d77",
+        "flags": 0,
+        "path": "valve/models/w_357.mdl"
+      },
+      {
+        "bytes": 4744,
+        "sha1": "9cf0779ae5967ca817214a3a9c01d492b14f1102",
+        "flags": 0,
+        "path": "valve/models/w_357ammo.mdl"
+      },
+      {
+        "bytes": 3580,
+        "sha1": "f08e56596e1f95dc31e01c05d3cb8b27d9fd7d87",
+        "flags": 0,
+        "path": "valve/models/w_357ammobox.mdl"
+      },
+      {
+        "bytes": 15420,
+        "sha1": "a0470dbc0b988f75d2ae75e4021f86a84a1df127",
+        "flags": 0,
+        "path": "valve/models/w_357ammoboxt.mdl"
+      },
+      {
+        "bytes": 26632,
+        "sha1": "f31ad8942fc71adea1adc44596a7a165af486874",
+        "flags": 0,
+        "path": "valve/models/w_357ammot.mdl"
+      },
+      {
+        "bytes": 5704,
+        "sha1": "a259e87b6324959e1b9013432111cae4600c2fad",
+        "flags": 0,
+        "path": "valve/models/w_357t.mdl"
+      },
+      {
+        "bytes": 5436,
+        "sha1": "0f15647f67a7563e9e470eae3a1009fa2b124081",
+        "flags": 0,
+        "path": "valve/models/w_9mmar.mdl"
+      },
+      {
+        "bytes": 2188,
+        "sha1": "725f98d9259f260b659b56919dce35c4095d19dd",
+        "flags": 0,
+        "path": "valve/models/w_9mmarclip.mdl"
+      },
+      {
+        "bytes": 14296,
+        "sha1": "b9e102251e451dcc4389767969abd3cb6777a1e4",
+        "flags": 0,
+        "path": "valve/models/w_9mmarclipt.mdl"
+      },
+      {
+        "bytes": 8104,
+        "sha1": "8113590364e51ee8b81ff0334a6eb883814eac4f",
+        "flags": 0,
+        "path": "valve/models/w_9mmart.mdl"
+      },
+      {
+        "bytes": 1772,
+        "sha1": "397e1f66d00b46051b13854d5ab073410cd7a890",
+        "flags": 0,
+        "path": "valve/models/w_9mmclip.mdl"
+      },
+      {
+        "bytes": 5096,
+        "sha1": "28e14fa430cf1519d838fc9e9047ee4fa7c936b7",
+        "flags": 0,
+        "path": "valve/models/w_9mmclipt.mdl"
+      },
+      {
+        "bytes": 3504,
+        "sha1": "d451a45910f39a85839a4cb3e5aa87e51191f5f1",
+        "flags": 0,
+        "path": "valve/models/w_9mmhandgun.mdl"
+      },
+      {
+        "bytes": 13204,
+        "sha1": "1761a8e38772b40f8a73afa0ba7c962d8f2246d9",
+        "flags": 0,
+        "path": "valve/models/w_9mmhandgunt.mdl"
+      },
+      {
+        "bytes": 1956,
+        "sha1": "3a437278a1519fc4dfac42ebcac38547efc95711",
+        "flags": 0,
+        "path": "valve/models/w_adrenaline.mdl"
+      },
+      {
+        "bytes": 6104,
+        "sha1": "406153bf77af6ffe5f242e636ffe25a88546f38d",
+        "flags": 0,
+        "path": "valve/models/w_adrenalinet.mdl"
+      },
+      {
+        "bytes": 1956,
+        "sha1": "e9864614de25fd2f7943a9288fb3701eeba7e099",
+        "flags": 0,
+        "path": "valve/models/w_antidote.mdl"
+      },
+      {
+        "bytes": 6104,
+        "sha1": "475806f238560679b0dd38fe63543ea5378b701e",
+        "flags": 0,
+        "path": "valve/models/w_antidotet.mdl"
+      },
+      {
+        "bytes": 2868,
+        "sha1": "153f77a6b916d086ceb88690b87bb3b63f8c7183",
+        "flags": 0,
+        "path": "valve/models/w_argrenade.mdl"
+      },
+      {
+        "bytes": 5304,
+        "sha1": "27836a9d2b630371d3f29c6f61568045e31df892",
+        "flags": 0,
+        "path": "valve/models/w_argrenadet.mdl"
+      },
+      {
+        "bytes": 4640,
+        "sha1": "ccdd4953510308d22f75ef294d3e6a692431da81",
+        "flags": 0,
+        "path": "valve/models/w_battery.mdl"
+      },
+      {
+        "bytes": 24388,
+        "sha1": "e393828d98521c8d707b8a1a500390206eab1f0a",
+        "flags": 0,
+        "path": "valve/models/w_batteryt.mdl"
+      },
+      {
+        "bytes": 2704,
+        "sha1": "1db8656bb0a3b5b014443330c83015a6047025f9",
+        "flags": 0,
+        "path": "valve/models/w_chainammo.mdl"
+      },
+      {
+        "bytes": 15392,
+        "sha1": "2a474f9e620547b5590e42e2935354d9cd2991a0",
+        "flags": 0,
+        "path": "valve/models/w_chainammot.mdl"
+      },
+      {
+        "bytes": 9412,
+        "sha1": "c65f0f7eeea9db3e471f7d73bd07078fbad5cd3f",
+        "flags": 0,
+        "path": "valve/models/w_crossbow.mdl"
+      },
+      {
+        "bytes": 31816,
+        "sha1": "b2df574b8f305606f0c49dd59294bd0ac4cebedc",
+        "flags": 0,
+        "path": "valve/models/w_crossbowt.mdl"
+      },
+      {
+        "bytes": 11468,
+        "sha1": "3745e963859b5eadb427dafd9708019ef27fecb2",
+        "flags": 0,
+        "path": "valve/models/w_crossbow_clip.mdl"
+      },
+      {
+        "bytes": 2472,
+        "sha1": "a58c46b925e6331894d36593bc274be0152763f4",
+        "flags": 0,
+        "path": "valve/models/w_crowbar.mdl"
+      },
+      {
+        "bytes": 1228,
+        "sha1": "cc40eeec4e1c77d2c233ead2fe38032fb4f9fb90",
+        "flags": 0,
+        "path": "valve/models/w_crowbart.mdl"
+      },
+      {
+        "bytes": 6148,
+        "sha1": "18c76c3d76ec961a40c200136bd160cf0268d218",
+        "flags": 0,
+        "path": "valve/models/w_egon.mdl"
+      },
+      {
+        "bytes": 39320,
+        "sha1": "2200203b3978604f9b6ce4f196d66cd82ea3edfb",
+        "flags": 0,
+        "path": "valve/models/w_egont.mdl"
+      },
+      {
+        "bytes": 2124,
+        "sha1": "4d027bc2cb955902dd510dc95c894f9627b7577d",
+        "flags": 0,
+        "path": "valve/models/w_flare.mdl"
+      },
+      {
+        "bytes": 4096,
+        "sha1": "2bf750d0be8b0ba7ad89bdc12cf3315bb19d100a",
+        "flags": 0,
+        "path": "valve/models/w_flaret.mdl"
+      },
+      {
+        "bytes": 9328,
+        "sha1": "fdc1cd8d8fefb3cb996ea780973b88bfa2d9b2f4",
+        "flags": 0,
+        "path": "valve/models/w_gauss.mdl"
+      },
+      {
+        "bytes": 3008,
+        "sha1": "a4a0ce825bae755312718c277a27428692eeb704",
+        "flags": 0,
+        "path": "valve/models/w_gaussammo.mdl"
+      },
+      {
+        "bytes": 11244,
+        "sha1": "039e0a49c18ea03ab5b65e148b17b31b4b299231",
+        "flags": 0,
+        "path": "valve/models/w_gaussammot.mdl"
+      },
+      {
+        "bytes": 24840,
+        "sha1": "2b6680bcfac4e5b1ed9c448eebec511b5e1e3878",
+        "flags": 0,
+        "path": "valve/models/w_gausst.mdl"
+      },
+      {
+        "bytes": 7704,
+        "sha1": "f66c47ebded9d0c983cacb33cebbca435652e3cc",
+        "flags": 0,
+        "path": "valve/models/w_grenade.mdl"
+      },
+      {
+        "bytes": 14232,
+        "sha1": "b7930a834c734c2e7f694e87802dbb00df9a4e53",
+        "flags": 0,
+        "path": "valve/models/w_grenadet.mdl"
+      },
+      {
+        "bytes": 9024,
+        "sha1": "702f6631f4718e0f890743f5198c431910d9cb8e",
+        "flags": 0,
+        "path": "valve/models/w_hgun.mdl"
+      },
+      {
+        "bytes": 32912,
+        "sha1": "75f33678db80e421c1af584de3d0b04706a7ceef",
+        "flags": 0,
+        "path": "valve/models/w_hgunt.mdl"
+      },
+      {
+        "bytes": 2740,
+        "sha1": "25703cd330a3c65ddfdc01935cbf902ec0537cb4",
+        "flags": 0,
+        "path": "valve/models/w_isotopebox.mdl"
+      },
+      {
+        "bytes": 20268,
+        "sha1": "2929cd1b634fc8b374ac23371bf63f9861e3c747",
+        "flags": 0,
+        "path": "valve/models/w_isotopeboxt.mdl"
+      },
+      {
+        "bytes": 6500,
+        "sha1": "89850238764fdd612da136a7fa32935b9f42d741",
+        "flags": 0,
+        "path": "valve/models/w_longjump.mdl"
+      },
+      {
+        "bytes": 33720,
+        "sha1": "72b4d93734d98222ee959aef3d92a353363189ee",
+        "flags": 0,
+        "path": "valve/models/w_longjumpt.mdl"
+      },
+      {
+        "bytes": 4148,
+        "sha1": "feb833e7a609f5f2af9e3cb16563d557a9b81f8a",
+        "flags": 0,
+        "path": "valve/models/w_medkit.mdl"
+      },
+      {
+        "bytes": 7576,
+        "sha1": "022ad64b39bb6cf343f5fd6d6a1b1bbc940e7c88",
+        "flags": 0,
+        "path": "valve/models/w_medkitt.mdl"
+      },
+      {
+        "bytes": 7604,
+        "sha1": "3309e7a01e3b00144e6ac2bbbc1970d3754a9da9",
+        "flags": 0,
+        "path": "valve/models/w_oxygen.mdl"
+      },
+      {
+        "bytes": 33424,
+        "sha1": "c8ed673b94219a9e4f2e26a6f0943ba459514e29",
+        "flags": 0,
+        "path": "valve/models/w_oxygent.mdl"
+      },
+      {
+        "bytes": 1956,
+        "sha1": "ce6d47b923a835ca3bf8f24cf2fcb3b9e35205e9",
+        "flags": 0,
+        "path": "valve/models/w_rad.mdl"
+      },
+      {
+        "bytes": 6104,
+        "sha1": "d9fd2263d3c1a4baa1482612c0550ab2908f3dbc",
+        "flags": 0,
+        "path": "valve/models/w_radt.mdl"
+      },
+      {
+        "bytes": 4560,
+        "sha1": "f1a148ba08a2918b3c91a1deed98941aa956df40",
+        "flags": 0,
+        "path": "valve/models/w_rpg.mdl"
+      },
+      {
+        "bytes": 3044,
+        "sha1": "83ad6d01d035d5415fb1a50315a49c748fe27763",
+        "flags": 0,
+        "path": "valve/models/w_rpgammo.mdl"
+      },
+      {
+        "bytes": 20428,
+        "sha1": "37905e9feef4020bebe5482cbf3be4d791eb36dc",
+        "flags": 0,
+        "path": "valve/models/w_rpgammot.mdl"
+      },
+      {
+        "bytes": 33352,
+        "sha1": "cfd356ce292862e30730f58c0cbd569d8265284e",
+        "flags": 0,
+        "path": "valve/models/w_rpgt.mdl"
+      },
+      {
+        "bytes": 5240,
+        "sha1": "bf850445d89e666eaf89ab1d75fe087d1804a1c5",
+        "flags": 0,
+        "path": "valve/models/w_satchel.mdl"
+      },
+      {
+        "bytes": 11116,
+        "sha1": "0e0fcffc7261198d5a9ab706268870c579951987",
+        "flags": 0,
+        "path": "valve/models/w_satchelt.mdl"
+      },
+      {
+        "bytes": 1976,
+        "sha1": "e0e46d3b23c83f5a0258f3661ec2e0edba2899e2",
+        "flags": 0,
+        "path": "valve/models/w_security.mdl"
+      },
+      {
+        "bytes": 20936,
+        "sha1": "05d7240cc7f5be6d1af77945aa5cd045778a80c2",
+        "flags": 0,
+        "path": "valve/models/w_securityt.mdl"
+      },
+      {
+        "bytes": 2524,
+        "sha1": "38aeac5933f4a227e3c4b1ced58db16a0f33996c",
+        "flags": 0,
+        "path": "valve/models/w_shotbox.mdl"
+      },
+      {
+        "bytes": 21304,
+        "sha1": "cc807653b5312eb5fb5846f4e22bcb885ac37bbc",
+        "flags": 0,
+        "path": "valve/models/w_shotboxt.mdl"
+      },
+      {
+        "bytes": 6872,
+        "sha1": "31fdf9c2e0ca130b3c8027e81042e9d8d3620643",
+        "flags": 0,
+        "path": "valve/models/w_shotgun.mdl"
+      },
+      {
+        "bytes": 6588,
+        "sha1": "5b2d7d7308cc957717ad8aeb68f6a4d36688657b",
+        "flags": 0,
+        "path": "valve/models/w_shotgunt.mdl"
+      },
+      {
+        "bytes": 3240,
+        "sha1": "60bddd35f48fd5e097ed0d2f3aeea5cf25b91144",
+        "flags": 0,
+        "path": "valve/models/w_shotshell.mdl"
+      },
+      {
+        "bytes": 4888,
+        "sha1": "2584202e0cc93e0269bc0cb185630cee07718b75",
+        "flags": 0,
+        "path": "valve/models/w_shotshellt.mdl"
+      },
+      {
+        "bytes": 4576,
+        "sha1": "6cfc27615ec2ba947caabfcaa91c8dbe88567ae5",
+        "flags": 0,
+        "path": "valve/models/w_silencer.mdl"
+      },
+      {
+        "bytes": 18152,
+        "sha1": "bd5d0bf77218d409311f3782f453720984983386",
+        "flags": 0,
+        "path": "valve/models/w_silencert.mdl"
+      },
+      {
+        "bytes": 7708,
+        "sha1": "8595a27deac2c60fee3d83eb2774f2166597b1c8",
+        "flags": 0,
+        "path": "valve/models/w_sqknest.mdl"
+      },
+      {
+        "bytes": 24048,
+        "sha1": "16146e3c4b08aeee0c26872625bada9ef03d551c",
+        "flags": 0,
+        "path": "valve/models/w_sqknestt.mdl"
+      },
+      {
+        "bytes": 12360,
+        "sha1": "1275844422c6825c79d159cabcf3a65cb53060b2",
+        "flags": 0,
+        "path": "valve/models/w_squeak.mdl"
+      },
+      {
+        "bytes": 18768,
+        "sha1": "e1cee0197bc4e678cb70da3ae57df5486f913fd7",
+        "flags": 0,
+        "path": "valve/models/w_squeakt.mdl"
+      },
+      {
+        "bytes": 14480,
+        "sha1": "08592a5cbd32648ac8a4ae1adf000a9041ca5710",
+        "flags": 0,
+        "path": "valve/models/w_suit.mdl"
+      },
+      {
+        "bytes": 39316,
+        "sha1": "b7cfd013fd2fa9cd3f246965620a13cfaa14f4a6",
+        "flags": 0,
+        "path": "valve/models/w_suitt.mdl"
+      },
+      {
+        "bytes": 30432,
+        "sha1": "4f12544517f79ee9af9f9bedc8fa643d881151be",
+        "flags": 0,
+        "path": "valve/models/w_weaponbox.mdl"
+      },
+      {
+        "bytes": 119104,
+        "sha1": "66a0a242e9b5121c15b61ef25bc7955f97aa3280",
+        "flags": 0,
+        "path": "valve/models/zombie.mdl"
+      },
+      {
+        "bytes": 59544,
+        "sha1": "45a32b626d5ff79c983b6960a9be6acfaf73d226",
+        "flags": 0,
+        "path": "valve/models/zombie01.mdl"
+      },
+      {
+        "bytes": 59504,
+        "sha1": "fadd5742d70210f87905e72960d16d5ed27cb1e3",
+        "flags": 0,
+        "path": "valve/models/zombie02.mdl"
+      },
+      {
+        "bytes": 17288,
+        "sha1": "17ac8daf9c4fa1e5767ad6db859ab5840bc64b20",
+        "flags": 0,
+        "path": "valve/models/zombie03.mdl"
+      },
+      {
+        "bytes": 13500,
+        "sha1": "39d3e35e0af91c11854a1554715185969a0f2f7c",
+        "flags": 0,
+        "path": "valve/models/zombiegibs1.mdl"
+      },
+      {
+        "bytes": 57248,
+        "sha1": "d08333c69d0f78b70710b9e8b75315cd1e89721e",
+        "flags": 0,
+        "path": "valve/models/zombiet.mdl"
+      },
+      {
+        "bytes": 177,
+        "sha1": "0f291eb76fffaf8605ce13b9cec2ab9af8c26efa",
+        "flags": 0,
+        "path": "valve/overviews/boot_camp.txt"
+      },
+      {
+        "bytes": 174,
+        "sha1": "15d6ff5e805470853d6b906dd2affc80631e201d",
+        "flags": 0,
+        "path": "valve/overviews/bounce.txt"
+      },
+      {
+        "bytes": 180,
+        "sha1": "7d97d816f68318da63d2161a40c5e6dc4bd0893d",
+        "flags": 0,
+        "path": "valve/overviews/crossfire.txt"
+      },
+      {
+        "bytes": 175,
+        "sha1": "ca501848c93070dde26a43fe5d15a5d370b5f9d9",
+        "flags": 0,
+        "path": "valve/overviews/datacore.txt"
+      },
+      {
+        "bytes": 163,
+        "sha1": "23ec75b58523f6911f0724dbfb21565ddc9f4f90",
+        "flags": 0,
+        "path": "valve/overviews/frenzy.txt"
+      },
+      {
+        "bytes": 186,
+        "sha1": "5a34f9789af44c921b63223cf26be26aa353d984",
+        "flags": 0,
+        "path": "valve/overviews/lambda_bunker.txt"
+      },
+      {
+        "bytes": 178,
+        "sha1": "58a345682af5d795f56a667852a15810b043b52a",
+        "flags": 0,
+        "path": "valve/overviews/rapidcore.txt"
+      },
+      {
+        "bytes": 177,
+        "sha1": "ed09eefa8c671a9c0f23f1a06bb950a81452732b",
+        "flags": 0,
+        "path": "valve/overviews/snark_pit.txt"
+      },
+      {
+        "bytes": 170,
+        "sha1": "513543de4d15e838f0ba8e339197627318dbd5ed",
+        "flags": 0,
+        "path": "valve/overviews/stalkyard.txt"
+      },
+      {
+        "bytes": 179,
+        "sha1": "d7433b10f6c88c7049e51bc9f9aa57452e79e9f2",
+        "flags": 0,
+        "path": "valve/overviews/subtransit.txt"
+      },
+      {
+        "bytes": 173,
+        "sha1": "36ffea0b193ef84a79bb3b473261f217a0da51d5",
+        "flags": 0,
+        "path": "valve/overviews/undertow.txt"
+      },
+      {
+        "bytes": 714,
+        "sha1": "05f5a267828975d2c43f90b73962b971b9672954",
+        "flags": 0,
+        "path": "valve/resource/BackgroundLayout.txt"
+      },
+      {
+        "bytes": 714,
+        "sha1": "05f5a267828975d2c43f90b73962b971b9672954",
+        "flags": 0,
+        "path": "valve/resource/BackgroundLoadingLayout.txt"
+      },
+      {
+        "bytes": 3590,
+        "sha1": "f14ad6456bbcc486c94de984b04d448f1c031304",
+        "flags": 0,
+        "path": "valve/resource/CDKeyEntryDialog.res"
+      },
+      {
+        "bytes": 1871,
+        "sha1": "ed492dfa6d11d62bef19e6feac8dfc3e9e63ee00",
+        "flags": 0,
+        "path": "valve/resource/ChangeGameDialog.res"
+      },
+      {
+        "bytes": 14876,
+        "sha1": "2ac578795a66a99647816ad8a40fab0929791bc6",
+        "flags": 0,
+        "path": "valve/resource/ClientScheme.res"
+      },
+      {
+        "bytes": 3248,
+        "sha1": "dd6eaea55e05645ac8d26be4f29927e9997a1a17",
+        "flags": 0,
+        "path": "valve/resource/ContentControlDialog.res"
+      },
+      {
+        "bytes": 1561,
+        "sha1": "3b130ac2125af4a9ed83216ee26ff6e540fefee3",
+        "flags": 0,
+        "path": "valve/resource/CreateMultiplayerGameGameplayPage.res"
+      },
+      {
+        "bytes": 4078,
+        "sha1": "827bba080876b1caa28711233c77e2632e16a6e5",
+        "flags": 0,
+        "path": "valve/resource/CreateMultiplayerGameServerPage.res"
+      },
+      {
+        "bytes": 2417,
+        "sha1": "a32770d85a7f2ad8da47b32cd10a80c7621685dc",
+        "flags": 0,
+        "path": "valve/resource/DemoEditDialog.res"
+      },
+      {
+        "bytes": 1376,
+        "sha1": "b67ad14a9a05e92f599cd4cfb1b64547a92beed2",
+        "flags": 0,
+        "path": "valve/resource/DemoEventsDialog.res"
+      },
+      {
+        "bytes": 4098,
+        "sha1": "e7cfe2005f0fde047a680d03249ec7201b8169e1",
+        "flags": 0,
+        "path": "valve/resource/DemoPlayerDialog.res"
+      },
+      {
+        "bytes": 945,
+        "sha1": "26affd86f6d260ced3701cc01a6d2e3fba3780df",
+        "flags": 0,
+        "path": "valve/resource/DemoPlayerFileDialog.res"
+      },
+      {
+        "bytes": 1168,
+        "sha1": "8bd3ae999f35d6147c7c82cba2c08e30e5dc396d",
+        "flags": 0,
+        "path": "valve/resource/DialogOptionsIngame.res"
+      },
+      {
+        "bytes": 1667,
+        "sha1": "fe811292daa9abcf316fb3fa6c13e8c794391b33",
+        "flags": 0,
+        "path": "valve/resource/GameMenu.res"
+      },
+      {
+        "bytes": 23978,
+        "sha1": "595a87fad6a2aef55a919ce82a5340bef6b9c658",
+        "flags": 0,
+        "path": "valve/resource/gameui_english.txt"
+      },
+      {
+        "bytes": 3085,
+        "sha1": "ab9a3ecb08f374fd35520533c56f8a470c3e78bc",
+        "flags": 0,
+        "path": "valve/resource/LoadGameDialog.res"
+      },
+      {
+        "bytes": 2217,
+        "sha1": "df4fcbc3f58264b47b33e52877c33d76e655efa3",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialog.res"
+      },
+      {
+        "bytes": 2408,
+        "sha1": "19228123b5491bcab6b2ec12369daa084e9dea3c",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogConnectionLost.res"
+      },
+      {
+        "bytes": 2265,
+        "sha1": "5baca484314967a01af6052d8db2b779664e61f9",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogDualProgress.res"
+      },
+      {
+        "bytes": 3174,
+        "sha1": "3b528c3033f8945c6de7f7316af62ce2f74e5b8b",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogDualProgressVAC.res"
+      },
+      {
+        "bytes": 2840,
+        "sha1": "56b3ce5604119a38a6b5667d32f00eeed9a01ea7",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogError.res"
+      },
+      {
+        "bytes": 2414,
+        "sha1": "3d852c77b31e0d4469ce184f9031f7e1e874c88c",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogErrorLoggedInElsewhere.res"
+      },
+      {
+        "bytes": 2829,
+        "sha1": "3f257d28b7ee2934cad13a4cd2f9602682fba1fc",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogErrorNoSteamConnection.res"
+      },
+      {
+        "bytes": 2574,
+        "sha1": "280abe486c8fb3f5e1dfcdf6c1a6f4e269d47bf0",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogErrorVACBanned.res"
+      },
+      {
+        "bytes": 2455,
+        "sha1": "2f84623a7686d60aa4d3fb22b27315d62a8021a8",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogNoBanner.res"
+      },
+      {
+        "bytes": 2447,
+        "sha1": "4496fc9c07d0ed6c3c59a504605228daa2a45195",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogNoBannerSingle.res"
+      },
+      {
+        "bytes": 3356,
+        "sha1": "4292cdc3cc42c885d2446123e84f6faf1641274e",
+        "flags": 0,
+        "path": "valve/resource/LoadingDialogVAC.res"
+      },
+      {
+        "bytes": 1528,
+        "sha1": "3a393d1ac8b52ea7e044903c16caccdd14d5d52b",
+        "flags": 0,
+        "path": "valve/resource/MultiplayerAdvancedDialog.res"
+      },
+      {
+        "bytes": 582,
+        "sha1": "a79cc0b7fa95575405a91d79fe3a3ff2be182a13",
+        "flags": 0,
+        "path": "valve/resource/MultiplayerAdvancedPage.res"
+      },
+      {
+        "bytes": 3021,
+        "sha1": "a4afba26ca11e0a9e3ed2e99472ecf92c17fe60f",
+        "flags": 0,
+        "path": "valve/resource/NewGameDialog.res"
+      },
+      {
+        "bytes": 832,
+        "sha1": "e1a3452bb6e9afef0025f82f52f90c29d48f11f5",
+        "flags": 0,
+        "path": "valve/resource/OptionsSubAdvanced.res"
+      },
+      {
+        "bytes": 3092,
+        "sha1": "8485f5bdd95826a43d1313392cbf8068d521f544",
+        "flags": 0,
+        "path": "valve/resource/OptionsSubAudio.res"
+      },
+      {
+        "bytes": 1496,
+        "sha1": "67f7e3613324cb23aa3dae8009efff0c32db3c05",
+        "flags": 0,
+        "path": "valve/resource/OptionsSubKeyboard.res"
+      },
+      {
+        "bytes": 6115,
+        "sha1": "67f55bd1f376476d811b3d117a5bf46a73c8b68a",
+        "flags": 0,
+        "path": "valve/resource/OptionsSubMouse.res"
+      },
+      {
+        "bytes": 8835,
+        "sha1": "180ad119ea5c0e98668a8c740eb741cff10f329e",
+        "flags": 0,
+        "path": "valve/resource/OptionsSubMultiplayer.res"
+      },
+      {
+        "bytes": 5934,
+        "sha1": "debf44ffd92bbcd5357bc30a2e9999f25832701d",
+        "flags": 0,
+        "path": "valve/resource/OptionsSubVideo.res"
+      },
+      {
+        "bytes": 4960,
+        "sha1": "9016a942a46113ddb0395ee4ad75faf12ea35d6d",
+        "flags": 0,
+        "path": "valve/resource/OptionsSubVoice.res"
+      },
+      {
+        "bytes": 1353,
+        "sha1": "555bff19166a45f44e8710e6ed64fbc54266b7b1",
+        "flags": 0,
+        "path": "valve/resource/PlayerListDialog.res"
+      },
+      {
+        "bytes": 3445,
+        "sha1": "ac302413fd329682543bdcc6232f29ec7640006e",
+        "flags": 0,
+        "path": "valve/resource/refreshlogin.res"
+      },
+      {
+        "bytes": 1917,
+        "sha1": "c3e6574f1397d5014470ca219ab59cfc984a8b58",
+        "flags": 0,
+        "path": "valve/resource/SaveGameDialog.res"
+      },
+      {
+        "bytes": 1881,
+        "sha1": "b8d5ad6f22d3997857985299170279fd409b64cd",
+        "flags": 0,
+        "path": "valve/resource/SteamPasswordDialog.res"
+      },
+      {
+        "bytes": 1205,
+        "sha1": "c199e7a7b392b5c43add2c3d609a7b4f8e5c684f",
+        "flags": 0,
+        "path": "valve/resource/UI/MOTD.res"
+      },
+      {
+        "bytes": 1098,
+        "sha1": "ca69910a33f88eb331616999f8980c7f1ba11db3",
+        "flags": 0,
+        "path": "valve/resource/UI/ScoreBoard.res"
+      },
+      {
+        "bytes": 1233,
+        "sha1": "fb2e2e193551292fa38d9df109dcb62e88ba562d",
+        "flags": 0,
+        "path": "valve/resource/UI/TextWindow.res"
+      },
+      {
+        "bytes": 3267,
+        "sha1": "6f77d338e786d7b11783ba84108338e2eca6d9ff",
+        "flags": 0,
+        "path": "valve/resource/ValveCDKeyEntryDialog.res"
+      },
+      {
+        "bytes": 14302,
+        "sha1": "7072c3877f5b6461187626199471dece817130dd",
+        "flags": 0,
+        "path": "valve/resource/valve_english.txt"
+      },
+      {
+        "bytes": 2,
+        "sha1": "fb644351560d8296fe6da332236b1f8d61b2828a",
+        "flags": 0,
+        "path": "valve/scripts/voicemodel.txt"
+      },
+      {
+        "bytes": 469,
+        "sha1": "a368ab096c16875517a0f65903664b8fab80c744",
+        "flags": 1,
+        "path": "valve/server.cfg"
+      },
+      {
+        "bytes": 7278,
+        "sha1": "e03a7c7e14fd61ccaab26a29c2885f00f8821497",
+        "flags": 0,
+        "path": "valve/skill.cfg"
+      },
+      {
+        "bytes": 1068,
+        "sha1": "9811361a8e0af846383e1dd665263511f725d5f2",
+        "flags": 0,
+        "path": "valve/spectatormenu.txt"
+      },
+      {
+        "bytes": 757,
+        "sha1": "0784235de89aee0e09d00dede162768fd4a70074",
+        "flags": 0,
+        "path": "valve/spectcammenu.txt"
+      },
+      {
+        "bytes": 87988,
+        "sha1": "81869b4f41335956e37107c0bf9cc6381821fe2b",
+        "flags": 0,
+        "path": "valve/spraypaint.wad"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "50faf699a6f5905f98da48c76aeeb8337c2047a7",
+        "flags": 0,
+        "path": "valve/sprites/320hud1.spr"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "dccc14960c4f26081af7383cd8ac9e5f18e2c5df",
+        "flags": 0,
+        "path": "valve/sprites/320hud2.spr"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "6a60e393a7ca70d969f55c44c754f75451ae85ba",
+        "flags": 0,
+        "path": "valve/sprites/320hud3.spr"
+      },
+      {
+        "bytes": 9022,
+        "sha1": "ecbb541b25701a0862a57594c19c220b61ace46e",
+        "flags": 0,
+        "path": "valve/sprites/320hud4.spr"
+      },
+      {
+        "bytes": 90710,
+        "sha1": "57ef15841c76fa6e9a14445e0f9fc741dbc54611",
+        "flags": 0,
+        "path": "valve/sprites/320_logo.spr"
+      },
+      {
+        "bytes": 7034,
+        "sha1": "f8a3bd3aacab57df2a806a1b1477adcc6ace5f8f",
+        "flags": 0,
+        "path": "valve/sprites/320_pain.spr"
+      },
+      {
+        "bytes": 12430,
+        "sha1": "96f390b6d8dd4e05bd5b6d4972cc686b6a2a265e",
+        "flags": 0,
+        "path": "valve/sprites/320_train.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "e19d5e52902af843cfe59b3188db38acf1824daa",
+        "flags": 0,
+        "path": "valve/sprites/640hud1.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "973cfa97d32785578f88e58bebced8364500fbdd",
+        "flags": 0,
+        "path": "valve/sprites/640hud2.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "1dd39cd5029b93f5f7c3fc93b42c0aaa04382532",
+        "flags": 0,
+        "path": "valve/sprites/640hud3.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "73092db419871ffff87b46ffe044c2acda5de946",
+        "flags": 0,
+        "path": "valve/sprites/640hud4.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "28998413170df6ecabfd6fa23aef1b4f79e541cf",
+        "flags": 0,
+        "path": "valve/sprites/640hud5.spr"
+      },
+      {
+        "bytes": 66366,
+        "sha1": "e1261a0e88d9a7672b8d89a2b3ded9062be02707",
+        "flags": 0,
+        "path": "valve/sprites/640hud6.spr"
+      },
+      {
+        "bytes": 33598,
+        "sha1": "b5ebf4a46d450929e57e7bc64e90fb4566ce6d60",
+        "flags": 0,
+        "path": "valve/sprites/640hud7.spr"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "e4bbf23385da4929b4e2784904b3147eb96bdeb5",
+        "flags": 0,
+        "path": "valve/sprites/640hud8.spr"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "0f1d07ad8bc82ac1b548d06f62f29406a65a8077",
+        "flags": 0,
+        "path": "valve/sprites/640hud9.spr"
+      },
+      {
+        "bytes": 370454,
+        "sha1": "94d2e6e78d5be777b7744e4b3ef1bc5ea7498751",
+        "flags": 0,
+        "path": "valve/sprites/640_logo.spr"
+      },
+      {
+        "bytes": 25466,
+        "sha1": "022cc504f5afcd133eda651a979c1046dfabb697",
+        "flags": 0,
+        "path": "valve/sprites/640_pain.spr"
+      },
+      {
+        "bytes": 46990,
+        "sha1": "e4c7e2a9f9859dd9fce2ed6c3f53d8976fb060c6",
+        "flags": 0,
+        "path": "valve/sprites/640_train.spr"
+      },
+      {
+        "bytes": 103710,
+        "sha1": "175e8cb7b541d55957795c3e77c049c2d888f652",
+        "flags": 0,
+        "path": "valve/sprites/aexplo.spr"
+      },
+      {
+        "bytes": 90690,
+        "sha1": "b362842fd7c322a6c31f3c5950378c942e62f1ab",
+        "flags": 0,
+        "path": "valve/sprites/agrunt1.spr"
+      },
+      {
+        "bytes": 29622,
+        "sha1": "d0ad42f197a1b6a4ea9f80c57648878131d52b65",
+        "flags": 0,
+        "path": "valve/sprites/animglow01.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "23a625ba40bff66b2dd25c2e5250b626f78ccf79",
+        "flags": 0,
+        "path": "valve/sprites/arrow1.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "4e9d90d3a2381815fd6725b39759a25b2f74f683",
+        "flags": 0,
+        "path": "valve/sprites/b-tele1.spr"
+      },
+      {
+        "bytes": 54318,
+        "sha1": "ce392271d37893d4c3ca1a7c5da316f79c952433",
+        "flags": 0,
+        "path": "valve/sprites/ballsmoke.spr"
+      },
+      {
+        "bytes": 99594,
+        "sha1": "0a17bdc3e312e044742673ca5b5da0a53ab66e27",
+        "flags": 0,
+        "path": "valve/sprites/bexplo.spr"
+      },
+      {
+        "bytes": 1914,
+        "sha1": "c1258d72927483e64cd57009b7876f6c7792f9e6",
+        "flags": 0,
+        "path": "valve/sprites/bhit.spr"
+      },
+      {
+        "bytes": 4986,
+        "sha1": "b7f9d95a2ac11f9656b1e9ce7330ed31f39a919e",
+        "flags": 0,
+        "path": "valve/sprites/bigspit.spr"
+      },
+      {
+        "bytes": 54318,
+        "sha1": "4027bc1d0fac76df599c240d49f3dc16ed6a8016",
+        "flags": 0,
+        "path": "valve/sprites/blast.spr"
+      },
+      {
+        "bytes": 3294,
+        "sha1": "52af6e2590a35af9101fbc164b6e605f21525f52",
+        "flags": 0,
+        "path": "valve/sprites/blood.spr"
+      },
+      {
+        "bytes": 1362,
+        "sha1": "4781548cd8264b7ae19fe4e89543b3f1dc20b93f",
+        "flags": 0,
+        "path": "valve/sprites/blooddrop.spr"
+      },
+      {
+        "bytes": 41970,
+        "sha1": "8211f2598657f99e0983080a3b6c16f7aaec93e4",
+        "flags": 0,
+        "path": "valve/sprites/bloodspray.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "5d1d30d2a826f9b483ca0d0dc2cc0ed36c62c625",
+        "flags": 0,
+        "path": "valve/sprites/blueflare1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "964b927659ed59e52d496ac060088d57ba4f3bc5",
+        "flags": 0,
+        "path": "valve/sprites/blueflare2.spr"
+      },
+      {
+        "bytes": 42170,
+        "sha1": "9a720a0cea2effccbdad8cc637a37bab3a234911",
+        "flags": 0,
+        "path": "valve/sprites/bluejet1.spr"
+      },
+      {
+        "bytes": 62550,
+        "sha1": "985e28c85653e9ce265eaa2a71ded6a07b1eb57e",
+        "flags": 0,
+        "path": "valve/sprites/bm1.spr"
+      },
+      {
+        "bytes": 7014,
+        "sha1": "e92f2762c9a14059ce7db335d6fab3e26733faa9",
+        "flags": 0,
+        "path": "valve/sprites/bolt1.spr"
+      },
+      {
+        "bytes": 1086,
+        "sha1": "a04617844cf089163d2136518f225197d337c842",
+        "flags": 0,
+        "path": "valve/sprites/bubble.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "62941b8b4ebec113ad4e313f98b9023c5679d931",
+        "flags": 0,
+        "path": "valve/sprites/c-tele1.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "36255b4fc6efabbbf19cf5db3dfc8e5829575eb7",
+        "flags": 0,
+        "path": "valve/sprites/camera.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "915428f678538c07db83dbee3147759dc5ef2a34",
+        "flags": 0,
+        "path": "valve/sprites/cexplo.spr"
+      },
+      {
+        "bytes": 21390,
+        "sha1": "ffd6a65d98e893e308674b20fadb64df92877bbd",
+        "flags": 0,
+        "path": "valve/sprites/cnt1.spr"
+      },
+      {
+        "bytes": 17214,
+        "sha1": "3c298c6af21e9fc30b1e296a4f39495817675a33",
+        "flags": 0,
+        "path": "valve/sprites/crosshairs.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "8aa425a6552b2fa2847ad029151f9220f42930f1",
+        "flags": 0,
+        "path": "valve/sprites/d-tele1.spr"
+      },
+      {
+        "bytes": 167730,
+        "sha1": "539d305e0fa7a86f731565d4d25e22510c463868",
+        "flags": 0,
+        "path": "valve/sprites/dexplo.spr"
+      },
+      {
+        "bytes": 1086,
+        "sha1": "54256b09e542286c71ac5ad9427966ec1253e800",
+        "flags": 0,
+        "path": "valve/sprites/dot.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "95a03f1e9b9e6d4e2ebdcec8251b41a8e37b57c6",
+        "flags": 0,
+        "path": "valve/sprites/e-tele1.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "8f5176e4a6fa25fcb328478e199c827e5d99df78",
+        "flags": 0,
+        "path": "valve/sprites/eexplo.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "a0225e2534891eb40631880d9ddfba6c74afc7ef",
+        "flags": 0,
+        "path": "valve/sprites/enter1.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "35a799d6142b9c42bc0fc5789667bce72954b94c",
+        "flags": 0,
+        "path": "valve/sprites/exit1.spr"
+      },
+      {
+        "bytes": 70302,
+        "sha1": "cd248797898bc713ec25058af058e7de1f566389",
+        "flags": 0,
+        "path": "valve/sprites/explode1.spr"
+      },
+      {
+        "bytes": 83050,
+        "sha1": "3d1c1fdf3e1b8ec506cdea7d1604bf84e2cdd17a",
+        "flags": 0,
+        "path": "valve/sprites/explode2.spr"
+      },
+      {
+        "bytes": 231810,
+        "sha1": "9175b6002267764d5913ee895b3129e342b8ce89",
+        "flags": 0,
+        "path": "valve/sprites/fexplo.spr"
+      },
+      {
+        "bytes": 98470,
+        "sha1": "0df63264dbaa81168ca6622412964aa14cda5a3a",
+        "flags": 0,
+        "path": "valve/sprites/fexplo1.spr"
+      },
+      {
+        "bytes": 47190,
+        "sha1": "1666d0aa7d4a1497634c8f0223a999b899d53799",
+        "flags": 0,
+        "path": "valve/sprites/fire.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "c5d7110fd2649812eca48e7312da39a8a9541961",
+        "flags": 0,
+        "path": "valve/sprites/flare1.spr"
+      },
+      {
+        "bytes": 2878,
+        "sha1": "4eeea2730330df6ec120a8e07fa809a34efd8419",
+        "flags": 0,
+        "path": "valve/sprites/flare2.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "05b8372d7717f245b604c943760e5cdf26196189",
+        "flags": 0,
+        "path": "valve/sprites/flare3.spr"
+      },
+      {
+        "bytes": 17274,
+        "sha1": "78529bf12def1d1d2538b5dbb15438b772c57cbc",
+        "flags": 0,
+        "path": "valve/sprites/flare4.spr"
+      },
+      {
+        "bytes": 17274,
+        "sha1": "57d44b8a15b5b334bfec30419d9b6b4198362f72",
+        "flags": 0,
+        "path": "valve/sprites/flare5.spr"
+      },
+      {
+        "bytes": 83130,
+        "sha1": "b503a6bddea20105786cf9120b2a4ce582907959",
+        "flags": 0,
+        "path": "valve/sprites/flare6.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "563d56b74253a40cd1c35bf052a62de83d603e44",
+        "flags": 0,
+        "path": "valve/sprites/gargeye1.spr"
+      },
+      {
+        "bytes": 177910,
+        "sha1": "fc9bb0878981000e86a40e4b165ed265dc3fe688",
+        "flags": 0,
+        "path": "valve/sprites/gexplo.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "58ebc36f5e5edad0ef9fdf06b6a02efc952129e6",
+        "flags": 0,
+        "path": "valve/sprites/glow01.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "1d4d6176a3c89461f20c952b28d25cc500f0d4a8",
+        "flags": 0,
+        "path": "valve/sprites/glow02.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "7e9a2e12c589bd2e4a6457a63ca5f8de56f67bfb",
+        "flags": 0,
+        "path": "valve/sprites/glow03.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "907ad1019be998c9ba9254aa42743fa5d4d0918b",
+        "flags": 0,
+        "path": "valve/sprites/glow04.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "5c7be5173586da26dd730a790a151b8a16611106",
+        "flags": 0,
+        "path": "valve/sprites/glow05.spr"
+      },
+      {
+        "bytes": 129310,
+        "sha1": "3274dd0ff813900c387464e1a8d675d6e8008da7",
+        "flags": 0,
+        "path": "valve/sprites/gwave1.spr"
+      },
+      {
+        "bytes": 185730,
+        "sha1": "91e4987c41b1d3b67196ab7955368d665076350e",
+        "flags": 0,
+        "path": "valve/sprites/hexplo.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "692b8c182a6b2c3c82127b88da47403bccbd5a6a",
+        "flags": 0,
+        "path": "valve/sprites/hotglow.spr"
+      },
+      {
+        "bytes": 4635,
+        "sha1": "3707e8cc599bb4c3515b1f70e49f6c3ab43f8770",
+        "flags": 0,
+        "path": "valve/sprites/hud.txt"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "3d35c8bba0c0c9a0ed392bd3cc09fb11d3ebde06",
+        "flags": 0,
+        "path": "valve/sprites/iflagblue.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "87e99df93b392c15f42a4e4b773bd2f4afc34e1d",
+        "flags": 0,
+        "path": "valve/sprites/iflagred.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "6dd41e9d49f9e97b19ac58fce68a2d657d127f61",
+        "flags": 0,
+        "path": "valve/sprites/iplayer.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "65b5546d3aa2ad0205c4dbaf8823d28ae9fc6382",
+        "flags": 0,
+        "path": "valve/sprites/iplayerblue.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "386e7b81458bcb39b177f8ce7d4c2b2e61299817",
+        "flags": 0,
+        "path": "valve/sprites/iplayerdead.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "331f6f842e29a4cc1175c3a7075ce32e436fa166",
+        "flags": 0,
+        "path": "valve/sprites/iplayerred.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "86602d46e7862ce1bcf798c7dbe9ebc1bcf06db8",
+        "flags": 0,
+        "path": "valve/sprites/iunknown.spr"
+      },
+      {
+        "bytes": 2878,
+        "sha1": "21be854e6e0cfdc16b00b37f46e999855ba369f2",
+        "flags": 0,
+        "path": "valve/sprites/laserbeam.spr"
+      },
+      {
+        "bytes": 1086,
+        "sha1": "0569c7aead8b69f64d7a1d2c88109284c5816d8d",
+        "flags": 0,
+        "path": "valve/sprites/laserdot.spr"
+      },
+      {
+        "bytes": 7014,
+        "sha1": "a81c7c48f76ae3a4c8a637bd92649225b19e95b3",
+        "flags": 0,
+        "path": "valve/sprites/lgtning.spr"
+      },
+      {
+        "bytes": 370454,
+        "sha1": "94d2e6e78d5be777b7744e4b3ef1bc5ea7498751",
+        "flags": 0,
+        "path": "valve/sprites/logo.spr"
+      },
+      {
+        "bytes": 4986,
+        "sha1": "069b5687be2cb8d65edb4fc9e32fb54792cc8d9d",
+        "flags": 0,
+        "path": "valve/sprites/mommablob.spr"
+      },
+      {
+        "bytes": 4986,
+        "sha1": "8c72b75c31aa8b6cb660038bc52699b70926ee4e",
+        "flags": 0,
+        "path": "valve/sprites/mommaspit.spr"
+      },
+      {
+        "bytes": 2898,
+        "sha1": "c6749a4e0003fca447f98cb85e5b8205abc37fdc",
+        "flags": 0,
+        "path": "valve/sprites/mommaspout.spr"
+      },
+      {
+        "bytes": 11982,
+        "sha1": "e4f0cd31cbc3f6939a18dbba3dfb7263dadf1d18",
+        "flags": 0,
+        "path": "valve/sprites/moths.spr"
+      },
+      {
+        "bytes": 83130,
+        "sha1": "5bb40fe91715b4d6d0b0c2a06349382141b45558",
+        "flags": 0,
+        "path": "valve/sprites/mushroom.spr"
+      },
+      {
+        "bytes": 33738,
+        "sha1": "b18f3901fca6fd5d4ba61a44bffe5b0690468721",
+        "flags": 0,
+        "path": "valve/sprites/muz1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "1bbf1c85689cc1742fd71cec96f4ae6af3576d82",
+        "flags": 0,
+        "path": "valve/sprites/muz2.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "49ed90593290f7ff7dc62bdf5328cf2acc849c8f",
+        "flags": 0,
+        "path": "valve/sprites/muz3.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "bd9a820212a20ecff3c032bd99cd0b2fe62c87df",
+        "flags": 0,
+        "path": "valve/sprites/muz4.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "d2918dda532cc759e266a46095a8b541e2fdfe1a",
+        "flags": 0,
+        "path": "valve/sprites/muz5.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "63ff69e732e68efdafd6e1f2e2b935acce4c92de",
+        "flags": 0,
+        "path": "valve/sprites/muz6.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "ba286d170ecb03c1c8bc3339c5b3041008752ba2",
+        "flags": 0,
+        "path": "valve/sprites/muz7.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "228936ed8ebba64f535291e0ac9e19e37309abe9",
+        "flags": 0,
+        "path": "valve/sprites/muz8.spr"
+      },
+      {
+        "bytes": 9042,
+        "sha1": "68bea2f6b91127842b114fb058854dc02f9ba47a",
+        "flags": 0,
+        "path": "valve/sprites/muzzleflash.spr"
+      },
+      {
+        "bytes": 9042,
+        "sha1": "d1fc118a0feec3bb06031ac55de566301b78c74c",
+        "flags": 0,
+        "path": "valve/sprites/muzzleflash1.spr"
+      },
+      {
+        "bytes": 9042,
+        "sha1": "a7c683ccd56ceccbda3321a687968587acebb88d",
+        "flags": 0,
+        "path": "valve/sprites/muzzleflash2.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "1bbf1c85689cc1742fd71cec96f4ae6af3576d82",
+        "flags": 0,
+        "path": "valve/sprites/muzzleflash3.spr"
+      },
+      {
+        "bytes": 46086,
+        "sha1": "e1fbb9cfcd5b4edbf4b215bbd6369a7325a05d66",
+        "flags": 0,
+        "path": "valve/sprites/nhth1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "7fb6ee365cdccac0adcebe7f131f98795d1dd12b",
+        "flags": 0,
+        "path": "valve/sprites/oriented.spr"
+      },
+      {
+        "bytes": 7014,
+        "sha1": "78e581679655cf30b0373e7091a52c84a65dfc64",
+        "flags": 0,
+        "path": "valve/sprites/plasma.spr"
+      },
+      {
+        "bytes": 70302,
+        "sha1": "fb304a71b3ec3df6bf4cfee87f8f293cf12d7aa9",
+        "flags": 0,
+        "path": "valve/sprites/poison.spr"
+      },
+      {
+        "bytes": 193410,
+        "sha1": "baeace0382a51974e6b82566a43736fa3d44c06a",
+        "flags": 0,
+        "path": "valve/sprites/portal1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "4d22ec1fb222f9c54ba6eb9054a23b9c4328b0e0",
+        "flags": 0,
+        "path": "valve/sprites/redflare1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "0d7b65cd2bc8b5341cf1803e05efc1c4b427c391",
+        "flags": 0,
+        "path": "valve/sprites/redflare2.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "8931a331de90160ef640a097ed04a04f65b97041",
+        "flags": 0,
+        "path": "valve/sprites/richo1.spr"
+      },
+      {
+        "bytes": 62550,
+        "sha1": "88e2bc5cf820dbe7d02442d2734652bed9078159",
+        "flags": 0,
+        "path": "valve/sprites/richo2.spr"
+      },
+      {
+        "bytes": 21390,
+        "sha1": "6c290905c55aa9e206fe6c5616e0052032fdf22f",
+        "flags": 0,
+        "path": "valve/sprites/rjet1.spr"
+      },
+      {
+        "bytes": 1342,
+        "sha1": "93a8e3d80494f889db01e2225dd451d60651636f",
+        "flags": 0,
+        "path": "valve/sprites/rope.spr"
+      },
+      {
+        "bytes": 7726,
+        "sha1": "743e0e95e5f13f67d4d305bcbcbbb38d20d9500d",
+        "flags": 0,
+        "path": "valve/sprites/sdrip1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "3b441ccfe3a7fd969ddf269caa6200a9fd44c589",
+        "flags": 0,
+        "path": "valve/sprites/shellchrome.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "ef85d3edc6e67effe4bb05e2f6402fcc06434c50",
+        "flags": 0,
+        "path": "valve/sprites/shockwave.spr"
+      },
+      {
+        "bytes": 90710,
+        "sha1": "57ef15841c76fa6e9a14445e0f9fc741dbc54611",
+        "flags": 0,
+        "path": "valve/sprites/small_logo.spr"
+      },
+      {
+        "bytes": 11150,
+        "sha1": "77f8940262c4dcb01aae738ddf93657ddc3aca33",
+        "flags": 0,
+        "path": "valve/sprites/smoke.spr"
+      },
+      {
+        "bytes": 5754,
+        "sha1": "c9a62c84618db55e11ea8b38ebb8d4ac365f4f79",
+        "flags": 0,
+        "path": "valve/sprites/spark1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "51c3aeff4a52e75de72e8b494771546a958c1bc5",
+        "flags": 0,
+        "path": "valve/sprites/spotlight01.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "837d3b87c37150887acf30e20637c90d71ee6717",
+        "flags": 0,
+        "path": "valve/sprites/spotlight02.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "5c7be5173586da26dd730a790a151b8a16611106",
+        "flags": 0,
+        "path": "valve/sprites/spotlight03.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "5c7be5173586da26dd730a790a151b8a16611106",
+        "flags": 0,
+        "path": "valve/sprites/spotlight04.spr"
+      },
+      {
+        "bytes": 25706,
+        "sha1": "4df40155ef1615d39b8173edecbe37dd835ad400",
+        "flags": 0,
+        "path": "valve/sprites/steam1.spr"
+      },
+      {
+        "bytes": 21690,
+        "sha1": "ed93ae83de943fa2833b9c8b946ab89568350cb6",
+        "flags": 0,
+        "path": "valve/sprites/stmbal1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "ef85d3edc6e67effe4bb05e2f6402fcc06434c50",
+        "flags": 0,
+        "path": "valve/sprites/streak.spr"
+      },
+      {
+        "bytes": 161310,
+        "sha1": "d8f1b134729d8026fa8a50640b2e5ad469a7f55b",
+        "flags": 0,
+        "path": "valve/sprites/tele1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "95fdd55bde1bb7d6b1a949d1e00ef8bf57c1be0e",
+        "flags": 0,
+        "path": "valve/sprites/tile.spr"
+      },
+      {
+        "bytes": 1914,
+        "sha1": "091c1a697255f8bdd1233e06c26ffb2b61e70808",
+        "flags": 0,
+        "path": "valve/sprites/tinyspit.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "1ebde06469ca1756c68451556927779a42e33363",
+        "flags": 0,
+        "path": "valve/sprites/voiceicon.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "aa6125085f0330a86a61586394c44bbf5b2d9a6b",
+        "flags": 0,
+        "path": "valve/sprites/vp_parallel.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "fb44b0af5a89b6ba0767427e67bcd89385c90b1f",
+        "flags": 0,
+        "path": "valve/sprites/vp_parallel_oriented.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "8f9872ce74b692a3f46ca92a1b948a305f0cb2f9",
+        "flags": 0,
+        "path": "valve/sprites/wallpuff.spr"
+      },
+      {
+        "bytes": 42170,
+        "sha1": "b096d9874494ddc79d23c6ce261afbd57c708ffb",
+        "flags": 0,
+        "path": "valve/sprites/wdrip2.spr"
+      },
+      {
+        "bytes": 425,
+        "sha1": "15efb856266b6c9b3b55f0719a2add587a344e1d",
+        "flags": 0,
+        "path": "valve/sprites/weapon_357.txt"
+      },
+      {
+        "bytes": 455,
+        "sha1": "e3ff3497c49cacaf2269544df89e9f9402fa43f6",
+        "flags": 0,
+        "path": "valve/sprites/weapon_9mmar.txt"
+      },
+      {
+        "bytes": 352,
+        "sha1": "ece90c367b18a170838da57884a8658dbd28084a",
+        "flags": 0,
+        "path": "valve/sprites/weapon_9mmhandgun.txt"
+      },
+      {
+        "bytes": 511,
+        "sha1": "dde07d1fb23eb00f158a882d77100ed289f31755",
+        "flags": 0,
+        "path": "valve/sprites/weapon_crossbow.txt"
+      },
+      {
+        "bytes": 136,
+        "sha1": "f9746390aaf7ecd4eea9ed5b83cc1508e72077a7",
+        "flags": 0,
+        "path": "valve/sprites/weapon_crowbar.txt"
+      },
+      {
+        "bytes": 283,
+        "sha1": "bc526a690591992e33469e95edc7e4ce6ee4a71c",
+        "flags": 0,
+        "path": "valve/sprites/weapon_egon.txt"
+      },
+      {
+        "bytes": 280,
+        "sha1": "ca79b25c970b9ebda6690162d077be5cc189e9ba",
+        "flags": 0,
+        "path": "valve/sprites/weapon_gauss.txt"
+      },
+      {
+        "bytes": 204,
+        "sha1": "64c1a8130310bd04cd82706cab6adc6cbcb339ee",
+        "flags": 0,
+        "path": "valve/sprites/weapon_handgrenade.txt"
+      },
+      {
+        "bytes": 287,
+        "sha1": "7d1105d4607c34a090fcb6ce7b90a6d54e95d4c0",
+        "flags": 0,
+        "path": "valve/sprites/weapon_hornetgun.txt"
+      },
+      {
+        "bytes": 207,
+        "sha1": "c7a92e4088f40abb8be884a04507d14055956886",
+        "flags": 0,
+        "path": "valve/sprites/weapon_question.txt"
+      },
+      {
+        "bytes": 284,
+        "sha1": "3a7198a84ef2ef864482b2dea77c2da05667d207",
+        "flags": 0,
+        "path": "valve/sprites/weapon_rpg.txt"
+      },
+      {
+        "bytes": 207,
+        "sha1": "c794a215a393cb92547dc8d8e008a14a5b414521",
+        "flags": 0,
+        "path": "valve/sprites/weapon_satchel.txt"
+      },
+      {
+        "bytes": 360,
+        "sha1": "9eef1e63fb95ba7d51e8f93694369cb033de0f85",
+        "flags": 0,
+        "path": "valve/sprites/weapon_shotgun.txt"
+      },
+      {
+        "bytes": 211,
+        "sha1": "a5819c255f3b6548fcd6088c0316966ab0419231",
+        "flags": 0,
+        "path": "valve/sprites/weapon_snark.txt"
+      },
+      {
+        "bytes": 209,
+        "sha1": "7e62ecdf19a36cc2613a7640d6251409626573df",
+        "flags": 0,
+        "path": "valve/sprites/weapon_tripmine.txt"
+      },
+      {
+        "bytes": 1086,
+        "sha1": "e445f709b97a4013b63ee7125170718297e00ad5",
+        "flags": 0,
+        "path": "valve/sprites/white.spr"
+      },
+      {
+        "bytes": 58434,
+        "sha1": "aea9017a7bbcdf95f5fd06aa5a69803d469e59e4",
+        "flags": 0,
+        "path": "valve/sprites/wsplash3.spr"
+      },
+      {
+        "bytes": 62550,
+        "sha1": "75ae7a0572e1473d685db2b15917f5f4cb374648",
+        "flags": 0,
+        "path": "valve/sprites/WXplo1.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "ab9e1b27f69529086ead2dfadf561eb8bbdb9bee",
+        "flags": 0,
+        "path": "valve/sprites/xbeam1.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "8331ffed9e848f5d7a4976863b1f5b42028c662e",
+        "flags": 0,
+        "path": "valve/sprites/xbeam2.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "b9780f36883bbaec25e93d278d90ecf93e4deb04",
+        "flags": 0,
+        "path": "valve/sprites/xbeam3.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "ddf91a8554f4e71b6dd8ff8d740052304d6334ce",
+        "flags": 0,
+        "path": "valve/sprites/xbeam4.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "87daea43a0ef673dc34f9c8fee83827a6813044b",
+        "flags": 0,
+        "path": "valve/sprites/xbeam5.spr"
+      },
+      {
+        "bytes": 2878,
+        "sha1": "e8e47f17c7e1c9e56879a6a64286bd4e7bcb1311",
+        "flags": 0,
+        "path": "valve/sprites/xenobeam.spr"
+      },
+      {
+        "bytes": 29762,
+        "sha1": "ee1c813faa17c1d3d7511591f2385ed28c776dc1",
+        "flags": 0,
+        "path": "valve/sprites/xffloor.spr"
+      },
+      {
+        "bytes": 83130,
+        "sha1": "b221def577f3f643a6d267058add6e08ab40f0c8",
+        "flags": 0,
+        "path": "valve/sprites/xfire.spr"
+      },
+      {
+        "bytes": 83130,
+        "sha1": "bc43914db7732eafc3cd54d6ba57e9931dbb554d",
+        "flags": 0,
+        "path": "valve/sprites/xfire2.spr"
+      },
+      {
+        "bytes": 83130,
+        "sha1": "46ca4c10923b0677a8a4c16e7d123e7c3a06e9f7",
+        "flags": 0,
+        "path": "valve/sprites/xfireball3.spr"
+      },
+      {
+        "bytes": 83130,
+        "sha1": "a5f52d85f790880d2ba902e0d487f2f5f9f33f3b",
+        "flags": 0,
+        "path": "valve/sprites/xflare1.spr"
+      },
+      {
+        "bytes": 83130,
+        "sha1": "68b1e4d4d1ea69d37f4edbdbefd4f3f6fabcfb4a",
+        "flags": 0,
+        "path": "valve/sprites/xflare2.spr"
+      },
+      {
+        "bytes": 83130,
+        "sha1": "7cb824716a8c230a761d59d1aad770c68dd07c68",
+        "flags": 0,
+        "path": "valve/sprites/xflare3.spr"
+      },
+      {
+        "bytes": 16470,
+        "sha1": "0a826cc2490f50ee69bd7fe1ee9f9828435796a6",
+        "flags": 0,
+        "path": "valve/sprites/xsmoke1.spr"
+      },
+      {
+        "bytes": 42170,
+        "sha1": "b0de18633671df00a7ac0dbc0877571d24b7ea37",
+        "flags": 0,
+        "path": "valve/sprites/xsmoke3.spr"
+      },
+      {
+        "bytes": 29762,
+        "sha1": "99a7ce03173ef8762671fd0dfc448d2d89060976",
+        "flags": 0,
+        "path": "valve/sprites/xsmoke4.spr"
+      },
+      {
+        "bytes": 12294,
+        "sha1": "672d07bbcad6ec6a57d41cfa371b156e3b551963",
+        "flags": 0,
+        "path": "valve/sprites/xspark1.spr"
+      },
+      {
+        "bytes": 12294,
+        "sha1": "dbbb015ee3cefcee74a6ca4bc965c2fd7ee38358",
+        "flags": 0,
+        "path": "valve/sprites/xspark2.spr"
+      },
+      {
+        "bytes": 12294,
+        "sha1": "9020e165bea2da58c87271813af1f0677782a0e3",
+        "flags": 0,
+        "path": "valve/sprites/xspark3.spr"
+      },
+      {
+        "bytes": 12294,
+        "sha1": "fcf027840ca61b14ca3cf5cbb840f9a73f36f1c3",
+        "flags": 0,
+        "path": "valve/sprites/xspark4.spr"
+      },
+      {
+        "bytes": 31830,
+        "sha1": "d1f102e99d084eed8480f82553a0659de2d7e06f",
+        "flags": 0,
+        "path": "valve/sprites/xssmke1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "93918e84da3285674aaaee659546bdc8a56e7745",
+        "flags": 0,
+        "path": "valve/sprites/yelflare1.spr"
+      },
+      {
+        "bytes": 4926,
+        "sha1": "cdb084a00d139a26e1e68ff378dbefb75cd26416",
+        "flags": 0,
+        "path": "valve/sprites/yelflare2.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "fe6ee5bf51525eea1ff98123f9aa447c715690d9",
+        "flags": 0,
+        "path": "valve/sprites/zbeam1.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "07fd947c948a6ebb00b31f870e94588a48791be4",
+        "flags": 0,
+        "path": "valve/sprites/zbeam2.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "f78981830c2bb35584df23deb82552e4be1e9c18",
+        "flags": 0,
+        "path": "valve/sprites/zbeam3.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "34f6384373b117cd934c1b2785d5eba0211df74e",
+        "flags": 0,
+        "path": "valve/sprites/zbeam4.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "33c9d8688124ce129051e5daf926c1fea87631dd",
+        "flags": 0,
+        "path": "valve/sprites/zbeam5.spr"
+      },
+      {
+        "bytes": 1854,
+        "sha1": "e22eabf00ccc7bc39eeb15df6476ed949f408f4f",
+        "flags": 0,
+        "path": "valve/sprites/zbeam6.spr"
+      },
+      {
+        "bytes": 62550,
+        "sha1": "72a9d4a813f6abb2ab5547044162bb1fc02a03df",
+        "flags": 0,
+        "path": "valve/sprites/zerogxplode.spr"
+      },
+      {
+        "bytes": 41,
+        "sha1": "3cecf063c7a15c77f90d0e329262873e6c129254",
+        "flags": 0,
+        "path": "valve/steam.inf"
+      },
+      {
+        "bytes": 443,
+        "sha1": "f152bbd046fa9048a431b29803deb23d02e352f5",
+        "flags": 0,
+        "path": "valve/steamcomm.lst"
+      },
+      {
+        "bytes": 2,
+        "sha1": "b7103ca278a75cad8f7d065acda0c2e80da0b7dc",
+        "flags": 0,
+        "path": "valve/steam_appid.txt"
+      },
+      {
+        "bytes": 11744,
+        "sha1": "75018405b70e461c021b5ba445dc73f290af738f",
+        "flags": 0,
+        "path": "valve/titles.txt"
+      },
+      {
+        "bytes": 356,
+        "sha1": "8686b5c577bd192e68a5a7bcb5b08c8395d27812",
+        "flags": 0,
+        "path": "valve/valve.rc"
+      },
+      {
+        "bytes": 166,
+        "sha1": "87e1d3308a3f01046f9a73aa93b616bb45979505",
+        "flags": 0,
+        "path": "valve/valvecomm.lst"
+      },
+      {
+        "bytes": 0,
+        "sha1": "0000000000000000000000000000000000000000",
+        "flags": 0,
+        "path": "valve/violence.cfg"
+      },
+      {
+        "bytes": 6514528,
+        "sha1": "111eb977eec84b492d2c94c6842821d6124419ee",
+        "flags": 0,
+        "path": "valve/xeno.wad"
+      }
+    ]
+  }
+]

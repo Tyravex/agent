@@ -1,7 +1,7 @@
 {
   "id": "counter-strike-1-6-vanilla",
   "eggKey": "tyravex.counterstrike16.vanilla",
-  "name": "Counter-Strike 1.6 - Vanilla",
+  "name": "Counter-Strike 1.6",
   "appId": 90,
   "memoryMb": 512,
   "diskMb": 4096,
@@ -46,5 +46,21 @@
   "readyPattern": "Connection to Steam servers successful",
   "upstream": "https://developer.valvesoftware.com/wiki/SteamCMD",
   "stopCommand": "quit",
-  "consoleInput": true
+  "consoleInput": true,
+  "profiles": [
+    {
+      "id": "vanilla",
+      "name": "Vanilla"
+    },
+    {
+      "id": "rehlds",
+      "name": "ReHLDS + ReGameDLL",
+      "artwork": {
+        "banner": {
+          "path": "artwork/counter-strike-1-6-vanilla/rehlds.png",
+          "sha256": "5cbcef6980790b47292e060bd28d0c6cfb681e9c550af5a5071f95e9ae9926fa"
+        }
+      }
+    }
+  ]
 }

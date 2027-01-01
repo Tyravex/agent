@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "repository": "rehlds/ReHLDS",
+      "tag": "3.15.0.896",
+      "commit": "196300131858d1e087267fb2fb60cb935f8f8873",
+      "url": "https://codeload.github.com/rehlds/ReHLDS/tar.gz/196300131858d1e087267fb2fb60cb935f8f8873",
+      "sha256": "a6e9e52f964fd325e11dd926607bf224ea3b5f919eeb865371f3d85ca90acae7",
+      "bytes": 1412250,
+      "filename": "ReHLDS-source.tar.gz",
+      "files": 603,
+      "notices": [
+        "ReHLDS-196300131858d1e087267fb2fb60cb935f8f8873/LICENSE",
+        "ReHLDS-196300131858d1e087267fb2fb60cb935f8f8873/LICENSE-TRANSITION.md"
+      ]
+    },
+    {
+      "repository": "rehlds/ReGameDLL_CS",
+      "tag": "5.30.0.814",
+      "commit": "781a68ae1c6fb652cf4fbc894970b4fb4dde19f9",
+      "url": "https://codeload.github.com/rehlds/ReGameDLL_CS/tar.gz/781a68ae1c6fb652cf4fbc894970b4fb4dde19f9",
+      "sha256": "b864de55c0afbfa54c04a7335b4d534105aae394d7c1c803b2838b8dc242a7f7",
+      "bytes": 33101229,
+      "filename": "ReGameDLL_CS-source.tar.gz",
+      "files": 456,
+      "notices": [
+        "ReGameDLL_CS-781a68ae1c6fb652cf4fbc894970b4fb4dde19f9/LICENSE",
+        "ReGameDLL_CS-781a68ae1c6fb652cf4fbc894970b4fb4dde19f9/LICENSE-TRANSITION.md"
+      ]
+    },
+    {
+      "repository": "SteamRE/DepotDownloader",
+      "tag": "DepotDownloader_3.4.0",
+      "commit": "c553ef4d60c00a4f5fd16c9fe017f569001589ff",
+      "url": "https://codeload.github.com/SteamRE/DepotDownloader/tar.gz/c553ef4d60c00a4f5fd16c9fe017f569001589ff",
+      "sha256": "169c45f707f9d14c5c080483244ae8841afe79a8bd3bc113dfe63933a1300247",
+      "bytes": 80431,
+      "filename": "DepotDownloader-source.tar.gz",
+      "files": 34,
+      "notices": [
+        "DepotDownloader-c553ef4d60c00a4f5fd16c9fe017f569001589ff/LICENSE"
+      ]
+    }
+  ],
+  "tool": {
+    "url": "https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_3.4.0/DepotDownloader-framework.zip",
+    "sha256": "7419f65efb7eb16b6e56987ed1b76475f29c02475c0016166c84798388e796bc",
+    "bytes": 2661253
+  },
+  "overlays": [
+    {
+      "url": "https://github.com/rehlds/ReHLDS/releases/download/3.15.0.896/rehlds-bin-3.15.0.896.zip",
+      "sha256": "997baeb7ef3842dab3e034d82dc651ebfe560c23b158adce660a6b97976b4e2b",
+      "bytes": 3112930,
+      "filename": "rehlds.zip",
+      "entries": [
+        "bin/linux32/engine_i486.so"
+      ]
+    },
+    {
+      "url": "https://github.com/rehlds/ReGameDLL_CS/releases/download/5.30.0.814/regamedll-bin-5.30.0.814.zip",
+      "sha256": "457f5c96a4d10280fcad47f106cbd5be86363a47df1ccab91c514e9d1bc6fd18",
+      "bytes": 2124158,
+      "filename": "regamedll.zip",
+      "entries": [
+        "bin/linux32/cstrike/dlls/cs.so",
+        "bin/linux32/cstrike/delta.lst",
+        "bin/linux32/cstrike/game.cfg",
+        "bin/linux32/cstrike/game_init.cfg"
+      ]
+    }
+  ]
+}

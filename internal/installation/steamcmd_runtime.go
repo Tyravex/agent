@@ -16,6 +16,7 @@ import (
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
+	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"os"
@@ -101,6 +102,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		return nativearchive.RuntimeImage
 	}
 	if recipe, ok := steamgames.Lookup(payload.Egg.Key); ok {
+		if steamgames.UsesReHLDS(recipe, payload.Catalog.ProfileID) {
+			return rehldsRuntime.Image
+		}
 		if recipe.ID == "eco" && recipe.AppID == 739590 {
 			return ecoRuntime.Image
 		}

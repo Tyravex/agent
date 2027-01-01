@@ -18,6 +18,7 @@ import (
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
+	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
 	"maps"
 	"os"
 	"path/filepath"
@@ -109,6 +110,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 	if p.Project.Kind == "hytale" {
 		image, label, dockerfile = hytale.RuntimeImage, "hytale-v1", hytale.Dockerfile
 	}
+	if steam, ok := steamgames.Lookup(p.Egg.Key); ok && steamgames.UsesReHLDS(steam, p.Catalog.ProfileID) {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = rehldsRuntime.Image, rehldsRuntime.Label, rehldsRuntime.Dockerfile
+	}
 	if archive && recipe.JavaMajor == 21 {
 		// The Java layer depends on the reviewed native base, not on another game's identity.
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
@@ -180,6 +187,21 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 	defer os.RemoveAll(directory)
 	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), dockerfile, 0600); err != nil {
 		return err
+	}
+	if label == rehldsRuntime.Label {
+		entries, e := rehldsRuntime.BuildFiles.ReadDir(".")
+		if e != nil {
+			return e
+		}
+		for _, entry := range entries {
+			data, e := rehldsRuntime.BuildFiles.ReadFile(entry.Name())
+			if e != nil {
+				return e
+			}
+			if e = os.WriteFile(filepath.Join(directory, entry.Name()), data, 0600); e != nil {
+				return e
+			}
+		}
 	}
 	if label == assettoRuntime.Label {
 		entries, e := assettoRuntime.BuildFiles.ReadDir(".")
@@ -296,6 +318,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 			return err
 		}
 		image = steamgames.RuntimeImage
+		if steamgames.UsesReHLDS(recipe, p.Catalog.ProfileID) {
+			image = rehldsRuntime.Image
+		}
 	}
 	if p.Project.Kind == "hytale" {
 		image, script = hytale.RuntimeImage, hytale.InstallScript

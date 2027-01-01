@@ -320,6 +320,13 @@ func ConfigurationFile(name string) ([]byte, error) {
 	return configurationFiles.ReadFile("configuration/" + name)
 }
 func LauncherFor(recipe Recipe) string {
+	if recipe.ID == "counter-strike-1-6-vanilla" && recipe.AppID == 90 {
+		handler, err := configurationFiles.ReadFile("configuration/counter_strike16_profile.py")
+		if err != nil {
+			panic(err)
+		}
+		return string(handler) + "\n" + launchScript
+	}
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}

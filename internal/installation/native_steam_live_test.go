@@ -312,6 +312,10 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
+		profile := "rehlds"
+		payload.Catalog.ProfileID = &profile
+	}
 	if recipe.ID == "rust" && os.Getenv("TYRAVEX_RUST_STAGING_LIVE") == "1" {
 		profile := "staging"
 		payload.Catalog.ProfileID = &profile
@@ -444,6 +448,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	if archive && recipe.ID == "assetto-server" {
 		prepareAssettoTestContent(t, ctx, id)
+	}
+	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
+		prepareReHLDSTestContent(t, ctx, id)
 	}
 	// A server that immediately exceeds its advertised disk minimum is not installable support.
 	if err := manager.checkDisk(ctx, id); err != nil {
@@ -681,6 +688,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
+		verifyReHLDSApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -823,6 +833,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoNormalExit(t, ctx, id)
 	}
+	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
+		verifyReHLDSNormalExit(t, ctx, id)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)
 	}
@@ -950,6 +963,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
+		verifyReHLDSApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1079,6 +1095,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoNormalExit(t, ctx, id)
+	}
+	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
+		verifyReHLDSNormalExit(t, ctx, id)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)

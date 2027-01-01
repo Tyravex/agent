@@ -2,7 +2,6 @@ package steamgames
 
 import (
 	_ "embed"
-	"errors"
 	"strings"
 )
 
@@ -12,14 +11,8 @@ var rustInstallationReceipt string
 const RustStagingCapability = "service.steamcmd.rust.staging.v1"
 
 // Branches are compiled choices, never shell arguments supplied by an Egg or owner.
-func (r Recipe) InstallScriptForProfile(profile *string) (string, error) {
-	if !r.ValidProfile(profile) {
-		return "", errors.New("STEAM_GAME_CONFIGURATION_INVALID")
-	}
+func (r Recipe) rustInstallScript(profile *string) string {
 	script := r.InstallScript()
-	if r.ID != "rust" || r.AppID != 258550 {
-		return script, nil
-	}
 	branch := "public"
 	if profile != nil && *profile == "staging" {
 		branch = "staging"
@@ -29,11 +22,11 @@ func (r Recipe) InstallScriptForProfile(profile *string) (string, error) {
 	}
 	// The marker is outside editable project files and is written only after successful validation.
 	script += "\npython3 -c '" + strings.ReplaceAll(rustInstallationReceipt, "'", "'\"'\"'") + "' " + branch + "\n"
-	return script, nil
+	return script
 }
 
 // Older agents can run stable Rust; staging requires an explicit advertised contract.
-func ProfileCapabilities(r Recipe) []string {
+func (r Recipe) rustProfileCapabilities() []string {
 	if r.ID == "rust" && r.AppID == 258550 {
 		for _, p := range r.Profiles {
 			if p.ID == "staging" {
