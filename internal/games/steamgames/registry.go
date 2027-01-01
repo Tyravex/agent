@@ -272,6 +272,11 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			return nil, err
 		}
 	}
+	if r.ID == "plains-of-pain" {
+		if err := validatePlainsOfPainEnvironment(result); err != nil {
+			return nil, err
+		}
+	}
 	return result, nil
 }
 
@@ -298,7 +303,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp", "nuclear-option": "configure_nuclear_option", "longvinter": "configure_longvinter", "mordhau": "configure_mordhau", "renown": "configure_renown", "humanitz": "configure_humanitz"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp", "nuclear-option": "configure_nuclear_option", "longvinter": "configure_longvinter", "mordhau": "configure_mordhau", "renown": "configure_renown", "humanitz": "configure_humanitz", "plains-of-pain": "configure_plains_of_pain"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -311,7 +316,7 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "humanitz" || recipe.Configuration == "renown" || recipe.Configuration == "mordhau" || recipe.Configuration == "longvinter" || recipe.Configuration == "nuclear-option" || recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
+	if recipe.Configuration == "plains-of-pain" || recipe.Configuration == "humanitz" || recipe.Configuration == "renown" || recipe.Configuration == "mordhau" || recipe.Configuration == "longvinter" || recipe.Configuration == "nuclear-option" || recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
@@ -403,7 +408,13 @@ func (r Recipe) InstallScript() string {
 		updates = "+app_update 1512690 validate"
 		postInstall = renownMetadataScript()
 	}
+	if r.ID == "plains-of-pain" && r.AppID == 2227360 {
+		updates = "+@sSteamCmdForcePlatformType linux +app_update 2227360 validate"
+	}
 	verification := ""
+	if r.ID == "plains-of-pain" && r.AppID == 2227360 {
+		verification = `test "$(od -An -tx1 -N5 /app/project/PlainsOfPain.x86_64 | tr -d ' \n')" = 7f454c4602`
+	}
 	if r.ID == "humanitz" && r.AppID == 2728330 {
 		verification = `test "$(od -An -tx1 -N5 /app/project/HumanitZServer/Binaries/Linux/HumanitZServer-Linux-Shipping | tr -d ' \n')" = 7f454c4602`
 	}
