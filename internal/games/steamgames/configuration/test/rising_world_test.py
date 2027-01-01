@@ -25,7 +25,7 @@ class RisingConfiguration(unittest.TestCase):
   d=self.values();self.assertEqual((d['World_Name'],d['World_Seed'],d['Settings_PvP']),('My World','0','True'));self.assertEqual(d['Server_Password'],'isolated-join1234')
  def test_invalid_environment_never_changes_existing_configuration(self):
   self.call();before=self.config.read_bytes()
-  for k,val in [('SERVER_NAME','-flag'),('JOIN_PASSWORD','short'),('WORLD_NAME','../world'),('WORLD_SEED','-1'),('WORLD_SEED','2147483648'),('SERVER_MODE','other'),('TYRAVEX_GAME_HOST_PORT','1024'),('MAX_PLAYERS','17')]:
+  for k,val in [('SERVER_NAME','-flag'),('JOIN_PASSWORD','short'),('WORLD_NAME','../world'),('WORLD_NAME','My World '),('WORLD_NAME',' My World'),('WORLD_SEED','-1'),('WORLD_SEED','2147483648'),('SERVER_MODE','other'),('TYRAVEX_GAME_HOST_PORT','1024'),('MAX_PLAYERS','17')]:
    with patch.dict(os.environ,{k:val}):
     with self.assertRaises(Exception):self.call()
    self.assertEqual(self.config.read_bytes(),before)
@@ -54,6 +54,11 @@ class RisingConfiguration(unittest.TestCase):
   outside=self.base/'outside';outside.mkdir();(self.base/'Worlds').mkdir();(self.base/'Worlds/Tyravex').symlink_to(outside,target_is_directory=True)
   with self.assertRaises(Exception):self.call()
   self.assertEqual(list(outside.iterdir()),[])
+ def test_trimmed_world_symlink_cannot_bypass_directory_check(self):
+  outside=self.base/'outside';outside.mkdir();(self.base/'Worlds').mkdir();(self.base/'Worlds/My World').symlink_to(outside,target_is_directory=True)
+  with patch.dict(os.environ,{'WORLD_NAME':'My World '}):
+   with self.assertRaises(Exception):self.call()
+  self.assertFalse(self.config.exists());self.assertEqual(list(outside.iterdir()),[])
  def test_native_logs_directory_cannot_escape(self):
   outside=self.base/'outside';outside.mkdir();(self.base/'Logs').symlink_to(outside,target_is_directory=True)
   with self.assertRaises(Exception):self.call()

@@ -27,7 +27,7 @@ func TestRisingWorldCompiledContract(t *testing.T) {
 	if _, err := r.Environment(nil); err != nil {
 		t.Fatal(err)
 	}
-	for key, vals := range map[string][]string{"SERVER_NAME": {"bad\nname", "-flags"}, "MAX_PLAYERS": {"0", "17"}, "JOIN_PASSWORD": {"short", "bad=secret12345"}, "WORLD_NAME": {"../world", "world/path", "."}, "WORLD_SEED": {"-1", "2147483648", "nan"}, "SERVER_MODE": {"other"}, "PORT": {"32670"}, "BRANCH": {"legacy"}} {
+	for key, vals := range map[string][]string{"SERVER_NAME": {"bad\nname", "-flags"}, "MAX_PLAYERS": {"0", "17"}, "JOIN_PASSWORD": {"short", "bad=secret12345"}, "WORLD_NAME": {"../world", "world/path", ".", "World ", " World"}, "WORLD_SEED": {"-1", "2147483648", "nan"}, "SERVER_MODE": {"other"}, "PORT": {"32670"}, "BRANCH": {"legacy"}} {
 		for _, value := range vals {
 			if _, err := r.Environment(map[string]string{key: value}); err == nil {
 				t.Fatalf("invalid %s accepted", key)
