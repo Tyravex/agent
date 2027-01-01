@@ -1,0 +1,120 @@
+{
+  "id": "holdfast-naw",
+  "eggKey": "tyravex.holdfast.vanilla",
+  "name": "Holdfast: Nations At War",
+  "appId": 1424230,
+  "memoryMb": 4096,
+  "diskMb": 16384,
+  "binary": "Holdfast NaW",
+  "directory": ".",
+  "configuration": "holdfast-naw",
+  "libraryDirectories": ["linux64"],
+  "profiles": [
+    {
+      "id": "nations",
+      "name": "Nations At War"
+    },
+    {
+      "id": "frontlines",
+      "name": "Frontlines"
+    }
+  ],
+  "args": [
+    "-startserver",
+    "-batchmode",
+    "-nographics",
+    "--serverheadless",
+    "-serverConfigFilePath",
+    "configs/tyravex-{{profile:id}}.txt",
+    "-logFile",
+    "-",
+    "-p",
+    "{{port:game}}",
+    "-framerate",
+    "60",
+    "-job-worker-count",
+    "1",
+    "-bannedPlayersFilePath",
+    "state/bannedplayers.txt",
+    "-mutedChatPlayersFilePath",
+    "state/mutedchat.txt",
+    "-mutedVoipPlayersFilePath",
+    "state/mutedvoip.txt",
+    "-micSpammersPlayersFilePath",
+    "state/micspammers.txt",
+    "-adminCommandsLogFilePath",
+    "logs/admin.log",
+    "-playersLogFilePath",
+    "logs/players.log",
+    "-logArchivesDirectory",
+    "logs_archive"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 20100,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 20101,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Holdfast",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "SERVER_REGION",
+      "default": "europe",
+      "secret": false,
+      "maxBytes": 16,
+      "choices": [
+        "europe",
+        "usa",
+        "usaeast",
+        "usawest",
+        "australia",
+        "china",
+        "japan",
+        "russia",
+        "southkorea",
+        "brazil"
+      ]
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Finished loading map in",
+  "readyProbe": "a2s",
+  "upstream": "https://wiki.holdfastgame.com/Server_Hosting"
+}

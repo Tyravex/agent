@@ -55,7 +55,7 @@ func TestPrivateUnrealLinuxPythonBoundaries(t *testing.T) {
 	if err != nil {
 		t.Fatal("Python 3 is required for native configuration boundaries")
 	}
-	args := []string{"-B", "-m", "unittest", "steamgames.configuration.test.renown_test", "steamgames.configuration.test.renown_vendor_test", "steamgames.configuration.test.renown_supervisor_test", "steamgames.configuration.test.humanitz_test", "steamgames.configuration.test.plains_of_pain_test", "steamgames.configuration.test.rising_world_test", "-v"}
+	args := []string{"-B", "-m", "unittest", "steamgames.configuration.test.renown_test", "steamgames.configuration.test.renown_vendor_test", "steamgames.configuration.test.renown_supervisor_test", "steamgames.configuration.test.humanitz_test", "steamgames.configuration.test.plains_of_pain_test", "steamgames.configuration.test.rising_world_test", "steamgames.configuration.test.holdfast_test", "-v"}
 	command := exec.Command(python, args...)
 	command.Dir = filepath.Join("..")
 	if output, err := command.CombinedOutput(); err != nil {

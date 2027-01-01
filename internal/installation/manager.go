@@ -430,7 +430,7 @@ func (m *Manager) createRuntime(ctx context.Context, payload protocol.ServiceIns
 		}
 	}
 	if recipe, ok := steamgames.Lookup(payload.Egg.Key); ok {
-		raw, err := json.Marshal(recipe)
+		raw, err := recipe.LaunchConfiguration(payload.Catalog.ProfileID)
 		if err != nil {
 			return err
 		}

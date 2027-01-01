@@ -34,6 +34,11 @@ def substitute(match):
         if len(value.encode()) > field['maxBytes'] or any(c in value for c in '\r\n\0'):
             raise SystemExit('STEAM_GAME_CONFIGURATION_INVALID')
         return value
+    if kind == 'profile':
+        selected = recipe.get('selectedProfile') or next(iter(recipe.get('profiles', [])), {}).get('id')
+        if name != 'id' or not any(p['id'] == selected for p in recipe.get('profiles', [])):
+            raise SystemExit('STEAM_GAME_CONFIGURATION_INVALID')
+        return selected
     port = next(port for port in recipe['ports'] if port['name'] == name)
     primary = int(os.environ['TYRAVEX_GAME_HOST_PORT'])
     value = primary + port['hostOffset']
@@ -47,7 +52,7 @@ except Exception:
     # Parser errors can contain entire secret-bearing lines. Never send them to the service console.
     raise SystemExit('STEAM_GAME_CONFIGURATION_INVALID') from None
 
-arguments = [re.sub(r'\{\{(env|port):([A-Za-z0-9_-]+)\}\}', substitute, value) for value in recipe['args']]
+arguments = [re.sub(r'\{\{(env|port|profile):([A-Za-z0-9_-]+)\}\}', substitute, value) for value in recipe['args']]
 os.environ['HOME'] = '/app/.steam-home'
 # GoldSrc bundles its matching Steam client ABI; newer SteamCMD libraries are only a fallback.
 if recipe.get('libraryDirectories'):

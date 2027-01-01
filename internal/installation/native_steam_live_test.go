@@ -312,6 +312,12 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if recipe.ID == "holdfast-naw" {
+		profile := "frontlines"
+		payload.Catalog.ProfileID = &profile
+		values["JOIN_PASSWORD"] = "IsolatedHoldfastJoin1234"
+		values["ADMIN_PASSWORD"] = "IsolatedHoldfastAdmin1234"
+	}
 	if recipe.ID == "rising-world-unity" {
 		values["JOIN_PASSWORD"] = "IsolatedRising1234"
 		values["SERVER_MODE"] = "pvp"
@@ -635,6 +641,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "rising-world-unity" {
 		verifyRisingWorldApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if !archive && recipe.ID == "holdfast-naw" {
+		verifyHoldfastApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -756,6 +765,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "rising-world-unity" {
 		verifyRisingWorldNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "holdfast-naw" {
+		verifyHoldfastNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
@@ -862,6 +874,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "rising-world-unity" {
 		verifyRisingWorldApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if !archive && recipe.ID == "holdfast-naw" {
+		verifyHoldfastApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -970,6 +985,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "rising-world-unity" {
 		verifyRisingWorldNormalExit(t, ctx, id)
+	}
+	if !archive && recipe.ID == "holdfast-naw" {
+		verifyHoldfastNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
