@@ -376,6 +376,12 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "quake-live" && os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY") != "" {
 		values["FACTORY"] = os.Getenv("TYRAVEX_QUAKE_LIVE_TEST_FACTORY")
 	}
+	if recipe.ID == "assetto-server" {
+		values["TRACK_NAME"] = "fixture"
+		if mode := os.Getenv("TYRAVEX_ASSETTO_TEST_MODE"); mode != "" {
+			values["ASSETTO_MODE"] = mode
+		}
+	}
 	if recipe.ID == "dmp" {
 		if mode := os.Getenv("TYRAVEX_DMP_TEST_GAME_MODE"); mode != "" {
 			values["GAME_MODE"] = mode
@@ -435,6 +441,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	if archive && recipe.ID == "neverwinter-nights-ee" {
 		prepareNWNTestModule(t, ctx, id)
+	}
+	if archive && recipe.ID == "assetto-server" {
+		prepareAssettoTestContent(t, ctx, id)
 	}
 	// A server that immediately exceeds its advertised disk minimum is not installable support.
 	if err := manager.checkDisk(ctx, id); err != nil {
@@ -669,6 +678,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "dmp" {
 		verifyDMPApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "assetto-server" {
+		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -808,6 +820,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "dmp" {
 		verifyDMPNormalExit(t, ctx, id, false)
 	}
+	if archive && recipe.ID == "assetto-server" {
+		verifyAssettoNormalExit(t, ctx, id)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)
 	}
@@ -932,6 +947,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "dmp" {
 		verifyDMPApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "assetto-server" {
+		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1058,6 +1076,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "dmp" {
 		verifyDMPNormalExit(t, ctx, id, true)
+	}
+	if archive && recipe.ID == "assetto-server" {
+		verifyAssettoNormalExit(t, ctx, id)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)

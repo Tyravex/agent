@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
+	assettoRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/assetto"
 	clusterioRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/clusterio"
 	dmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/dmp"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
@@ -141,6 +142,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 	if archive && recipe.ID == "dmp" {
 		image, label, dockerfile = dmpRuntime.Image, dmpRuntime.Label, dmpRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "assetto-server" {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = assettoRuntime.Image, assettoRuntime.Label, assettoRuntime.Dockerfile
+	}
 	if archive && recipe.ID == "clusterio" {
 		image, label, dockerfile = clusterioRuntime.Image, clusterioRuntime.Label, clusterioRuntime.Dockerfile
 	}
@@ -173,6 +180,21 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 	defer os.RemoveAll(directory)
 	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), dockerfile, 0600); err != nil {
 		return err
+	}
+	if label == assettoRuntime.Label {
+		entries, e := assettoRuntime.BuildFiles.ReadDir(".")
+		if e != nil {
+			return e
+		}
+		for _, entry := range entries {
+			data, e := assettoRuntime.BuildFiles.ReadFile(entry.Name())
+			if e != nil {
+				return e
+			}
+			if e = os.WriteFile(filepath.Join(directory, entry.Name()), data, 0600); e != nil {
+				return e
+			}
+		}
 	}
 	if label == dmpRuntime.Label {
 		entries, e := dmpRuntime.BuildFiles.ReadDir(".")
@@ -245,6 +267,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		installCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 		defer cancel()
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
+		if recipe.ID == "assetto-server" {
+			image, script = assettoRuntime.Image, assettoRuntime.Installer
+		}
 		if recipe.ID == "dmp" {
 			image, script = dmpRuntime.Image, dmpRuntime.Installer
 		}

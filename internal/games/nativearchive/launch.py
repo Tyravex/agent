@@ -108,6 +108,8 @@ def launch(recipe):
     if recipe["id"] == "neverwinter-nights-ee":
         arguments = configure_nwn(base, replacements, port)
     os.chdir(directory)
+    if recipe["id"] == "assetto-server":
+        launch_assetto(base, replacements, port)
     if recipe["id"] == "dmp":
         raise SystemExit(supervise_dmp(base, replacements, port))
     if recipe["id"] == "clusterio":

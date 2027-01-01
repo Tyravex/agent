@@ -130,6 +130,9 @@ var clusterioSupervisor string
 //go:embed configuration/dmp.py
 var dmpConfiguration string
 
+//go:embed configuration/assetto.py
+var assettoConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -141,6 +144,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = clusterioSupervisor
 	case "dmp":
 		configuration = dmpConfiguration + "\n" + stdinSupervisor
+	case "assetto-server":
+		configuration = assettoConfiguration
 	case "kissmp":
 		configuration = kissmpConfiguration
 	case "cuberite":
@@ -393,6 +398,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		}
 	}
 	if r.ID == "dmp" && !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "assetto-server" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$`).MatchString(result["TRACK_NAME"]) || (result["TRACK_LAYOUT"] != "" && !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$`).MatchString(result["TRACK_LAYOUT"])) || (result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,64}$`).MatchString(result["JOIN_PASSWORD"]))) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	return result, nil

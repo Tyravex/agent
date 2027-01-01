@@ -5,6 +5,7 @@ import (
 	"errors"
 	"github.com/Tyravex/agent/internal/games/nativearchive"
 	javaRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime"
+	assettoRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/assetto"
 	clusterioRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/clusterio"
 	dmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/dmp"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
@@ -78,6 +79,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		}
 		if recipe.ID == "mcgalaxy" {
 			return mcgalaxyRuntime.Image
+		}
+		if recipe.ID == "assetto-server" {
+			return assettoRuntime.Image
 		}
 		if recipe.ID == "dmp" {
 			return dmpRuntime.Image

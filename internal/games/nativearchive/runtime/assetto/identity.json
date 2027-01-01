@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "28ee0bbc33447a21e8049cb41d412340113b5ee1",
+  "sourceUrl": "https://codeload.github.com/compujuckel/AssettoServer/zip/28ee0bbc33447a21e8049cb41d412340113b5ee1",
+  "sourceBytes": 698471,
+  "sourceSha256": "db8b8acc55042609551779527365fdbbed2a8e10bffde317b9a232f96f0c049b",
+  "version": "0.0.55-pre50-tyravex.1",
+  "yamlVersion": "18.1.2",
+  "runtimeFrameworkVersion": "11.0.1",
+  "sdk": "mcr.microsoft.com/dotnet/sdk@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831",
+  "patch": {
+    "path": "Directory.Packages.props",
+    "before": "<PackageVersion Include=\"YamlDotNet\" Version=\"18.1.0\" />",
+    "after": "<PackageVersion Include=\"YamlDotNet\" Version=\"18.1.2\" />"
+  },
+  "projects": [
+    "AssettoServer",
+    "AssettoServer.Shared",
+    "FastLaneUtils",
+    "AssettoServer.Tests",
+    "Plugins/AutoModerationPlugin",
+    "Plugins/FastTravelPlugin",
+    "Plugins/TagModePlugin",
+    "Plugins/VotingPresetPlugin"
+  ]
+}

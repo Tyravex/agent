@@ -1,0 +1,101 @@
+{
+  "id": "assetto-server",
+  "eggKey": "tyravex.assetto.server",
+  "name": "Assetto Corsa - AssettoServer",
+  "memoryMb": 2048,
+  "diskMb": 4096,
+  "binary": "bin/assetto",
+  "directory": ".",
+  "args": [],
+  "init": true,
+  "consoleInput": false,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "tcp",
+      "containerPort": 9600,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 9600,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "http",
+      "protocol": "tcp",
+      "containerPort": 9601,
+      "hostOffset": 1,
+      "purpose": "http"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex AssettoServer",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "2",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "name": "ASSETTO_MODE",
+      "default": "FREEROAM",
+      "secret": false,
+      "maxBytes": 8,
+      "choices": [
+        "FREEROAM",
+        "AI"
+      ]
+    },
+    {
+      "name": "TRACK_NAME",
+      "default": "imola",
+      "secret": false,
+      "maxBytes": 80
+    },
+    {
+      "name": "TRACK_LAYOUT",
+      "default": "",
+      "secret": false,
+      "maxBytes": 80
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "REGISTER_TO_LOBBY",
+      "default": "false",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": [
+        "true",
+        "false"
+      ]
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Connected to Steam Servers",
+  "upstream": "https://github.com/compujuckel/AssettoServer",
+  "artifact": {
+    "url": "https://codeload.github.com/compujuckel/AssettoServer/zip/28ee0bbc33447a21e8049cb41d412340113b5ee1",
+    "sha256": "db8b8acc55042609551779527365fdbbed2a8e10bffde317b9a232f96f0c049b",
+    "bytes": 698471,
+    "format": "zip",
+    "maxEntries": 2000,
+    "maxUnpackedBytes": 52428800
+  }
+}
