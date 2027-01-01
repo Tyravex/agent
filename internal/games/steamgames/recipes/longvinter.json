@@ -1,0 +1,79 @@
+{
+  "id": "longvinter",
+  "eggKey": "tyravex.longvinter.vanilla",
+  "name": "Longvinter",
+  "appId": 1639880,
+  "memoryMb": 4096,
+  "diskMb": 4096,
+  "binary": "Longvinter/Binaries/Linux/LongvinterServer-Linux-Shipping",
+  "directory": ".",
+  "configuration": "longvinter",
+  "libraryDirectories": [
+    "linux64"
+  ],
+  "args": [
+    "Longvinter",
+    "-log",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-unattended",
+    "-nosound",
+    "-NoCrashDialog",
+    "-GamePort={{port:game}}",
+    "-Port={{port:game}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Longvinter",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "SERVER_MODE",
+      "default": "pve",
+      "secret": false,
+      "maxBytes": 4,
+      "choices": [
+        "pvp",
+        "pve",
+        "coop"
+      ]
+    },
+    {
+      "name": "ADMIN_EOS_ID",
+      "default": "",
+      "secret": false,
+      "maxBytes": 32
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "IpNetDriver listening on port",
+  "readySaveDirectory": "Longvinter/Saved/SaveGames",
+  "upstream": "https://wiki.longvinter.com/server/linux"
+}
