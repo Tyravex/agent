@@ -253,6 +253,11 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			return nil, err
 		}
 	}
+	if r.ID == "mordhau" {
+		if err := validateMordhauEnvironment(result); err != nil {
+			return nil, err
+		}
+	}
 	return result, nil
 }
 
@@ -279,7 +284,7 @@ func LauncherFor(recipe Recipe) string {
 	if recipe.Configuration == "" {
 		return "def configure_native_game(recipe, base):\n    return\n" + launchScript
 	}
-	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp", "nuclear-option": "configure_nuclear_option", "longvinter": "configure_longvinter"}
+	handlers := map[string]string{"barotrauma": "configure_barotrauma", "craftopia": "configure_craftopia", "arma-reforger": "configure_reforger", "citadel": "configure_citadel", "dont-starve-together": "configure_dst", "archean": "configure_archean", "rust": "configure_rust", "necesse": "configure_necesse", "quake-live": "configure_quake_live", "project-zomboid": "configure_project_zomboid", "puck": "configure_puck", "insurgency-sandstorm": "configure_sandstorm", "operation-harsh-doorstop": "configure_ohd", "jc3mp": "configure_jc3mp", "nuclear-option": "configure_nuclear_option", "longvinter": "configure_longvinter", "mordhau": "configure_mordhau"}
 	function, ok := handlers[recipe.Configuration]
 	if !ok {
 		return "raise SystemExit('STEAM_GAME_CONFIGURATION_UNSUPPORTED')\n"
@@ -292,13 +297,20 @@ func LauncherFor(recipe Recipe) string {
 	if err != nil {
 		panic(err)
 	}
-	if recipe.Configuration == "longvinter" || recipe.Configuration == "nuclear-option" || recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
+	if recipe.Configuration == "mordhau" || recipe.Configuration == "longvinter" || recipe.Configuration == "nuclear-option" || recipe.Configuration == "jc3mp" || recipe.Configuration == "citadel" || recipe.Configuration == "dont-starve-together" || recipe.Configuration == "archean" || recipe.Configuration == "rust" || recipe.Configuration == "necesse" || recipe.Configuration == "quake-live" || recipe.Configuration == "project-zomboid" || recipe.Configuration == "puck" || recipe.Configuration == "insurgency-sandstorm" {
 		boundary, err := ConfigurationFile("bounded_file.py")
 		if err != nil {
 			panic(err)
 		}
 		common = append(common, boundary...)
 		helper, err := configurationFiles.ReadFile("configuration/bounded_ini.py")
+		if err != nil {
+			panic(err)
+		}
+		common = append(common, helper...)
+	}
+	if recipe.ID == "mordhau" {
+		helper, err := configurationFiles.ReadFile("configuration/unreal_ini.py")
 		if err != nil {
 			panic(err)
 		}
@@ -351,7 +363,13 @@ func (r Recipe) InstallScript() string {
 	if r.ID == "longvinter" && r.AppID == 1639880 {
 		updates = "+@sSteamCmdForcePlatformType linux +app_update 1639880 -beta public validate"
 	}
+	if r.ID == "mordhau" && r.AppID == 629800 {
+		updates = "+app_update 629800 validate"
+	}
 	verification := ""
+	if r.ID == "mordhau" && r.AppID == 629800 {
+		verification = `test "$(od -An -tx1 -N5 /app/project/Mordhau/Binaries/Linux/MordhauServer-Linux-Shipping | tr -d ' \n')" = 7f454c4602`
+	}
 	if r.ID == "longvinter" && r.AppID == 1639880 {
 		verification = `test "$(od -An -tx1 -N5 /app/project/Longvinter/Binaries/Linux/LongvinterServer-Linux-Shipping | tr -d ' \n')" = 7f454c4602`
 	}
