@@ -91,3 +91,16 @@ func TestSelectedLauncherFitsWindowsProcessBoundary(t *testing.T) {
 		}
 	}
 }
+
+func TestLauncherSourceNormalizesCheckoutLineEndings(t *testing.T) {
+	const unix = "def fixture():\n    return 'original'\n"
+	windows := strings.ReplaceAll(unix, "\n", "\r\n")
+	if normalizeLauncherSource(windows) != unix || normalizeLauncherSource(unix) != unix {
+		t.Fatal("checkout line endings changed the embedded runtime source")
+	}
+	for _, recipe := range All() {
+		if strings.Contains(LauncherFor(recipe), "\r\n") {
+			t.Fatal("embedded source retains checkout-dependent line endings", recipe.ID)
+		}
+	}
+}

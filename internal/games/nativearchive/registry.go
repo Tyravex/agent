@@ -189,7 +189,12 @@ func LauncherFor(recipe Recipe) string {
 	case "impostor":
 		configuration = impostorConfiguration
 	}
-	return nativeruntime.BoundedFiles + "\n" + configuration + "\n" + launchScript
+	return normalizeLauncherSource(nativeruntime.BoundedFiles + "\n" + configuration + "\n" + launchScript)
+}
+
+// Checkout settings must not change the embedded Python payload or its process-argument budget.
+func normalizeLauncherSource(source string) string {
+	return strings.ReplaceAll(source, "\r\n", "\n")
 }
 
 const BaseImage = nativeruntime.BaseImage
