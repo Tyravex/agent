@@ -1,0 +1,99 @@
+{
+  "id": "rising-world-unity",
+  "eggKey": "tyravex.risingworld.unity.vanilla",
+  "name": "Rising World - Unity",
+  "appId": 339010,
+  "memoryMb": 4096,
+  "diskMb": 4096,
+  "binary": "RisingWorldServer.x64",
+  "directory": ".",
+  "configuration": "rising-world-unity",
+  "libraryDirectories": [
+    "linux64"
+  ],
+  "args": [
+    "-nographics",
+    "-batchmode",
+    "-logFile",
+    "-",
+    "-job-worker-count",
+    "1"
+  ],
+  "primaryPortRange": {
+    "minimum": 1025,
+    "maximum": 65535
+  },
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 4255,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 4255,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "tcp",
+      "containerPort": 4254,
+      "hostOffset": -1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Rising World",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "SERVER_MODE",
+      "default": "pve",
+      "secret": false,
+      "maxBytes": 3,
+      "choices": [
+        "pve",
+        "pvp"
+      ]
+    },
+    {
+      "name": "WORLD_NAME",
+      "default": "",
+      "secret": false,
+      "maxBytes": 32
+    },
+    {
+      "name": "WORLD_SEED",
+      "default": "",
+      "secret": false,
+      "maxBytes": 10
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "[READY]",
+  "readyProbe": "rising-world-http",
+  "upstream": "https://forum.rising-world.net/thread/11490-dedicated-server-setup-new-version/"
+}

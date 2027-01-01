@@ -312,6 +312,10 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if recipe.ID == "rising-world-unity" {
+		values["JOIN_PASSWORD"] = "IsolatedRising1234"
+		values["SERVER_MODE"] = "pvp"
+	}
 	if recipe.ID == "plains-of-pain" {
 		values["JOIN_PASSWORD"] = "IsolatedPlains1234"
 	}
@@ -448,6 +452,17 @@ except Exception:print('WAIT')
 				result, err := run(ctx, "exec", containerName(id), "python3", "-c", probe, strconv.Itoa(payload.Project.HostPort+3))
 				ready = ready && err == nil && strings.TrimSpace(result) == "JC3MP_HTTP_READY"
 			}
+			if !archive && recipe.ID == "rising-world-unity" {
+				probe := `import json,sys,urllib.request
+try:
+ with urllib.request.urlopen('http://127.0.0.1:'+str(int(sys.argv[1])-1)+'/',timeout=2) as response:
+  info=json.loads(response.read(65536));assert response.status==200 and info['port']==int(sys.argv[1]) and info['name']=='Tyravex Rising World' and not info['legacy']
+ print('RISING_HTTP_READY')
+except Exception:print('WAIT')
+`
+				result, err := run(ctx, "exec", containerName(id), "python3", "-c", probe, strconv.Itoa(payload.Project.HostPort))
+				ready = ready && err == nil && strings.TrimSpace(result) == "RISING_HTTP_READY"
+			}
 			if recipe.ReadyProbe == "a2s" {
 				queryPort := payload.Project.HostPort
 				for _, binding := range recipe.Ports {
@@ -486,6 +501,10 @@ except Exception:print('WAIT')
 					Port     int    `json:"port"`
 				}{}
 				for _, binding := range recipe.Ports {
+					// The empty Unity world opens UDP gameplay and HTTP query; game TCP is peer-driven.
+					if !archive && recipe.ID == "rising-world-unity" && binding.Purpose == "game" && binding.Protocol == "tcp" {
+						continue
+					}
 					// Nuclear Option exposes its query socket while waiting for players;
 					// require that real socket and Steam readiness, without claiming a player join.
 					if !archive && recipe.ID == "nuclear-option" && binding.Purpose == "game" {
@@ -613,6 +632,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "plains-of-pain" {
 		verifyPlainsOfPainApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
+	if !archive && recipe.ID == "rising-world-unity" {
+		verifyRisingWorldApplication(t, ctx, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -731,6 +753,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if !archive && recipe.ID == "plains-of-pain" {
 		verifyPlainsOfPainNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "rising-world-unity" {
+		verifyRisingWorldNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
 	}
@@ -834,6 +859,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "plains-of-pain" {
 		verifyPlainsOfPainApplication(t, ctx, id, payload.Project.HostPort, true)
+	}
+	if !archive && recipe.ID == "rising-world-unity" {
+		verifyRisingWorldApplication(t, ctx, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -939,6 +967,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if !archive && recipe.ID == "plains-of-pain" {
 		verifyPlainsOfPainNormalExit(t, ctx, id)
+	}
+	if !archive && recipe.ID == "rising-world-unity" {
+		verifyRisingWorldNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "clone-hero" {
 		verifyCloneHeroNormalExit(t, ctx, id)
