@@ -18,6 +18,9 @@ func ValidateMinecraftProject(value ServiceInstallPayloadV2) error {
 		return errors.New("invalid Minecraft project or allocation")
 	}
 	if project.SoftwareArtifact != nil {
+		if project.SoftwareArtifact.Engine == "canvas" && (project.JavaMajor < 25 || value.Resources.MemoryMB < 4096) {
+			return errors.New("invalid Canvas Java or resource allocation")
+		}
 		if project.SoftwareArtifact.Validate() != nil || project.SoftwareArtifact.GameVersion != "" && project.SoftwareArtifact.GameVersion != project.Version {
 			return errors.New("invalid Minecraft software recipe")
 		}

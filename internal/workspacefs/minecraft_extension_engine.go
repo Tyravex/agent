@@ -32,6 +32,12 @@ func minecraftArchiveEngine(archive *zip.Reader) string {
 	if isQuiltLauncher(archive) {
 		return "quilt"
 	}
+	// Canvas carries its own API and must take precedence over shared Paperclip/Folia markers.
+	for _, entry := range archive.File {
+		if strings.HasPrefix(entry.Name, "META-INF/libraries/io/canvasmc/canvas/canvas-api/") && strings.HasSuffix(entry.Name, ".jar") {
+			return "canvas"
+		}
+	}
 	// Official Folia bundles its distinct API while sharing the Paperclip bootstrap.
 	for _, entry := range archive.File {
 		if strings.HasPrefix(entry.Name, "META-INF/libraries/dev/folia/folia-api/") && strings.HasSuffix(entry.Name, ".jar") {

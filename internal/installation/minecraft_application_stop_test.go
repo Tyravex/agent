@@ -12,6 +12,7 @@ func TestMinecraftApplicationStopSelectsOnlyAcceptedRecipes(t *testing.T) {
 		want         bool
 	}{
 		{"minecraft", "folia", true}, {"minecraft", "quilt", true},
+		{"minecraft", "canvas", true}, {"native-game", "canvas", false},
 		{"minecraft", "paper", false}, {"native-game", "folia", false},
 	} {
 		payload := protocol.ServiceInstallPayloadV2{Project: protocol.ServiceGitProject{Kind: row.kind, SoftwareArtifact: &software.Artifact{Engine: row.engine}}}

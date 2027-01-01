@@ -4,6 +4,9 @@ import "github.com/Tyravex/agent/internal/transport/protocol"
 
 func minecraftProjectArguments(project protocol.ServiceGitProject) []string {
 	args := minecraftJavaArguments(project.JavaMajor)
+	if project.SoftwareArtifact != nil && project.SoftwareArtifact.Engine == "canvas" {
+		args = append([]string{"--add-modules=jdk.incubator.vector"}, args...)
+	}
 	if project.Kind == "minecraft-proxy" {
 		return args[:len(args)-1]
 	}

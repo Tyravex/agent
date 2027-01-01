@@ -204,7 +204,7 @@ func (m *Manager) applySoftware(ctx context.Context, state State, request protoc
 		}
 		if payload.Project.Kind == "minecraft" {
 			engine := plan.Input.Target.Engine
-			if engine != "vanilla" && engine != "paper" && engine != "folia" && engine != "fabric" && engine != "spigot" && engine != "purpur" && engine != "forge" && engine != "neoforge" && engine != "quilt" {
+			if engine != "vanilla" && engine != "paper" && engine != "folia" && engine != "canvas" && engine != "fabric" && engine != "spigot" && engine != "purpur" && engine != "forge" && engine != "neoforge" && engine != "quilt" {
 				return finishFailure("SOFTWARE_ENGINE_UNSUPPORTED")
 			}
 			if engine == "vanilla" && plan.Artifact != nil || engine != "vanilla" && (plan.Artifact == nil || plan.Artifact.Engine != engine || plan.Artifact.Validate() != nil) {
