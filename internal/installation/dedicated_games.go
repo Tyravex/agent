@@ -12,6 +12,7 @@ import (
 	dmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/dmp"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	mcgalaxyRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/mcgalaxy"
+	nzpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/nzp"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
 	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
@@ -155,6 +156,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = assettoRuntime.Image, assettoRuntime.Label, assettoRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "nzp" {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = nzpRuntime.Image, nzpRuntime.Label, nzpRuntime.Dockerfile
+	}
 	if archive && recipe.ID == "clusterio" {
 		image, label, dockerfile = clusterioRuntime.Image, clusterioRuntime.Label, clusterioRuntime.Dockerfile
 	}
@@ -216,6 +223,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 			if e = os.WriteFile(filepath.Join(directory, entry.Name()), data, 0600); e != nil {
 				return e
 			}
+		}
+	}
+	if label == nzpRuntime.Label {
+		if err := nzpRuntime.WriteBuildContext(directory); err != nil {
+			return err
 		}
 	}
 	if label == dmpRuntime.Label {
@@ -291,6 +303,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
 		if recipe.ID == "assetto-server" {
 			image, script = assettoRuntime.Image, assettoRuntime.Installer
+		}
+		if recipe.ID == "nzp" {
+			image, script = nzpRuntime.Image, nzpRuntime.Installer
 		}
 		if recipe.ID == "dmp" {
 			image, script = dmpRuntime.Image, dmpRuntime.Installer

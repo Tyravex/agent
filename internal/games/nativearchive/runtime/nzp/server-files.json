@@ -1,0 +1,1927 @@
+[
+  {
+    "path": "nzp/models/machines/hl_scale/double_tap.mdl",
+    "bytes": 20196,
+    "sha256": "045a54e615d066687a42f8916f8ff34ae7e25ed9d1da4dd5d002a2bcb0d3cfbf",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/double_tap.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/juggernog.mdl",
+    "bytes": 20948,
+    "sha256": "7a97422b9e46a0f6b1e119a38298629bf002bda2e86135e423666f78adb65fbd",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/juggernog.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/zapper/z_switch.mdl",
+    "bytes": 14564,
+    "sha256": "8b433f93c70120d221ca7f2ccbb31004ce5fc27021455c85bed764fa61e5f971",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/zapper/z_switch.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/zapper/z_light.mdl",
+    "bytes": 6360,
+    "sha256": "21c4a05c76e9bd5e634013ee7f711ebf6e943051c3ee15e72b209575382d1a2c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/zapper/z_light.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/zapper/z_zap.mdl",
+    "bytes": 6260,
+    "sha256": "beec9c948c17878654a62b271c7d685235164f2acdd0fd0605afaf85ef72148e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/zapper/z_zap.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/cherry_1960.mdl",
+    "bytes": 25988,
+    "sha256": "2393a42a48230fca04049b62acc64f484c96099a9234a8eb268256ad14fc50f7",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/cherry_1960.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/pap/p_flag.mdl",
+    "bytes": 5028,
+    "sha256": "fc734e66fd2d656dafe2fd3df9ccc23b0fa81a6e93e4ac60b0e13ab60d4fafd6",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/pap/p_flag.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/pap/p_machine.mdl",
+    "bytes": 31428,
+    "sha256": "c293401ebf96e0d43c48b4b6756c406e9bf625cafb9ff86deed8ecaaf32c32bd",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/pap/p_machine.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/pap/p_roller.mdl",
+    "bytes": 8388,
+    "sha256": "13888c80881531899ba9ce0877b55a141fd4b6eef2e5364b8f1805b3bbf186f1",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/pap/p_roller.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/double_tap_2.mdl",
+    "bytes": 21972,
+    "sha256": "fbb634c21e27ee77bb12585c50f286fa46e7347e870a76a48023d3434e8c87a3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/double_tap_2.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/cherry.mdl",
+    "bytes": 57060,
+    "sha256": "e778e6711f56cd356cf20dab5814e41b2f58297466380c92a5ad8c386fc31bd3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/cherry.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/cherry$.mdl",
+    "bytes": 788,
+    "sha256": "1678adc422b4028037ad314d6628b70490f22571bc508746a5217ecc4903c71d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/cherry%24.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/speed_cola.mdl",
+    "bytes": 22196,
+    "sha256": "f16a29878f0e80af26d648add5e3d2a0b647c271affe790644f3f089c3536f20",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/speed_cola.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/mulekick.mdl",
+    "bytes": 22916,
+    "sha256": "0b6a68ed8e1dfed46fd0e1c8bea06fcbc539ac8ba2bd542d44d0c3d8862beb1e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/mulekick.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/staminup.mdl",
+    "bytes": 28708,
+    "sha256": "ac4200b7ad1b2f53b602b308f8bf7bed367cf88d1b8f85a53a4d2d531c447cae",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/staminup.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/flopper.mdl",
+    "bytes": 29524,
+    "sha256": "d6d712324bdabeedd23fc2531b1cb203ff49e4fe6e2964b21e6c380601aec360",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/flopper.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/power_handle_arm.mdl",
+    "bytes": 12756,
+    "sha256": "d3f20d5231d08b42900cf07e2d49b0268293f5efbe7872e5b37207f3c15bae6e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/power_handle_arm.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/quick_revive.mdl",
+    "bytes": 21492,
+    "sha256": "52d69f541318e8cc10589ff904f791fcb9583ff2a7d2839464c3daf04408b2e5",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/quick_revive.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/power_switch.mdl",
+    "bytes": 14532,
+    "sha256": "f58e94ce41d01de248b55f052ac009ad1c47f21e49c472aa05dee9b4e99f5772",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/power_switch.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/deadshot.mdl",
+    "bytes": 29732,
+    "sha256": "9a8ba8ea2a0b60c715289658a1d100968b1a9a0aa50152985ea0c72108f2424a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/deadshot.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/fizz/fizz_ball.mdl",
+    "bytes": 7556,
+    "sha256": "0e6a59b539679091740011d708a8f400bf462947baebecdc45e280f37152a0b9",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/fizz/fizz_ball.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/fizz/fizz.mdl",
+    "bytes": 70744,
+    "sha256": "b98542574afdafa4edee53cd2320db10049dc533ce606964400ec9711ae04e6e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/fizz/fizz.mdl"
+  },
+  {
+    "path": "nzp/models/machines/hl_scale/power_handle.mdl",
+    "bytes": 7188,
+    "sha256": "191af5e3ba1c74f6140240cce37b01ab91b452fc0cfc8d545f0a3b9e432076aa",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/hl_scale/power_handle.mdl"
+  },
+  {
+    "path": "nzp/models/machines/mglow$.mdl",
+    "bytes": 8260,
+    "sha256": "824c89df8e4efd534b2b819f487820f9d9cd2972ee15afb9f1f31c2b9600e172",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/mglow%24.mdl"
+  },
+  {
+    "path": "nzp/models/machines/v_perk.mdl",
+    "bytes": 225984,
+    "sha256": "1c1571867cf7290b9cc5518ad44e223b23cf5100711c43e6d9b5374cb509026d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/v_perk.mdl"
+  },
+  {
+    "path": "nzp/models/machines/pap_hands.mdl",
+    "bytes": 210120,
+    "sha256": "e892fbaf3d3f316b98845c4a872cb4e7082f72cef39d43f02cefab9a9e0b6f28",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/pap_hands.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/double_tap.mdl",
+    "bytes": 18596,
+    "sha256": "eaae026b777bc6c59500f51aea0e7bb4bc6bef73d2a4c00584ba8b41174528dc",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/double_tap.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/juggernog.mdl",
+    "bytes": 19828,
+    "sha256": "970aa21fec160bfc1599af743f3efe42fe0a001433a80ef4625ffdc524bee816",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/juggernog.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/zapper/z_switch.mdl",
+    "bytes": 22372,
+    "sha256": "66401e112058f9017fcc3243b341a5d0ca859460d500a407d6d0722c573424a1",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/zapper/z_switch.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/zapper/z_light.mdl",
+    "bytes": 9240,
+    "sha256": "798ee59ed54406b7d5ae850bb559d46d2f0c5ebe6e8cdaacc883a3e0758efec2",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/zapper/z_light.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/zapper/z_zap.mdl",
+    "bytes": 17876,
+    "sha256": "f4dbba0032ce51a59bf8bde3609d181788fec998690df27651cf06b11153a6af",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/zapper/z_zap.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/speed_cola.mdl",
+    "bytes": 19956,
+    "sha256": "6050e7c39fa1ae27c5e30bc3916010d0939db7d502aaca7407c05e23ae4f940a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/speed_cola.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/mulekick.mdl",
+    "bytes": 22596,
+    "sha256": "1cde1dd425b137dd62e98130016bb7e28792402933200aa05426b0d98358deb4",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/mulekick.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/staminup.mdl",
+    "bytes": 28468,
+    "sha256": "68b75303d11bc4644115f3c1ec9881e037de9cd560c1c3babc28f2a13309032e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/staminup.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/flopper.mdl",
+    "bytes": 29524,
+    "sha256": "0f14536ae22e14fbad53b2ba1533e9a51e31f6dab2feeec8005fd10eece2fd8f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/flopper.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/quick_revive.mdl",
+    "bytes": 20884,
+    "sha256": "9e83c133c3e3de53c88f323ff7e11f835a326ab9c9e40f4540dbc9eda0c3fda5",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/quick_revive.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/power_switch.mdl",
+    "bytes": 12052,
+    "sha256": "3220097ac3fe896d83313e6e49db76279819bf99ea4804b185042803d3529fce",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/power_switch.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/deadshot.mdl",
+    "bytes": 29124,
+    "sha256": "d4ee64ed712b122f9b7e502772c91f899afae0b1a223293436653629a67d50f8",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/deadshot.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/pap.mdl",
+    "bytes": 32580,
+    "sha256": "9a0352bee5e35b76a792a85a6836dff1e93d4564fffdd43e559bf13241537cef",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/pap.mdl"
+  },
+  {
+    "path": "nzp/models/machines/quake_scale/power_handle.mdl",
+    "bytes": 3796,
+    "sha256": "fe582baddf78a77503dfe50933a5bb8eab597675f1cd8a9d0e024816d5ddfe63",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/quake_scale/power_handle.mdl"
+  },
+  {
+    "path": "nzp/models/machines/mystery.mdl",
+    "bytes": 26884,
+    "sha256": "e7c898d5c418e47be9da5f3fd0e9d2e1957b49ba7e854861e9419068d246d7e8",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/mystery.mdl"
+  },
+  {
+    "path": "nzp/models/machines/v_pap.mdl",
+    "bytes": 97108,
+    "sha256": "421e823473613c3763cdedf9661ac412ade949f320a3c813fceafb3379e3a5e3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/v_pap.mdl"
+  },
+  {
+    "path": "nzp/models/machines/teleporter.mdl",
+    "bytes": 211848,
+    "sha256": "b292b4dc17614b468786b5ea19a6746bb1b3abf3c48a930fb53ade59d0f284eb",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/machines/teleporter.mdl"
+  },
+  {
+    "path": "nzp/models/misc/shark.mdl",
+    "bytes": 4836,
+    "sha256": "81e4c2655df8e8f6caaea9375459ad3d9979d8902046939ef8763ac50a9adcfc",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/misc/shark.mdl"
+  },
+  {
+    "path": "nzp/models/misc/raybeam.mdl",
+    "bytes": 3704,
+    "sha256": "35e614eb7847eb3597eb27bc62d8a7733e01b3356279e93d9b2900507586bccf",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/misc/raybeam.mdl"
+  },
+  {
+    "path": "nzp/models/misc/window.mdl",
+    "bytes": 54356,
+    "sha256": "e6bd47965e02442b6bf3e4cf822f1d1a36fea727154439ff8467cb2823f15741",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/misc/window.mdl"
+  },
+  {
+    "path": "nzp/models/misc/bolt2.mdl",
+    "bytes": 4600,
+    "sha256": "3054cc57a0a908a13d3cfc7ba2841585a406ad7fad3c7aab4f03b595a280ce2d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/misc/bolt2.mdl"
+  },
+  {
+    "path": "nzp/models/misc/bolt.mdl",
+    "bytes": 3572,
+    "sha256": "29aad875bfd948dbf92629ef97926729e53f3a0388a98215ff8dd8a7bc85cee3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/misc/bolt.mdl"
+  },
+  {
+    "path": "nzp/models/misc/chalk.mdl",
+    "bytes": 11564,
+    "sha256": "28664d0b454a22dd42b3dc8acb9a03d047efab3df7d066ec2ebd796c5aa2053a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/misc/chalk.mdl"
+  },
+  {
+    "path": "nzp/models/misc/flame0.mdl",
+    "bytes": 43317,
+    "sha256": "9b377abe8eb89afcd6ecbb3eb732a9ac9bf576c1fd12fd1d7c1f830e41fbd5ba",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/misc/flame0.mdl"
+  },
+  {
+    "path": "nzp/models/way/normal_way.spr",
+    "bytes": 1080,
+    "sha256": "073417dd64cc0ca988a4d3de14143079f8dc80cfb6bc7d4166106c367865d48b",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/way/normal_way.spr"
+  },
+  {
+    "path": "nzp/models/way/last_way.spr",
+    "bytes": 1080,
+    "sha256": "f3b48dbe7cd4e5396e279dd24ed43e3748227d5c23a44b7d3b7c1062f00fa650",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/way/last_way.spr"
+  },
+  {
+    "path": "nzp/models/way/current_way_door.spr",
+    "bytes": 1080,
+    "sha256": "b50ca2fc2018f300a7bfb5ee0911e10889491e4f293c01485e96f84974401063",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/way/current_way_door.spr"
+  },
+  {
+    "path": "nzp/models/way/normal_way_door.spr",
+    "bytes": 1080,
+    "sha256": "e289114114a77f11e4c0d4d9e2f2dd01c4e9ae2b4f6e90fc1119810d68f93f3b",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/way/normal_way_door.spr"
+  },
+  {
+    "path": "nzp/models/way/last_way_door.spr",
+    "bytes": 1080,
+    "sha256": "1588efdcc88a82e17679a7bdaaa84afe1bed43699848425cf23bd97eca12b46c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/way/last_way_door.spr"
+  },
+  {
+    "path": "nzp/models/way/way_jump.spr",
+    "bytes": 4152,
+    "sha256": "62908f38f4039f75782c805b4c33436aed005919efc6749fbb4dfc04380c5325",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/way/way_jump.spr"
+  },
+  {
+    "path": "nzp/models/way/current_way.spr",
+    "bytes": 1080,
+    "sha256": "59a23e419245e13f5d898da7b342af17a1eb930727996569d0f78f2f8c7dbc6d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/way/current_way.spr"
+  },
+  {
+    "path": "nzp/models/way/way_land.spr",
+    "bytes": 4152,
+    "sha256": "0308842fb8e8b0a8a253b409d7d34842298f37af6b84459d4a2a443f2000cbff",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/way/way_land.spr"
+  },
+  {
+    "path": "nzp/models/sprites/lightning.spr",
+    "bytes": 12384,
+    "sha256": "0deab5a4c9c2fdad0742833f32f8fa75639c03862f75bdc491f3a08158903151",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/lightning.spr"
+  },
+  {
+    "path": "nzp/models/sprites/snowfall.spr",
+    "bytes": 196884,
+    "sha256": "02d7ba908cd99cc6b6f78ee3305688fb4bf8ebc288165e5d2ba670711077ec6c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/snowfall.spr"
+  },
+  {
+    "path": "nzp/models/sprites/explosion.spr",
+    "bytes": 75420,
+    "sha256": "b447a327946d16d3a5975b8b5707161067f72bcb30d54aee2456102ef5930ffe",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/explosion.spr"
+  },
+  {
+    "path": "nzp/models/sprites/revive_white.spr",
+    "bytes": 1080,
+    "sha256": "263a306a7bd9a63f23f68a0866d81bdc6c9d83a4c73859f1a3b0dd3b0c46678b",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/revive_white.spr"
+  },
+  {
+    "path": "nzp/models/sprites/flame_main2.spr",
+    "bytes": 180480,
+    "sha256": "27cd439fdf225bb5d2e81682562c1eb0411ad37071a0a28055dbf6c93fdab03a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/flame_main2.spr"
+  },
+  {
+    "path": "nzp/models/sprites/lamp_glow.spr",
+    "bytes": 1080,
+    "sha256": "27e45658d78105d4f7db0f83601cfefb93e492b509e08dd57afa6e733c57d5ff",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/lamp_glow.spr"
+  },
+  {
+    "path": "nzp/models/sprites/null.spr",
+    "bytes": 72,
+    "sha256": "51628f6323f685a74a505d5b622b14c9742e0150b9aa8afc4befd36f8eb6ca0e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/null.spr"
+  },
+  {
+    "path": "nzp/models/sprites/flamer.spr",
+    "bytes": 53544,
+    "sha256": "1b356073468c6296d3b8017a473fcd896d84ded33461e15e184cbd477901b193",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/flamer.spr"
+  },
+  {
+    "path": "nzp/models/sprites/sprkle.spr",
+    "bytes": 20616,
+    "sha256": "1ce959166f8c0f7135033f48615505e92d7cb8649fb3bede41c87c80816432e1",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/sprkle.spr"
+  },
+  {
+    "path": "nzp/models/sprites/lamp_glow3.spr",
+    "bytes": 1080,
+    "sha256": "b49230c3f89a937a2fbf08d899c5cd622d647087d9b62d0810b459bb597c763e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/lamp_glow3.spr"
+  },
+  {
+    "path": "nzp/models/sprites/hangar/flare.spr",
+    "bytes": 72,
+    "sha256": "51628f6323f685a74a505d5b622b14c9742e0150b9aa8afc4befd36f8eb6ca0e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/hangar/flare.spr"
+  },
+  {
+    "path": "nzp/models/sprites/lamp_glow2.spr",
+    "bytes": 2104,
+    "sha256": "82aad3469dba894d69ab53bf29754490ff29370a5cd472e86a2f9b3bd4de981f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/lamp_glow2.spr"
+  },
+  {
+    "path": "nzp/models/sprites/revive.spr",
+    "bytes": 1080,
+    "sha256": "704560ef4dc14b859c7cb306fc60dc2629963b646d0197e541c8599777b18030",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/sprites/revive.spr"
+  },
+  {
+    "path": "nzp/models/pu/deathmachine!.mdl",
+    "bytes": 5940,
+    "sha256": "d067a4ca5af1d74443bdd5f62bc8794c90205f93223306a64cdee65d2b1db74f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/deathmachine%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/points!.mdl",
+    "bytes": 3508,
+    "sha256": "49b2129910d698c8c8c87acdf341be6e5b0f1fcbdd7a573d8efef3758773bad3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/points%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/instakill!.mdl",
+    "bytes": 5188,
+    "sha256": "c6aa0cda19c1df0d749dd2591dbd5dca5a117fc32ed34a5e3783f0f7e1d32b58",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/instakill%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/x2!.mdl",
+    "bytes": 3796,
+    "sha256": "62992e8420cab935204f3e919044ba98f819981fd08be20f3af12cb5d2f44af3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/x2%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/nuke!.mdl",
+    "bytes": 5556,
+    "sha256": "7f990f182ed4424550afdc9279baba65f5f01c1380105923de1dd687e0b595d4",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/nuke%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/bonfiresale!.mdl",
+    "bytes": 17524,
+    "sha256": "bcbbe64304015ab73c6189154d9469ce89fc5e17d3d425731f3b40602599641a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/bonfiresale%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/pack!.mdl",
+    "bytes": 16068,
+    "sha256": "baa15a8786f895cd1b963ff8c20c335e96513256512b3489e2fd9b2e8ef6bb1a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/pack%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/firesale!.mdl",
+    "bytes": 16148,
+    "sha256": "d04624bf166ceb89f4f0fe8f09021ad680a8c42b69bfdb9880a8f9fd6b78a6b7",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/firesale%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/maxammo!.mdl",
+    "bytes": 4532,
+    "sha256": "0038451641ddc68e74b479462eac85cba11c9c5b04288c35035af0806b7eca2f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/maxammo%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/carpenter!.mdl",
+    "bytes": 3572,
+    "sha256": "e8f592eb30f28e1509d9e596642a696f47dac75740135bb71d931650a895674f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/carpenter%21.mdl"
+  },
+  {
+    "path": "nzp/models/pu/perkbottle!.mdl",
+    "bytes": 2244,
+    "sha256": "318e199f20f61ff14b39fd383a7717bb01fc581eb2998b785acefdd667fc16a9",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/pu/perkbottle%21.mdl"
+  },
+  {
+    "path": "nzp/models/v_die.mdl",
+    "bytes": 102340,
+    "sha256": "7abbab7fa97752b70a8ecb480b38a08915b1b74c2c83ca263337aca0ec52cadc",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/v_die.mdl"
+  },
+  {
+    "path": "nzp/models/props/Barrel_m.mdl",
+    "bytes": 7644,
+    "sha256": "54358978e0648a82bb049cb8ceb965392dfd591b7ae107518fcfc623a36a8fd2",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Barrel_m.mdl"
+  },
+  {
+    "path": "nzp/models/props/bodybag_head.mdl",
+    "bytes": 70724,
+    "sha256": "8fe1f11cfd3dcb6a85b69e7a511a64280217daeb1567930841a84907cb582d72",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/bodybag_head.mdl"
+  },
+  {
+    "path": "nzp/models/props/flag_n_w_h.mdl",
+    "bytes": 8724,
+    "sha256": "ab16df29454fffe524fd9c55447a2a1baae2d1b9a9565555f0cae770cc3a5823",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/flag_n_w_h.mdl"
+  },
+  {
+    "path": "nzp/models/props/verruckt/vr_shelf_b.mdl",
+    "bytes": 59756,
+    "sha256": "221b0216b6fe7792c9f94b091febcdadd5589ec6143a63b3ca45431b7c77ed98",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/verruckt/vr_shelf_b.mdl"
+  },
+  {
+    "path": "nzp/models/props/verruckt/bookshelf.mdl",
+    "bytes": 35160,
+    "sha256": "2ac5e64d824aa006c103d7b5400eb402f62855f2b9fa9435049dc70ecbf8687b",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/verruckt/bookshelf.mdl"
+  },
+  {
+    "path": "nzp/models/props/verruckt/br_bookshelf.mdl",
+    "bytes": 66236,
+    "sha256": "401f248855a6cab24440df863c67ee88f05225b5cdb3daa1e6399be100fd7ffa",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/verruckt/br_bookshelf.mdl"
+  },
+  {
+    "path": "nzp/models/props/verruckt/bookshelf_b.mdl",
+    "bytes": 63836,
+    "sha256": "38dba18756972d9984d33fab9232f7fa332b28883a6471b10462dfef248dded5",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/verruckt/bookshelf_b.mdl"
+  },
+  {
+    "path": "nzp/models/props/verruckt/vr_shelf.mdl",
+    "bytes": 42184,
+    "sha256": "7400233f16da3140f286aa5527d7d7b300f0fa1a9a689abc82b2fea793ebc6c2",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/verruckt/vr_shelf.mdl"
+  },
+  {
+    "path": "nzp/models/props/verruckt/br_bookshelf_b.mdl",
+    "bytes": 89056,
+    "sha256": "c6173e8716419e0f8f110b3a4f2d84554702d5d50eeac8e810f57e7fafc3bde7",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/verruckt/br_bookshelf_b.mdl"
+  },
+  {
+    "path": "nzp/models/props/lamp_oil.mdl",
+    "bytes": 5860,
+    "sha256": "790ed6841dd551bbdb0eb626eaddce3c49317cb207a4394dcb865ce7da0b669f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/lamp_oil.mdl"
+  },
+  {
+    "path": "nzp/models/props/container.mdl",
+    "bytes": 3908,
+    "sha256": "ce16a824215ae3e464e094067ba20cf222bec0814861f1510040efc3f4c2056a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/container.mdl"
+  },
+  {
+    "path": "nzp/models/props/table_sq.mdl",
+    "bytes": 14652,
+    "sha256": "466f330cb00b36a3a0ecdf69216c462efedcbb05153d4ef3e88a4d0863c521b6",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/table_sq.mdl"
+  },
+  {
+    "path": "nzp/models/props/dummy.mdl",
+    "bytes": 9732,
+    "sha256": "f4741f8eedbcab065e2d27b346f50838c63fa4c52c3171bdf64b36aafbf1f8ec",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/dummy.mdl"
+  },
+  {
+    "path": "nzp/models/props/shelf.mdl",
+    "bytes": 6836,
+    "sha256": "daf6cb0759514d7b6e2fd46cb5bf940ea4e81fd772330db4068f2e2fa71a3192",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/shelf.mdl"
+  },
+  {
+    "path": "nzp/models/props/bodybag_back_wall.mdl",
+    "bytes": 70724,
+    "sha256": "14f6e8e5c95e64528e06cb04b2fcd5a2cbfa72454476a3ddfaf1b52bffc783ca",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/bodybag_back_wall.mdl"
+  },
+  {
+    "path": "nzp/models/props/severed_hand.mdl",
+    "bytes": 9780,
+    "sha256": "b3a138aeba8f9eed33ef9c91d7cf1a4452994af770aaee817366713816c98f51",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/severed_hand.mdl"
+  },
+  {
+    "path": "nzp/models/props/tree_swamp$.mdl",
+    "bytes": 73668,
+    "sha256": "525fc23cd920ed0b624b15e955a8555c3b686c0fb7e63fdfacd0149098c98358",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/tree_swamp%24.mdl"
+  },
+  {
+    "path": "nzp/models/props/trash_con.mdl",
+    "bytes": 8404,
+    "sha256": "19cbaca7d20bf94699d4eeeea1a87184eab779e36912a3b4eafa058cab55114e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/trash_con.mdl"
+  },
+  {
+    "path": "nzp/models/props/sandbags.mdl",
+    "bytes": 6468,
+    "sha256": "3b41e4b802549c0b533e11cd3452f6554de86818efba16c175cd5bcde0d2ac79",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/sandbags.mdl"
+  },
+  {
+    "path": "nzp/models/props/gramophone.mdl",
+    "bytes": 30924,
+    "sha256": "8589231d3894e33553a26b27d99d8ee8c287bd980c97ed3a236241e09f7e7448",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/gramophone.mdl"
+  },
+  {
+    "path": "nzp/models/props/dentist_chair.mdl",
+    "bytes": 85828,
+    "sha256": "c137f6b4c472dd8cc957f25fcddf9fa83850f7b1a385566c9976a0479c14a906",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/dentist_chair.mdl"
+  },
+  {
+    "path": "nzp/models/props/hammersickle.mdl",
+    "bytes": 13160,
+    "sha256": "2236c53fd9260ac72d5e1aca3ccdd433b93402ca38ff47bad4360a3896810289",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/hammersickle.mdl"
+  },
+  {
+    "path": "nzp/models/props/pisuar.mdl",
+    "bytes": 8276,
+    "sha256": "1614dc60c0a64480a35a3624dcbc57a40a9bc26a3242d5054e61f4e09d2c78d0",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/pisuar.mdl"
+  },
+  {
+    "path": "nzp/models/props/treeSL.mdl",
+    "bytes": 13744,
+    "sha256": "edf269a9bb7ef2c15a9089882abf5ec553f2566eb621b85556809a27e480c9a1",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/treeSL.mdl"
+  },
+  {
+    "path": "nzp/models/props/bed.mdl",
+    "bytes": 9172,
+    "sha256": "616101270b8fd7bf799c8595e00ee839eb2322f1c084470dc5cd7deb93405378",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/bed.mdl"
+  },
+  {
+    "path": "nzp/models/props/teddy.mdl",
+    "bytes": 25900,
+    "sha256": "1683754c293391f63cd71df372c5c06ff293f5ec95c43343c5aa0c61753f9ae2",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/teddy.mdl"
+  },
+  {
+    "path": "nzp/models/props/Kino_boxes4.mdl",
+    "bytes": 6212,
+    "sha256": "243372c7508137e84cd4deabce7d6533e56be23e13b6034c59738d01ec7d7d92",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Kino_boxes4.mdl"
+  },
+  {
+    "path": "nzp/models/props/gramophone_skip.mdl",
+    "bytes": 30924,
+    "sha256": "3d15afdb4c776d683c27e09dc093a5d30ff8beaf3f927db6dba74049ff2ce611",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/gramophone_skip.mdl"
+  },
+  {
+    "path": "nzp/models/props/stand.mdl",
+    "bytes": 6692,
+    "sha256": "71d7d36ff805bc793641cece959984d19d274303e03134652be68f1c8dbcab6b",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/stand.mdl"
+  },
+  {
+    "path": "nzp/models/props/projector.mdl",
+    "bytes": 22884,
+    "sha256": "8463bb414d02d7c07cc24f50f5b08b2f27df15eaa2b8b25c2c7cf540e88d3a81",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/projector.mdl"
+  },
+  {
+    "path": "nzp/models/props/table_dinner.mdl",
+    "bytes": 9524,
+    "sha256": "ab76c349a351e35bc8df74298c1da095382ff9bceffed68248502902c1131fe7",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/table_dinner.mdl"
+  },
+  {
+    "path": "nzp/models/props/lamp_wall.mdl",
+    "bytes": 5088,
+    "sha256": "27cb1e41d8db9179c92f433cfeff184b23cf115360b575952f68d66c607d9dfd",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/lamp_wall.mdl"
+  },
+  {
+    "path": "nzp/models/props/piano.mdl",
+    "bytes": 16252,
+    "sha256": "ce93479c199801cd1b585c11f312ed31d96cb542f6e276657b83128500fad11e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/piano.mdl"
+  },
+  {
+    "path": "nzp/models/props/MopBucket.mdl",
+    "bytes": 70116,
+    "sha256": "2392c46edb675d9dc4c97a75ef7abe422485c6fb10833f42b499b64ff24920db",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/MopBucket.mdl"
+  },
+  {
+    "path": "nzp/models/props/xmas/token_glasses.mdl",
+    "bytes": 4468,
+    "sha256": "53a7d1043c9313ec12fa902a6a307003ee3da604670874dc05f768d5f8426bfe",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/xmas/token_glasses.mdl"
+  },
+  {
+    "path": "nzp/models/props/xmas/token_scarf.mdl",
+    "bytes": 7000,
+    "sha256": "56c1862b10c3b85dc13b2ace72b92d2634b79cfaaba4f08548fc238f2799aa10",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/xmas/token_scarf.mdl"
+  },
+  {
+    "path": "nzp/models/props/xmas/wep_cart.mdl",
+    "bytes": 2804,
+    "sha256": "132c752d165e2a50fa0e2f571c1ad00cecb214631aaf66cec7c21ba80bdf12b2",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/xmas/wep_cart.mdl"
+  },
+  {
+    "path": "nzp/models/props/xmas/bell.mdl",
+    "bytes": 11588,
+    "sha256": "cba37f6f824ea73088e1bc5b05ee69cb365ab19b6ec1f9cee671c5440ad2aac9",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/xmas/bell.mdl"
+  },
+  {
+    "path": "nzp/models/props/xmas/wep_frame.mdl",
+    "bytes": 4996,
+    "sha256": "827746882d968d2b8f61fe5329e9c166984d8f738f63c400753506fae4dfba10",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/xmas/wep_frame.mdl"
+  },
+  {
+    "path": "nzp/models/props/xmas/wep_energy.mdl",
+    "bytes": 1428,
+    "sha256": "1c61a83dba23c82be3127db1b19aa57bf0ad0a1f99ae63b5ca0413d4d11a280e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/xmas/wep_energy.mdl"
+  },
+  {
+    "path": "nzp/models/props/xmas/token_toy.mdl",
+    "bytes": 9828,
+    "sha256": "c74091b7e118a12f35f7232cb6dbfe5b20f39d0337597363d135f0f0088a97bd",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/xmas/token_toy.mdl"
+  },
+  {
+    "path": "nzp/models/props/xmas/dead_soldier.mdl",
+    "bytes": 59880,
+    "sha256": "960bae4272c224454be384f497f773aff8743b0e9442d8320e4c351783695d0e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/xmas/dead_soldier.mdl"
+  },
+  {
+    "path": "nzp/models/props/treeTH.mdl",
+    "bytes": 19412,
+    "sha256": "05361c66803be19f87d275ffe9a12a566ba305234dad91a7060d2ccc7263069a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/treeTH.mdl"
+  },
+  {
+    "path": "nzp/models/props/chandelier$.mdl",
+    "bytes": 67188,
+    "sha256": "3da393ecc6ba8af266f20d0693364b3085da67a10d207de8ceda5963d0b9d82d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/chandelier%24.mdl"
+  },
+  {
+    "path": "nzp/models/props/perk_bottle.mdl",
+    "bytes": 38676,
+    "sha256": "4448e2cb332e4e02b0e3639a17d0ed773cee98f24908a948fe964adb0c3d886c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/perk_bottle.mdl"
+  },
+  {
+    "path": "nzp/models/props/lamp_kino.mdl",
+    "bytes": 35672,
+    "sha256": "bdd2cb71b373aeecf995e203e9a8b69dcde1b7e2c2658cbd78b0f5f04e5adcae",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/lamp_kino.mdl"
+  },
+  {
+    "path": "nzp/models/props/rebar.mdl",
+    "bytes": 6676,
+    "sha256": "a57bfdb5f76963d087e903dba09879f7e8bdadb5c2c51c134ce840c9dd2ced39",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/rebar.mdl"
+  },
+  {
+    "path": "nzp/models/props/toilet.mdl",
+    "bytes": 19204,
+    "sha256": "212bfea0e47510e02c8b304b5e46760f73a1f41250bc747f9440f60a303369ad",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/toilet.mdl"
+  },
+  {
+    "path": "nzp/models/props/bodybag_flat.mdl",
+    "bytes": 70724,
+    "sha256": "676f5938ebb5551d794388a1ac4ad64719f317d3cebe16a685066f5f7b497db4",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/bodybag_flat.mdl"
+  },
+  {
+    "path": "nzp/models/props/derped/ammo_can.mdl",
+    "bytes": 8580,
+    "sha256": "46566b1914ccd285fa2fdd61dbed536c43f5ca986f5839a4d6b1610bca037800",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/derped/ammo_can.mdl"
+  },
+  {
+    "path": "nzp/models/props/derped/pumpkin_3.mdl",
+    "bytes": 12980,
+    "sha256": "c89adac30e2fa73aa848519885924e5a10f201c98aab489f7f28b822a79a48b4",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/derped/pumpkin_3.mdl"
+  },
+  {
+    "path": "nzp/models/props/derped/pumpkin_1.mdl",
+    "bytes": 12980,
+    "sha256": "d658b8ce1d8408afc72fc681ba21563738e20e1e41c889083a998d3a22536a75",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/derped/pumpkin_1.mdl"
+  },
+  {
+    "path": "nzp/models/props/derped/pumpkin_2.mdl",
+    "bytes": 12980,
+    "sha256": "77d6ffa173b2f4af325f2186757bb508b1bd930b93f54fb11716a034644011fd",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/derped/pumpkin_2.mdl"
+  },
+  {
+    "path": "nzp/models/props/derped/tractor.mdl",
+    "bytes": 51720,
+    "sha256": "e6b0e52678e79e329bdefa4f352afb8d0c844c0a4f3f440a4a3019facaf938f3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/derped/tractor.mdl"
+  },
+  {
+    "path": "nzp/models/props/USflag.mdl",
+    "bytes": 9208,
+    "sha256": "5dcfc5a06c37dd0a08576d83dd96f26b1773fa8bbdda9c10c7ef25f5d65be28f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/USflag.mdl"
+  },
+  {
+    "path": "nzp/models/props/mystery_debris.mdl",
+    "bytes": 83844,
+    "sha256": "3ef60897ea8c6cf205970b930fddc5ae0ce401d1b7d0e0aa016a8951d1519a35",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/mystery_debris.mdl"
+  },
+  {
+    "path": "nzp/models/props/flag_usa.mdl",
+    "bytes": 8724,
+    "sha256": "ab16df29454fffe524fd9c55447a2a1baae2d1b9a9565555f0cae770cc3a5823",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/flag_usa.mdl"
+  },
+  {
+    "path": "nzp/models/props/radiator.mdl",
+    "bytes": 17476,
+    "sha256": "d4d3c3f90d3932e4de71fbd4691ebb3b445b64f00ea5a5b89070a51676f8a477",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/radiator.mdl"
+  },
+  {
+    "path": "nzp/models/props/tree_ch.mdl",
+    "bytes": 26004,
+    "sha256": "b03108cb582d0a6da9a5d578dc4e7e71a91c2a701fdcaac734184364b5442206",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/tree_ch.mdl"
+  },
+  {
+    "path": "nzp/models/props/flame.mdl",
+    "bytes": 64572,
+    "sha256": "fae0d18aa39a24461202767804eea0d9aec11f8962e7c9170fd23289c7af1778",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/flame.mdl"
+  },
+  {
+    "path": "nzp/models/props/Kino_couch.mdl",
+    "bytes": 8244,
+    "sha256": "b8fd35f4ebde7c30c9820812277841beb6dac611bd23798115e55fe33435ff3f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Kino_couch.mdl"
+  },
+  {
+    "path": "nzp/models/props/flag.mdl",
+    "bytes": 76589,
+    "sha256": "7ba44cdb63d5fd22eea0d82195c8a794bbfeb01741ecdfc9b7ffeacc44d0186f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/flag.mdl"
+  },
+  {
+    "path": "nzp/models/props/Kino_lounge.mdl",
+    "bytes": 8180,
+    "sha256": "05741b7311e05cc3973a53b4f83f6f6e13e38b8ffc3e81078b8aa5a700812a85",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Kino_lounge.mdl"
+  },
+  {
+    "path": "nzp/models/props/Kino_table.mdl",
+    "bytes": 7604,
+    "sha256": "be15024f7661d525a3ad71635f2bc3b1acd47f478843a418661c5df3c1f46363",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Kino_table.mdl"
+  },
+  {
+    "path": "nzp/models/props/radio.mdl",
+    "bytes": 4756,
+    "sha256": "720ba2450840aedde05ffc83c5596e82e9e2fdcd13183eadf9faeb607b116493",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/radio.mdl"
+  },
+  {
+    "path": "nzp/models/props/fountain.mdl",
+    "bytes": 23460,
+    "sha256": "c5d03117f9dea0f96cfd70ada2cb74257fc9e20e5b943aa8b1e89932e0316308",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/fountain.mdl"
+  },
+  {
+    "path": "nzp/models/props/oven.mdl",
+    "bytes": 9460,
+    "sha256": "8a963cd052309ca0f35aa531098a7df9c609f78e0cc281f5471433aae88efb47",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/oven.mdl"
+  },
+  {
+    "path": "nzp/models/props/Kino_stageprop.mdl",
+    "bytes": 19268,
+    "sha256": "7711a04ef2369f46f79a35b470ad3a0187f19662ad9e0b3e014799bff6cbb5d3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Kino_stageprop.mdl"
+  },
+  {
+    "path": "nzp/models/props/kino_chairset.mdl",
+    "bytes": 13332,
+    "sha256": "a1f1858c7f3d73bff3a41e0169b763993e3ab939e9a4918d08329d8a4b3d36f4",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/kino_chairset.mdl"
+  },
+  {
+    "path": "nzp/models/props/Kino_boxes2.mdl",
+    "bytes": 5460,
+    "sha256": "9a8c4e13be308fa20ad55c407457cf945ee9330607e895cd71a48965cc4c6978",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Kino_boxes2.mdl"
+  },
+  {
+    "path": "nzp/models/props/vanity_table.mdl",
+    "bytes": 5076,
+    "sha256": "669128d8bffbba1d91ff83bb410647171813800a539236ae23ce2a577efea1d1",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/vanity_table.mdl"
+  },
+  {
+    "path": "nzp/models/props/metal_chair.mdl",
+    "bytes": 10164,
+    "sha256": "9029ea5afd27ccfb6c075c75a7f9f32dcbafe446df25179031ae5929704819b0",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/metal_chair.mdl"
+  },
+  {
+    "path": "nzp/models/props/mainframe_pad.mdl",
+    "bytes": 197396,
+    "sha256": "5613b6e93b4b1889cc7278393c9d281a99d519aaeb83b73dd32ae7360019c368",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/mainframe_pad.mdl"
+  },
+  {
+    "path": "nzp/models/props/jeep.mdl",
+    "bytes": 83524,
+    "sha256": "423f83860db601447809ce9756622ef78fc6eb7c153717b7e10f9468cb5e601e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/jeep.mdl"
+  },
+  {
+    "path": "nzp/models/props/deshi/monitor.mdl",
+    "bytes": 37332,
+    "sha256": "14469ec754c3079a634b02d23c165b928ff4d257f4307bfd12ed79b18a90b363",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/deshi/monitor.mdl"
+  },
+  {
+    "path": "nzp/models/props/fridge.mdl",
+    "bytes": 7860,
+    "sha256": "856b3d17fa5544d657362c1da416c767978f5c4a8be419006edaa4973942ac57",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/fridge.mdl"
+  },
+  {
+    "path": "nzp/models/props/lamp_ndu.mdl",
+    "bytes": 13568,
+    "sha256": "d7f27d913beef61583e517a50b9f240017ad635ba1194aa19b3bd948e64df334",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/lamp_ndu.mdl"
+  },
+  {
+    "path": "nzp/models/props/lamp_ndu45.mdl",
+    "bytes": 6600,
+    "sha256": "b8a04e38e995573b03eda121e6a76141ee0d295888b67c72ac8b93b3dee534d9",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/lamp_ndu45.mdl"
+  },
+  {
+    "path": "nzp/models/props/Kino_box.mdl",
+    "bytes": 2740,
+    "sha256": "04c76a21a1636c099685c05125dffda04dd01d6f04db39cafeb1580e1016297c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Kino_box.mdl"
+  },
+  {
+    "path": "nzp/models/props/couch_res.mdl",
+    "bytes": 5652,
+    "sha256": "c9c8e9931059e7958589dd31e774e00d496b0661940e56876578d866f677744c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/couch_res.mdl"
+  },
+  {
+    "path": "nzp/models/props/bath.mdl",
+    "bytes": 20500,
+    "sha256": "53c9205ebdebc4a0edd59ec592a1b49b89ed0cca333a1dfd076a8d78a81b40d8",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/bath.mdl"
+  },
+  {
+    "path": "nzp/models/props/Kino_boxes3.mdl",
+    "bytes": 7380,
+    "sha256": "4ac1e835ae69c07854ab507a784f010ed62474dbb095c16233599ec10debb35d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/Kino_boxes3.mdl"
+  },
+  {
+    "path": "nzp/models/props/grenade_bag.mdl",
+    "bytes": 8140,
+    "sha256": "4ff144d02e28c9289d438ce851bf9e812b72b8f1b006d8e5ea4ca0b4ad8d90ca",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/grenade_bag.mdl"
+  },
+  {
+    "path": "nzp/models/props/teleporter.mdl",
+    "bytes": 211848,
+    "sha256": "b292b4dc17614b468786b5ea19a6746bb1b3abf3c48a930fb53ade59d0f284eb",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/teleporter.mdl"
+  },
+  {
+    "path": "nzp/models/props/jeep_hl.mdl",
+    "bytes": 83524,
+    "sha256": "e445f28a63d153114a103f0b6eddbe580935dbb8b071ecf60a6b6d8ce787af27",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/props/jeep_hl.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/fg42/v_fg.mdl",
+    "bytes": 181360,
+    "sha256": "ec258b3d6cd87df28610c119b4e06a3e9578b9690f0b0fa5e5ae2deec8ee57fd",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/fg42/v_fg.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/fg42/g_fg.mdl",
+    "bytes": 5156,
+    "sha256": "2faf478d5884a99146c331368de450daf304d0ed0a20228bc4d39840341e5c71",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/fg42/g_fg.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/mp40/g_mp40.mdl",
+    "bytes": 4388,
+    "sha256": "e14c7e4b21070d048ebbde20a76c26995a34c6e30fedfc2ef9cc8a0d1b1d5ea3",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/mp40/g_mp40.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/mp40/v_mp40.mdl",
+    "bytes": 214724,
+    "sha256": "73c8036bb6415267175a4f1ebdc8403b85c9181b793c06309bc773b38910c2e9",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/mp40/v_mp40.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/trench/v_trench.mdl",
+    "bytes": 111400,
+    "sha256": "624ee5ecc486cb9a3598f7c71629d4e1d1de03d3e758a7c87b56dac2e9765405",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/trench/v_trench.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/trench/g_trench.mdl",
+    "bytes": 3396,
+    "sha256": "8c557039b75c6d2cf9569f933166cea0f5a7fcbf6e62ae530d6129df3d0b8dfa",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/trench/g_trench.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/357/g_357.mdl",
+    "bytes": 3396,
+    "sha256": "7ed5868028c0a6f0843730b48dacd5f2f342c63dcfaab7ed6d0b8998aa2a62db",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/357/g_357.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/357/v_357.mdl",
+    "bytes": 166536,
+    "sha256": "5b548974927ffa594d3c8a4520b7cc7d4a1cf23bf9c3622fbbdb16800004efc4",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/357/v_357.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m1911/g_colt.mdl",
+    "bytes": 2308,
+    "sha256": "ce9062e40ee6b251521eadeaa85bf2050fa2adb8548279e45c5f03090aeaec6d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m1911/g_colt.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m1911/v_biatch_right.mdl",
+    "bytes": 108820,
+    "sha256": "354f9fbf51e71ef0758a0139b57b19f96693f17a8f13541fb60716354a149506",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m1911/v_biatch_right.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m1911/v_colt.mdl",
+    "bytes": 138288,
+    "sha256": "4fda5f91e0b648e8462e6e18740c30bb339e3114ad19dc3b81eeb67ef2f298bf",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m1911/v_colt.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m1911/v_biatch_left.mdl",
+    "bytes": 112244,
+    "sha256": "5ec98b97233875884bcc9f9c87dcd3ec1b9dbc28aa74ca9b3b7f5092cfc0a7f6",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m1911/v_biatch_left.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ptrs/g_ptrs.mdl",
+    "bytes": 3876,
+    "sha256": "0c3b29566ff817cb6713a9625a3117505a3a1a67efab12658ddc1be200c85202",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ptrs/g_ptrs.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ptrs/v_ptrs.mdl",
+    "bytes": 195864,
+    "sha256": "c191f3185698eb8ff536d68ad93f964c31199c3a16bf15db7d317a34388d8bff",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ptrs/v_ptrs.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/spring/g_spring.mdl",
+    "bytes": 2660,
+    "sha256": "6a1eec0e99f2fceed45a7628651f72b2b83ef5cbbed64988bcb92a2168cf9c76",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/spring/g_spring.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/spring/v_spring.mdl",
+    "bytes": 192596,
+    "sha256": "099d41f6beb9c5505637bf66ad133cf5cbbf19a9d250876f680e0460fbc16a31",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/spring/v_spring.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/browning/g_browning.mdl",
+    "bytes": 4436,
+    "sha256": "b2141414986e37dad16cead7a07e0624182865d5cf415abdf8c969e28db1e078",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/browning/g_browning.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/browning/v_browning.mdl",
+    "bytes": 361464,
+    "sha256": "35862ac623d51363faaa4e8a8a165f5c5972709e4eff4317f58958cf4624df86",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/browning/v_browning.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/db/v_db.mdl",
+    "bytes": 153156,
+    "sha256": "89cf867fc2ea2e4897a65edcd91bdf19c5a9314f073256d565930ab5e09dc40d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/db/v_db.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/db/g_db.mdl",
+    "bytes": 2868,
+    "sha256": "58d1955e1741714f6f468edbf70c9cd32b03a1b351e98e9783b22092cfce975f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/db/g_db.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/bk/v_blade_knife.mdl",
+    "bytes": 35980,
+    "sha256": "5a04deb6c5a5ab2f30ae3030619d57740e980bfda36399acaad13a80c49f2931",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/bk/v_blade_knife.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/bk/v_blade_bowie.mdl",
+    "bytes": 68812,
+    "sha256": "ff9530377d2cf817f87910ec724c0af4fb9c5505e606d84e0e01932d1e841e3c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/bk/v_blade_bowie.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/bk/g_bk.mdl",
+    "bytes": 3636,
+    "sha256": "f774675dc561f5bb203b5ebf6357bbc70e7fc23c1e2290889ec871e6c96d7882",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/bk/g_bk.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/bk/v_bk.mdl",
+    "bytes": 182048,
+    "sha256": "f573ef7e802cd78b47a2c43fb87110f6df8af3bda0caf6429ca75d5d8e9680f6",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/bk/v_bk.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/bk/blade.mdl",
+    "bytes": 5544,
+    "sha256": "a121c33a1438fea6a2f452ba8158863e527f64b530f794f1572eea6fcd1b9126",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/bk/blade.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/crossbow/g_crossbow.mdl",
+    "bytes": 10484,
+    "sha256": "9e88767017290ebfa53897d9ee1c8af72cb5b7904aafd303abdcc4dc6d95b622",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/crossbow/g_crossbow.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/crossbow/v_crossbow.mdl",
+    "bytes": 270140,
+    "sha256": "7239d1cbd368e4199104e7fbf7253929345a48b3d0dc61f1e3a61b206d5de64f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/crossbow/v_crossbow.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/crossbow/arrow.mdl",
+    "bytes": 1988,
+    "sha256": "646d63851f1789047cb4300fbc795392067970ca609254cccde764692c8c2b00",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/crossbow/arrow.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/kar/g_kar.mdl",
+    "bytes": 2660,
+    "sha256": "bc297d54b387e35a2851e122254d5a9511569c17c80a1733677f622a377ee091",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/kar/g_kar.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/kar/v_karscope.mdl",
+    "bytes": 40100,
+    "sha256": "f2b7856417b69f916a6b21d98ac2178460a70f67a3ce06edec50fa48a8b677dc",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/kar/v_karscope.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/kar/g_kars.mdl",
+    "bytes": 3876,
+    "sha256": "0b04198ddee7708d64faaf1aa0c30fa67dd75c89ee1f61f52132d1b0e6986329",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/kar/g_kars.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/kar/v_kar.mdl",
+    "bytes": 165312,
+    "sha256": "e604b0dcb004b91b5b966fcf9250b709cd96f2145d395f3a334bc295e3783e35",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/kar/v_kar.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ppsh/v_ppsh.mdl",
+    "bytes": 247840,
+    "sha256": "1f8a92ad9f111e71fae133f0150e2c24636f8a8684d154c50e980ec1e6b250c2",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ppsh/v_ppsh.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ppsh/g_ppsh.mdl",
+    "bytes": 4708,
+    "sha256": "8ea7feeab545f9fdf4315e842d785cef366514bd4d5dcb340d3429768af8b776",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ppsh/g_ppsh.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/garand/g_m1.mdl",
+    "bytes": 3828,
+    "sha256": "d48deef95d18a601b7aa6c89bda6af16216ff1332a6b549bd65bee5ef4dd4bec",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/garand/g_m1.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/garand/v_m1.mdl",
+    "bytes": 282608,
+    "sha256": "7009e3941d53c6d10f4b310e45cf91d4fc687b1454c933036daf60eeac12ec71",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/garand/v_m1.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/bar/g_bar.mdl",
+    "bytes": 3796,
+    "sha256": "3a79ad86ae35000b6a2f6f7603d46fd686994e02ec97d11bea6e9384bd2ee43c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/bar/g_bar.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/bar/v_bar.mdl",
+    "bytes": 165164,
+    "sha256": "25389c41a19c97ce64f3fa23b308f74b52e16c13dd2903afbcab3d80439e8c00",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/bar/v_bar.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/panzer/g_panzer.mdl",
+    "bytes": 4132,
+    "sha256": "5c38fa913c3fa3d705a5fad44f6ec6fbf8cf03607c4b29fc382d0540c68c9e22",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/panzer/g_panzer.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/panzer/v_panzer.mdl",
+    "bytes": 154688,
+    "sha256": "d926c944a8ae09f1e95f0a3ebad8b4d5ec264e79c65256352a3801cdf2645335",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/panzer/v_panzer.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/thomp/v_thomp.mdl",
+    "bytes": 133628,
+    "sha256": "5fd1fff1fc3d9127090a859782696a675fa2f9f5f76b51dbb90d4a34f0afd146",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/thomp/v_thomp.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/thomp/g_thomp.mdl",
+    "bytes": 3140,
+    "sha256": "4c209d8d8a890c668b368c4a3503d75b5ae54a3ee9d286ced4bc17c21d74048e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/thomp/g_thomp.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/death/v_deathbarrel.mdl",
+    "bytes": 47364,
+    "sha256": "c0a536f424d95b35b41ebdd85a070bc457b14f65e23cbb9ec884f7c0f6dbd90c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/death/v_deathbarrel.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/death/v_deathmachine.mdl",
+    "bytes": 184724,
+    "sha256": "f9d5603b10c3e0fb1f5fa043255c0b9000ff19f0caaee607750049dcaf3e3d89",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/death/v_deathmachine.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ray2/v_ray2.mdl",
+    "bytes": 235696,
+    "sha256": "848f262622eee2d7f4e853e3d3ceb9157e1fafb45f58652678ff93ddcbd41b5d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ray2/v_ray2.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ray2/g_ray2.mdl",
+    "bytes": 5444,
+    "sha256": "88ef42ee32337f080f8ed055d50a615a459140e39dcb48b15fe3400450c9dc62",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ray2/g_ray2.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ray2/v_ray2_energy.mdl",
+    "bytes": 14224,
+    "sha256": "65cc9ff9580a5a17deee2080e0c08e463e89defffba411c01505de12a4b90d99",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ray2/v_ray2_energy.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m1carbine/v_m1a1.mdl",
+    "bytes": 174264,
+    "sha256": "bcfc3c3dbb86db4a0f31b2161fa73cd2db1180ed2fa36fbce283d48fac21e18a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m1carbine/v_m1a1.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m1carbine/g_m1a1.mdl",
+    "bytes": 3172,
+    "sha256": "705addbb556e11b10a11fbe236336e3a744645ef4322306bfccefec955bd3924",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m1carbine/g_m1a1.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/grenade/v_sticky.mdl",
+    "bytes": 79544,
+    "sha256": "f614e1ff63b8aa32be231ba0256f74d1e854d8aec962c8f51dd87e4500306f52",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/grenade/v_sticky.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/grenade/g_sticky.mdl",
+    "bytes": 6036,
+    "sha256": "e97ac98fbd0466e27cbcadff7f8b10b25f47251c015a5346a1e5d48fe757f59d",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/grenade/g_sticky.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/grenade/g_betty.mdl",
+    "bytes": 14164,
+    "sha256": "3dea3ae83c81a7135ba503c46033753feac7d3d2571f146626282276351a5bcc",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/grenade/g_betty.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/grenade/v_grenade.mdl",
+    "bytes": 32428,
+    "sha256": "bfecf942d85ecffad566653889e1a7e30d431ff74833f9ea7b3ca186866554eb",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/grenade/v_grenade.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/grenade/v_betty.mdl",
+    "bytes": 87892,
+    "sha256": "8cb08b1bc154731daf81f193895b4eb3656b70cc3dc3e844161a905788f8ec9a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/grenade/v_betty.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/grenade/g_grenade.mdl",
+    "bytes": 2116,
+    "sha256": "aa5b754f453430b5d4344a5f14bf341b0543146e3a326b22d8cd34566559a644",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/grenade/g_grenade.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m16/g_m16.mdl",
+    "bytes": 5972,
+    "sha256": "b303bd9fc725ee8caf5ecc7a113aa6697b025dfe89151b5956a84deceb80503a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m16/g_m16.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m16/v_m16.mdl",
+    "bytes": 283324,
+    "sha256": "591150f30756ecbe08a7d0667ffae99fdfc4950c52f15f5b57b6c251333a7403",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m16/v_m16.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m16/v_m16_gl.mdl",
+    "bytes": 116300,
+    "sha256": "46a74e5f19c0dcc1d39e4ef24e8e4269e0a90fdef565741b481c9eb80ec744a7",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m16/v_m16_gl.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m16/v_m16_b.mdl",
+    "bytes": 70148,
+    "sha256": "79f2dbc3ee8177f27fe81f75bf603f81854589cabe5a059595c9df2cc01aedc1",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m16/v_m16_b.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/mp5k/g_mp5k.mdl",
+    "bytes": 3860,
+    "sha256": "82e30fef5f40eba45260e0bbbca13749735eb3e4662a590231e7f7fec5b12a1e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/mp5k/g_mp5k.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/mp5k/v_mp5k.mdl",
+    "bytes": 361168,
+    "sha256": "ab20e26592c0d6b44decab1c1b94dafe711479cc59d7035bcc6214d0282d8528",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/mp5k/v_mp5k.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/type/v_type.mdl",
+    "bytes": 157864,
+    "sha256": "300e90200ff5a9cd3729e7543092007009d523a41604a64da5232cc113e77880",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/type/v_type.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/type/g_type.mdl",
+    "bytes": 4564,
+    "sha256": "72790cc663300118daf824343618c6d02aa5e1f1c5637be6c7f7b47621bd7d46",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/type/g_type.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/knife/v_knife.mdl",
+    "bytes": 40916,
+    "sha256": "b601ce285cc88d825ea39af3e369dc5a39553eb6c12ac46d54c698e542480264",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/knife/v_knife.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/knife/g_bowie.mdl",
+    "bytes": 5268,
+    "sha256": "95c2b42cca5f0fe542068d1b849d0956943a68d5c2ba7ef1ce2991cd32e99afb",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/knife/g_bowie.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/knife/v_bowie.mdl",
+    "bytes": 106452,
+    "sha256": "c1af0b2be12d450d409a8a8d4e2f02ce93a388ecaea9f810c02926b45a8fe499",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/knife/v_bowie.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/mg/v_mg.mdl",
+    "bytes": 177808,
+    "sha256": "0e2c37c94356eba36cbb390d86267b1b3e61534fad70b9e09d7f00ea505f12a8",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/mg/v_mg.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/mg/g_mg.mdl",
+    "bytes": 3684,
+    "sha256": "33c8405cf246c72a6c5108564051ac2ac7ff26a3e93eeff1e3837f83541deaa8",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/mg/g_mg.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/monkey/v_monkey.mdl",
+    "bytes": 274120,
+    "sha256": "365eb5cac15c59eb6fe7d943c1bfa90a8ebb2e86891372210269e70a3bc91633",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/monkey/v_monkey.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/monkey/g_monkey.mdl",
+    "bytes": 62196,
+    "sha256": "1aee2431eeefc2b17772a9ba877683e32bafca9b07f055758ab7b34db1ccdba6",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/monkey/g_monkey.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/gewehr/g_gewehr.mdl",
+    "bytes": 3844,
+    "sha256": "4f32cbef3cae658027ca2eb0896054f992eb990300a89651e005d048cccacc23",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/gewehr/g_gewehr.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/gewehr/v_gewehr.mdl",
+    "bytes": 379588,
+    "sha256": "24356a015f7b47611e2d9ba78412bc0e8efb3fcd67bdcd0a96ee226a8313521e",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/gewehr/v_gewehr.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/stg/v_stg.mdl",
+    "bytes": 378556,
+    "sha256": "8483b30ef82ceabfbe7a52b9d29efb5fd2cca7c3d80fa0e1d6a4975517e714ba",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/stg/v_stg.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/stg/g_stg.mdl",
+    "bytes": 3828,
+    "sha256": "730ed788365f4a99ee93f60c74cae03d8f280b2a70e268a671e31870528033ea",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/stg/g_stg.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m2flame/g_m2flame.mdl",
+    "bytes": 3556,
+    "sha256": "ebebffa5a77647630c0c888afe0cd1ee9cf2d36c143395c28f61e4380c20e3fa",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m2flame/g_m2flame.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/m2flame/v_m2flame.mdl",
+    "bytes": 104216,
+    "sha256": "332b6b5bf72b7e14b1b2764f7f3064e5553ed2441a82731342f0bb62d23b96e1",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/m2flame/v_m2flame.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ray/v_ray_energy.mdl",
+    "bytes": 14120,
+    "sha256": "26282b754f74fca24adaaff68c369fbec2fbdf5835c00de8fb0f34c1e0683cf7",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ray/v_ray_energy.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ray/v_ray.mdl",
+    "bytes": 427976,
+    "sha256": "2031baa1251166e63641a94e340ff8f8c254da103bebb7a95b72bb14a2eca3cd",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ray/v_ray.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/ray/g_ray.mdl",
+    "bytes": 4964,
+    "sha256": "e3c458779e058ea2a777bf6f4511f6dba0f239dd4ec1abf0d6fe49301e08c635",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/ray/g_ray.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/tesla/g_tesla.mdl",
+    "bytes": 6100,
+    "sha256": "8c1a8763286051c0ee15fd9e697e6805ecfe8c48ace5453866504a6a732d84ff",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/tesla/g_tesla.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/tesla/v_tesla.mdl",
+    "bytes": 485152,
+    "sha256": "807300aba4f4bf28bb2f7e4e95a3b267df9a431f6424e854fff4011cff399303",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/tesla/v_tesla.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/sawnoff/g_sawnoff.mdl",
+    "bytes": 4244,
+    "sha256": "dafdbc52632de613ab13ea0661d4d59bb85c6d6172255aa8ae05b1db17e28bdf",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/sawnoff/g_sawnoff.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/sawnoff/v_snuff_right.mdl",
+    "bytes": 217700,
+    "sha256": "e9d5ae0aef9f39774d2e3a1d70c58f30e0463db6e03b60a79be4176d40990b7c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/sawnoff/v_snuff_right.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/sawnoff/v_snuff_left.mdl",
+    "bytes": 217700,
+    "sha256": "bc6687dbac251ac26267d5c93d9644565180aad8018bc9e344343978abc67e24",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/sawnoff/v_snuff_left.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/sawnoff/v_sawnoff.mdl",
+    "bytes": 123600,
+    "sha256": "eabce00e223972cfa52e28fab82ffb0595960e1a715ab5a0f49962fcc47b974a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/sawnoff/v_sawnoff.mdl"
+  },
+  {
+    "path": "nzp/models/weapons/morphine/v_morphine.mdl",
+    "bytes": 77620,
+    "sha256": "90244f7295ce54f165f85cce7ef593b795908f5e58cbf7aac09f49028381bed2",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/weapons/morphine/v_morphine.mdl"
+  },
+  {
+    "path": "nzp/models/player.mdl",
+    "bytes": 775460,
+    "sha256": "4919952a1f469bccd735767db51a1cea905b5a93fcb44e88725badfb469bafb0",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/player.mdl"
+  },
+  {
+    "path": "nzp/models/ai/dog.mdl",
+    "bytes": 164956,
+    "sha256": "ff39d33ea25e077bcd3ee488ee8eae594ca72064d41d865e785ac8b3e2fac128",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/dog.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zh^.mdl",
+    "bytes": 80732,
+    "sha256": "1ebb29713c4a009728f4a1895ba0d3662a3cd184dbde2e396f4707f645308583",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zh%5E.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zb%.mdl",
+    "bytes": 277628,
+    "sha256": "48b8d93881916c5ec22319e6f695c543d93520803aa9f46bf1712b39afde3b6a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zb%25.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zarc(.mdl",
+    "bytes": 52172,
+    "sha256": "7d56996f8f1c1d002387048b0c8984910b37558abaec071dee399e9f93fda692",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zarc%28.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zhc^.mdl",
+    "bytes": 56204,
+    "sha256": "48adba7eba0c42eb4b793d67cfed73fa6a997f3a794a360473f0aef643416cbe",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zhc%5E.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zar(.mdl",
+    "bytes": 74684,
+    "sha256": "0fefe65e38811def8f650242c84b8ae8dd2da9da5ef77a20517dd5b9192d4e2a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zar%28.mdl"
+  },
+  {
+    "path": "nzp/models/ai/dog_lightning.mdl",
+    "bytes": 8452,
+    "sha256": "9aca80e0b76ec5ee33ebfc27007f2a292c5c2ec6d66005dc25eb2a02ec4f5e78",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/dog_lightning.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zcfull.mdl",
+    "bytes": 215444,
+    "sha256": "f18ca5600342acbf75b2fac322a2b940d89e0a5822ffc07dc1ab85fb0872b990",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zcfull.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zbc%.mdl",
+    "bytes": 159404,
+    "sha256": "6260eac6196fae373efd36e0f8f8d10a9361b2ce6e99ad3d44e77cc62ed75e0a",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zbc%25.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zfull.mdl",
+    "bytes": 363108,
+    "sha256": "ce0f833d48df21ab727e050f9a5af3790862ea1944576b2278a88b35eeceea37",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zfull.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zal(.mdl",
+    "bytes": 75540,
+    "sha256": "37832237248e50c3c868c45357a29bade555364306d1abf78ce7c0a4e064122f",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zal%28.mdl"
+  },
+  {
+    "path": "nzp/models/ai/zalc(.mdl",
+    "bytes": 52692,
+    "sha256": "393a04c6762b59110602cc05e33c4b32c578231a7a14f88f3876a6d84617375c",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/ai/zalc%28.mdl"
+  },
+  {
+    "path": "nzp/models/missing_model.mdl",
+    "bytes": 8504,
+    "sha256": "45f20e7ba13ab6e3075156199e1d43d3ddfa3abca1866bf8af6ec441bc87fbde",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/missing_model.mdl"
+  },
+  {
+    "path": "nzp/models/v_crack.mdl",
+    "bytes": 88540,
+    "sha256": "85e342af26f993cf3dc1702e4c734f65232bea3944d0fb2cd5260c97d054f0c0",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/models/v_crack.mdl"
+  },
+  {
+    "bytes": 10344,
+    "sha256": "5b3a480c6edbf751d0fadfbfb8a2cfa1d489454e735506fa60b9ff5afb4fbe35",
+    "path": "nzp/maps/ndu.way",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/maps/ndu.way"
+  },
+  {
+    "bytes": 1605,
+    "sha256": "68f4f2e589e9401ee017c2ed09bc59921a8e7fb2964c2cd3b9f23bc7fb77a0d8",
+    "path": "nzp/maps/ndu.mb2",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/maps/ndu.mb2"
+  },
+  {
+    "bytes": 54,
+    "sha256": "908334089e1d75b4eedf1e3f5ddc5a78a4e292ef8d7008532470964f3808955a",
+    "path": "nzp/maps/ndu.mbox",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/maps/ndu.mbox"
+  },
+  {
+    "bytes": 13410,
+    "sha256": "ec1c8362aa5fb7e9464e5af19032d6ef22d840322a018b5406c7e6449b26a38d",
+    "path": "nzp/data/configuration/default.json",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/data/configuration/default.json"
+  },
+  {
+    "bytes": 496,
+    "sha256": "8cfa1955015432c7a3d186fd9b7ba7fac3af3b6fad02786127ffbb275302ee5e",
+    "path": "nzp/data/configuration/maps/ndu.json",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/common/data/configuration/maps/ndu.json"
+  },
+  {
+    "path": "LICENSE-NZP-ASSETS.md",
+    "destination": "server",
+    "url": "https://raw.githubusercontent.com/nzp-team/assets/2a0160faa37b9e5cf538128a7dba8a81621f4ec6/LICENSE.md",
+    "bytes": 1914,
+    "sha256": "5219fe7aadf77a7d0d97f9670b0fc3e0084ba0ec57fae68f3029ebc54faed246"
+  }
+]

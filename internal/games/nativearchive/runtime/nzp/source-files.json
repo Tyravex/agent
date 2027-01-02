@@ -1,0 +1,1451 @@
+[
+  {
+    "path": "LICENSE",
+    "bytes": 14881,
+    "sha256": "0e7fefc61601f8dd519347d10d688cad4708b1cefc3a1fe740a81f662ef3e3e4",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/LICENSE"
+  },
+  {
+    "path": "Makefile.sdl",
+    "bytes": 4944,
+    "sha256": "fe5d3c3fd32e7e535603980a6da7002419949195af2b78c6143b58e78f2b45f3",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/Makefile.sdl"
+  },
+  {
+    "path": "README.md",
+    "bytes": 1075,
+    "sha256": "66867d7c189dcc1573995623ccf00d86afa26d4714b47407c7b613c60b972937",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/README.md"
+  },
+  {
+    "path": "source/anorm_dots.h",
+    "bytes": 21261,
+    "sha256": "d9156f000b9df16f85d231e082733809a52f6b2e46fd8be0f7515a8aa2be398a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/anorm_dots.h"
+  },
+  {
+    "path": "source/anorms.h",
+    "bytes": 6295,
+    "sha256": "1d21f2e9c1ff6cb704ade4f04206cbc1aaadb6930370bb7d54a63c469eb9ee65",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/anorms.h"
+  },
+  {
+    "path": "source/asset_cache.c",
+    "bytes": 48074,
+    "sha256": "e603956514aeae14b36bbf9e861bcebfeab3001c44b608e05ae4d2cd07b991f6",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/asset_cache.c"
+  },
+  {
+    "path": "source/asset_cache.h",
+    "bytes": 4797,
+    "sha256": "6a1daf7f7ccead1d65ee0e5045ef53940fce2ea1c66489d0292978f0d2eb4146",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/asset_cache.h"
+  },
+  {
+    "path": "source/bspfile.h",
+    "bytes": 7056,
+    "sha256": "c813b32b5123a7ea57ef51f19fd733b499e7116e0d146eea5bfdb6b9a28188e6",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/bspfile.h"
+  },
+  {
+    "path": "source/chase.c",
+    "bytes": 5803,
+    "sha256": "f89359b3ed0dae95f31421b60eb541c404e8927b24013d881f23bfb81c6c0de4",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/chase.c"
+  },
+  {
+    "path": "source/cl_demo.c",
+    "bytes": 7843,
+    "sha256": "7ebcd31bdd50d7f2d28b96e4360b51f594d06cda5d19654260f8af477c7fd249",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cl_demo.c"
+  },
+  {
+    "path": "source/cl_input.c",
+    "bytes": 22232,
+    "sha256": "f1ff0bee142b4a360adab3f92bbb25e4535bb3d62ac515c77f3d0f9257de7716",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cl_input.c"
+  },
+  {
+    "path": "source/cl_main.c",
+    "bytes": 30793,
+    "sha256": "df1f78192729f0461d4eaebaa2217dfd6ed5b55d27e6dcac54af967af96457e8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cl_main.c"
+  },
+  {
+    "path": "source/cl_parse.c",
+    "bytes": 39688,
+    "sha256": "450aef624b8d0a35d36e7712b009fd67fd417170b59b74e5f31f7b6d21918d95",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cl_parse.c"
+  },
+  {
+    "path": "source/cl_save.c",
+    "bytes": 8287,
+    "sha256": "6a2ff7211c23e5b4b6d11cd1b6fe4dc87a6f35a46d8f375de5c2de56914b4fce",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cl_save.c"
+  },
+  {
+    "path": "source/cl_slist.c",
+    "bytes": 4252,
+    "sha256": "86d2344e88a721a1e64953811ff03a9b98431da13b031ca7720e54aee9e16c3a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cl_slist.c"
+  },
+  {
+    "path": "source/cl_slist.h",
+    "bytes": 1157,
+    "sha256": "369231b133f1b4126a15ff46a52242c9569bbf04b8e200c317c450f420eae0f6",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cl_slist.h"
+  },
+  {
+    "path": "source/cl_tent.c",
+    "bytes": 12691,
+    "sha256": "98f07d1e336284d933c8727a85c2795b72ae2556aaaa581ae03aa492daa8d52f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cl_tent.c"
+  },
+  {
+    "path": "source/client.h",
+    "bytes": 12130,
+    "sha256": "ab56034dad5f335d046126bddb23a2c5eae2768e2fea7cc897a01a6168d62a38",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/client.h"
+  },
+  {
+    "path": "source/cmd.c",
+    "bytes": 15206,
+    "sha256": "659ca804432b259f8503ced623096e0b6f49c41264c59d5e41d85c734ee70c03",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cmd.c"
+  },
+  {
+    "path": "source/cmd.h",
+    "bytes": 4386,
+    "sha256": "a9ef2bb7c630ee23972204ea3be4bfcfb2968b561e1f9a13c5166d652da9c72a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cmd.h"
+  },
+  {
+    "path": "source/common.c",
+    "bytes": 44948,
+    "sha256": "0d2b05817acc45604cc1bf2899e8dd3795c6120be2449874a17b8bff60e996f8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/common.c"
+  },
+  {
+    "path": "source/common.h",
+    "bytes": 8215,
+    "sha256": "d41c0523f5438a54259aa557395d397146b6329292e86d5faf0397e4e81e6f54",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/common.h"
+  },
+  {
+    "path": "source/console.c",
+    "bytes": 14378,
+    "sha256": "96e2698c3bbbf7b23c89e6c1fefe3c7347167a6467948375360092e7356ceb9a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/console.c"
+  },
+  {
+    "path": "source/console.h",
+    "bytes": 1531,
+    "sha256": "8327835d8812badc6ea1b5708ec7efc8937c6e7445ce15a2104e26635d9f9d23",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/console.h"
+  },
+  {
+    "path": "source/coop_room.c",
+    "bytes": 29898,
+    "sha256": "e71b48f850832768b778f373f7e9ae845a491aa1cca59717f43e1a765c4a6911",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/coop_room.c"
+  },
+  {
+    "path": "source/coop_room.h",
+    "bytes": 1967,
+    "sha256": "a955e899a8ef32b81b2729bd34b8a8f39a39ba018a5d8277292b7a86b0112c3c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/coop_room.h"
+  },
+  {
+    "path": "source/crc.c",
+    "bytes": 4052,
+    "sha256": "7711bcc1e41d7250ab2f1720a16775cdf517757b3ace10003c8866d1a8dbbe8f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/crc.c"
+  },
+  {
+    "path": "source/crc.h",
+    "bytes": 1042,
+    "sha256": "965eeeacbe4a465ee9d7be9366b09ec005c8a7c0c10306f0b44ba1621f25354c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/crc.h"
+  },
+  {
+    "path": "source/crypter.c",
+    "bytes": 832,
+    "sha256": "a96d765a22b451fdcf6b408b5eb8e61fc6e6948d2c58dc81e6bd59af768aa3bd",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/crypter.c"
+  },
+  {
+    "path": "source/crypter.h",
+    "bytes": 154,
+    "sha256": "24b154b2d6fc0868c1a98dc00e00e5efccd419c7226917083f42d95701812bff",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/crypter.h"
+  },
+  {
+    "path": "source/cvar.c",
+    "bytes": 12705,
+    "sha256": "f7775c16dab8024761b6cbd1af3f47689338ba3b4873e794043398897926a7e2",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cvar.c"
+  },
+  {
+    "path": "source/cvar.h",
+    "bytes": 4921,
+    "sha256": "175487e31b9cf24aeaae8012b5616b16e3cb783ffb99e60c506573b059b66004",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/cvar.h"
+  },
+  {
+    "path": "source/draw.h",
+    "bytes": 3363,
+    "sha256": "93d3ccdef425f3de059b617fb5a9b713ed4b998f7cb3c323a8be0c4ed0cfb647",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/draw.h"
+  },
+  {
+    "path": "source/entity_effects.h",
+    "bytes": 1477,
+    "sha256": "ffb13eca9d33fa0763274681e18639753dfe3b087805af7ed061b32aa2088872",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/entity_effects.h"
+  },
+  {
+    "path": "source/host.c",
+    "bytes": 22542,
+    "sha256": "d377f847be17ce69e8a3c54f49776c8489413a828073ca839efba82a823c247e",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/host.c"
+  },
+  {
+    "path": "source/host_cmd.c",
+    "bytes": 29866,
+    "sha256": "870045e06d7a1ed00b6b12b4c2a861684742c32ae9129dc9c77c10625ccf1542",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/host_cmd.c"
+  },
+  {
+    "path": "source/images.c",
+    "bytes": 14373,
+    "sha256": "dabe7b6f1e7431cd7de2f6677eb72077e6701036d9a36d25a964340510c39e07",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/images.c"
+  },
+  {
+    "path": "source/images.h",
+    "bytes": 1671,
+    "sha256": "11ea170bdc46cb4e38c0cf85863dd7242f195dd31b6bedfc70d0c9e916c53fd4",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/images.h"
+  },
+  {
+    "path": "source/input.c",
+    "bytes": 9943,
+    "sha256": "481e7b49ef4b1ceaacd1d8d7f56f207df5b2cc0f17105c79f509528f39c07436",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/input.c"
+  },
+  {
+    "path": "source/input.h",
+    "bytes": 3174,
+    "sha256": "6258be9362ee5b4de3100d13a12551d404532213f7d8cb0508af8d5cfae1080c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/input.h"
+  },
+  {
+    "path": "source/keys.c",
+    "bytes": 27703,
+    "sha256": "e397d9f1ea9fd3fac4cf353df989ba892a518ecb21191394ecbaab3852d4cf42",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/keys.c"
+  },
+  {
+    "path": "source/keys.h",
+    "bytes": 5633,
+    "sha256": "9dc5c44e0de894f43a00dfa73042bd7a37cf959695beab57a953f7bb8293507e",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/keys.h"
+  },
+  {
+    "path": "source/mathlib.c",
+    "bytes": 24818,
+    "sha256": "39a00c9f76d6631d0d460104bd052d4dad3ea83b9f967f7a1f0fb3f34cdd44d8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/mathlib.c"
+  },
+  {
+    "path": "source/mathlib.h",
+    "bytes": 9381,
+    "sha256": "bf9f68bdac31922acf0ffa86c6dd9048c0846381478b3af0b6a8b3ce42971575",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/mathlib.h"
+  },
+  {
+    "path": "source/matrixlib.c",
+    "bytes": 22740,
+    "sha256": "f5e4dd116a14cd69ab6a69e75933e59acc1016412580d62561d190586a2ec9ba",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/matrixlib.c"
+  },
+  {
+    "path": "source/menu/menu.c",
+    "bytes": 7371,
+    "sha256": "d665a2d713e357785501ae66a7e4aa40a1a80fa2e37db4e5b2e3cb78ee196415",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu.c"
+  },
+  {
+    "path": "source/menu/menu_accessibility.c",
+    "bytes": 8063,
+    "sha256": "6b07a07024a17699b20b119e4c88418fb9d2f4ea05ebc60829a19b4ff2fb6349",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_accessibility.c"
+  },
+  {
+    "path": "source/menu/menu_audio.c",
+    "bytes": 1923,
+    "sha256": "61c2a42acd61922378c4b77a767bfbd81d5265629baf24711f03aefb96ea19be",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_audio.c"
+  },
+  {
+    "path": "source/menu/menu_bindings.c",
+    "bytes": 5353,
+    "sha256": "a505ddbe6aa64d780d213252b7a26f411652fb18e7d207b5a693b6fdc17da6a1",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_bindings.c"
+  },
+  {
+    "path": "source/menu/menu_bios.c",
+    "bytes": 3197,
+    "sha256": "69c4138e3fd8ea9d1a4a892eb18325eed86c1624c9e0299c489a772b5a77db51",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_bios.c"
+  },
+  {
+    "path": "source/menu/menu_bios.h",
+    "bytes": 5771,
+    "sha256": "f8b6428e9b41575744ce352b5c2f8465c682b7a8b7365ebe7c6191f3be73e5d8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_bios.h"
+  },
+  {
+    "path": "source/menu/menu_configuration.c",
+    "bytes": 2211,
+    "sha256": "67a0865c3210f720bddba02f788f45e9293cafd1649601f52bb8ddcf5afe661f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_configuration.c"
+  },
+  {
+    "path": "source/menu/menu_controls.c",
+    "bytes": 10540,
+    "sha256": "00c4f60231d67efb82391805083d94d9b77b987c42274cc2b769af2edfb71dbe",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_controls.c"
+  },
+  {
+    "path": "source/menu/menu_credits.c",
+    "bytes": 3915,
+    "sha256": "6421927a051c039117afe1837fcbad2deac1f856cd974d3e7802d2b662c7c642",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_credits.c"
+  },
+  {
+    "path": "source/menu/menu_custommaps.c",
+    "bytes": 11186,
+    "sha256": "17d53084a699aa54abeabf09a3a437d3d1ac73e9038287b114efd6377944281d",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_custommaps.c"
+  },
+  {
+    "path": "source/menu/menu_defs.h",
+    "bytes": 12234,
+    "sha256": "c4dacedcd332ed8ffb1857e0e779dac2a7e23332a3a0b064740eb16b98fb45e1",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_defs.h"
+  },
+  {
+    "path": "source/menu/menu_gamesettings.c",
+    "bytes": 7165,
+    "sha256": "11e37d1025ae2f2d19f6628b60cb1ba5faf7b1f5c66bb7dbb290306e250892d4",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_gamesettings.c"
+  },
+  {
+    "path": "source/menu/menu_globaldefs.h",
+    "bytes": 1157,
+    "sha256": "877aa1f867a89a5d29999961a155f93f8303cb2d6c4863ea7364c4e39888934e",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_globaldefs.h"
+  },
+  {
+    "path": "source/menu/menu_helper.c",
+    "bytes": 38240,
+    "sha256": "7c8670f46971774e3a3aeb740545cea5258c12d2da4eea563d5731ad2f0bab00",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_helper.c"
+  },
+  {
+    "path": "source/menu/menu_loadscreen.c",
+    "bytes": 12193,
+    "sha256": "9fff8cf04a826cb91f78424d6872dcab276150abafbbcfe434c2c3e434e2f9c2",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_loadscreen.c"
+  },
+  {
+    "path": "source/menu/menu_loadscreen_tips.h",
+    "bytes": 2078,
+    "sha256": "1780f2c211ecc93caa1bb8eee3183bbff9ccf28e6223949d4b60ccb5fc8f1b23",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_loadscreen_tips.h"
+  },
+  {
+    "path": "source/menu/menu_lobby.c",
+    "bytes": 7308,
+    "sha256": "fdec1265a70b342eb11cd4db072bf68220263e2b2b79065237c4a6b5add23209",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_lobby.c"
+  },
+  {
+    "path": "source/menu/menu_main.c",
+    "bytes": 19124,
+    "sha256": "8cfcae6a56779bdba2a02a635b837c889bfb873d7f6728497b56b47ac1f9243d",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_main.c"
+  },
+  {
+    "path": "source/menu/menu_pause.c",
+    "bytes": 3723,
+    "sha256": "f601de1b3b4c18e08d9ae9c208514f89b38f6b003c1da0254bfdb007e66864a6",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_pause.c"
+  },
+  {
+    "path": "source/menu/menu_stockmaps.c",
+    "bytes": 4148,
+    "sha256": "3bae7b5f7b63ccff26d8fd9f8fcc9627dff2849ccd028ca8574373f52230e804",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_stockmaps.c"
+  },
+  {
+    "path": "source/menu/menu_storage.c",
+    "bytes": 2841,
+    "sha256": "d770323b62c69f5657754eaec3999fc49e40bfb87593b5e303f7ff04039c6366",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_storage.c"
+  },
+  {
+    "path": "source/menu/menu_sys.c",
+    "bytes": 11691,
+    "sha256": "ffa75fbdf5cbcf32c5087970a6648e6ad86e5d870c2b6541a1e4056444c9bf72",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_sys.c"
+  },
+  {
+    "path": "source/menu/menu_video.c",
+    "bytes": 8241,
+    "sha256": "f26b13d0ae3504c0bc668b54f7be7941eb86aeef0209b1742652a5ccb69a2704",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/menu/menu_video.c"
+  },
+  {
+    "path": "source/net_adhoc.h",
+    "bytes": 1302,
+    "sha256": "f081a26bca333127bd74f1389f2f097dea11b43472365bae6072ed88f5d6817a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_adhoc.h"
+  },
+  {
+    "path": "source/net_connect.c",
+    "bytes": 1352,
+    "sha256": "81915ef40513e3c131c827f3cd7aea30a998a23e8892e3ed91835191cd5eaea0",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_connect.c"
+  },
+  {
+    "path": "source/net_connect.h",
+    "bytes": 123,
+    "sha256": "be470ffccd5151ee84092620281710bba63b96d9878d81cad90677b2d1dff63b",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_connect.h"
+  },
+  {
+    "path": "source/net_datagram.c",
+    "bytes": 7171,
+    "sha256": "ddc762634a39b3ff5c1a9af89aaea001a2b9a653db573942d08b461aba424042",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_datagram.c"
+  },
+  {
+    "path": "source/net_datagram.h",
+    "bytes": 448,
+    "sha256": "8f2de98edeb82d84d9821fce02e07d16051b9ff14d9350be5c2acc2dd6dc707b",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_datagram.h"
+  },
+  {
+    "path": "source/net_listener.h",
+    "bytes": 774,
+    "sha256": "30507c7e72f3c96e6ccd7e23382ed75cd3d84d52fef52cd42f856433f70a494c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_listener.h"
+  },
+  {
+    "path": "source/net_loop.c",
+    "bytes": 5238,
+    "sha256": "b063cf1682ec46a7d2d0398b55d0c04a306b170d05bc35fc922ba1e37118c7cf",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_loop.c"
+  },
+  {
+    "path": "source/net_loop.h",
+    "bytes": 1271,
+    "sha256": "b10db09189ec85b36be6b782022b641363678167e8a1cb0b7d6bac98b9090f45",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_loop.h"
+  },
+  {
+    "path": "source/net_room_listing.h",
+    "bytes": 1372,
+    "sha256": "58a023a93193d797fffa5bfe31f03141d39625d1bfe8566c1f1a2ccc0cce68ec",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_room_listing.h"
+  },
+  {
+    "path": "source/net_udp_bsd.c",
+    "bytes": 15693,
+    "sha256": "b77d8ad7f2c4573d2c1d200bf7368193dafb44354c21a7c78437d64446ce368e",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_udp_bsd.c"
+  },
+  {
+    "path": "source/net_udp_platform.h",
+    "bytes": 466,
+    "sha256": "560fc2640dce909836a3160b10ff99486f3adaffdccfafbe33e8a42c40802eb8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_udp_platform.h"
+  },
+  {
+    "path": "source/net_vcr.c",
+    "bytes": 3302,
+    "sha256": "082b832b6e1df546d1bde05fbd8eb6e316f373e33bdaa6e3e45b3bda6baea1d9",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_vcr.c"
+  },
+  {
+    "path": "source/net_vcr.h",
+    "bytes": 1318,
+    "sha256": "3470cd9f42db6859fe5f20882976312455ec331e1ff17dd8b8d236830c765b20",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/net_vcr.h"
+  },
+  {
+    "path": "source/nzportable_def.h",
+    "bytes": 13130,
+    "sha256": "a9081792be66aa0259881d1b5e18de45731d1fa1d6e1e19e9b53e7337e8c657c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/nzportable_def.h"
+  },
+  {
+    "path": "source/platform/sdl/art/nzportable.png",
+    "bytes": 174911,
+    "sha256": "8984101840b023db897229d896fd3a0945e32294da7d38542f5b74b38ed89897",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/art/nzportable.png"
+  },
+  {
+    "path": "source/platform/sdl/compat_sdl.c",
+    "bytes": 1232,
+    "sha256": "17976d98bdd488f4f182848a6c597d3fe45c93a9378a3c64fe7fa468417cf1b8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/compat_sdl.c"
+  },
+  {
+    "path": "source/platform/sdl/gl/gl_api.h",
+    "bytes": 4912,
+    "sha256": "de6078fd0a468ab1efb79ff6c278020bb3f24f5d0b2e025c7be1ca01ebdb6693",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/gl/gl_api.h"
+  },
+  {
+    "path": "source/platform/sdl/gl/gl_hyena.c",
+    "bytes": 46264,
+    "sha256": "e98527ea62f66af936930bfb659d063f6a74a6122c120bd5aa4ee0ba5037627c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/gl/gl_hyena.c"
+  },
+  {
+    "path": "source/platform/sdl/gl/gl_main.h",
+    "bytes": 791,
+    "sha256": "cd21e08b4ea5f24376c5790fd5be6defa57f8216d1f23e3c1a5b61e9e4df65ee",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/gl/gl_main.h"
+  },
+  {
+    "path": "source/platform/sdl/gl/gl_shaders.h",
+    "bytes": 2339,
+    "sha256": "13770261cf60f46678afdf63e7e7b58d7d085c0a22c049a2a1a949dae62a7011",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/gl/gl_shaders.h"
+  },
+  {
+    "path": "source/platform/sdl/gl/gl_vidsdl.c",
+    "bytes": 9253,
+    "sha256": "b8f2ef0ca1184bdfe0f81712d52fadddc6fe0d3fd48fda951665c0a8a7624409",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/gl/gl_vidsdl.c"
+  },
+  {
+    "path": "source/platform/sdl/in_sdl.c",
+    "bytes": 5772,
+    "sha256": "b384a66f691c3715ccd9401d973a76fa7ffcaad31b5268afe74b47599ba8d9b8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/in_sdl.c"
+  },
+  {
+    "path": "source/platform/sdl/model.h",
+    "bytes": 7479,
+    "sha256": "dc6c4030ee9be724ddf3e820aea247f2d8460022307a48ef415890388aeee5c7",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/model.h"
+  },
+  {
+    "path": "source/platform/sdl/modelgen.h",
+    "bytes": 2987,
+    "sha256": "d7f8d7fa8795fbbd89da2399675c39648bc9b91aee10a3cec7905ea99b9678e3",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/modelgen.h"
+  },
+  {
+    "path": "source/platform/sdl/music.h",
+    "bytes": 378,
+    "sha256": "8bae7b034aec6527317aed2be08d7510f024d75c7e38ed8535446b2b3ad6bccd",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/music.h"
+  },
+  {
+    "path": "source/platform/sdl/music_sdl.c",
+    "bytes": 1907,
+    "sha256": "c7ed79464d42a7357d2310f58f60105096fbb967f796f95f9b96a418bb9351ce",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/music_sdl.c"
+  },
+  {
+    "path": "source/platform/sdl/net.h",
+    "bytes": 9589,
+    "sha256": "b0cbf43ea571a09de460cd14c8a5f23aee091ba65faec4c5704ac28fa696e17f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/net.h"
+  },
+  {
+    "path": "source/platform/sdl/net_bsd.c",
+    "bytes": 2099,
+    "sha256": "db6f08f58b873879c864c4a024cc457028f281ef6b573561cb78189c3587968a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/net_bsd.c"
+  },
+  {
+    "path": "source/platform/sdl/net_dgrm.c",
+    "bytes": 25817,
+    "sha256": "fb9ae82544b596c10b8fd666bc339a7f71c4757d76fd8ea9885aa24ef24fb79a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/net_dgrm.c"
+  },
+  {
+    "path": "source/platform/sdl/net_dgrm.h",
+    "bytes": 1319,
+    "sha256": "535ee1229f68dab1dd80c5bbdc2a472717632fb823530242ca4a4eb4ff1e6df9",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/net_dgrm.h"
+  },
+  {
+    "path": "source/platform/sdl/net_main.c",
+    "bytes": 19839,
+    "sha256": "f5532690b50a36db50e608dc26bd4b0063ccbe413b7af0a5ee2fbd6c47800dc6",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/net_main.c"
+  },
+  {
+    "path": "source/platform/sdl/net_udp.h",
+    "bytes": 1702,
+    "sha256": "ee51d4b958ab7478421abce51257011a6d9b8fa5118797cc294ed13cf788b9c0",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/net_udp.h"
+  },
+  {
+    "path": "source/platform/sdl/net_udp_sdl.c",
+    "bytes": 1852,
+    "sha256": "2894f30c4f084f09013199f0b383d972035ba7262169abfca177a008fa24a3a1",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/net_udp_sdl.c"
+  },
+  {
+    "path": "source/platform/sdl/platform_def.h",
+    "bytes": 97,
+    "sha256": "5769e86accf740ead508ec3d29be96f37e5a2911af9b22305c77f3dd60cea5c8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/platform_def.h"
+  },
+  {
+    "path": "source/platform/sdl/r_local.h",
+    "bytes": 7924,
+    "sha256": "d3db7ed293df1458e73711698a8df8e1631c98e30b05bac45eca18400a9c9b6d",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/r_local.h"
+  },
+  {
+    "path": "source/platform/sdl/r_shared.h",
+    "bytes": 4788,
+    "sha256": "56f280b1a52c3899935e3e231b217d2fdaa4e2545a915e5145427b04776344bd",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/r_shared.h"
+  },
+  {
+    "path": "source/platform/sdl/render.h",
+    "bytes": 4857,
+    "sha256": "c3f90709abd94979c12e676e2e3368cec281e70c3ddae54fe21487ac035790e4",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/render.h"
+  },
+  {
+    "path": "source/platform/sdl/sdl_local.h",
+    "bytes": 458,
+    "sha256": "d359a518ac151aaad7137b0f7e0fade87273982b4a88a451882a4b5489b9a140",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/sdl_local.h"
+  },
+  {
+    "path": "source/platform/sdl/snd_sdl.c",
+    "bytes": 3656,
+    "sha256": "c815b56e90132a9f89f607c45194f16b410a9d3a8331a7551c87f21b75b123d7",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/snd_sdl.c"
+  },
+  {
+    "path": "source/platform/sdl/sys.h",
+    "bytes": 2258,
+    "sha256": "5308f119a5b7e6e58e6acc259e5d9754ce1cf426792453be93b2f22f9c1d7214",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/sys.h"
+  },
+  {
+    "path": "source/platform/sdl/sys_sdl.c",
+    "bytes": 21436,
+    "sha256": "fec2be9ecff62cdffc128495f797f2c8b7cda514633190bf5320a6409a387389",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/platform/sdl/sys_sdl.c"
+  },
+  {
+    "path": "source/protocol.h",
+    "bytes": 9751,
+    "sha256": "40dd95a8ad1d93572609acaf5cb57894e80bcacffe9d9350200f48330b055476",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/protocol.h"
+  },
+  {
+    "path": "source/qcvm/cJSON.c",
+    "bytes": 80349,
+    "sha256": "a21cbf5308d1bede1802645d330400cf48c3b00169bc677585fb7fd681baf020",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/cJSON.c"
+  },
+  {
+    "path": "source/qcvm/cJSON.h",
+    "bytes": 16394,
+    "sha256": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/cJSON.h"
+  },
+  {
+    "path": "source/qcvm/pr_cmds.c",
+    "bytes": 126243,
+    "sha256": "d579d68882b0f97a4f977f07ca220e6b9b8f3967cba0cb0c5b5591265e6ccd74",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/pr_cmds.c"
+  },
+  {
+    "path": "source/qcvm/pr_comp.h",
+    "bytes": 6457,
+    "sha256": "c9581085f3d31e2158a7a23f68a5159c189394c55790e57c8b8781a25cbd6a16",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/pr_comp.h"
+  },
+  {
+    "path": "source/qcvm/pr_edict.c",
+    "bytes": 36254,
+    "sha256": "7a81dd06c8743f86a33ff7c99fcc2cc1b4228c64f68c695ae4b590672e05e749",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/pr_edict.c"
+  },
+  {
+    "path": "source/qcvm/pr_exec.c",
+    "bytes": 14538,
+    "sha256": "8b85c424e015e0d8c74a8e66b9650d00fa5f6c171771f1dc671604f1d96410c4",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/pr_exec.c"
+  },
+  {
+    "path": "source/qcvm/pr_json.c",
+    "bytes": 12666,
+    "sha256": "351403c437150c6cd7db6b56a6fcbfe630323fdde82e83fda9954446346b119d",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/pr_json.c"
+  },
+  {
+    "path": "source/qcvm/pr_vm.h",
+    "bytes": 9292,
+    "sha256": "4f837f2523f69ed2d407d74e0197d83423e15f0c46a9b120e090478a61a701d0",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/pr_vm.h"
+  },
+  {
+    "path": "source/qcvm/progdefs.h",
+    "bytes": 3297,
+    "sha256": "5c656f093ec3012bb39680be4fe4d15f2af0422206f758b9efcc3692effeb78a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/progdefs.h"
+  },
+  {
+    "path": "source/qcvm/progs.h",
+    "bytes": 5945,
+    "sha256": "758806939d27fd48a9d527fded31948bf908535c69926a826820c8033c7426e4",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/qcvm/progs.h"
+  },
+  {
+    "path": "source/render/r_alias_lerp.h",
+    "bytes": 1183,
+    "sha256": "4c31b93dc789f297ddbb7298645663e299e819607cf7dabede7c09b34b5ed96b",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_alias_lerp.h"
+  },
+  {
+    "path": "source/render/r_color_quantization.c",
+    "bytes": 10652,
+    "sha256": "ebe618854f85def4ef027d6286be591034ff7b6fc1a50d1582f6c0c2d8361226",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_color_quantization.c"
+  },
+  {
+    "path": "source/render/r_color_quantization.h",
+    "bytes": 1202,
+    "sha256": "0506f97e49404671c5183dee21849db913df9977192764f951b288e7baf3100f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_color_quantization.h"
+  },
+  {
+    "path": "source/render/r_config.h",
+    "bytes": 1047,
+    "sha256": "0e11ac39788d0af6dba838c13d1aebb827c46fac06d5836fdd3f959e7244d8da",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_config.h"
+  },
+  {
+    "path": "source/render/r_decals.c",
+    "bytes": 19333,
+    "sha256": "bf7fd6f9225599f5c3b4444f2457f245a65a784213693d889e76f3d190ecb88c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_decals.c"
+  },
+  {
+    "path": "source/render/r_draw.c",
+    "bytes": 11371,
+    "sha256": "68c5ffdf7b8bf1f423dd4cc3264277d21c78633061d39d1ebcd381dc94340054",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_draw.c"
+  },
+  {
+    "path": "source/render/r_dxt.c",
+    "bytes": 36701,
+    "sha256": "a1e9e65549a567103016a04863a6a1aae34d7986b6abfabff33a52cd2da36d1a",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_dxt.c"
+  },
+  {
+    "path": "source/render/r_dxt.h",
+    "bytes": 1206,
+    "sha256": "74c8af8b3546d753ffcbd89cd4446ed0219933d6e5531dc622d322a66161d527",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_dxt.h"
+  },
+  {
+    "path": "source/render/r_entity_fragments.c",
+    "bytes": 5144,
+    "sha256": "ce32de4036a34baf0f9591b97807b00b1c9f09738bbb3deadb3cd0d4499e1f19",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_entity_fragments.c"
+  },
+  {
+    "path": "source/render/r_entity_fragments.h",
+    "bytes": 1186,
+    "sha256": "8d86c83b4d3dccb33a63ce95a6a1764c8e91aa716b73ad2036bdc3dc98a4fce2",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_entity_fragments.h"
+  },
+  {
+    "path": "source/render/r_fog.c",
+    "bytes": 11679,
+    "sha256": "77e6c5f0074b2b820d31c5b4aca3e81f5d6cfe8f40072c15bf5b4c3aa41d995c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_fog.c"
+  },
+  {
+    "path": "source/render/r_fog.h",
+    "bytes": 1206,
+    "sha256": "bf49f9faaab316aebf3ca34d26a1c0af56ca9d1fc9f5e7f7e0e2f3cf0120b8cd",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_fog.h"
+  },
+  {
+    "path": "source/render/r_fov.h",
+    "bytes": 2500,
+    "sha256": "3c8179c92de507a47c0e8117c2006f0aa9083d35b31bd3834bb0fe79b58a262f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_fov.h"
+  },
+  {
+    "path": "source/render/r_hud.c",
+    "bytes": 120059,
+    "sha256": "c3ea31ab40eb25ef43c3df07bc4f2d2051928b5d664ed3f3388d57d9a45d48da",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_hud.c"
+  },
+  {
+    "path": "source/render/r_hud.h",
+    "bytes": 2729,
+    "sha256": "b10a5ab64817970be798309753337212c72406c34596770c1dfb07da5b8a2ab2",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_hud.h"
+  },
+  {
+    "path": "source/render/r_hyena.h",
+    "bytes": 8468,
+    "sha256": "f032e98b559c3e6c84c3a3245be507555dd5d9fd0c394d8960a6e17521301864",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_hyena.h"
+  },
+  {
+    "path": "source/render/r_light.c",
+    "bytes": 16960,
+    "sha256": "0712b769c78cf6809c30849e68c486a1b79ecdf5511d01ef0feef87650a0d5c7",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_light.c"
+  },
+  {
+    "path": "source/render/r_light.h",
+    "bytes": 1753,
+    "sha256": "d98fb5f30e2d01b29d5eadf7d2d08c5f218e81cd5a8b2a3719696d81e26a0569",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_light.h"
+  },
+  {
+    "path": "source/render/r_local.h",
+    "bytes": 6657,
+    "sha256": "729b60591f8443f75faffbec78279337ee4ff64aed02049969889deee73285d5",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_local.h"
+  },
+  {
+    "path": "source/render/r_main.c",
+    "bytes": 52541,
+    "sha256": "1ed2548187e65fab0b8c267bbcb4038757d08822518331e418c38a2e907b0d7d",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_main.c"
+  },
+  {
+    "path": "source/render/r_main.h",
+    "bytes": 4054,
+    "sha256": "a5bddd3f205d0e689f374cea3ef87f5b0148a589f1d052bef34db5475e347827",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_main.h"
+  },
+  {
+    "path": "source/render/r_mdl.c",
+    "bytes": 21692,
+    "sha256": "9fc37fdfcfd7c6129f46ae4685686393e8ce28de932cbb69c3f4a2b6ef4cf08f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_mdl.c"
+  },
+  {
+    "path": "source/render/r_mdl.h",
+    "bytes": 2824,
+    "sha256": "1f3193323fa7bad85a0284a19fcb4233f184ea1d3f7d6e60be30c74571e726d4",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_mdl.h"
+  },
+  {
+    "path": "source/render/r_mesh.c",
+    "bytes": 9628,
+    "sha256": "e94fb843163f4829d0c6c1cc5c06cb5841e2e2e9aa69d9c461fded6f04ecf245",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_mesh.c"
+  },
+  {
+    "path": "source/render/r_misc.c",
+    "bytes": 6187,
+    "sha256": "61e2a2c89d5bdea374fa9e1dc3a2e36b74cb0f68a7af8b1523382bd2300174dc",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_misc.c"
+  },
+  {
+    "path": "source/render/r_model.c",
+    "bytes": 37487,
+    "sha256": "27a8c341651c24415ba9ed028eee48403dc798d5dc2992dbc092d65b99cf3e56",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_model.c"
+  },
+  {
+    "path": "source/render/r_model.h",
+    "bytes": 9964,
+    "sha256": "b5fa766dc7d41b9308c9fdf7c40a2d7f0df514ab0cb458363c492277e718f51d",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_model.h"
+  },
+  {
+    "path": "source/render/r_model_hardware.c",
+    "bytes": 33258,
+    "sha256": "a626e7c7679053b9b22294b056d17524c38bd8c883c2628df839e87296cd5e6f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_model_hardware.c"
+  },
+  {
+    "path": "source/render/r_model_local.h",
+    "bytes": 1265,
+    "sha256": "7376d2c39f46a1c4492cec4bb6007daa9f89026503a555e3ec8620d6e909bccd",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_model_local.h"
+  },
+  {
+    "path": "source/render/r_model_soft.c",
+    "bytes": 16854,
+    "sha256": "8b8495c51c3855c09be8ab459108e31534279949e7c3dff77128d4cf870f89ee",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_model_soft.c"
+  },
+  {
+    "path": "source/render/r_model_soft.h",
+    "bytes": 8282,
+    "sha256": "814fbdee8cb11aeb7a90317faab11f796ec35c9d4cf04065d80daf83b13f1f43",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_model_soft.h"
+  },
+  {
+    "path": "source/render/r_modelgen.h",
+    "bytes": 3101,
+    "sha256": "af1eaf6faff1733cdb4711edd50168a71fa577f33c1024d1d358675c4ab58a52",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_modelgen.h"
+  },
+  {
+    "path": "source/render/r_modelgen_soft.h",
+    "bytes": 3084,
+    "sha256": "5a6d9de6e4f7174b2943c8deaf3906824a9cade1afd31cf5f2c82dfc05503b42",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_modelgen_soft.h"
+  },
+  {
+    "path": "source/render/r_particles.c",
+    "bytes": 103421,
+    "sha256": "7a34e4a6e14ffabc6d9f7f0a7b66961ff6927246c8f4da1a6934381bb430dee5",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_particles.c"
+  },
+  {
+    "path": "source/render/r_particles.h",
+    "bytes": 2645,
+    "sha256": "4853f8525fccd8bab6e3b4e36ac5ed45e8cc3b7ffe86e957e4e3089441956bf8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_particles.h"
+  },
+  {
+    "path": "source/render/r_pixels.c",
+    "bytes": 9822,
+    "sha256": "feaff310dc16a65a5329a19eb5a4e395971500eccf845a5495d107ea9b19bf8e",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_pixels.c"
+  },
+  {
+    "path": "source/render/r_pixels.h",
+    "bytes": 2874,
+    "sha256": "2f00210225b69528c23e9a99c21610d92ed999b4834b3f84ac744eddbda3c022",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_pixels.h"
+  },
+  {
+    "path": "source/render/r_screen.c",
+    "bytes": 23675,
+    "sha256": "2135aa80f3682ec0e2e86ee1de3b47d98f813df8840fa4dd052893d0a2d4ff17",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_screen.c"
+  },
+  {
+    "path": "source/render/r_sky.c",
+    "bytes": 10917,
+    "sha256": "7f41f3e4365f9859f104506272697ca6de566b3edb9efa45cf339286e31161d5",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_sky.c"
+  },
+  {
+    "path": "source/render/r_sky.h",
+    "bytes": 1252,
+    "sha256": "0518b31506fdf38988a7ffe7e2facc670981dbf03bb297df2548d9fc49b61b11",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_sky.h"
+  },
+  {
+    "path": "source/render/r_surf.c",
+    "bytes": 23228,
+    "sha256": "cccfa7c66c2bb8867aad95c625991cf766aa4304f1c45d346a0279aea5a305da",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_surf.c"
+  },
+  {
+    "path": "source/render/r_surface.c",
+    "bytes": 3871,
+    "sha256": "bcaad5ab4966fa207a799c98f9bfd987a1ee7df9e9d9a3ed3c6bd57108d08a4d",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_surface.c"
+  },
+  {
+    "path": "source/render/r_surface.h",
+    "bytes": 2607,
+    "sha256": "2f88d258f8d305b275299cd7c08e60ec0e1351bd48ca9cf703a1269e78a10088",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_surface.h"
+  },
+  {
+    "path": "source/render/r_test.c",
+    "bytes": 3371,
+    "sha256": "4d68a9cf8faa986e41448945f23e51339914792bc67ce4fe84a4e66c638a8e10",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_test.c"
+  },
+  {
+    "path": "source/render/r_texture.c",
+    "bytes": 17950,
+    "sha256": "c06bc3370b6bf98ab11ccfa196e95f0f83df34040e30922ce5d81c8dc6fe559c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_texture.c"
+  },
+  {
+    "path": "source/render/r_texture.h",
+    "bytes": 2655,
+    "sha256": "23635f241a9a0309ce603c83026ec96deda218b3ecf203e1771bbcc677dc5395",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_texture.h"
+  },
+  {
+    "path": "source/render/r_touch.c",
+    "bytes": 21538,
+    "sha256": "84b0d3ab498f46b4666bbffccf1930d48300c28568a6cca253a20b0592ad3822",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_touch.c"
+  },
+  {
+    "path": "source/render/r_types.h",
+    "bytes": 4982,
+    "sha256": "4d38d40a12fc696e024d19062503c84a275ce1a1f5b08a4b4e786419fd36bfe7",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_types.h"
+  },
+  {
+    "path": "source/render/r_warp.c",
+    "bytes": 7107,
+    "sha256": "cba78ea77faf87dbceed74216d0dae3994da874d0be0dfc917219ef82e24b0bc",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_warp.c"
+  },
+  {
+    "path": "source/render/r_warp_sin.h",
+    "bytes": 3183,
+    "sha256": "4c2805707a29602a3ed3a895f89c104f16086624efa82ec9a8aadca191e1d32f",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_warp_sin.h"
+  },
+  {
+    "path": "source/render/r_world.c",
+    "bytes": 29836,
+    "sha256": "d07c9d41e929aba8b749ed186b50837f6c997ae61d8d807c05cd2d16b3a483a9",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/render/r_world.c"
+  },
+  {
+    "path": "source/screen.h",
+    "bytes": 2369,
+    "sha256": "1690fa785eaba2af6be72e7c014d9ed31d750f3137ab2326f12f767f80f907f3",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/screen.h"
+  },
+  {
+    "path": "source/server.h",
+    "bytes": 7854,
+    "sha256": "5543fb5b46579b36803f29b931ef6eb2da8a4522ff50f35d450e2645fcb7279e",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/server.h"
+  },
+  {
+    "path": "source/snd_dma.c",
+    "bytes": 28294,
+    "sha256": "42c4cf3607658b6820438a95d87c4a33a2c0dab0667a6fc3e150bcfadcad37a7",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/snd_dma.c"
+  },
+  {
+    "path": "source/snd_mem.c",
+    "bytes": 17461,
+    "sha256": "f922c134e42d95fad8d541df9e62e6b461af0679986a695a860271695062e3ef",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/snd_mem.c"
+  },
+  {
+    "path": "source/snd_mix.c",
+    "bytes": 8374,
+    "sha256": "8be90f836b8807e4f24a0ea583b98461e47cab048c0a86262b13d1ce86737675",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/snd_mix.c"
+  },
+  {
+    "path": "source/snd_music.c",
+    "bytes": 4542,
+    "sha256": "32dddf4285e81aabeecea6f199e34e6c428a1dd48f9d59612ceee140d69bbfe8",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/snd_music.c"
+  },
+  {
+    "path": "source/snd_music.h",
+    "bytes": 1100,
+    "sha256": "a693c87b16439f8721eb2306c0448d05687c4109d7daad236060c5aba67d6755",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/snd_music.h"
+  },
+  {
+    "path": "source/sound.h",
+    "bytes": 5571,
+    "sha256": "a560a3d37dca7ba02655e0fe2b95b895208ea95a03c3cf184c66c3191a4ef0c3",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/sound.h"
+  },
+  {
+    "path": "source/spritegn.h",
+    "bytes": 3700,
+    "sha256": "a154dcc07d2a0459ae9cd41967ef33c49a5ed0963bb09b3e6dce4c4558ceacea",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/spritegn.h"
+  },
+  {
+    "path": "source/startup.c",
+    "bytes": 6492,
+    "sha256": "769a00d0c751bed2124ad4e47fa053286ac349023fd0c712c37d301894032909",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/startup.c"
+  },
+  {
+    "path": "source/startup.h",
+    "bytes": 784,
+    "sha256": "c14f9f57bdbf010a13e404cfac1d32c6c38f4f812ad81b1eab7d387ab8966d1c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/startup.h"
+  },
+  {
+    "path": "source/stb_image.h",
+    "bytes": 250339,
+    "sha256": "9603c0f5f96504755ae93cd32feae53f273fab6d223f773373945382408d0813",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/stb_image.h"
+  },
+  {
+    "path": "source/sv_main.c",
+    "bytes": 58275,
+    "sha256": "51f5897ffb7b2db6965aa1c927e35378d305c7727e06816db3746eeda2f2ae77",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/sv_main.c"
+  },
+  {
+    "path": "source/sv_move.c",
+    "bytes": 12238,
+    "sha256": "72e08f17ed0e0c33561f71fd905534a196a23f3407de1f035b8e70ae7861646c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/sv_move.c"
+  },
+  {
+    "path": "source/sv_phys.c",
+    "bytes": 55617,
+    "sha256": "1de1bc897eb1a5b07669d18515a6e56bd1a6b52897c21726b2ec8b0c8d54752c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/sv_phys.c"
+  },
+  {
+    "path": "source/sv_user.c",
+    "bytes": 13241,
+    "sha256": "f2dd79264cc005e2b56c6f314260edb1a2fd0f555b046686535b327533d7ecf5",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/sv_user.c"
+  },
+  {
+    "path": "source/system.c",
+    "bytes": 5415,
+    "sha256": "0f23ec8d083a333f3c0693da7f5a6b088451a9637986a7274a21a262eb6601c2",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/system.c"
+  },
+  {
+    "path": "source/system.h",
+    "bytes": 1391,
+    "sha256": "35b224f19ad455c190229b06969d43d1cefa30baa05816fcf6687d5cf6a06a30",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/system.h"
+  },
+  {
+    "path": "source/tests/test_handler.c",
+    "bytes": 3205,
+    "sha256": "ed44327e36d2bc4e30a569fcc971e6b72d92cf633238997c2cf5b835396b7272",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/tests/test_handler.c"
+  },
+  {
+    "path": "source/tests/test_handler.h",
+    "bytes": 1799,
+    "sha256": "faa0e3bcce590f83cedef2923961ea678c84f36660fa54ae57fdca5afa295ddb",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/tests/test_handler.h"
+  },
+  {
+    "path": "source/tests/test_map_boot.c",
+    "bytes": 266,
+    "sha256": "c4b2edfc7ce80033da1262143074ee2f30d09bff8ce0ee7ba27d57a8c0fec0fd",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/tests/test_map_boot.c"
+  },
+  {
+    "path": "source/tests/test_pathfind.c",
+    "bytes": 22909,
+    "sha256": "7538b44af8268f24d1967e5a8c43d04a83100e619408c0d6095f30ce8a981830",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/tests/test_pathfind.c"
+  },
+  {
+    "path": "source/tests/test_qcvm.c",
+    "bytes": 17562,
+    "sha256": "ad3b03aaf56ff9439b25f8a4d3a08cea98451efb8916d55694c966a71bee76fe",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/tests/test_qcvm.c"
+  },
+  {
+    "path": "source/tests/test_restart.c",
+    "bytes": 913,
+    "sha256": "166435deece0c41ce9cb42906b2ddfd61cef01c4f386c6f31487f4129d8eb866",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/tests/test_restart.c"
+  },
+  {
+    "path": "source/vid.h",
+    "bytes": 3041,
+    "sha256": "c897489169eb97c371516c4d8c5fe89a3d2cd99a4c178ad9604d5b6dccd780aa",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/vid.h"
+  },
+  {
+    "path": "source/view.c",
+    "bytes": 43730,
+    "sha256": "9b34afdcd8f6fd556b3e053edf3c26e7b3efa3ed96174f6290ce562ccf6ca62c",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/view.c"
+  },
+  {
+    "path": "source/view.h",
+    "bytes": 1122,
+    "sha256": "b979eef36ca2615babae0c6b0de4123449ee8e427f0640cc981bb9defaf08a13",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/view.h"
+  },
+  {
+    "path": "source/wad.c",
+    "bytes": 8714,
+    "sha256": "010277d4ad16661359826c13eff2ec9451cbecc5b2481ffaf37e65e313210e40",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/wad.c"
+  },
+  {
+    "path": "source/wad.h",
+    "bytes": 1863,
+    "sha256": "36877d14a4f7dca55ae159b0ab04fbee755df99c13111879aeb847254fbb46ae",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/wad.h"
+  },
+  {
+    "path": "source/world.c",
+    "bytes": 28353,
+    "sha256": "4485f11e8185eedfd36a939c0654b723fa864918d309784f3c9eaa7710a0bd8b",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/world.c"
+  },
+  {
+    "path": "source/world.h",
+    "bytes": 3585,
+    "sha256": "4274923dac40c4ff18f7cdb0718786c685f575edb7c7f0c46f980ad99e134598",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/world.h"
+  },
+  {
+    "path": "source/zone.c",
+    "bytes": 30515,
+    "sha256": "68d791eb2612cfb01a359888024d1d6ef9eba48f3ef196ef1091bfcb4e914780",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/zone.c"
+  },
+  {
+    "path": "source/zone.h",
+    "bytes": 3590,
+    "sha256": "e07dffe54ca143a989f231ea8711a36294753352155cb6f18a58eb910d952730",
+    "destination": "source-original",
+    "url": "https://raw.githubusercontent.com/nzp-team/vril-engine/e983e288e692a829f38b39d40b22e030a64840a0/source/zone.h"
+  },
+  {
+    "bytes": 80692,
+    "sha256": "607e756460fa0de37d20a7a9181f2de29c97bfb7ce5a0e6c2f548243836cd852",
+    "path": "cJSON.c",
+    "destination": "cjson",
+    "url": "https://raw.githubusercontent.com/DaveGamble/cJSON/6d9f2443ab071f86e5d9b43025a40929ec41c46c/cJSON.c"
+  },
+  {
+    "bytes": 16394,
+    "sha256": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee",
+    "path": "cJSON.h",
+    "destination": "cjson",
+    "url": "https://raw.githubusercontent.com/DaveGamble/cJSON/6d9f2443ab071f86e5d9b43025a40929ec41c46c/cJSON.h"
+  },
+  {
+    "bytes": 1084,
+    "sha256": "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c",
+    "path": "cJSON-LICENSE",
+    "destination": "cjson",
+    "url": "https://raw.githubusercontent.com/DaveGamble/cJSON/6d9f2443ab071f86e5d9b43025a40929ec41c46c/LICENSE"
+  }
+]

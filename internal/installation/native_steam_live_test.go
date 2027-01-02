@@ -452,6 +452,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
 		prepareReHLDSTestContent(t, ctx, id)
 	}
+	if archive && recipe.ID == "nzp" {
+		prepareNZPTestContent(t, ctx, id)
+	}
 	// A server that immediately exceeds its advertised disk minimum is not installable support.
 	if err := manager.checkDisk(ctx, id); err != nil {
 		t.Fatalf("installed volume exceeds the reviewed minimum or cannot be measured: %v", err)
@@ -685,6 +688,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "dmp" {
 		verifyDMPApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "nzp" {
+		verifyNZPApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -830,6 +836,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "dmp" {
 		verifyDMPNormalExit(t, ctx, id, false)
 	}
+	if archive && recipe.ID == "nzp" {
+		verifyNZPNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoNormalExit(t, ctx, id)
 	}
@@ -960,6 +969,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "dmp" {
 		verifyDMPApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "nzp" {
+		verifyNZPApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1092,6 +1104,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "dmp" {
 		verifyDMPNormalExit(t, ctx, id, true)
+	}
+	if archive && recipe.ID == "nzp" {
+		verifyNZPNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoNormalExit(t, ctx, id)

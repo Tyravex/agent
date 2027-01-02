@@ -1,0 +1,63 @@
+{
+  "id": "nzp",
+  "eggKey": "tyravex.nzp.server",
+  "name": "Nazi Zombies: Portable",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "bin/nzp",
+  "directory": ".",
+  "args": [],
+  "init": true,
+  "consoleInput": true,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27500,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex NZP",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "4",
+      "secret": false,
+      "maxBytes": 1,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "name": "MAP_NAME",
+      "default": "ndu",
+      "secret": false,
+      "maxBytes": 48
+    },
+    {
+      "name": "SKILL",
+      "default": "1",
+      "secret": false,
+      "maxBytes": 1,
+      "choices": ["0", "1", "2", "3"]
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopCommand": "quit",
+  "stopTimeoutSeconds": 45,
+  "readyPattern": "[Tyravex] NZP server ready.",
+  "upstream": "https://github.com/nzp-team/vril-engine",
+  "artifact": {
+    "url": "https://github.com/nzp-team/quakec/releases/download/bleeding-edge/standard-nzp-qc.zip",
+    "sha256": "2213c6fcee888371087d5fae430d27c0f1943036024117659fc5b4d9492fbc52",
+    "bytes": 386949,
+    "format": "zip",
+    "maxEntries": 1,
+    "maxUnpackedBytes": 2097152
+  }
+}

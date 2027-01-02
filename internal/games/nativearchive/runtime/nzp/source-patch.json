@@ -1,0 +1,27 @@
+[
+  {
+    "before": "#include <emscripten.h>\n#endif\n\n#define MAX_HANDLES 32\n",
+    "after": "#include <emscripten.h>\n#endif\n\n#include \"tyravex_dedicated_posix.h\"\n\n#define MAX_HANDLES 32\n",
+    "file": "source/platform/sdl/sys_sdl.c"
+  },
+  {
+    "before": "void Sys_Quit(void) { sdl_running = false; }\ndouble Sys_FloatTime(void) { static Uint64 start; Uint64 now = SDL_GetPerformanceCounter(); if (!start) start = now; return (double)(now - start) / SDL_GetPerformanceFrequency(); }\nchar *Sys_ConsoleInput(void) { return NULL; }\nvoid Sys_Sleep(void) { SDL_Delay(1); }\nvoid Sys_HighFPPrecision(void) {}\n",
+    "after": "void Sys_Quit(void) { sdl_running = false; }\ndouble Sys_FloatTime(void) { static Uint64 start; Uint64 now = SDL_GetPerformanceCounter(); if (!start) start = now; return (double)(now - start) / SDL_GetPerformanceFrequency(); }\nchar *Sys_ConsoleInput(void)\n{\n    return cls.state == ca_dedicated ? TyravexDedicatedConsoleInput() : NULL;\n}\nvoid Sys_Sleep(void) { SDL_Delay(1); }\nvoid Sys_HighFPPrecision(void) {}\n",
+    "file": "source/platform/sdl/sys_sdl.c"
+  },
+  {
+    "before": "\tparms.basedir = (char *)base_directory;\n\tCOM_InitArgv(startup.argc, startup.argv);\n\tparms.argc = com_argc;\n\tparms.argv = com_argv;\n",
+    "after": "\tparms.basedir = (char *)base_directory;\n\tCOM_InitArgv(startup.argc, startup.argv);\n    setvbuf(stdout, NULL, _IOLBF, 0);\n    setvbuf(stderr, NULL, _IOLBF, 0);\n    if (COM_CheckParm(\"-dedicated\"))\n        TyravexInitializeDedicatedIO();\n\tparms.argc = com_argc;\n\tparms.argv = com_argv;\n",
+    "file": "source/platform/sdl/sys_sdl.c"
+  },
+  {
+    "before": "\temscripten_set_main_loop(SDL_EngineFrame, 0, 1);\n#else\n\twhile (sdl_running)\n\t\tSDL_EngineFrame();\n\tSDL_ShutdownEngine();\n#endif\n",
+    "after": "\temscripten_set_main_loop(SDL_EngineFrame, 0, 1);\n#else\n\twhile (sdl_running) {\n        if (tyravex_shutdown_requested) {\n            tyravex_shutdown_requested = 0;\n            Sys_Printf(\"[Tyravex] Requested graceful shutdown.\\n\");\n            Cbuf_AddText(\"quit\\n\");\n        }\n        SDL_EngineFrame();\n    }\n\tSDL_ShutdownEngine();\n#endif\n",
+    "file": "source/platform/sdl/sys_sdl.c"
+  },
+  {
+    "file": "source/sv_main.c",
+    "before": "\tCon_DPrintf (\"Server spawned.\\n\");",
+    "after": "\t// Announce readiness only after map entities, baselines and waypoints are loaded.\n\tCon_Printf (\"[Tyravex] NZP server ready.\\n\");"
+  }
+]

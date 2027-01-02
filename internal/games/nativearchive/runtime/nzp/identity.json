@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0-tyravex-io1",
+  "engineCommit": "e983e288e692a829f38b39d40b22e030a64840a0",
+  "cjsonCommit": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+  "quakecCommit": "383b8f75993239396e90d86e400c627bbaf2b249",
+  "assetsCommit": "2a0160faa37b9e5cf538128a7dba8a81621f4ec6",
+  "sourceFileCount": 207,
+  "serverFileCount": 275,
+  "map": {
+    "url": "https://github.com/nzp-team/assets/releases/download/newest/pc-nzp-assets.zip",
+    "offset": 12594562,
+    "end": 12948975,
+    "archiveBytes": 80449628,
+    "rangeBytes": 354414,
+    "rangeSha256": "662a40909794f94dfee8f79d7e3b0b62857a3f033fd40d2bcda8334eb7235ade",
+    "name": "nzp/maps/ndu.bsp",
+    "compressed": 354340,
+    "bytes": 874476,
+    "sha256": "941b008de351325dead8bd19e93b10a6f607401c4bbcdc81b2c85e5904a8a774",
+    "vendored": {
+      "path": "vendor/ndu-map.zip",
+      "bytes": 373379,
+      "sha256": "11455d282d3f09b7968c2fc3e2f9aa68ffcb6a2d63f30ccf9e312e0d57b7d982"
+    }
+  },
+  "quakec": {
+    "url": "https://github.com/nzp-team/quakec/releases/download/bleeding-edge/standard-nzp-qc.zip",
+    "bytes": 386949,
+    "sha256": "2213c6fcee888371087d5fae430d27c0f1943036024117659fc5b4d9492fbc52",
+    "progsBytes": 1696302,
+    "progsSha256": "fc373c94c67475c822ba91ca5ea3b0d285e9f19ce17f16f0d72aa3e5734180ec",
+    "sourceUrl": "https://codeload.github.com/nzp-team/quakec/zip/383b8f75993239396e90d86e400c627bbaf2b249",
+    "sourceBytes": 1291289,
+    "sourceSha256": "ccdc226b8769f504b52fcc8e67003c1cfae0aefcfb9926512cad28ead0aed2db",
+    "vendored": "vendor/quakec-standard.zip",
+    "vendoredSource": "vendor/quakec-source.zip"
+  }
+}

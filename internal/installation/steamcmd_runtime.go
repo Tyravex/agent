@@ -10,6 +10,7 @@ import (
 	dmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/dmp"
 	"github.com/Tyravex/agent/internal/games/nativearchive/runtime/dotnet10"
 	mcgalaxyRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/mcgalaxy"
+	nzpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/nzp"
 	openmpRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openmp"
 	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
@@ -83,6 +84,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		}
 		if recipe.ID == "assetto-server" {
 			return assettoRuntime.Image
+		}
+		if recipe.ID == "nzp" {
+			return nzpRuntime.Image
 		}
 		if recipe.ID == "dmp" {
 			return dmpRuntime.Image

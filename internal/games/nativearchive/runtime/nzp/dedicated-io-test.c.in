@@ -1,0 +1,39 @@
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include "source/platform/sdl/tyravex_dedicated_posix.h"
+
+int main(void)
+{
+    int channel[2];
+    char oversized[1600];
+    char *line;
+    assert(pipe(channel) == 0);
+    assert(dup2(channel[0], STDIN_FILENO) == STDIN_FILENO);
+    close(channel[0]);
+    TyravexInitializeDedicatedIO();
+    assert(TyravexDedicatedConsoleInput() == NULL);
+    assert(write(channel[1], "sta", 3) == 3);
+    assert(TyravexDedicatedConsoleInput() == NULL);
+    assert(write(channel[1], "tus\r\n", 5) == 5);
+    line = TyravexDedicatedConsoleInput();
+    assert(line && strcmp(line, "status\n") == 0);
+    memset(oversized, 'x', sizeof(oversized));
+    assert(write(channel[1], oversized, sizeof(oversized)) == sizeof(oversized));
+    assert(write(channel[1], "\nquit\n", 6) == 6);
+    line = TyravexDedicatedConsoleInput();
+    assert(line && strcmp(line, "quit\n") == 0);
+    assert(write(channel[1], "bad\0command\nstatus\n", 19) == 19);
+    line = TyravexDedicatedConsoleInput();
+    assert(line && strcmp(line, "status\n") == 0);
+    close(channel[1]);
+    assert(TyravexDedicatedConsoleInput() == NULL);
+    raise(SIGTERM);
+    assert(tyravex_shutdown_requested == 1);
+    tyravex_shutdown_requested = 0;
+    raise(SIGINT);
+    assert(tyravex_shutdown_requested == 1);
+    puts("NZP_POSIX_IO_BOUNDARIES_PASS: partial input, CRLF, overflow, NUL, EOF, SIGTERM, SIGINT");
+    return 0;
+}
