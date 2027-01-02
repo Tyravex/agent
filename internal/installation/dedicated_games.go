@@ -367,6 +367,9 @@ func (m *Manager) stopDedicatedGame(ctx context.Context, id string) error {
 	}
 	p := state.Configuration
 	if usesMinecraftApplicationStop(*p) {
+		if p.Project.SoftwareArtifact.Engine == "spigot" {
+			return m.stopSpigotApplication(ctx, id)
+		}
 		return m.stopNativeGame(ctx, id, "", "stop", 60)
 	}
 	if recipe, ok := nativearchive.Lookup(p.Egg.Key); ok {

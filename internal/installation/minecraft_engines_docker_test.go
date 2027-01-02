@@ -100,6 +100,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "folia" {
 				prepareFoliaAcceptance(t, ctx, node)
 			}
+			if artifact.Engine == "spigot" {
+				prepareSpigotAcceptance(t, ctx, node)
+			}
 			if artifact.Engine == "canvas" {
 				prepareCanvasAcceptance(t, ctx, node)
 			}
@@ -130,6 +133,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "folia" {
 				verifyFoliaAcceptance(t, ctx, node, p.Project.HostPort, false)
 			}
+			if artifact.Engine == "spigot" {
+				verifySpigotAcceptance(t, ctx, node, p.Project.HostPort, false)
+			}
 			if artifact.Engine == "canvas" {
 				verifyCanvasAcceptance(t, ctx, node, p.Project.HostPort, false)
 			}
@@ -144,6 +150,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			}
 			if artifact.Engine == "folia" {
 				verifyFoliaNormalExit(t, ctx, node)
+			}
+			if artifact.Engine == "spigot" {
+				verifySpigotNormalExit(t, ctx, node, "unless-stopped")
 			}
 			if artifact.Engine == "canvas" {
 				verifyCanvasNormalExit(t, ctx, node)
@@ -161,6 +170,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "folia" {
 				verifyFoliaAcceptance(t, ctx, node, p.Project.HostPort, true)
 			}
+			if artifact.Engine == "spigot" {
+				verifySpigotAcceptance(t, ctx, node, p.Project.HostPort, true)
+			}
 			if artifact.Engine == "canvas" {
 				verifyCanvasAcceptance(t, ctx, node, p.Project.HostPort, true)
 			}
@@ -175,6 +187,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			}
 			if artifact.Engine == "folia" {
 				verifyFoliaNormalExit(t, ctx, node)
+			}
+			if artifact.Engine == "spigot" {
+				verifySpigotNormalExit(t, ctx, node, "no")
 			}
 			if artifact.Engine == "canvas" {
 				verifyCanvasNormalExit(t, ctx, node)

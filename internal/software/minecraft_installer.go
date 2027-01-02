@@ -45,7 +45,11 @@ func Prepare(root *os.Root, artifact Artifact) error {
 	defer cancel()
 	command := exec.CommandContext(ctx, "java", args...)
 	command.Dir = root.Name()
-	command.Env = []string{"PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "JAVA_HOME=/opt/java/openjdk", "HOME=" + root.Name(), "LANG=C.UTF-8", "GIT_CONFIG_NOSYSTEM=1", "GIT_TERMINAL_PROMPT=0"}
+	environment, err := minecraftInstallerEnvironment(root.Name())
+	command.Env = environment
+	if err != nil {
+		return err
+	}
 	log, err := NewInstallerLog(root)
 	if err != nil {
 		return err
