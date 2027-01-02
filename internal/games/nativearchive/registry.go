@@ -136,6 +136,9 @@ var assettoConfiguration string
 //go:embed configuration/nzp.py
 var nzpConfiguration string
 
+//go:embed configuration/soldat.py
+var soldatConfiguration string
+
 // LauncherFor embeds only the selected game's adapters. This keeps Windows process arguments
 // below CreateProcess limits and prevents unrelated game modules from entering a service runtime.
 func LauncherFor(recipe Recipe) string {
@@ -151,6 +154,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = assettoConfiguration
 	case "nzp":
 		configuration = nzpConfiguration
+	case "soldat":
+		configuration = soldatConfiguration
 	case "kissmp":
 		configuration = kissmpConfiguration
 	case "cuberite":
@@ -415,6 +420,16 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 	}
 	if r.ID == "nzp" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || !regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,47}$`).MatchString(result["MAP_NAME"])) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+	}
+	if r.ID == "soldat" {
+		if !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) {
+			return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+		}
+		for _, key := range []string{"ADMIN_PASSWORD", "JOIN_PASSWORD"} {
+			if (key == "ADMIN_PASSWORD" || result[key] != "") && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{16,64}$`).MatchString(result[key]) {
+				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+			}
+		}
 	}
 	return result, nil
 }

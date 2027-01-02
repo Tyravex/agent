@@ -1,0 +1,104 @@
+{
+  "id": "soldat",
+  "eggKey": "tyravex.soldat.server",
+  "name": "Soldat",
+  "memoryMb": 512,
+  "diskMb": 512,
+  "binary": "soldatserver2.8.2_1.7.1-steam/soldatserver",
+  "directory": "soldatserver2.8.2_1.7.1-steam",
+  "args": [
+    "-p",
+    "{game}",
+    "-l",
+    "{MAX_PLAYERS}",
+    "-b",
+    "0.0.0.0",
+    "-a",
+    "0",
+    "-s",
+    "0",
+    "-lock",
+    "1"
+  ],
+  "init": true,
+  "consoleInput": false,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 23073,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "admin",
+      "protocol": "tcp",
+      "containerPort": 23073,
+      "hostOffset": 0,
+      "purpose": "admin"
+    },
+    {
+      "name": "files",
+      "protocol": "tcp",
+      "containerPort": 23083,
+      "hostOffset": 10,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Soldat",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "name": "GAME_MODE",
+      "default": "3",
+      "secret": false,
+      "maxBytes": 1,
+      "choices": ["0", "1", "2", "3", "4", "5", "6"]
+    },
+    {
+      "name": "LAN_ONLY",
+      "default": "true",
+      "secret": false,
+      "maxBytes": 5,
+      "choices": ["true", "false"]
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "default": "",
+      "required": true,
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 45,
+  "readyPattern": "Connection for file server started.",
+  "upstream": "https://soldat.pl/en/downloads/",
+  "artifact": {
+    "url": "https://static.soldat.pl/downloads/soldatserver2.8.2_1.7.1.1-steam.zip",
+    "sha256": "cf64efde53c4e92beee79da30f6235232ce146788ef6783974b122fe70eedef8",
+    "bytes": 20754479,
+    "format": "zip",
+    "maxEntries": 220,
+    "maxUnpackedBytes": 67108864
+  },
+  "terminal": true
+}

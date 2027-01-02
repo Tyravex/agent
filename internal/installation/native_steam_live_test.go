@@ -312,6 +312,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if archive && recipe.ID == "soldat" {
+		values["ADMIN_PASSWORD"] = "isolated-soldat-admin-password"
+	}
 	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
 		profile := "rehlds"
 		payload.Catalog.ProfileID = &profile
@@ -454,6 +457,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	if archive && recipe.ID == "nzp" {
 		prepareNZPTestContent(t, ctx, id)
+	}
+	if archive && recipe.ID == "soldat" {
+		prepareSoldatTestContent(t, ctx, id)
 	}
 	// A server that immediately exceeds its advertised disk minimum is not installable support.
 	if err := manager.checkDisk(ctx, id); err != nil {
@@ -691,6 +697,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "nzp" {
 		verifyNZPApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if archive && recipe.ID == "soldat" {
+		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
+	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -839,6 +848,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "nzp" {
 		verifyNZPNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "soldat" {
+		verifySoldatNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoNormalExit(t, ctx, id)
 	}
@@ -972,6 +984,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "nzp" {
 		verifyNZPApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if archive && recipe.ID == "soldat" {
+		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
 	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1107,6 +1122,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "nzp" {
 		verifyNZPNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "soldat" {
+		verifySoldatNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoNormalExit(t, ctx, id)

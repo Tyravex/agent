@@ -67,6 +67,8 @@ def launch(recipe):
         configure_cuberite(directory,replacements,port)
     if recipe["id"] == "beammp":
         configure_beammp(base, directory, replacements, port)
+    if recipe["id"] == "soldat":
+        configure_soldat(base, directory, replacements, port)
     if recipe["id"] == "cs2d":
         configure_cs2d(base, directory, replacements, port)
     if recipe["id"] == "gtac":
