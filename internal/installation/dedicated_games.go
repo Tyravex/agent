@@ -25,6 +25,7 @@ import (
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
+	solaceRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/solace"
 	svenRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/svencoop"
 	"maps"
 	"os"
@@ -113,6 +114,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 			return err
 		}
 		image, label, dockerfile = ecoRuntime.Image, ecoRuntime.Label, ecoRuntime.Dockerfile
+	}
+	if steam, ok := steamgames.Lookup(p.Egg.Key); ok && steam.ID == "solace-crafting" && steam.AppID == 1086950 {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = solaceRuntime.Image, solaceRuntime.Label, solaceRuntime.Dockerfile
 	}
 	if steam, ok := steamgames.Lookup(p.Egg.Key); ok && steam.ID == "svencoop" && steam.AppID == 276060 {
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
@@ -230,6 +237,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 	defer os.RemoveAll(directory)
 	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), dockerfile, 0600); err != nil {
 		return err
+	}
+	if label == solaceRuntime.Label {
+		if err := solaceRuntime.WriteBuildContext(directory); err != nil {
+			return err
+		}
 	}
 	if label == svenRuntime.Label {
 		entries, e := svenRuntime.BuildFiles.ReadDir(".")
@@ -424,6 +436,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 			return err
 		}
 		image = steamgames.RuntimeImage
+		if recipe.ID == "solace-crafting" && recipe.AppID == 1086950 {
+			image = solaceRuntime.Image
+		}
 		if recipe.ID == "svencoop" && recipe.AppID == 276060 {
 			image = svenRuntime.Image
 		}

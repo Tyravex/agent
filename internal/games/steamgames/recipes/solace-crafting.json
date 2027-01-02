@@ -1,0 +1,58 @@
+{
+  "id": "solace-crafting",
+  "eggKey": "tyravex.solacecrafting.server",
+  "name": "Solace Crafting",
+  "appId": 1086950,
+  "memoryMb": 2048,
+  "diskMb": 2048,
+  "binary": "bin/solace-server",
+  "directory": ".",
+  "configuration": "solace-crafting",
+  "args": [],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "tcp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Solace Crafting",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "DESCRIPTION",
+      "default": "",
+      "secret": false,
+      "maxBytes": 256
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "4",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "WORLD_NAME",
+      "default": "Tyravex",
+      "secret": false,
+      "maxBytes": 32
+    }
+  ],
+  "consoleInput": false,
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 90,
+  "readyPattern": "TYRAVEX_SOLACE_READY",
+  "upstream": "https://solacecrafting.com/",
+  "primaryPortRange": {
+    "minimum": 1024,
+    "maximum": 32767
+  }
+}

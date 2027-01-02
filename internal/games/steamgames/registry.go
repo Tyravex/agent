@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/nativeruntime"
+	solaceRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/solace"
 	svenRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/svencoop"
 	"regexp"
 	"strconv"
@@ -195,6 +196,18 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
 		}
 	}
+	if r.ID == "solace-crafting" {
+		if !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`).MatchString(result["WORLD_NAME"]) || !regexp.MustCompile(`^([1-9]|1[0-6])$`).MatchString(result["MAX_PLAYERS"]) || strings.TrimSpace(result["SERVER_NAME"]) == "" {
+			return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+		}
+		for _, key := range []string{"SERVER_NAME", "DESCRIPTION", "WORLD_NAME"} {
+			for _, char := range result[key] {
+				if char < 32 || char == 127 {
+					return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
+				}
+			}
+		}
+	}
 	// World names are file stems, not owner-provided paths or launcher flags.
 	if r.ID == "necesse" && !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`).MatchString(result["WORLD_NAME"]) {
 		return nil, errors.New("STEAM_GAME_CONFIGURATION_INVALID")
@@ -321,6 +334,9 @@ func ConfigurationFile(name string) ([]byte, error) {
 	return configurationFiles.ReadFile("configuration/" + name)
 }
 func LauncherFor(recipe Recipe) string {
+	if recipe.ID == "solace-crafting" && recipe.AppID == 1086950 {
+		return solaceRuntime.Launcher
+	}
 	if recipe.ID == "counter-strike-1-6-vanilla" && recipe.AppID == 90 {
 		handler, err := configurationFiles.ReadFile("configuration/counter_strike16_profile.py")
 		if err != nil {
@@ -402,6 +418,10 @@ func LauncherFor(recipe Recipe) string {
 }
 
 func (r Recipe) InstallScript() string {
+	// Only the pinned non-audio native fixture is allowed; never download the full application.
+	if r.ID == "solace-crafting" && r.AppID == 1086950 {
+		return "python3 -B /opt/tyravex/solace/control/install.py\n"
+	}
 	// This game uses exact server-only depot files. Never fall back to a full app_update download.
 	if r.ID == "svencoop" && r.AppID == 276060 {
 		return "python3 -B -c '" + strings.ReplaceAll(svenRuntime.Installer, "'", "'\"'\"'") + "'\n"

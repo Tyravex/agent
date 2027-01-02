@@ -467,6 +467,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if archive && recipe.ID == "soldat" {
 		prepareSoldatTestContent(t, ctx, id)
 	}
+	if !archive && recipe.ID == "solace-crafting" {
+		prepareSolaceTestContent(t, ctx, id)
+	}
 	if archive && recipe.ID == "tachyon" {
 		prepareTachyonTestContent(t, ctx, id)
 	}
@@ -721,6 +724,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "soldat" {
 		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
 	}
+	if !archive && recipe.ID == "solace-crafting" {
+		verifySolaceApplication(t, ctx, id, payload.Project.HostPort)
+	}
 	if archive && recipe.ID == "tachyon" {
 		verifyTachyonApplication(t, ctx, manager, id, payload.Project.HostPort)
 	}
@@ -890,6 +896,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "soldat" {
 		verifySoldatNormalExit(t, ctx, id)
 	}
+	if !archive && recipe.ID == "solace-crafting" {
+		verifySolaceNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "tachyon" {
 		verifyTachyonNormalExit(t, ctx, id)
 	}
@@ -967,6 +976,12 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteSavedWorld(t, ctx, id)
+	}
+	if !archive && recipe.ID == "solace-crafting" {
+		if err := manager.Install(ctx, payload, values); err != nil {
+			t.Fatalf("SOLACE identified reinstall failed: %v", err)
+		}
+		t.Log("SOLACE_IDENTIFIED_REINSTALL_OK")
 	}
 	if archive && recipe.ID == "tachyon" {
 		if err := manager.Install(ctx, payload, values); err != nil {
@@ -1075,6 +1090,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "soldat" {
 		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
+	}
+	if !archive && recipe.ID == "solace-crafting" {
+		verifySolaceApplication(t, ctx, id, payload.Project.HostPort)
 	}
 	if archive && recipe.ID == "tachyon" {
 		verifyTachyonApplication(t, ctx, manager, id, payload.Project.HostPort)
@@ -1231,6 +1249,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "soldat" {
 		verifySoldatNormalExit(t, ctx, id)
+	}
+	if !archive && recipe.ID == "solace-crafting" {
+		verifySolaceNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "tachyon" {
 		verifyTachyonNormalExit(t, ctx, id)

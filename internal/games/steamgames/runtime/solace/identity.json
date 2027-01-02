@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "appId": 1086950,
+  "buildId": "27525334",
+  "gameVersion": "1.2.4.0",
+  "unityVersion": "6000.4.2f1",
+  "allAudioExcluded": true,
+  "tool": {
+    "url": "https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_3.4.0/DepotDownloader-framework.zip",
+    "sha256": "7419f65efb7eb16b6e56987ed1b76475f29c02475c0016166c84798388e796bc",
+    "bytes": 2661253
+  },
+  "sources": [
+    {
+      "repository": "SteamRE/DepotDownloader",
+      "tag": "DepotDownloader_3.4.0",
+      "commit": "c553ef4d60c00a4f5fd16c9fe017f569001589ff",
+      "url": "https://codeload.github.com/SteamRE/DepotDownloader/tar.gz/c553ef4d60c00a4f5fd16c9fe017f569001589ff",
+      "sha256": "169c45f707f9d14c5c080483244ae8841afe79a8bd3bc113dfe63933a1300247",
+      "bytes": 80431,
+      "filename": "DepotDownloader-source.tar.gz",
+      "files": 34,
+      "notices": [
+        "DepotDownloader-c553ef4d60c00a4f5fd16c9fe017f569001589ff/LICENSE"
+      ]
+    }
+  ],
+  "fileCount": 1124,
+  "unpackedBytes": 663266389
+}

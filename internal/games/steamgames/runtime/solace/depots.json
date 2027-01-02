@@ -1,0 +1,5629 @@
+[
+  {
+    "app": "1086950",
+    "depot": "1086952",
+    "manifest": "4753144436407038694",
+    "files": [
+      {
+        "bytes": 4808,
+        "sha1": "38444fda1321c964152b059eb3ca3696919fdee5",
+        "path": "Solace Crafting.x86_64"
+      },
+      {
+        "bytes": 1657,
+        "sha1": "07befb039ec8676a662301446e093a9004202782",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Achievements.json"
+      },
+      {
+        "bytes": 5027,
+        "sha1": "db83e0af592b16ae2de068a3997b5c4c98f35433",
+        "path": "Solace Crafting_Data/LanguageFiles/af/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/af/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 3976,
+        "sha1": "d0d7065f0b0fdd64b38f6617a0b28996469d79a0",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Buildings.json"
+      },
+      {
+        "bytes": 2470,
+        "sha1": "5ea4acc4baa74148ec70542b4c86e6355e5c16ca",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Crafting.json"
+      },
+      {
+        "bytes": 1316,
+        "sha1": "d13196459319c5df92e9930bcd3c658d98f20c4c",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Enchants.json"
+      },
+      {
+        "bytes": 1388,
+        "sha1": "bf82356b8b9adf99e1ed98849f159ddc89e92a0c",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Entities.json"
+      },
+      {
+        "bytes": 786,
+        "sha1": "79e25cceda762fd75dd51ed3d73f12b21bb33bbc",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Facilities.json"
+      },
+      {
+        "bytes": 5954,
+        "sha1": "5208228be39c29783cffdab2f1136b2118d4c745",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Help.json"
+      },
+      {
+        "bytes": 2172,
+        "sha1": "194632b58097c30ad44c92125c5d9d8acf428cdd",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Interface.json"
+      },
+      {
+        "bytes": 14238,
+        "sha1": "0a0ad50e16e743128fbf2ffb78174aa5a01b7f70",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Items.json"
+      },
+      {
+        "bytes": 19894,
+        "sha1": "e03d1ffd376a77f20e74c85c8f89837429fc1e9d",
+        "path": "Solace Crafting_Data/LanguageFiles/af/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 737,
+        "sha1": "0439f90364bedd85d47a5304f8d5f4ad1e141b9a",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Map.json"
+      },
+      {
+        "bytes": 2568,
+        "sha1": "1ea6ff26615ac76b48cdd5921e86411718693119",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Menus.json"
+      },
+      {
+        "bytes": 12220,
+        "sha1": "5cbdcd32898ad10658603a2bff9b6c6dc7a4bc9a",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Messages.json"
+      },
+      {
+        "bytes": 28279,
+        "sha1": "64e39bb26c7e1f1678fbe02ad5d097a4e113dc61",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Quests.json"
+      },
+      {
+        "bytes": 4533,
+        "sha1": "c90547332d948320701b1c1c155e8525bdb32b0c",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Settings.json"
+      },
+      {
+        "bytes": 704,
+        "sha1": "f7fc1228db0350ebeecd3fb69b56995ff60d15d8",
+        "path": "Solace Crafting_Data/LanguageFiles/af/SkillTrees.json"
+      },
+      {
+        "bytes": 674,
+        "sha1": "2399da329411f970c295568ee191c4e8c634453d",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Skills.json"
+      },
+      {
+        "bytes": 1436,
+        "sha1": "87e3a581f0a2b092fb39000a73c4568a977b9210",
+        "path": "Solace Crafting_Data/LanguageFiles/af/SolaceBuilder.json"
+      },
+      {
+        "bytes": 982,
+        "sha1": "6a80c7ef2a274a87f1023bb281a1f7c2bc8e0d99",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Solaces.json"
+      },
+      {
+        "bytes": 7205,
+        "sha1": "d022d1ef4087b8ea0c9683dc581083cac453bf08",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Start.json"
+      },
+      {
+        "bytes": 1107,
+        "sha1": "bc43cab75189f114ec65b5055873a7eb1c662ceb",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Stats.json"
+      },
+      {
+        "bytes": 6678,
+        "sha1": "eb25135bea15572e4664310d86ea9e88b6c988a9",
+        "path": "Solace Crafting_Data/LanguageFiles/af/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7645,
+        "sha1": "30ff362b9d46fd2747842cb7ea85e450f802e55a",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Templates.json"
+      },
+      {
+        "bytes": 14592,
+        "sha1": "df34fd0ba25e160fa2c93f8e71ae91ce5b020f6b",
+        "path": "Solace Crafting_Data/LanguageFiles/af/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9107,
+        "sha1": "4a2a1a04413cfaf82e3040ef44aa8261f7194f60",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Tooltips.json"
+      },
+      {
+        "bytes": 6107,
+        "sha1": "52bd1e6b0ac0b9e99fca51df6d6ac79aaf9bd3ba",
+        "path": "Solace Crafting_Data/LanguageFiles/af/Towns.json"
+      },
+      {
+        "bytes": 3366,
+        "sha1": "286f6a07e0aaffbcb8c1681ecd001729a40c2806",
+        "path": "Solace Crafting_Data/LanguageFiles/af/WorldSettings.json"
+      },
+      {
+        "bytes": 1948,
+        "sha1": "485312c3f4c642f77183da618a852a393baa35ae",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Achievements.json"
+      },
+      {
+        "bytes": 6686,
+        "sha1": "09f4967eec508114c30d2fe013bda1c812167967",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 5280,
+        "sha1": "de81418b92ce4bf72a19ab412dbed1a506240067",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Buildings.json"
+      },
+      {
+        "bytes": 3079,
+        "sha1": "025c7beb101cb4339db0aec33e44d02d30ff12b9",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Crafting.json"
+      },
+      {
+        "bytes": 1484,
+        "sha1": "8e7a2a62c05b0f3f176cf0c184d14546ff362812",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Enchants.json"
+      },
+      {
+        "bytes": 1726,
+        "sha1": "9f1b0bba309afde45bd63e89156d8b01c44dabca",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Entities.json"
+      },
+      {
+        "bytes": 1065,
+        "sha1": "6288540c91339f66de5b6c92b604a24dcdead317",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Facilities.json"
+      },
+      {
+        "bytes": 8133,
+        "sha1": "cc04071bcde2fabb12d9f2c3780e23ff4bec39c5",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Help.json"
+      },
+      {
+        "bytes": 2585,
+        "sha1": "2194aaee25dbe27e1f29c33f29c52cf920ddf95a",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Interface.json"
+      },
+      {
+        "bytes": 16369,
+        "sha1": "b2dbad946517697446c6f714c7255b38baca014b",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Items.json"
+      },
+      {
+        "bytes": 25091,
+        "sha1": "30cd2e4b7af50dc80cfbfcf2a23ef7aa83a7ef00",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 899,
+        "sha1": "cacdf079a0135af8e1f6b2c53b074c640bbc0007",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Map.json"
+      },
+      {
+        "bytes": 3091,
+        "sha1": "9729d1f99a40dea8ff8c2236604e5754858daff2",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Menus.json"
+      },
+      {
+        "bytes": 15430,
+        "sha1": "718646d74380b03bcc7922fde4876743ae829b49",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Messages.json"
+      },
+      {
+        "bytes": 39031,
+        "sha1": "5646c21fbcd9c47566dbe7d97f8bbe090f484305",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Quests.json"
+      },
+      {
+        "bytes": 5821,
+        "sha1": "4630f0fa77cb230ff3c176d461633efb08ec3e67",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Settings.json"
+      },
+      {
+        "bytes": 814,
+        "sha1": "e080e37a14897978f247c49df065401f511925d7",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/SkillTrees.json"
+      },
+      {
+        "bytes": 858,
+        "sha1": "8744a46bdf8d7a5157edb78e35442e677ca10b86",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Skills.json"
+      },
+      {
+        "bytes": 1794,
+        "sha1": "19164e740f737c42b5e8a0c68adb5412133b1365",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1221,
+        "sha1": "d32225deab3f5d9d2d8c34b736dae13a13c02c32",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Solaces.json"
+      },
+      {
+        "bytes": 9386,
+        "sha1": "a512bc8b735c716f33decb679246cc173531cc18",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Start.json"
+      },
+      {
+        "bytes": 1375,
+        "sha1": "65696435a5e4c8e3374e3636616c8e8397b63659",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Stats.json"
+      },
+      {
+        "bytes": 9609,
+        "sha1": "6f224d256af9d428ddc65975a576d4e72821b429",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/SteamStorePage.txt"
+      },
+      {
+        "bytes": 9766,
+        "sha1": "dc786f28204b9ace1fe9a177ab173e6c8d487e78",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Templates.json"
+      },
+      {
+        "bytes": 18741,
+        "sha1": "c9d6312650dc13c71007a91b93a6a7a68030cb5b",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 13424,
+        "sha1": "a0b40752ef2e17bcd8578c12403ac1e05f93054f",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Tooltips.json"
+      },
+      {
+        "bytes": 8020,
+        "sha1": "eb218096ed45771acfa5cedcfa6a5f147a36b235",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/Towns.json"
+      },
+      {
+        "bytes": 4180,
+        "sha1": "01498988610973872482e46b3f301c7306a1d38d",
+        "path": "Solace Crafting_Data/LanguageFiles/ar/WorldSettings.json"
+      },
+      {
+        "bytes": 2370,
+        "sha1": "60088e6880ec535d9422502f8a42e1af743dfec7",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Achievements.json"
+      },
+      {
+        "bytes": 8323,
+        "sha1": "ed361ff1e7124f25cca371f1853ef9993a080dd9",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 6735,
+        "sha1": "54ddb5910516b7ee220dc0d266f1ca3152b70a83",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Buildings.json"
+      },
+      {
+        "bytes": 3650,
+        "sha1": "9b6600c69f724aa8ca8e8484a410d248632b0f47",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Crafting.json"
+      },
+      {
+        "bytes": 1734,
+        "sha1": "fdbfd5c393feae62a16b00be5be320567e989868",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Enchants.json"
+      },
+      {
+        "bytes": 1860,
+        "sha1": "ce3f15de5ab8e899cfa3e21f8664da4d5c8badad",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Entities.json"
+      },
+      {
+        "bytes": 1365,
+        "sha1": "c3233ab9be1e76428a1e154ae332a74a70cae709",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Facilities.json"
+      },
+      {
+        "bytes": 11590,
+        "sha1": "e69b6723f499ce38c7d90fbaa2ece27e4121c9b1",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Help.json"
+      },
+      {
+        "bytes": 3003,
+        "sha1": "1a1fb58488348f35720f4c68d5342a294caa8102",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Interface.json"
+      },
+      {
+        "bytes": 18967,
+        "sha1": "417c2d13786e1da1bed36a06b7c9f2d44b385ba0",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Items.json"
+      },
+      {
+        "bytes": 30042,
+        "sha1": "42cdaa3ff753fac69e367befc70bc75a45b93f37",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 1050,
+        "sha1": "c4d090cd74f163f914db57dc7f3e8c0b3f63946b",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Map.json"
+      },
+      {
+        "bytes": 3451,
+        "sha1": "241299667f2aa75415a6240e8e7b23cde73f4e64",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Menus.json"
+      },
+      {
+        "bytes": 17445,
+        "sha1": "e4543748d2ebb3d081e8d41ba9153049fa78069e",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Messages.json"
+      },
+      {
+        "bytes": 573,
+        "sha1": "866674bb15fe1e5dd788f35db12be5d93893b914",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Multiplayer.json"
+      },
+      {
+        "bytes": 31949,
+        "sha1": "0f006d6e780e27b25f4d52dd3860ee417fe1b0d0",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Quests.json"
+      },
+      {
+        "bytes": 7814,
+        "sha1": "4a1c1a937baeb30e1315a96367aa800df05988c5",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Settings.json"
+      },
+      {
+        "bytes": 867,
+        "sha1": "c346ddd3f39524da519dd4d7e240679d04f6c117",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/SkillTrees.json"
+      },
+      {
+        "bytes": 856,
+        "sha1": "32f912f39fd5e10aa912a6b1274be18eda3a1667",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Skills.json"
+      },
+      {
+        "bytes": 2003,
+        "sha1": "00388268781f5a0211e56e8d061adf168f241132",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1472,
+        "sha1": "95bef00f51a3f4d00155c03e4831370db135bea6",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Solaces.json"
+      },
+      {
+        "bytes": 11550,
+        "sha1": "8ed8172ac1215c914e3d5082dd6ec2645b3d27fc",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Start.json"
+      },
+      {
+        "bytes": 1796,
+        "sha1": "ae77b44ef22aa0d1cf003449e0131e1a1dd7003b",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Stats.json"
+      },
+      {
+        "bytes": 12022,
+        "sha1": "a97c39dd3878b776e1ff33096fa129253ee3ac8e",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/SteamStorePage.txt"
+      },
+      {
+        "bytes": 10992,
+        "sha1": "ce25c1095079238506ef9db5e66eb2e997cf3f73",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Templates.json"
+      },
+      {
+        "bytes": 11069,
+        "sha1": "11b8bdbf73e37615b5012ef5b2aca61a87c9b3ce",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 14233,
+        "sha1": "4f328c08de61fd8f35f3585c66acf67d73fd737d",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Tooltips.json"
+      },
+      {
+        "bytes": 9002,
+        "sha1": "adbedd21791ad8ebef5336b27fbb6c1398ff60a1",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/Towns.json"
+      },
+      {
+        "bytes": 5484,
+        "sha1": "17e6900819aa64a62ff2743ff9918342475e200c",
+        "path": "Solace Crafting_Data/LanguageFiles/bg/WorldSettings.json"
+      },
+      {
+        "bytes": 1778,
+        "sha1": "7e186c6ac58f493c1ddd0e0ca47865b985240a84",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Achievements.json"
+      },
+      {
+        "bytes": 5472,
+        "sha1": "7b114a6022a663e509bec0a23e5a2b67489ae018",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4705,
+        "sha1": "d8c756a9626efc7543602ccad14ddabd4d8bec65",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Buildings.json"
+      },
+      {
+        "bytes": 2617,
+        "sha1": "8838b324d80f77f84ac889e9dd996b04833be36c",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Crafting.json"
+      },
+      {
+        "bytes": 1352,
+        "sha1": "149c36d63d7f7e3c587b579b0033b65fb6730280",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Enchants.json"
+      },
+      {
+        "bytes": 1415,
+        "sha1": "c49b76d777c714457f8e41e04e69d59d7e8df6a1",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Entities.json"
+      },
+      {
+        "bytes": 842,
+        "sha1": "ef69466ef5957cfc816e664329c0a30d9df5d4ac",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Facilities.json"
+      },
+      {
+        "bytes": 6951,
+        "sha1": "5dad25ec9f89aa2cc669ce751c1f0293c2a8a399",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Help.json"
+      },
+      {
+        "bytes": 2314,
+        "sha1": "209d2a5713c1055693d5fd56018a84309f1b5641",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Interface.json"
+      },
+      {
+        "bytes": 14693,
+        "sha1": "18517ecaf3d99b51417f9f9a339ecc82d0a88b48",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Items.json"
+      },
+      {
+        "bytes": 21268,
+        "sha1": "727a5fe7e1ddc8a8415dc5a4060e5e5200cb509d",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 783,
+        "sha1": "dc89e5e22928522d54f49f7d0a188270f67b4e92",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Map.json"
+      },
+      {
+        "bytes": 2676,
+        "sha1": "528c682fe9dd5cd97b4076432b441158f2eeb1c1",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Menus.json"
+      },
+      {
+        "bytes": 13026,
+        "sha1": "185100cec8307bf14b88d15b00d26bf4c56ae99c",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Messages.json"
+      },
+      {
+        "bytes": 30927,
+        "sha1": "f61f5a3b5cad6398cb1987a2e89be56d0e2d4717",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Quests.json"
+      },
+      {
+        "bytes": 5102,
+        "sha1": "c5a866ab9d13b7b1448f4ed0c22825aca6f7cca3",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Settings.json"
+      },
+      {
+        "bytes": 698,
+        "sha1": "e17a65c33c145e97ea3e79ca9feb4fdeab42cbb5",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/SkillTrees.json"
+      },
+      {
+        "bytes": 735,
+        "sha1": "a26984994285380948dffcb2399664428af037f7",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Skills.json"
+      },
+      {
+        "bytes": 1480,
+        "sha1": "3e241f72693a0e1babdb2202dfec9bbcb5167b4c",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1063,
+        "sha1": "e55228d97a9e8a0774c662616948653d7a608c68",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Solaces.json"
+      },
+      {
+        "bytes": 7559,
+        "sha1": "735d2dd46707d55c982f27cfb109bcd261c68846",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Start.json"
+      },
+      {
+        "bytes": 1135,
+        "sha1": "6d6d4252f6b5acabcb5d978902c3e2de8bd80987",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Stats.json"
+      },
+      {
+        "bytes": 6865,
+        "sha1": "5d9fd03847cdde04fbf9afb7870586c95bc3d901",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7960,
+        "sha1": "d33a12ae729a150b03daa7e43fa033b65ae6ff71",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Templates.json"
+      },
+      {
+        "bytes": 15951,
+        "sha1": "6bcd7466c996ec15701677477e46effc11316f2b",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9898,
+        "sha1": "3d135169b7ea7223afea7e947999296d7b1a24cd",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Tooltips.json"
+      },
+      {
+        "bytes": 6622,
+        "sha1": "87ceca780fb9d956defb95af94667d5caa9e4da4",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/Towns.json"
+      },
+      {
+        "bytes": 3733,
+        "sha1": "b39e463a66e534bfbd929564dc0c0902e2dfcb06",
+        "path": "Solace Crafting_Data/LanguageFiles/ca/WorldSettings.json"
+      },
+      {
+        "bytes": 1727,
+        "sha1": "0b6e9d853b34ebfe7acae63c7dfc7d4873104854",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Achievements.json"
+      },
+      {
+        "bytes": 5286,
+        "sha1": "6fad5039b649c20a63f242febaaf7a826a0304a4",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 5055,
+        "sha1": "4be65d421ded7d6ff52f36d956f9cd9f72159719",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Buildings.json"
+      },
+      {
+        "bytes": 2652,
+        "sha1": "73dba1243b252bc329240213c3627e0da994e296",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Crafting.json"
+      },
+      {
+        "bytes": 1378,
+        "sha1": "30ac26007a01e7bce2afdc8f7e078ed5c7b549fb",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Enchants.json"
+      },
+      {
+        "bytes": 1427,
+        "sha1": "31c40dec44a90b44c33598ce4741fb52a7be0e45",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Entities.json"
+      },
+      {
+        "bytes": 863,
+        "sha1": "a4c413212f7181b5b16d8b1968e9865181fbf7a5",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Facilities.json"
+      },
+      {
+        "bytes": 6327,
+        "sha1": "d14e3138eb5b5be278ab1cf53144006cff943621",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Help.json"
+      },
+      {
+        "bytes": 2241,
+        "sha1": "e0d7c40034b20bb0b848aea5719cc7a9a946bc1c",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Interface.json"
+      },
+      {
+        "bytes": 15196,
+        "sha1": "977e4cda65bdfbeaa6a6cc7b6e75481b9eaa08f7",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Items.json"
+      },
+      {
+        "bytes": 20409,
+        "sha1": "a1bbc78ac86364de77f9547a01fd9f3b84ef0666",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 769,
+        "sha1": "0135bced13d0bf4bbbaa92ce5c8361a883b7d8af",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Map.json"
+      },
+      {
+        "bytes": 2735,
+        "sha1": "0028ee944f31d1ef1f7ad4a8483ca8a1efee5994",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Menus.json"
+      },
+      {
+        "bytes": 12858,
+        "sha1": "a41fcd02956ac13e548a01f4f704d9d4455c57b8",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Messages.json"
+      },
+      {
+        "bytes": 30265,
+        "sha1": "ce0ab63ea4b86cca48d0a1351dcfa91f4ffb8fa8",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Quests.json"
+      },
+      {
+        "bytes": 4867,
+        "sha1": "17ab69948818fc90707a760566547b58ad98df04",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Settings.json"
+      },
+      {
+        "bytes": 714,
+        "sha1": "57f3424c44b98d887b2d441799b47c6e9cde0f65",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/SkillTrees.json"
+      },
+      {
+        "bytes": 754,
+        "sha1": "42a4f18db5813ce0973b0f11c994163c37c4af32",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Skills.json"
+      },
+      {
+        "bytes": 1480,
+        "sha1": "c42d2360750957f298fa2074428e9e46284586e8",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1021,
+        "sha1": "73e0116e60f9fd8616abd83ea88b2bb4de5f9327",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Solaces.json"
+      },
+      {
+        "bytes": 7470,
+        "sha1": "fb01ba90add8518b5ea0728a2f3e2dfdb8f6d77c",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Start.json"
+      },
+      {
+        "bytes": 1156,
+        "sha1": "4401976f0497538a7ad5b36a3611941b9d438941",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Stats.json"
+      },
+      {
+        "bytes": 6966,
+        "sha1": "716ac666ee6ce2993b4f85aac2b8caa3e9e88b44",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8027,
+        "sha1": "ddd722afb7c61b4b83ec94ec124a2f7afbbd1a2c",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Templates.json"
+      },
+      {
+        "bytes": 15557,
+        "sha1": "26987f5b4a4f59715084b17f2a8070efd3ccb274",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9966,
+        "sha1": "cfabfb7c0286836a1ae544584e273fc14a285173",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Tooltips.json"
+      },
+      {
+        "bytes": 6289,
+        "sha1": "e4cc49de426d358ab0d115ef029c83841619bc0b",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/Towns.json"
+      },
+      {
+        "bytes": 3535,
+        "sha1": "c5ca9e1f05be437444f29a3bea601e7796b7e375",
+        "path": "Solace Crafting_Data/LanguageFiles/cs/WorldSettings.json"
+      },
+      {
+        "bytes": 1670,
+        "sha1": "678546800d3c8708742666fb39128c34b56ec42a",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Achievements.json"
+      },
+      {
+        "bytes": 5040,
+        "sha1": "ef8faf032b95f427dfa7635af0838c0866f78092",
+        "path": "Solace Crafting_Data/LanguageFiles/da/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/da/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 3994,
+        "sha1": "17f7bff93999c8f334cc2025827751ae3eb84afd",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Buildings.json"
+      },
+      {
+        "bytes": 2532,
+        "sha1": "7401c9dde82198d73cb123a6940ab941f7ab1a57",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Crafting.json"
+      },
+      {
+        "bytes": 1312,
+        "sha1": "251b6b1a155381e891ac9bc4835764ae083ef207",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Enchants.json"
+      },
+      {
+        "bytes": 1367,
+        "sha1": "1e0d0ee4ed5d812b04a142f02563b83955aecca5",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Entities.json"
+      },
+      {
+        "bytes": 804,
+        "sha1": "958058d3b3cddeed2ece694894aa7c8a40ecf402",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Facilities.json"
+      },
+      {
+        "bytes": 6061,
+        "sha1": "0499b1df4cb79bc4c0dd3a5df8edc04573940203",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Help.json"
+      },
+      {
+        "bytes": 2241,
+        "sha1": "2f852860fe9a4ada8624215f4a113d6ccead45b5",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Interface.json"
+      },
+      {
+        "bytes": 14174,
+        "sha1": "3489bd46051385752c6be1ddff124765af0f2d1c",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Items.json"
+      },
+      {
+        "bytes": 19318,
+        "sha1": "539c473157fcd72c0c54250d07ae7053ae54c5a9",
+        "path": "Solace Crafting_Data/LanguageFiles/da/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 700,
+        "sha1": "8e291ba1edd4a10964191db75e3ff84db5106c2b",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Map.json"
+      },
+      {
+        "bytes": 2583,
+        "sha1": "b9fffbbbfd5806c6bd315bde00bfc234297f7db2",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Menus.json"
+      },
+      {
+        "bytes": 12243,
+        "sha1": "553739f8d4d805e6f2f4ddc0efe9a1331037c8ca",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Messages.json"
+      },
+      {
+        "bytes": 28231,
+        "sha1": "3f8cf43edb914e3c5bf14f1085373b547ee28f7a",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Quests.json"
+      },
+      {
+        "bytes": 4640,
+        "sha1": "ea9ca7a1d773677cc3bbfbb0300ac579606f810d",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Settings.json"
+      },
+      {
+        "bytes": 681,
+        "sha1": "02c7649535518bd7b904249f71e1f9af45f82531",
+        "path": "Solace Crafting_Data/LanguageFiles/da/SkillTrees.json"
+      },
+      {
+        "bytes": 686,
+        "sha1": "92e0a8888548c0f2c480d70fd489bdcc2520afed",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Skills.json"
+      },
+      {
+        "bytes": 1396,
+        "sha1": "df50d0d4cad1a3621bbcdf3fd9bb98c8b57502bd",
+        "path": "Solace Crafting_Data/LanguageFiles/da/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1005,
+        "sha1": "24f4703f1112960c26825582a05bde8be45ef205",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Solaces.json"
+      },
+      {
+        "bytes": 7199,
+        "sha1": "7cbd02196560a1e2c7026c6c1ee4742204153d9e",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Start.json"
+      },
+      {
+        "bytes": 1093,
+        "sha1": "104e56abff8f8212484dff3ed264168f1a995109",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Stats.json"
+      },
+      {
+        "bytes": 6703,
+        "sha1": "f76f575921000a8e70fcb9fc56a0111743f465c8",
+        "path": "Solace Crafting_Data/LanguageFiles/da/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7810,
+        "sha1": "13da5b8720c757d7c02057db1213e039681cd08c",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Templates.json"
+      },
+      {
+        "bytes": 14699,
+        "sha1": "38437eb3d349fdda561c8b881890a2706351cfed",
+        "path": "Solace Crafting_Data/LanguageFiles/da/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 8842,
+        "sha1": "df3dcfe7e2623143bcbbf085fa5073ad12853a1e",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Tooltips.json"
+      },
+      {
+        "bytes": 6162,
+        "sha1": "7c44f789eeadfc36391b44dd27c7d26db6ff5480",
+        "path": "Solace Crafting_Data/LanguageFiles/da/Towns.json"
+      },
+      {
+        "bytes": 3382,
+        "sha1": "ade85f3079f380f79f276f2b7f1f122b7669b8bd",
+        "path": "Solace Crafting_Data/LanguageFiles/da/WorldSettings.json"
+      },
+      {
+        "bytes": 1768,
+        "sha1": "9143b68849a4e9c94672c66688f537253097466c",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Achievements.json"
+      },
+      {
+        "bytes": 5669,
+        "sha1": "041bdbce6f91b0684f94febd86a5d75b1b425f8e",
+        "path": "Solace Crafting_Data/LanguageFiles/de/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/de/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4029,
+        "sha1": "718528df29810f047574d71e7475b70b5424ef81",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Buildings.json"
+      },
+      {
+        "bytes": 2627,
+        "sha1": "1f5501e180c002c9991dfa1e681c1cc712603141",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Crafting.json"
+      },
+      {
+        "bytes": 1347,
+        "sha1": "1a88f05051e298756defff4a03e22afd4faf0865",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Enchants.json"
+      },
+      {
+        "bytes": 1375,
+        "sha1": "7eb6a08b24c4fb1e7d7e2891d7c88cb8ef17fd4c",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Entities.json"
+      },
+      {
+        "bytes": 927,
+        "sha1": "a98740d1ae2bbac6094bbab4f817b124c36ce278",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Facilities.json"
+      },
+      {
+        "bytes": 6788,
+        "sha1": "63bb6aab76953c90f77ba6fecc30f9407193728a",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Help.json"
+      },
+      {
+        "bytes": 2333,
+        "sha1": "e0ece80188001aa8c875ab53dac82af7f6ad9c77",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Interface.json"
+      },
+      {
+        "bytes": 14363,
+        "sha1": "0acec15e0ca557849cb272bd0d146be3ada09d9e",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Items.json"
+      },
+      {
+        "bytes": 21530,
+        "sha1": "a7459dcbd3afa529f38a84dd2449fdad845e8af8",
+        "path": "Solace Crafting_Data/LanguageFiles/de/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 751,
+        "sha1": "f2946d33d78fa42ae1c03415fda1aaf3119175a3",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Map.json"
+      },
+      {
+        "bytes": 2701,
+        "sha1": "349c2677c7594c7027ec3b7f2d4208e058315a92",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Menus.json"
+      },
+      {
+        "bytes": 13363,
+        "sha1": "9f9af8f37797c59f27721df8815165d9a6249547",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Messages.json"
+      },
+      {
+        "bytes": 395,
+        "sha1": "4d6f042bf9ff1507ffca58760551f4394b4ad2f2",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Multiplayer.json"
+      },
+      {
+        "bytes": 31796,
+        "sha1": "73d03800b1fbde482a062ebd1b8422be3645bc73",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Quests.json"
+      },
+      {
+        "bytes": 4860,
+        "sha1": "80d80e1fa4a95a7372200c559a813ba7414ed000",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Settings.json"
+      },
+      {
+        "bytes": 725,
+        "sha1": "1fe1e853790f3e5c19719a13d6aeb8604fa124ec",
+        "path": "Solace Crafting_Data/LanguageFiles/de/SkillTrees.json"
+      },
+      {
+        "bytes": 704,
+        "sha1": "c07c3540863837e1385750b1bf8e1f34a7e39157",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Skills.json"
+      },
+      {
+        "bytes": 1453,
+        "sha1": "9b5018ce470e8666ae3d5131b3be1ecfbb59ce44",
+        "path": "Solace Crafting_Data/LanguageFiles/de/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1041,
+        "sha1": "996b99bf55077e80a5b62308199670b4fa4deb4f",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Solaces.json"
+      },
+      {
+        "bytes": 7672,
+        "sha1": "112fa23a46c9a3cc394bf7e14befaa5859d41feb",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Start.json"
+      },
+      {
+        "bytes": 1292,
+        "sha1": "2a02dd24c0a68e7ecc2401963ee8646f23ff269e",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Stats.json"
+      },
+      {
+        "bytes": 7525,
+        "sha1": "bd096012627b4ff393aa523a16cfb96a10bf36ee",
+        "path": "Solace Crafting_Data/LanguageFiles/de/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8003,
+        "sha1": "bcc9070216ac925a381682bdf9a49b485540b24d",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Templates.json"
+      },
+      {
+        "bytes": 16270,
+        "sha1": "f65580a9c3e99ec511ac993aea792634f7d08f11",
+        "path": "Solace Crafting_Data/LanguageFiles/de/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9801,
+        "sha1": "52f2f6dce7297318c24d5a638c130ab8e3247280",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Tooltips.json"
+      },
+      {
+        "bytes": 6507,
+        "sha1": "9a99401306352c77e473ea695cd7e5fb77bf49ee",
+        "path": "Solace Crafting_Data/LanguageFiles/de/Towns.json"
+      },
+      {
+        "bytes": 3528,
+        "sha1": "f51e0c5bc2c70c34da5ab1233d424e193a25ef7c",
+        "path": "Solace Crafting_Data/LanguageFiles/de/WorldSettings.json"
+      },
+      {
+        "bytes": 2225,
+        "sha1": "c9c0dba18f54c4d56f496f8cb1fc9fd024b491c0",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Achievements.json"
+      },
+      {
+        "bytes": 8992,
+        "sha1": "65186608c1871a03ff493cac9d328c0e72f78f85",
+        "path": "Solace Crafting_Data/LanguageFiles/el/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/el/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 6447,
+        "sha1": "19b2875792a2d34cca60e4651a096d3fc8bdb99f",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Buildings.json"
+      },
+      {
+        "bytes": 3668,
+        "sha1": "029f367aad1aad3f78b18afb46521bbab403bd24",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Crafting.json"
+      },
+      {
+        "bytes": 1733,
+        "sha1": "88c55e87cdac87177305d6dcec1d204913366146",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Enchants.json"
+      },
+      {
+        "bytes": 1999,
+        "sha1": "f6ad26beffbb0fb3cf821b6fa8e5b5308ef4e4e0",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Entities.json"
+      },
+      {
+        "bytes": 1426,
+        "sha1": "6d8645ea360a3a10d8c28acdc3063888804cc32f",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Facilities.json"
+      },
+      {
+        "bytes": 12023,
+        "sha1": "f4f665691801284083a152cae0f21f9cd55ffb06",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Help.json"
+      },
+      {
+        "bytes": 3077,
+        "sha1": "29f1dcc892ecc27e3047d262c206ce0c9a7453d6",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Interface.json"
+      },
+      {
+        "bytes": 19124,
+        "sha1": "4788c73eb5d21207161f7720ad4d2081c0b4dc0c",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Items.json"
+      },
+      {
+        "bytes": 34247,
+        "sha1": "d8e8750fb6958d1965b8eac1c62d52a438491f3d",
+        "path": "Solace Crafting_Data/LanguageFiles/el/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 1056,
+        "sha1": "0425087d6dd81b8a0a4c9fd50eae32a15c9e59bf",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Map.json"
+      },
+      {
+        "bytes": 3512,
+        "sha1": "eea2c17cc99213c4e6f5d042b84bd6c524f1c0b1",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Menus.json"
+      },
+      {
+        "bytes": 19207,
+        "sha1": "02f4f7dc34189b9156236b48290b36f7d05a97b1",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Messages.json"
+      },
+      {
+        "bytes": 55493,
+        "sha1": "b9d33bb29639718c0a781f8d1c32370c20d5201b",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Quests.json"
+      },
+      {
+        "bytes": 7163,
+        "sha1": "7bab295cc7d9bf1e858c19cd992c39a4027abd45",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Settings.json"
+      },
+      {
+        "bytes": 946,
+        "sha1": "30e7935224191f82c0a6865f7ab47088ad1eb343",
+        "path": "Solace Crafting_Data/LanguageFiles/el/SkillTrees.json"
+      },
+      {
+        "bytes": 863,
+        "sha1": "c473abc63e5b62a10bbab393ddda7cfab679d332",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Skills.json"
+      },
+      {
+        "bytes": 2144,
+        "sha1": "4ec70311d9d39f0f1872fa7dc5ede3690a14296a",
+        "path": "Solace Crafting_Data/LanguageFiles/el/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1502,
+        "sha1": "027ed17139c12fadae54b8eb4d9dcc32c3a578eb",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Solaces.json"
+      },
+      {
+        "bytes": 12031,
+        "sha1": "b836daf9b16fa34f5dacc86f3db0d6eb12c95198",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Start.json"
+      },
+      {
+        "bytes": 1569,
+        "sha1": "42967f3e83f60e2007fa6ab33dfe0cf92da470a0",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Stats.json"
+      },
+      {
+        "bytes": 13178,
+        "sha1": "ee694bb2b8d74aad1fe18fc4a687d5bff11b4b97",
+        "path": "Solace Crafting_Data/LanguageFiles/el/SteamStorePage.txt"
+      },
+      {
+        "bytes": 11163,
+        "sha1": "60368d35a223c3a71843c4ae070032a7234328d6",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Templates.json"
+      },
+      {
+        "bytes": 26324,
+        "sha1": "b97987f30000ed6800972df8ea44b6f48b83e347",
+        "path": "Solace Crafting_Data/LanguageFiles/el/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 14749,
+        "sha1": "3a93bc42b6fd35e8429a12d47e392f103f88ee48",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Tooltips.json"
+      },
+      {
+        "bytes": 9850,
+        "sha1": "bb59774c83f98635a831f391716f3f057b2379e3",
+        "path": "Solace Crafting_Data/LanguageFiles/el/Towns.json"
+      },
+      {
+        "bytes": 5052,
+        "sha1": "8bc7c756495dbce8783a533644daa08736ef54f2",
+        "path": "Solace Crafting_Data/LanguageFiles/el/WorldSettings.json"
+      },
+      {
+        "bytes": 1661,
+        "sha1": "b119a3f5286cf38f6dbfa1cbc407e6f8d2515449",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Achievements.json"
+      },
+      {
+        "bytes": 4885,
+        "sha1": "976697041c00d9addd6ec96ac643e03aa99b5ff8",
+        "path": "Solace Crafting_Data/LanguageFiles/en/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/en/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4152,
+        "sha1": "b6099c8aec2db087c29e636a3ccf1fd9a2f98131",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Buildings.json"
+      },
+      {
+        "bytes": 2403,
+        "sha1": "90b03d5fec99b155ab2aba7a367615deabd12527",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Crafting.json"
+      },
+      {
+        "bytes": 1260,
+        "sha1": "5a16fcf3af9139b2dfc4a82f457e226aba735758",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Enchants.json"
+      },
+      {
+        "bytes": 1422,
+        "sha1": "6b3f1139e2ccc8905c0291d8057d7e80233cb7a2",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Entities.json"
+      },
+      {
+        "bytes": 788,
+        "sha1": "d304bb8e847a27c9dd89259193cc5b0b2ec47568",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Facilities.json"
+      },
+      {
+        "bytes": 5688,
+        "sha1": "32259c000c5d6b3292022ebeb258dc1fbdb7c731",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Help.json"
+      },
+      {
+        "bytes": 2110,
+        "sha1": "0b5e8f871a976343e9f1ae869bbc9deb40c94886",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Interface.json"
+      },
+      {
+        "bytes": 14179,
+        "sha1": "59d4ab4e9aa34934991ad7b0fe4406e9183cc680",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Items.json"
+      },
+      {
+        "bytes": 19280,
+        "sha1": "bfef8e8f551e93a7f1dcebf40d6bd4980ebad7b7",
+        "path": "Solace Crafting_Data/LanguageFiles/en/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 732,
+        "sha1": "1ae1d3bbe039b4d46eab891d2e27dd2162e9f031",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Map.json"
+      },
+      {
+        "bytes": 2551,
+        "sha1": "f4c110ac1546d25d4cd8a7a5b9519cefe9b64c65",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Menus.json"
+      },
+      {
+        "bytes": 11652,
+        "sha1": "1fd0885b17cf9bd77944ba13d1fe642bf04f93b4",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Messages.json"
+      },
+      {
+        "bytes": 396,
+        "sha1": "c2cc10030c0cb5b086804ba1bfd98378e4fc3ae0",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Multiplayer.json"
+      },
+      {
+        "bytes": 27345,
+        "sha1": "5ea3c0cf26f7ad361e63a3c6606bb9f1e7bb822a",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Quests.json"
+      },
+      {
+        "bytes": 4420,
+        "sha1": "4033cdea50daa7c22215c730e773699c96a9ecc0",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Settings.json"
+      },
+      {
+        "bytes": 679,
+        "sha1": "7de3f0208a1810562112098c68e7effe9ba2abad",
+        "path": "Solace Crafting_Data/LanguageFiles/en/SkillTrees.json"
+      },
+      {
+        "bytes": 677,
+        "sha1": "673aa24f75c799aadfd6baa56c0146ec1804c088",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Skills.json"
+      },
+      {
+        "bytes": 1415,
+        "sha1": "305031c4290736235cc45513cefe94e15e377028",
+        "path": "Solace Crafting_Data/LanguageFiles/en/SolaceBuilder.json"
+      },
+      {
+        "bytes": 961,
+        "sha1": "a840d5c2170afcd512e0414fc4c98c6650fd372f",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Solaces.json"
+      },
+      {
+        "bytes": 6962,
+        "sha1": "24b37802b052500d0d921b93e34347b8e08e5a5a",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Start.json"
+      },
+      {
+        "bytes": 1054,
+        "sha1": "a6a0146b88f4ca5261395aeee8cd049c01a66a0d",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Stats.json"
+      },
+      {
+        "bytes": 6228,
+        "sha1": "0c78650ebe43c13c59eb1346a2bb4e03320bf4a4",
+        "path": "Solace Crafting_Data/LanguageFiles/en/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7517,
+        "sha1": "0f550f1c0aaeb95991f7408bd7aa0913933469c8",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Templates.json"
+      },
+      {
+        "bytes": 14036,
+        "sha1": "9a7b88a2a7533581b55377fee83753fcc0c01d6b",
+        "path": "Solace Crafting_Data/LanguageFiles/en/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 8487,
+        "sha1": "42efd69b388663c304fd554f59091328c19707e0",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Tooltips.json"
+      },
+      {
+        "bytes": 5912,
+        "sha1": "06c4d1cae4e71ae529fe80ad6db4c37037ea0f5e",
+        "path": "Solace Crafting_Data/LanguageFiles/en/Towns.json"
+      },
+      {
+        "bytes": 3258,
+        "sha1": "a13fc4b26d3072ea9742297965f73698ecc24c58",
+        "path": "Solace Crafting_Data/LanguageFiles/en/WorldSettings.json"
+      },
+      {
+        "bytes": 1817,
+        "sha1": "1992fb98d33d147b4f08439cf39cb11f9f9889f1",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Achievements.json"
+      },
+      {
+        "bytes": 5516,
+        "sha1": "0145c5fa2f722365c729eb4c719ccbfbc345be3b",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4893,
+        "sha1": "d73d4d57b5db70783572f701dd75ab9b08b94b1f",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Buildings.json"
+      },
+      {
+        "bytes": 2689,
+        "sha1": "7a028bae7e6fd45d54d2b8b766d382b11b70477f",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Crafting.json"
+      },
+      {
+        "bytes": 1369,
+        "sha1": "5cdeb607835e27b3fadfbc85421dfe6e6fe3f1c6",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Enchants.json"
+      },
+      {
+        "bytes": 1473,
+        "sha1": "d1922dd982db591f8687ed0b03ca4fb2a485b91b",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Entities.json"
+      },
+      {
+        "bytes": 823,
+        "sha1": "28dcc85bd46e354e400e6adbe1079dd6dbc970aa",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Facilities.json"
+      },
+      {
+        "bytes": 7520,
+        "sha1": "a17c38cad358bcf4678a4c0b53ce3038907b349c",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Help.json"
+      },
+      {
+        "bytes": 2273,
+        "sha1": "874cd8239c097bd114bf728f1b607f2c5dd5e2e5",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Interface.json"
+      },
+      {
+        "bytes": 15306,
+        "sha1": "9a5fdc334315a38c258342757fc4138933dd72fa",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Items.json"
+      },
+      {
+        "bytes": 21655,
+        "sha1": "ef5969ce51ad773814299cd7930f771ad214859c",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 822,
+        "sha1": "7b65067f0ffe1a7c03c1d0badbedb34534de3491",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Map.json"
+      },
+      {
+        "bytes": 2921,
+        "sha1": "1de8934adca6532b8813a079de37b9efafaf01b2",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Menus.json"
+      },
+      {
+        "bytes": 13171,
+        "sha1": "8470f780c4c99382b3e34ff6693a673f0172ae79",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Messages.json"
+      },
+      {
+        "bytes": 31405,
+        "sha1": "605a6bedd47b1b298e32730a573e314561e636cc",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Quests.json"
+      },
+      {
+        "bytes": 4967,
+        "sha1": "fcf3213dea4842066a74614ecc50817daee5f294",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Settings.json"
+      },
+      {
+        "bytes": 722,
+        "sha1": "1d830aae75481ca14f13d15bfc477eb8cc9229a5",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/SkillTrees.json"
+      },
+      {
+        "bytes": 679,
+        "sha1": "f18604b8c9307049d53b4481ea97113a0b96892e",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Skills.json"
+      },
+      {
+        "bytes": 1493,
+        "sha1": "00575b89cc1f2244a5eef146d1d9b4f3de9af11f",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/SolaceBuilder.json"
+      },
+      {
+        "bytes": 999,
+        "sha1": "011bfc7b03d8e1959041d3980093e16c9e8f63fa",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Solaces.json"
+      },
+      {
+        "bytes": 7837,
+        "sha1": "12660b0ea5976a939b764debc0a76f5803810560",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Start.json"
+      },
+      {
+        "bytes": 1209,
+        "sha1": "71c70d1bb7deac583004d94deaacca92a885e933",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8450,
+        "sha1": "4649050048793e7e6a98085ff68bb4bb6ba660c6",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Templates.json"
+      },
+      {
+        "bytes": 15992,
+        "sha1": "5c6c8a22d15f9b7e7aed62a2bcce775c926d8cbe",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 10146,
+        "sha1": "128aaf694fa8e9264a38b72d817666724cf62a8a",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Tooltips.json"
+      },
+      {
+        "bytes": 6661,
+        "sha1": "458c79ae6e70f630db1687bb16efbec48574c5e6",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/Towns.json"
+      },
+      {
+        "bytes": 3305,
+        "sha1": "66fddcb958c6a5559d8eae38ebe4690f3474b4f4",
+        "path": "Solace Crafting_Data/LanguageFiles/es-ES/WorldSettings.json"
+      },
+      {
+        "bytes": 1742,
+        "sha1": "83508075e69998306bd7ecb63ae6d8f229b0dda0",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Achievements.json"
+      },
+      {
+        "bytes": 5222,
+        "sha1": "008b1f59c26c96a0085ac0895f3f1132499dd782",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4886,
+        "sha1": "98c1542017d459798a197397e56a32a3dfdcbe8e",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Buildings.json"
+      },
+      {
+        "bytes": 2577,
+        "sha1": "efcc4db170386cf676cfdb68803decccf715caff",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Crafting.json"
+      },
+      {
+        "bytes": 1359,
+        "sha1": "f1252834976704ad580d572abe36897db3bbf01f",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Enchants.json"
+      },
+      {
+        "bytes": 1436,
+        "sha1": "6d4a07e56d272a2ee08edc8c31d4fa597f508cb9",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Entities.json"
+      },
+      {
+        "bytes": 796,
+        "sha1": "66136eed43ecf478e2a02dbeb3bfa53b5698e747",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Facilities.json"
+      },
+      {
+        "bytes": 6220,
+        "sha1": "f22e6aeece08836c621ae4bbc997d77c13e3ea72",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Help.json"
+      },
+      {
+        "bytes": 2253,
+        "sha1": "4fe3fc3a785b6de4db23cd499763e153cd3c3b3d",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Interface.json"
+      },
+      {
+        "bytes": 14687,
+        "sha1": "7b608a3a7a27ceacc3483a1e64700112650648a5",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Items.json"
+      },
+      {
+        "bytes": 20151,
+        "sha1": "c224bc7647fd18abbd8a434589a57e9f3c199eef",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 765,
+        "sha1": "76fb39f443a06d44aac944da974823e382c0369d",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Map.json"
+      },
+      {
+        "bytes": 2653,
+        "sha1": "d4f42eb46bf52a506d80134525cd420c4a5e50c1",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Menus.json"
+      },
+      {
+        "bytes": 12350,
+        "sha1": "8584a287827dc0b07a4391f607ec35e5c1f10b6e",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Messages.json"
+      },
+      {
+        "bytes": 29125,
+        "sha1": "a075f539388be1b16c0c530c7fda69b76d184809",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Quests.json"
+      },
+      {
+        "bytes": 5012,
+        "sha1": "5ff11dad9fa4376feab2be33091b6cb19dc71ea8",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Settings.json"
+      },
+      {
+        "bytes": 720,
+        "sha1": "7103cf387d0722c5c7610a0f1934e438704b568f",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/SkillTrees.json"
+      },
+      {
+        "bytes": 699,
+        "sha1": "df00f7b9933d67c9c1a5966543d214635909b205",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Skills.json"
+      },
+      {
+        "bytes": 1486,
+        "sha1": "bef14284f50e046dab0227385de9f3bea820578a",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1023,
+        "sha1": "251fe9a23645937e4d1f8c905fc10e3cdc5c503c",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Solaces.json"
+      },
+      {
+        "bytes": 7284,
+        "sha1": "47ae35281d22d7a0983224ad41d99d58a5d0620d",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Start.json"
+      },
+      {
+        "bytes": 1169,
+        "sha1": "e5ae183854edfb8953525bc53134bbe09ec5eafb",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Stats.json"
+      },
+      {
+        "bytes": 6853,
+        "sha1": "a78b00aa52f202812211b04f105f522dd964b92d",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7877,
+        "sha1": "9122fbc2c88d1852af1376ad478a1accd52894d2",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Templates.json"
+      },
+      {
+        "bytes": 15150,
+        "sha1": "311131257c8ac0d21c979c1786b6a231b92c84d8",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 8816,
+        "sha1": "749b738e5acb9115e55f0c39b7bbc0b77a1f24b7",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Tooltips.json"
+      },
+      {
+        "bytes": 6739,
+        "sha1": "dc42881caba4eb9be9deec58bae280b3bc996f81",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/Towns.json"
+      },
+      {
+        "bytes": 3394,
+        "sha1": "e6a8f4053641cf09f712a71a792439fd796c689b",
+        "path": "Solace Crafting_Data/LanguageFiles/fi/WorldSettings.json"
+      },
+      {
+        "bytes": 1842,
+        "sha1": "edaabd116caa9d3777ba3a21d272e4b8db5be4f7",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Achievements.json"
+      },
+      {
+        "bytes": 5894,
+        "sha1": "530eb3c9463c34c0194106e295e2dd2fe2fc5c29",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4631,
+        "sha1": "871f861c5196ad70b5887059b616bed98ee6bfd7",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Buildings.json"
+      },
+      {
+        "bytes": 2652,
+        "sha1": "71175072d435c7c0c9fc9b99a46884d3f045a71a",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Crafting.json"
+      },
+      {
+        "bytes": 1370,
+        "sha1": "593fdcb80686b5a03bf1dc58acf41e0db0966578",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Enchants.json"
+      },
+      {
+        "bytes": 1479,
+        "sha1": "0c8f2386bc0b3751bd9e2fa88c31091d13e7e6b7",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Entities.json"
+      },
+      {
+        "bytes": 916,
+        "sha1": "6c8c5a397a1ac8dc878c691a3718745278512a67",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Facilities.json"
+      },
+      {
+        "bytes": 7438,
+        "sha1": "4f104db7e4297a5f171173e2cfb1c55824a1f589",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Help.json"
+      },
+      {
+        "bytes": 2363,
+        "sha1": "5209a44f5aa9c66d830ebe0f55af6e3af6af7c1b",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Interface.json"
+      },
+      {
+        "bytes": 15208,
+        "sha1": "cc84ea1d7d6396f194dc3eb35bbc656f9e76f964",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Items.json"
+      },
+      {
+        "bytes": 21668,
+        "sha1": "367e1742530977301c9624140af9aa5619db2ab4",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 821,
+        "sha1": "9dd1577bd380fd0c7d1c054d1dac97c466cdad9d",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Map.json"
+      },
+      {
+        "bytes": 2783,
+        "sha1": "e89741a4cb030b95b2da937b0aea2c2189ff9462",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Menus.json"
+      },
+      {
+        "bytes": 13727,
+        "sha1": "7af666c4663e692c2a062890432f858e933ed795",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Messages.json"
+      },
+      {
+        "bytes": 34052,
+        "sha1": "d13d938429f795bb3c2d257609f430e959754a56",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Quests.json"
+      },
+      {
+        "bytes": 5197,
+        "sha1": "e9c7c52c3ed7d9afeb8d7fb99c145ee0a47d283e",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Settings.json"
+      },
+      {
+        "bytes": 708,
+        "sha1": "4a339c73cdf4643cd2b6d11ce68be3860174ad31",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/SkillTrees.json"
+      },
+      {
+        "bytes": 683,
+        "sha1": "44f3203cf4664f2794d5aa29f0341f1a5427f495",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Skills.json"
+      },
+      {
+        "bytes": 1546,
+        "sha1": "802f5afbb9051496bc0ff0dae77f91076223e44d",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1098,
+        "sha1": "2b23f47457c10ef89438e0bf643af12c38416f84",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Solaces.json"
+      },
+      {
+        "bytes": 7929,
+        "sha1": "58b4a2718b547bc91c2593e8f81e847d7f04992f",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Start.json"
+      },
+      {
+        "bytes": 1179,
+        "sha1": "67d29526eeffe9845562c08e07111ff4a48440b6",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Stats.json"
+      },
+      {
+        "bytes": 7893,
+        "sha1": "2f4e45bfd39865e4f8e8c6763d92fccf614137c8",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8337,
+        "sha1": "c213524344d40004c775bfb01b1ed18f77c9dd8a",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Templates.json"
+      },
+      {
+        "bytes": 16715,
+        "sha1": "b7e4fd16360f1f7ead68fca4613946da38f5f96a",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 10346,
+        "sha1": "5948fe6d87792cf68cf31072b9784e769095569d",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Tooltips.json"
+      },
+      {
+        "bytes": 6977,
+        "sha1": "cef9e8fbf525b2b2ea465c6544a2bc05e9a582ef",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/Towns.json"
+      },
+      {
+        "bytes": 3797,
+        "sha1": "fe79ab81ef1e5ea7b4777859c4a33d10e03922d0",
+        "path": "Solace Crafting_Data/LanguageFiles/fr/WorldSettings.json"
+      },
+      {
+        "bytes": 1887,
+        "sha1": "7b84248ea3dbee5925e0f84ceff436ad097f9cea",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Achievements.json"
+      },
+      {
+        "bytes": 6089,
+        "sha1": "c183cb4ca62e1012ab3a582922bfc32399d1bbfa",
+        "path": "Solace Crafting_Data/LanguageFiles/he/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/he/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4955,
+        "sha1": "c2d13a777f15f14ef0ee1fbbd5dd1583ca998eb1",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Buildings.json"
+      },
+      {
+        "bytes": 2820,
+        "sha1": "6c73199cb0277839146829d104268fb71c8d084e",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Crafting.json"
+      },
+      {
+        "bytes": 1481,
+        "sha1": "11b3384f142a08bdfb63453aa526fb86664186bd",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Enchants.json"
+      },
+      {
+        "bytes": 1572,
+        "sha1": "faeac494ba576e27670f28eba8b584454ab6ceaf",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Entities.json"
+      },
+      {
+        "bytes": 1003,
+        "sha1": "80d4e4b223fd2ef8b89cb1643b5d4dbe015a7c08",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Facilities.json"
+      },
+      {
+        "bytes": 7761,
+        "sha1": "013566599076cf6ff23fc12409aeb6016ae7121e",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Help.json"
+      },
+      {
+        "bytes": 2451,
+        "sha1": "586e4121a02ecdb1b95700266765e48107e39fec",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Interface.json"
+      },
+      {
+        "bytes": 15913,
+        "sha1": "eab6c4aeae0f9cb5319f44165b16dfa1d35042ba",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Items.json"
+      },
+      {
+        "bytes": 22585,
+        "sha1": "a6cdd375685b53cd52dd8b6bb5d888a9bf481a1d",
+        "path": "Solace Crafting_Data/LanguageFiles/he/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 847,
+        "sha1": "508ec86f04a8945fea3df128c2d5ffbf9baad4dc",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Map.json"
+      },
+      {
+        "bytes": 2872,
+        "sha1": "8ae9c324c5aaca0447ba2e0764aec969b130b379",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Menus.json"
+      },
+      {
+        "bytes": 13930,
+        "sha1": "4c97e00248dadc169faee620169ee66c3627b6b9",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Messages.json"
+      },
+      {
+        "bytes": 35523,
+        "sha1": "05d3c66e44f9e25ca8cf3d62b16860e2981dcf2d",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Quests.json"
+      },
+      {
+        "bytes": 5413,
+        "sha1": "5344230db61ffbba4237d03930534ca2f010ce0d",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Settings.json"
+      },
+      {
+        "bytes": 731,
+        "sha1": "b5dc272fc75d8383eba0e71c0b1cdc1d43e88567",
+        "path": "Solace Crafting_Data/LanguageFiles/he/SkillTrees.json"
+      },
+      {
+        "bytes": 830,
+        "sha1": "9c6b98285652745d7cfea07a2801ddd3e1b23d70",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Skills.json"
+      },
+      {
+        "bytes": 1719,
+        "sha1": "2c3837a99f8f5c77df56ff543ed4e020731be566",
+        "path": "Solace Crafting_Data/LanguageFiles/he/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1166,
+        "sha1": "365a05f51101911c44eb5bf67f437720389ee351",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Solaces.json"
+      },
+      {
+        "bytes": 8491,
+        "sha1": "99b0aa35e682ddedbbd60fad67b154c16cf24ad1",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Start.json"
+      },
+      {
+        "bytes": 1319,
+        "sha1": "0447516648878e6b1f8efd13683364a2ffabc746",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/he/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8643,
+        "sha1": "0ddaab7362aa1d526e2aa437a732c6f060e4ad45",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Templates.json"
+      },
+      {
+        "bytes": 18285,
+        "sha1": "e4910d994844fa57a035cbd014614c472364c96b",
+        "path": "Solace Crafting_Data/LanguageFiles/he/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 10416,
+        "sha1": "b9a5b85b2ebff74de60334872b85af8f2af15680",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Tooltips.json"
+      },
+      {
+        "bytes": 7110,
+        "sha1": "021a06f89594b5e1ed8ce7c4c59d99d8b171643d",
+        "path": "Solace Crafting_Data/LanguageFiles/he/Towns.json"
+      },
+      {
+        "bytes": 3780,
+        "sha1": "02336b358de1e2275d5e8f680f717ac8d4e6080f",
+        "path": "Solace Crafting_Data/LanguageFiles/he/WorldSettings.json"
+      },
+      {
+        "bytes": 1863,
+        "sha1": "cd37175223c325e10bbd7a7dbbe8fe9c9f654301",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Achievements.json"
+      },
+      {
+        "bytes": 5626,
+        "sha1": "ab61c87e71d43d91f85507730ceb2ef91797888c",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4023,
+        "sha1": "1e029217d4e5c0a11a73c82fe884cf95de1f22d7",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Buildings.json"
+      },
+      {
+        "bytes": 2675,
+        "sha1": "4c0e1eae464e3f52b23331eb001efe300ece31a0",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Crafting.json"
+      },
+      {
+        "bytes": 1373,
+        "sha1": "00b41c7641da9e8b129715a947a907987ef6b9aa",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Enchants.json"
+      },
+      {
+        "bytes": 1417,
+        "sha1": "0b79f5a2336fb51033b891ffb2e6f5b546a9fe0c",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Entities.json"
+      },
+      {
+        "bytes": 907,
+        "sha1": "ae69a57361f351e6d69065d22ef5cdc47b6b517c",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Facilities.json"
+      },
+      {
+        "bytes": 6927,
+        "sha1": "935b72567ffb8a335a75e80632392c2abbc60b3d",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Help.json"
+      },
+      {
+        "bytes": 2313,
+        "sha1": "1c891e9d11df5b69733030e9976d7003c7744701",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Interface.json"
+      },
+      {
+        "bytes": 14214,
+        "sha1": "a2de40e6a37c5096f8981426da60fd9e4de9f97f",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Items.json"
+      },
+      {
+        "bytes": 20501,
+        "sha1": "2df87bcbf4a32bbb1decc256f4a42b63c5ed87fd",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 794,
+        "sha1": "876556b72252366bcce88608aa8ee4ab7082b928",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Map.json"
+      },
+      {
+        "bytes": 2774,
+        "sha1": "7b6dfdc7646109bf6eacb1a66015fa2713205a2c",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Menus.json"
+      },
+      {
+        "bytes": 13116,
+        "sha1": "c295f5eb5e1904388db30a084709f7d08ada2bd1",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Messages.json"
+      },
+      {
+        "bytes": 31999,
+        "sha1": "f567f8bd7709f6ca0cb4883fc669008a6c8c1955",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Quests.json"
+      },
+      {
+        "bytes": 5098,
+        "sha1": "c88f0f01971ae083c5657b5218f5b7416d5c1358",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Settings.json"
+      },
+      {
+        "bytes": 725,
+        "sha1": "a6b84ff7778e82f6a9fb752b43484e028ca4e1f8",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/SkillTrees.json"
+      },
+      {
+        "bytes": 735,
+        "sha1": "0b2e819b15afb71659b9883e406475b06bbb4981",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Skills.json"
+      },
+      {
+        "bytes": 1591,
+        "sha1": "fe558e281cb2f87f885fcd355ab072d09814f9ec",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1010,
+        "sha1": "c072581d7113bc45da3163d6e20049e58f744d2f",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Solaces.json"
+      },
+      {
+        "bytes": 7847,
+        "sha1": "ac191596e56be51061d9a24bf29157ae67030c0c",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Start.json"
+      },
+      {
+        "bytes": 1136,
+        "sha1": "6e99f4fe6bf61db7438e4da81d0deb6b078c594b",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Stats.json"
+      },
+      {
+        "bytes": 7600,
+        "sha1": "eb267e1090d3d16de26a667365baa9f32d23e6cf",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7877,
+        "sha1": "2b07f1e84e97144e32de368c28e2a7651aeeccdc",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Templates.json"
+      },
+      {
+        "bytes": 15751,
+        "sha1": "395cd283a6c71f5d3adb2841391c69a9ecf9858d",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9617,
+        "sha1": "4a6e6a0af530c2f098626c2e6b56cff2bddcbd43",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Tooltips.json"
+      },
+      {
+        "bytes": 6785,
+        "sha1": "c417ab2440ae17b630e541a3a77ed5d3f3fddc06",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/Towns.json"
+      },
+      {
+        "bytes": 3557,
+        "sha1": "046d9e58c65815db35c3a129e14a3d2995453b83",
+        "path": "Solace Crafting_Data/LanguageFiles/hu/WorldSettings.json"
+      },
+      {
+        "bytes": 1768,
+        "sha1": "19ac0e94e58f7ddd72b15646e72fa281cb87e3f8",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Achievements.json"
+      },
+      {
+        "bytes": 5494,
+        "sha1": "1eb37b99082de35100b1fac0910cdeba9b689dc4",
+        "path": "Solace Crafting_Data/LanguageFiles/it/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/it/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 5032,
+        "sha1": "5905418df90bab2f1ea3b16996d92c02da6332b5",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Buildings.json"
+      },
+      {
+        "bytes": 2615,
+        "sha1": "8eb6e38de83874a2f5e5833d167d89e5ab1ebbe7",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Crafting.json"
+      },
+      {
+        "bytes": 1334,
+        "sha1": "6bbbca6a5401b3c5b37b844fc41fe9620fd3e888",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Enchants.json"
+      },
+      {
+        "bytes": 1498,
+        "sha1": "2a84932fabf3ba6c7d87b34dfee3a6c940e223c3",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Entities.json"
+      },
+      {
+        "bytes": 899,
+        "sha1": "38e76dedf8322f48f3ffa297f96b3ccf0524ef07",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Facilities.json"
+      },
+      {
+        "bytes": 6840,
+        "sha1": "f4f9a0597c9e254e872a7940c594ff765d557695",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Help.json"
+      },
+      {
+        "bytes": 2348,
+        "sha1": "f549278ea45e19a3733821c2d3df385e0153a2eb",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Interface.json"
+      },
+      {
+        "bytes": 15157,
+        "sha1": "944953f4b728c3589c641df39032e5795261903c",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Items.json"
+      },
+      {
+        "bytes": 21376,
+        "sha1": "aa9c83fdacfd9b9c4bbc39460f0e4a851d9ca3c1",
+        "path": "Solace Crafting_Data/LanguageFiles/it/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 810,
+        "sha1": "1aee6e8ddcb83c828eb5ed279b8a5b4a05beac2f",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Map.json"
+      },
+      {
+        "bytes": 2671,
+        "sha1": "47ad243450bbf1fc9b9047258d241d1782e6d367",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Menus.json"
+      },
+      {
+        "bytes": 12901,
+        "sha1": "da733fd96228f8f24a4e4172b77b45078a3f84b8",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Messages.json"
+      },
+      {
+        "bytes": 30836,
+        "sha1": "a84d9ffd4ddbbd61ef6abc6990acf6b9af3dadfc",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Quests.json"
+      },
+      {
+        "bytes": 5000,
+        "sha1": "5f33ba0c9fd21d6ef60ce7ac85a9aff99be16cb0",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Settings.json"
+      },
+      {
+        "bytes": 720,
+        "sha1": "a72130938d437cdfdf1098ff370d66486c65c157",
+        "path": "Solace Crafting_Data/LanguageFiles/it/SkillTrees.json"
+      },
+      {
+        "bytes": 719,
+        "sha1": "e1dd2eae8968b6a509345ea269646c23f1f302c5",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Skills.json"
+      },
+      {
+        "bytes": 1493,
+        "sha1": "6d03abbf2bd18b7482d26f9c38941678383144db",
+        "path": "Solace Crafting_Data/LanguageFiles/it/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1037,
+        "sha1": "4777c5c9a3637496a08ae7bb11c379d4844b999d",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Solaces.json"
+      },
+      {
+        "bytes": 7746,
+        "sha1": "57459c3270cad797800ebd688134578f3b3e0f67",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Start.json"
+      },
+      {
+        "bytes": 1134,
+        "sha1": "4d758f533afc3de2210932306ca9a2632448afba",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Stats.json"
+      },
+      {
+        "bytes": 7207,
+        "sha1": "54828940a25dfa3057b5c5cbd6772a97baa8cdd1",
+        "path": "Solace Crafting_Data/LanguageFiles/it/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8427,
+        "sha1": "e72fd0d12a9d3ec6e640d1914c395b1ed425c25c",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Templates.json"
+      },
+      {
+        "bytes": 15953,
+        "sha1": "4b99e85f811fbbc6356df9714c94b9a4f041a45f",
+        "path": "Solace Crafting_Data/LanguageFiles/it/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 10231,
+        "sha1": "c76a153ff68a6ae9ad32e4891d987e27d1a37988",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Tooltips.json"
+      },
+      {
+        "bytes": 6524,
+        "sha1": "f0ca1e398bd96b17c26825affdeef9e20c423499",
+        "path": "Solace Crafting_Data/LanguageFiles/it/Towns.json"
+      },
+      {
+        "bytes": 3751,
+        "sha1": "36ecac62608d241a468269c67b9028a2c1c17d32",
+        "path": "Solace Crafting_Data/LanguageFiles/it/WorldSettings.json"
+      },
+      {
+        "bytes": 1830,
+        "sha1": "007ce3af5b1c344ac3b30feb2c8bc05b00dbc1c4",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Achievements.json"
+      },
+      {
+        "bytes": 5831,
+        "sha1": "57279c0815c4e8ee0095f6109b6816b5567e70eb",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4757,
+        "sha1": "dee856af8223e3f190c43a03720343d17609dcd9",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Buildings.json"
+      },
+      {
+        "bytes": 2642,
+        "sha1": "b88c0580c3916968cb5eb99943cca3d4b84a7d64",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Crafting.json"
+      },
+      {
+        "bytes": 1400,
+        "sha1": "d835c36f42197e3ec8a4b9b1b7258025d070100a",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Enchants.json"
+      },
+      {
+        "bytes": 1637,
+        "sha1": "bd4ce5e637077016a5c284e9da4c0393d21ecf08",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Entities.json"
+      },
+      {
+        "bytes": 1011,
+        "sha1": "762029983f3a870e7886ffa2f8701669453c4ce0",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Facilities.json"
+      },
+      {
+        "bytes": 8068,
+        "sha1": "cee0a2a556ad189c8992cf643b4afe01af7f3cd9",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Help.json"
+      },
+      {
+        "bytes": 2468,
+        "sha1": "83e5e858152cc89ffcc9cd420787cc26fdc089d2",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Interface.json"
+      },
+      {
+        "bytes": 16100,
+        "sha1": "5c326e3e577b2bf344d0db102196f5add8a0887b",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Items.json"
+      },
+      {
+        "bytes": 21508,
+        "sha1": "75e41a2fd7f93a8adf9c6b4f1498b0da185343bd",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 828,
+        "sha1": "458baecf591d91ee644ae6b55e40f6e66f50d115",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Map.json"
+      },
+      {
+        "bytes": 2842,
+        "sha1": "8fc26b60f53c3c2e00e6da64ef3a175145568fa6",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Menus.json"
+      },
+      {
+        "bytes": 15300,
+        "sha1": "feda2945acf7e9af10d55224854e9ac1e937b1d3",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Messages.json"
+      },
+      {
+        "bytes": 34734,
+        "sha1": "d2f02f1d08fadcab1ae9ced15ae353d56917b10b",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Quests.json"
+      },
+      {
+        "bytes": 5088,
+        "sha1": "389d390a24308197a582dfe1c208ef17e3cb6108",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Settings.json"
+      },
+      {
+        "bytes": 844,
+        "sha1": "efbbf0836d44a6a3fbb17c425a3fd96d1b2be879",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/SkillTrees.json"
+      },
+      {
+        "bytes": 717,
+        "sha1": "36e9a27f666db94c01956466db05bdd0d7485c9b",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Skills.json"
+      },
+      {
+        "bytes": 1472,
+        "sha1": "f6b328c8807bb932cf1ca943b6cb1a2c0e22cb39",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1199,
+        "sha1": "c1726a041717cb1c5e371cccc661595d3444d46d",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Solaces.json"
+      },
+      {
+        "bytes": 8773,
+        "sha1": "4bbfe3152fd7381f6a40ac8d024ef81eb95fdc0b",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Start.json"
+      },
+      {
+        "bytes": 1178,
+        "sha1": "728f62aada5c7401f819a82b1803224b4a9a3b14",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Stats.json"
+      },
+      {
+        "bytes": 7237,
+        "sha1": "025147d627a21220b9d44eacce8d0dc6f518a274",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7994,
+        "sha1": "0f72ede8397eb4f0146de5d5135264be38d113de",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Templates.json"
+      },
+      {
+        "bytes": 17680,
+        "sha1": "bedea4787b53e660412d9e0d03ab27b09afb5a99",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 10198,
+        "sha1": "12f5ecbd413ec2ecd49bd81622b10b0b46e0c106",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Tooltips.json"
+      },
+      {
+        "bytes": 7058,
+        "sha1": "9620a20ae1bd63afb450ba8cdd4943d08cc545b9",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/Towns.json"
+      },
+      {
+        "bytes": 3437,
+        "sha1": "05b32a1c49dd91456eb9aa8ca1081b6438d52168",
+        "path": "Solace Crafting_Data/LanguageFiles/ja/WorldSettings.json"
+      },
+      {
+        "bytes": 1917,
+        "sha1": "3b9d7adab4d2474162090bc0fb9c69772173cc1d",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Achievements.json"
+      },
+      {
+        "bytes": 5594,
+        "sha1": "7f2c5dafeb526fa9f95ea735fb6688f3933b0783",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4377,
+        "sha1": "8e035f7f20ea6daa5dd1298a5ed488533e88da23",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Buildings.json"
+      },
+      {
+        "bytes": 2642,
+        "sha1": "9c19d7aad8dc42788487b5142beba249cbbaaa13",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Crafting.json"
+      },
+      {
+        "bytes": 1347,
+        "sha1": "46f6be0d89595050ac84c88559c29f5f719645d2",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Enchants.json"
+      },
+      {
+        "bytes": 1426,
+        "sha1": "76c4cd39d45101a344ad587d567e0b7650899ff8",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Entities.json"
+      },
+      {
+        "bytes": 954,
+        "sha1": "16cb1243b89a7149240f6b466fbfd49e400b6f57",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Facilities.json"
+      },
+      {
+        "bytes": 6462,
+        "sha1": "64781ac59e3e7af3046f2cce50d8c4e6e1acf844",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Help.json"
+      },
+      {
+        "bytes": 2381,
+        "sha1": "33e4bb9110075d51127e51839fdab84b96d7d430",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Interface.json"
+      },
+      {
+        "bytes": 14567,
+        "sha1": "da8a2203e1836d6379409f30070571384c0fcad6",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Items.json"
+      },
+      {
+        "bytes": 20564,
+        "sha1": "2bde3438218b96ac602793f104fc10ef770a30af",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 737,
+        "sha1": "7c4ab3e598c6dbee951b8ea54091373b9a679f17",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Map.json"
+      },
+      {
+        "bytes": 2632,
+        "sha1": "884cacb7c31ccb47b2e132105fb8a2aed735d61e",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Menus.json"
+      },
+      {
+        "bytes": 14302,
+        "sha1": "d708735f8bb986ffb8d6904911d6dc459161f2ae",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Messages.json"
+      },
+      {
+        "bytes": 31259,
+        "sha1": "795a7b323778d832bffe56b26ed5f3d8635cc5a7",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Quests.json"
+      },
+      {
+        "bytes": 4731,
+        "sha1": "b287154cb290147b874794b0c974be8f36b5c8b3",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Settings.json"
+      },
+      {
+        "bytes": 727,
+        "sha1": "d5de93b6be04b837cb8a6cb61c3709e923a30f6e",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/SkillTrees.json"
+      },
+      {
+        "bytes": 670,
+        "sha1": "c6e25cb5d6077fb5a9090cd440e70c0a79d5d8d3",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Skills.json"
+      },
+      {
+        "bytes": 1433,
+        "sha1": "ef5b57a2919f908f06ce7ee026418fb339a923c8",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1087,
+        "sha1": "5a06af04aafdcc760c158523676fb2ba8fab3c80",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Solaces.json"
+      },
+      {
+        "bytes": 7782,
+        "sha1": "a7817ed9fa202617bd1848d5e4fddec292e16163",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Start.json"
+      },
+      {
+        "bytes": 1119,
+        "sha1": "0b55a7e92842d81a09c99f85859d16c9517d858a",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Stats.json"
+      },
+      {
+        "bytes": 7447,
+        "sha1": "fee33554bce08c02a94db29166c60aa8b68ba90f",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7803,
+        "sha1": "35e237332270c563bfe3df0caaf9f20d8e2e22fb",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Templates.json"
+      },
+      {
+        "bytes": 16001,
+        "sha1": "91d5d332c8e96a78afa14c2d51385ab2f372a893",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 8646,
+        "sha1": "42acb1772661b0a11c02a26d5d9cadafa6e26e42",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Tooltips.json"
+      },
+      {
+        "bytes": 6902,
+        "sha1": "db79018e9743bc893d2e605327c84ec3788564ba",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/Towns.json"
+      },
+      {
+        "bytes": 3290,
+        "sha1": "bd9c0f3287c6fec93b59811598b41c284600b236",
+        "path": "Solace Crafting_Data/LanguageFiles/ko/WorldSettings.json"
+      },
+      {
+        "bytes": 1786,
+        "sha1": "12a4bd2dff300f12b264dea082f46fb419b01166",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Achievements.json"
+      },
+      {
+        "bytes": 5364,
+        "sha1": "e006f7efcab3837d988d8a95bd0f25cb560a01ca",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4284,
+        "sha1": "f8362ea8be1e03f0dad4da22fa42849c15108f40",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Buildings.json"
+      },
+      {
+        "bytes": 2553,
+        "sha1": "17b2dea19c7468a801bbe3c8d3aa319a3e3df4ca",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Crafting.json"
+      },
+      {
+        "bytes": 1367,
+        "sha1": "99370a82d82900978176cfee809b8e84dba53f59",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Enchants.json"
+      },
+      {
+        "bytes": 1377,
+        "sha1": "9841325182dff9fcab40045a4d63414c069f7254",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Entities.json"
+      },
+      {
+        "bytes": 848,
+        "sha1": "55eac987f7636a2b53772e9af2cc8a0f43f04e2e",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Facilities.json"
+      },
+      {
+        "bytes": 6374,
+        "sha1": "ec04ad2ce99ee853bffc02c5ea5a2d708a17a208",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Help.json"
+      },
+      {
+        "bytes": 2366,
+        "sha1": "71f0f30aecaae55d1482b89c2601fb307d80e412",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Interface.json"
+      },
+      {
+        "bytes": 14119,
+        "sha1": "aab39213bde9d2a23e77561abb46b4d7e511f413",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Items.json"
+      },
+      {
+        "bytes": 20587,
+        "sha1": "68c0fa6184f6b952e5a59946a3ed1a592fbd8ad6",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 740,
+        "sha1": "701e8c515f98040d3fa00592f3d5bcfce2b24358",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Map.json"
+      },
+      {
+        "bytes": 2736,
+        "sha1": "9e024d390b250d1c50839a1a9ee9e533714b785d",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Menus.json"
+      },
+      {
+        "bytes": 12580,
+        "sha1": "0e933b0abd69712976a1913dad5fc2daea0cbc5f",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Messages.json"
+      },
+      {
+        "bytes": 30071,
+        "sha1": "2dacc92c7747396c422f9cf1ba295f87c779df65",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Quests.json"
+      },
+      {
+        "bytes": 4721,
+        "sha1": "74d900fe12de90093ad9edfab4307cd70417aed2",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Settings.json"
+      },
+      {
+        "bytes": 713,
+        "sha1": "47512e8a192227c1d92e1a24b750a79e0238db6c",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/SkillTrees.json"
+      },
+      {
+        "bytes": 685,
+        "sha1": "d4c2bc9ed4695385b1adb9a8f7c601a9d99eae6e",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Skills.json"
+      },
+      {
+        "bytes": 1420,
+        "sha1": "b775a9c1d9ca48ccfab94744baad99b07fb9ad9b",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1039,
+        "sha1": "866439bcc18abefd3d1efe954957ff4e4678297f",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Solaces.json"
+      },
+      {
+        "bytes": 7426,
+        "sha1": "e702ddf871590597fa519390aa5b070af66367b9",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Start.json"
+      },
+      {
+        "bytes": 1160,
+        "sha1": "9528bb96f1cfbd191e3d25e31ff566a800dcbe5a",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Stats.json"
+      },
+      {
+        "bytes": 6986,
+        "sha1": "90a36f22b026832a9b33220009a4e0e62936ab4e",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7848,
+        "sha1": "6471d355ba7880c663199f81466c41680fd0e486",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Templates.json"
+      },
+      {
+        "bytes": 15416,
+        "sha1": "baeacf4e0d135eec519b2a35aa4b5d0570dc27f2",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9312,
+        "sha1": "94e8af02bc22fdb5d9e7044ab8e8a2e7b59797c5",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Tooltips.json"
+      },
+      {
+        "bytes": 6413,
+        "sha1": "a066bec0c7ba08f80467018f69e3782a73ca42f0",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/Towns.json"
+      },
+      {
+        "bytes": 3517,
+        "sha1": "2ea669e2e7929f264ba358d0a9a503c2f3b6d576",
+        "path": "Solace Crafting_Data/LanguageFiles/nl/WorldSettings.json"
+      },
+      {
+        "bytes": 1650,
+        "sha1": "169ff3972746111fb23ddd76be067cc1a7968d84",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Achievements.json"
+      },
+      {
+        "bytes": 5016,
+        "sha1": "b56bb45af450f41cb885590c2369b3b52b12f0a5",
+        "path": "Solace Crafting_Data/LanguageFiles/no/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/no/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 3958,
+        "sha1": "4b32755dfcc074f9876e2af5628fbb584feb60d2",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Buildings.json"
+      },
+      {
+        "bytes": 2492,
+        "sha1": "f3991967305ed453e8fdab2971ba0111e5802de5",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Crafting.json"
+      },
+      {
+        "bytes": 1321,
+        "sha1": "d3f2ba0dd8f873f443eeb08368322c02538af414",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Enchants.json"
+      },
+      {
+        "bytes": 1368,
+        "sha1": "e91df193747e35dd14a24b962f9dca55cebf7f7a",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Entities.json"
+      },
+      {
+        "bytes": 819,
+        "sha1": "99846859cea12ab24bcdb99869f40887abf46baa",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Facilities.json"
+      },
+      {
+        "bytes": 5919,
+        "sha1": "b7f92f4a2b58c0115a35d6d2f8250ca469074792",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Help.json"
+      },
+      {
+        "bytes": 2227,
+        "sha1": "42c8593ff4b39169a4503bd71290f94fc3353a1f",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Interface.json"
+      },
+      {
+        "bytes": 14089,
+        "sha1": "d27102779d50c2d71ff6c97f9a8b0ade09e3c9e2",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Items.json"
+      },
+      {
+        "bytes": 19034,
+        "sha1": "12bc7a2a3aedd499a871495dee47e7519a9ad7de",
+        "path": "Solace Crafting_Data/LanguageFiles/no/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 696,
+        "sha1": "6769fef236097a41c513a9f0e9f3b55cbbdc08ce",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Map.json"
+      },
+      {
+        "bytes": 2605,
+        "sha1": "23991cdbc378335cfc40d21f9b79e958283aa7db",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Menus.json"
+      },
+      {
+        "bytes": 12387,
+        "sha1": "e21065e7b2a0507502aae1393a4de1f0fa5e2bb9",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Messages.json"
+      },
+      {
+        "bytes": 28180,
+        "sha1": "1650c71f2c603294c7a3dca8931f6edffa197d1d",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Quests.json"
+      },
+      {
+        "bytes": 4564,
+        "sha1": "b5f05c2bf6c51abd8815ceb3997c9ec53861ce49",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Settings.json"
+      },
+      {
+        "bytes": 681,
+        "sha1": "7af87bd395296164528506a5709dfea51c38cda8",
+        "path": "Solace Crafting_Data/LanguageFiles/no/SkillTrees.json"
+      },
+      {
+        "bytes": 691,
+        "sha1": "5c54073cefc53292de4aa703b45af8fcc41a670c",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Skills.json"
+      },
+      {
+        "bytes": 1381,
+        "sha1": "69d0b66f3779a9741c59de2d7f63d5bb52c9fa1b",
+        "path": "Solace Crafting_Data/LanguageFiles/no/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1010,
+        "sha1": "3b64cab35eee6d43677c3d2ee97fb090c2a3112f",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Solaces.json"
+      },
+      {
+        "bytes": 7129,
+        "sha1": "deb0c1f9f343a54da79df643c96646344f341a0c",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Start.json"
+      },
+      {
+        "bytes": 1086,
+        "sha1": "524ad376fdab2d20c48033c665942f9ef935eb2f",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Stats.json"
+      },
+      {
+        "bytes": 6543,
+        "sha1": "d1c8d484ec3eb17c93945d9ec655d9df1d609352",
+        "path": "Solace Crafting_Data/LanguageFiles/no/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7556,
+        "sha1": "eada0b9bc13146ef3913c1b973845fa0aa13b888",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Templates.json"
+      },
+      {
+        "bytes": 14383,
+        "sha1": "f58c9cfbe7f0abaf06363b4cf1a50e826b1f0cc6",
+        "path": "Solace Crafting_Data/LanguageFiles/no/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 8735,
+        "sha1": "f9df4b08e696c6419274f3b53c8bdaec761b291c",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Tooltips.json"
+      },
+      {
+        "bytes": 6155,
+        "sha1": "659f2c5e4475227ac200a4fe4176edad4b36db2c",
+        "path": "Solace Crafting_Data/LanguageFiles/no/Towns.json"
+      },
+      {
+        "bytes": 3368,
+        "sha1": "f8098cb137a9052ffd818951d43b633aa731578a",
+        "path": "Solace Crafting_Data/LanguageFiles/no/WorldSettings.json"
+      },
+      {
+        "bytes": 1664,
+        "sha1": "1d34cf5e9aafd93d22d96c9226ef1dd818b687ce",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Achievements.json"
+      },
+      {
+        "bytes": 5612,
+        "sha1": "0f53a41561a9720b3ad591e075c3b37a93034856",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 5135,
+        "sha1": "dec316860586dc1101e8d18029dfcda2788f465e",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Buildings.json"
+      },
+      {
+        "bytes": 2688,
+        "sha1": "96386c50d622255fef0c3c5ccd1e76d382fbf179",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Crafting.json"
+      },
+      {
+        "bytes": 1326,
+        "sha1": "2485789a6600620a5fc6443b6a226b2a4760f33a",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Enchants.json"
+      },
+      {
+        "bytes": 1444,
+        "sha1": "3e2be5df8f3a5ff430b538f3ed5f68b15374fca0",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Entities.json"
+      },
+      {
+        "bytes": 948,
+        "sha1": "25557837538436167ef6d5d59d4abdead1960884",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Facilities.json"
+      },
+      {
+        "bytes": 6486,
+        "sha1": "033a053b05a8ddceb0da79e6c0d40fd9d3d53a78",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Help.json"
+      },
+      {
+        "bytes": 2301,
+        "sha1": "ff60c3dd0e6aea63268d34f4d7d9501584c7e11a",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Interface.json"
+      },
+      {
+        "bytes": 14816,
+        "sha1": "4c34ac6601351d596a02c246e2908bcfd76ae371",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Items.json"
+      },
+      {
+        "bytes": 19101,
+        "sha1": "84dce578e55834eaed99079566b90b3a78ff4289",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 792,
+        "sha1": "0a89bc0a339185047997a3ae8473f60983148098",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Map.json"
+      },
+      {
+        "bytes": 2749,
+        "sha1": "139f07819f7ae1fbf562fad443e7a58960eea458",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Menus.json"
+      },
+      {
+        "bytes": 12561,
+        "sha1": "0c191c1622e93d28702d8282f3675cdd8a599210",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Messages.json"
+      },
+      {
+        "bytes": 30496,
+        "sha1": "15a5d9910f83e90cc8ea9973a1b0540fd841b0ba",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Quests.json"
+      },
+      {
+        "bytes": 4914,
+        "sha1": "c326fb3a6dc5df08f70ed024c78f84cd27fe0cba",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Settings.json"
+      },
+      {
+        "bytes": 695,
+        "sha1": "15eb43b43141b164b77a7d667d1b0e7a30655f93",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/SkillTrees.json"
+      },
+      {
+        "bytes": 697,
+        "sha1": "35830d783a33f3b158cb1349f00cbbef559a6394",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Skills.json"
+      },
+      {
+        "bytes": 1478,
+        "sha1": "52e5ce05f0e4f90c8d6464ab90981debdb36c374",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1023,
+        "sha1": "4ef23e048e93de8870370925a7e5fd03147de712",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Solaces.json"
+      },
+      {
+        "bytes": 7659,
+        "sha1": "f26ed07f45bc1d9933f44ae1f6930a3aa1a9a45e",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Start.json"
+      },
+      {
+        "bytes": 1245,
+        "sha1": "92adb0b5963d7485358386a734c285cfcf3007e8",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Stats.json"
+      },
+      {
+        "bytes": 6543,
+        "sha1": "d1c8d484ec3eb17c93945d9ec655d9df1d609352",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8208,
+        "sha1": "b356d5cd95b8d958b6e0d19ab68a56e63eb8ce78",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Templates.json"
+      },
+      {
+        "bytes": 15615,
+        "sha1": "a8c556f683c964e6e7256453a16e6d8091c90e7a",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 10556,
+        "sha1": "0042c2f05442843febfca8ca06fdae916b385607",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Tooltips.json"
+      },
+      {
+        "bytes": 6317,
+        "sha1": "418fe660ddf2abd376673a9857bbd271ec56556f",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/Towns.json"
+      },
+      {
+        "bytes": 3519,
+        "sha1": "59a7bc5950bea5e35666d38f3c4b35931806db18",
+        "path": "Solace Crafting_Data/LanguageFiles/pl/WorldSettings.json"
+      },
+      {
+        "bytes": 1738,
+        "sha1": "72dd3ce0c933729922ee9efb7ed202f16f1cec61",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Achievements.json"
+      },
+      {
+        "bytes": 5471,
+        "sha1": "5040b078645978bc6ffb427b1089a44651a4429a",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 5041,
+        "sha1": "fe927d994442ccd3a16a3dc7fa7895c258da01bb",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Buildings.json"
+      },
+      {
+        "bytes": 2803,
+        "sha1": "fe5f78ddae9d54b5c16cf4e2d28fe3cb284f2c41",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Crafting.json"
+      },
+      {
+        "bytes": 1350,
+        "sha1": "63d0a17487e905d0e50a7a7263f19262d5249490",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Enchants.json"
+      },
+      {
+        "bytes": 1455,
+        "sha1": "ba1ad7d8c7300e5016f9c9420e85b831dae8e196",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Entities.json"
+      },
+      {
+        "bytes": 905,
+        "sha1": "b6e030c5ddb64237dbec2ff42ec7f488c7388f13",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Facilities.json"
+      },
+      {
+        "bytes": 6356,
+        "sha1": "a071066cefd4da57aee903041c884b8e5881fd2e",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Help.json"
+      },
+      {
+        "bytes": 2378,
+        "sha1": "00a99880b4bee2ddc5f9d07641e64dd8e1dd768a",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Interface.json"
+      },
+      {
+        "bytes": 14971,
+        "sha1": "e35f06856ee29b5ca5fef00dc27f10e8360fa603",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Items.json"
+      },
+      {
+        "bytes": 20837,
+        "sha1": "ad0094bcfa907cc10757f9728dd271779a77c373",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 804,
+        "sha1": "03d8ae02a0ef40a178e54101cac963e31d0792d8",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Map.json"
+      },
+      {
+        "bytes": 2734,
+        "sha1": "d196ae7de648f1f293b7300f2a334bd7243f2ef0",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Menus.json"
+      },
+      {
+        "bytes": 12930,
+        "sha1": "d530850c7891cd48a4112694a9b75057d8b5f1c3",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Messages.json"
+      },
+      {
+        "bytes": 30642,
+        "sha1": "8b9505491bc5914b5e4e70f799b6309d08207165",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Quests.json"
+      },
+      {
+        "bytes": 5236,
+        "sha1": "2842e95b1b235fcacc04d22fd8174da684441e42",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Settings.json"
+      },
+      {
+        "bytes": 712,
+        "sha1": "29f2b002757c6d0a920f93a71653203cdb01cd69",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/SkillTrees.json"
+      },
+      {
+        "bytes": 686,
+        "sha1": "6a6bc4ca981c0be213f59b4775d65cb77c077787",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Skills.json"
+      },
+      {
+        "bytes": 1468,
+        "sha1": "19771dba60c12cab349a2fe48f278848f47dc53a",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1128,
+        "sha1": "3b14538856c5a33f2aaee898df55dc78be8d5f6e",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Solaces.json"
+      },
+      {
+        "bytes": 7820,
+        "sha1": "6d658a99749ad0991e5ad73f96d65273c06b68e3",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Start.json"
+      },
+      {
+        "bytes": 1258,
+        "sha1": "cb727df587d9f107df70fb988a063119542838c7",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Stats.json"
+      },
+      {
+        "bytes": 7189,
+        "sha1": "f4c97616e7cbeea0be7b98b4aa06f9e484ce2b85",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8265,
+        "sha1": "3a48467f7c8d477f28304502520791c563c21775",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Templates.json"
+      },
+      {
+        "bytes": 15438,
+        "sha1": "639bf9b0fdfabb8e792e20068f439cf83d4ecbad",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9890,
+        "sha1": "1dc40907f57507af5d53bc85d1544267ab25017d",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Tooltips.json"
+      },
+      {
+        "bytes": 6691,
+        "sha1": "7c892f02527f5de51c52a842d88297d48ee4b9f5",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/Towns.json"
+      },
+      {
+        "bytes": 3777,
+        "sha1": "a24ca772d033971b48f622ec6a60a08cc425d238",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-BR/WorldSettings.json"
+      },
+      {
+        "bytes": 1744,
+        "sha1": "aa6819f09c4f70d52b0f849cc52e7986ebfa27b0",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Achievements.json"
+      },
+      {
+        "bytes": 5368,
+        "sha1": "f485f974ea8fd04fbaa6d0073334ee76b604fae3",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4887,
+        "sha1": "dca69ea740f25313a32f7567173eaf0a26abd523",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Buildings.json"
+      },
+      {
+        "bytes": 2714,
+        "sha1": "f284d8545a23ec0a77a5fd05ab10e7d8006c9fc3",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Crafting.json"
+      },
+      {
+        "bytes": 1366,
+        "sha1": "df3d1a55281ae6433aae388340e8d5caa449c594",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Enchants.json"
+      },
+      {
+        "bytes": 1455,
+        "sha1": "987a5c1eba805ead8362c2b3003c10d3d7110665",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Entities.json"
+      },
+      {
+        "bytes": 883,
+        "sha1": "0df41e1b70ac954bea4e2edfd5c0b93b690e729d",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Facilities.json"
+      },
+      {
+        "bytes": 6700,
+        "sha1": "963ec45422df12dac07b2058f5d26e2a6b6b90aa",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Help.json"
+      },
+      {
+        "bytes": 2382,
+        "sha1": "02cc7f5e4407a91e23499f178c7436394bf02c65",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Interface.json"
+      },
+      {
+        "bytes": 15115,
+        "sha1": "5352e05f9e363637c31a7a8a610e4240e8cde94f",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Items.json"
+      },
+      {
+        "bytes": 21115,
+        "sha1": "defeda2b4ed93c38aecf89c5de134d16d88e358f",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 802,
+        "sha1": "ddb307423461682cba4770bb4e7e988abc861e41",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Map.json"
+      },
+      {
+        "bytes": 2726,
+        "sha1": "fab6cbfee6538065360875220f5a76197497ff9b",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Menus.json"
+      },
+      {
+        "bytes": 13197,
+        "sha1": "0748eae0866cb44a15c46b4415c8021de68aa6e2",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Messages.json"
+      },
+      {
+        "bytes": 30782,
+        "sha1": "2fcc5a75a2e1e96724150f8581ef1ddff1cbb583",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Quests.json"
+      },
+      {
+        "bytes": 5215,
+        "sha1": "3e31f13feead7864efac33a99f691d4fef896c19",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Settings.json"
+      },
+      {
+        "bytes": 720,
+        "sha1": "9b9aa9714d1cbb0c201a8fd2a0b0cc816db620a9",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/SkillTrees.json"
+      },
+      {
+        "bytes": 684,
+        "sha1": "fa74697ff2deb7d10ce679b155b19c1ea80c584d",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Skills.json"
+      },
+      {
+        "bytes": 1472,
+        "sha1": "0ad080956294599cb294870ab6dd6e35a803dac5",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1125,
+        "sha1": "71a1a92061e60b169eb2a33fd0ba482b380fb327",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Solaces.json"
+      },
+      {
+        "bytes": 7779,
+        "sha1": "347e26ce0f042aa0709a533fa9e77ab5f0ad6b67",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Start.json"
+      },
+      {
+        "bytes": 1236,
+        "sha1": "451abad5d4ca511ac9c6dad69927ae4bd56dd982",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Stats.json"
+      },
+      {
+        "bytes": 7189,
+        "sha1": "f4c97616e7cbeea0be7b98b4aa06f9e484ce2b85",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8279,
+        "sha1": "2716ea5396b85776129bef4e279d56690518d295",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Templates.json"
+      },
+      {
+        "bytes": 15769,
+        "sha1": "329bb0e6659ca239375b8c327166fa51e1de3d98",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9890,
+        "sha1": "1dc40907f57507af5d53bc85d1544267ab25017d",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Tooltips.json"
+      },
+      {
+        "bytes": 6750,
+        "sha1": "97e10fc7fa26ccec4854058db2565a2292f9a3ed",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/Towns.json"
+      },
+      {
+        "bytes": 3743,
+        "sha1": "1dd037f2f06ba89f1766e046dc3283fcf50e4382",
+        "path": "Solace Crafting_Data/LanguageFiles/pt-PT/WorldSettings.json"
+      },
+      {
+        "bytes": 1868,
+        "sha1": "5a5950648abcaf1cb5a6c0a430ed779b72c00253",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Achievements.json"
+      },
+      {
+        "bytes": 5620,
+        "sha1": "6726493974e4cd26da6529df662e272f23c76b43",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 5045,
+        "sha1": "343267076455566df0cb53c15be72d8d4f442ec9",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Buildings.json"
+      },
+      {
+        "bytes": 2588,
+        "sha1": "4302f4ca258eb486c7c4471bd98087474b5cb3d7",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Crafting.json"
+      },
+      {
+        "bytes": 1344,
+        "sha1": "6c6106f1cd48ce0b1d73c1eb9ce0fc2e1a01e006",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Enchants.json"
+      },
+      {
+        "bytes": 1451,
+        "sha1": "8fcac8d27f863b59301f414d9a0b541908c5cb37",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Entities.json"
+      },
+      {
+        "bytes": 955,
+        "sha1": "6af4d2c31482c1192ed4fbc935e19789d662224d",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Facilities.json"
+      },
+      {
+        "bytes": 6897,
+        "sha1": "76bde962bc677b0e0fdbb3001df040cc3a7da627",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Help.json"
+      },
+      {
+        "bytes": 2312,
+        "sha1": "64c937a918389e6300b245eb2873e08471fe517a",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Interface.json"
+      },
+      {
+        "bytes": 15371,
+        "sha1": "0b89b387964056d989dbeebcf7c897747f0273e1",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Items.json"
+      },
+      {
+        "bytes": 21751,
+        "sha1": "6b6340948d6d6f20a6acb4d493c14fb66c512b67",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 806,
+        "sha1": "552f2617b82563d404fe6347c4cb5e19894d6cfa",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Map.json"
+      },
+      {
+        "bytes": 2746,
+        "sha1": "bce7258b0eed6235de696cd5dbe4e70e53763099",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Menus.json"
+      },
+      {
+        "bytes": 13100,
+        "sha1": "40b1b678b626f54d4ee172c7849c7e727baa9227",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Messages.json"
+      },
+      {
+        "bytes": 32657,
+        "sha1": "51376c9a5635a4fcf6b10d61fc370ad3b7e86ded",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Quests.json"
+      },
+      {
+        "bytes": 5042,
+        "sha1": "1be62438102ea673475bb17469356297233a17ac",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Settings.json"
+      },
+      {
+        "bytes": 694,
+        "sha1": "be0758bf1e349ef0d1c0f4a193e8a58e25f83214",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/SkillTrees.json"
+      },
+      {
+        "bytes": 746,
+        "sha1": "36a79adfdfb164b43fe8d53c6c389264ebc44d15",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Skills.json"
+      },
+      {
+        "bytes": 1508,
+        "sha1": "8fb9fabcc33c058e16fedd54ae90edaa869c4019",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1047,
+        "sha1": "fa986d00b60d074845d13b3c670aeaea0a22529a",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Solaces.json"
+      },
+      {
+        "bytes": 7917,
+        "sha1": "5a9ca33beff19b109dee5c717b666de96df48660",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Start.json"
+      },
+      {
+        "bytes": 1134,
+        "sha1": "ae07b011ddb3fb08c39e1d0cb637e86564923e60",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Stats.json"
+      },
+      {
+        "bytes": 7422,
+        "sha1": "da927c521b8609d933e39232b289db7f45f85e5b",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8419,
+        "sha1": "f50443c7e846e8eae81ffdfa7bf45ecc84f55beb",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Templates.json"
+      },
+      {
+        "bytes": 15874,
+        "sha1": "c1dc44ddd9ba88e4057e8858a8d732c4dda211ba",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9901,
+        "sha1": "970825fb5ee7398ccee6941e6d889eb098bd6455",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Tooltips.json"
+      },
+      {
+        "bytes": 6674,
+        "sha1": "e525054f8d6b185349f5ca6fb059c02843158070",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/Towns.json"
+      },
+      {
+        "bytes": 3710,
+        "sha1": "9cae54ec5d50d9484b5d408a3d32b0842aa3b231",
+        "path": "Solace Crafting_Data/LanguageFiles/ro/WorldSettings.json"
+      },
+      {
+        "bytes": 2189,
+        "sha1": "e3bc4b9fb084dbedb8a84796970cf6f18dc04cf5",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Achievements.json"
+      },
+      {
+        "bytes": 8239,
+        "sha1": "6240d6035050af22f66bfc23c52549a4bbed1ef6",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 7244,
+        "sha1": "7a4721cd49ce1e9bb98bceb5ceb87557ec9fd222",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Buildings.json"
+      },
+      {
+        "bytes": 3698,
+        "sha1": "34d3332fe9ba70800f5ab07b4f16136543e76316",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Crafting.json"
+      },
+      {
+        "bytes": 1739,
+        "sha1": "c3407c1a8b90ee0cc696e5e9ae6c764f6479c7da",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Enchants.json"
+      },
+      {
+        "bytes": 1877,
+        "sha1": "c38f7ec6974b9ac249c302fb1d68fc206f9902b7",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Entities.json"
+      },
+      {
+        "bytes": 1460,
+        "sha1": "75c16aaeb8622d3d90e2462c2573a7ee57634d70",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Facilities.json"
+      },
+      {
+        "bytes": 11045,
+        "sha1": "2a099d6e87116d99ed36bf91f78f576ec30def9e",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Help.json"
+      },
+      {
+        "bytes": 2974,
+        "sha1": "3137314487887b06088b2c5db4cd121e7258dbc5",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Interface.json"
+      },
+      {
+        "bytes": 19142,
+        "sha1": "26125a1f3d98e8bd1ba1c058b7228ed117165733",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Items.json"
+      },
+      {
+        "bytes": 32040,
+        "sha1": "743fe2b9a21afe800ceffe312f5de861a524fb18",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 1097,
+        "sha1": "e77c50675f6b47ddd90358f8c7013b90639d7239",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Map.json"
+      },
+      {
+        "bytes": 3429,
+        "sha1": "f79aac8715211d2c17d48a1265acb97607ee6ea1",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Menus.json"
+      },
+      {
+        "bytes": 17369,
+        "sha1": "17e9f717b1548237b9bd089e9c514ca5a4581079",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Messages.json"
+      },
+      {
+        "bytes": 48997,
+        "sha1": "0e4aaa12be7d6a68806f3d0c7e18013c6d8426c1",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Quests.json"
+      },
+      {
+        "bytes": 6718,
+        "sha1": "31f3fc32e2aee551212460cc016312d82c06cb14",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Settings.json"
+      },
+      {
+        "bytes": 870,
+        "sha1": "33ab4b17c6e66ec1a98e59190c9ac050ecd93c69",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/SkillTrees.json"
+      },
+      {
+        "bytes": 932,
+        "sha1": "cbc8f0b8eaf6d7e4e098d8144d2d0e70abd9403a",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Skills.json"
+      },
+      {
+        "bytes": 2061,
+        "sha1": "e9e5e73d42c986641648f2c343f1346f1c828454",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1379,
+        "sha1": "bb5530708be0fa82c1c54ad2ce6e19b407360fe8",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Solaces.json"
+      },
+      {
+        "bytes": 11141,
+        "sha1": "e8636f2eed35e0d223a94378e38909c2e8660788",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Start.json"
+      },
+      {
+        "bytes": 1767,
+        "sha1": "9af59b2ae40758b236235f888a1a331359e71809",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Stats.json"
+      },
+      {
+        "bytes": 12231,
+        "sha1": "cebc5d31fe9314196615cea6f3959ade4142f640",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/SteamStorePage.txt"
+      },
+      {
+        "bytes": 11300,
+        "sha1": "a97e691001b0236aebe87dac331dbd23e39a99df",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Templates.json"
+      },
+      {
+        "bytes": 23773,
+        "sha1": "892baf82c0b844717a7f0e6d3d516a845728e039",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 15606,
+        "sha1": "01b9c281f6011d9c85c7ac15db1fc7b4c3ced86b",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Tooltips.json"
+      },
+      {
+        "bytes": 9455,
+        "sha1": "cd15dd48cdeecb8cfc6b875c54b43d0bc7c7db00",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/Towns.json"
+      },
+      {
+        "bytes": 4923,
+        "sha1": "390067755bfe3095f5217ded986068c10ad493d5",
+        "path": "Solace Crafting_Data/LanguageFiles/ru/WorldSettings.json"
+      },
+      {
+        "bytes": 1699,
+        "sha1": "b6bf844fa009c9cbeebca8a90a6226ddb001a0e5",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Achievements.json"
+      },
+      {
+        "bytes": 7847,
+        "sha1": "9242ffb81d9afdd73a25262c74e330a9cdf9bde4",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 6696,
+        "sha1": "91a03095f67505a84cf1a30550b03a79ee5f339e",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Buildings.json"
+      },
+      {
+        "bytes": 3358,
+        "sha1": "99cea335b554f98af90682c3c11c966c14493c67",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Crafting.json"
+      },
+      {
+        "bytes": 1352,
+        "sha1": "31d1a2d9dd2a60a4904f4d728920d951b1cc7afb",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Enchants.json"
+      },
+      {
+        "bytes": 1801,
+        "sha1": "a5f49f8290db46fbcced75d65dd2a4bc14e1c0ae",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Entities.json"
+      },
+      {
+        "bytes": 1238,
+        "sha1": "5a9de11f5f2a83d3023f4571d0f40aa5ce66a2e2",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Facilities.json"
+      },
+      {
+        "bytes": 10226,
+        "sha1": "9645dff5dc209bdd11bea6a262a61807bd558013",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Help.json"
+      },
+      {
+        "bytes": 2798,
+        "sha1": "8bd34a39e754b66c7ceeaf5c3dfcceb5edf72209",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Interface.json"
+      },
+      {
+        "bytes": 14646,
+        "sha1": "cc60ac4cdc2bfaeec886f3ae7a23128e6b31d2de",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Items.json"
+      },
+      {
+        "bytes": 29595,
+        "sha1": "56863b467d5caf3d0b8304ebf4fb6199796f4ae7",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 965,
+        "sha1": "72c26bf3831bbe26a7cf7bb1afeea3eb064b8b59",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Map.json"
+      },
+      {
+        "bytes": 2975,
+        "sha1": "1ab336791e3e397cb6aacc85e8e80fc2f52b6af2",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Menus.json"
+      },
+      {
+        "bytes": 12444,
+        "sha1": "7fc81b57c47a2767652ce45b614a6eeb0c037c28",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Messages.json"
+      },
+      {
+        "bytes": 28853,
+        "sha1": "60a104296a58f396fe5a81192113925300de2317",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Quests.json"
+      },
+      {
+        "bytes": 6615,
+        "sha1": "98068071670d7b228028e17a3abe135ce110ff79",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Settings.json"
+      },
+      {
+        "bytes": 818,
+        "sha1": "c413db6380f4acb6131095f0baba94ba09559aaf",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/SkillTrees.json"
+      },
+      {
+        "bytes": 712,
+        "sha1": "682cc21b3b760830dd4c1b34b7c1af4722f44e20",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Skills.json"
+      },
+      {
+        "bytes": 1905,
+        "sha1": "035774b3bc88517147b0ff0edbfe8c9062dbc586",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1382,
+        "sha1": "76123b7c66f0fc495d93d86a6e8cc786c901a75a",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Solaces.json"
+      },
+      {
+        "bytes": 9419,
+        "sha1": "d356307040d3f52151a604d66a5e6cd3ca2d8ff1",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Start.json"
+      },
+      {
+        "bytes": 1486,
+        "sha1": "a648d5068d8e96a2b4fb616ecb74faca59490d72",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8024,
+        "sha1": "7374bd7920aa42fb95f3ddc4fdcd2502271c6ced",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Templates.json"
+      },
+      {
+        "bytes": 21777,
+        "sha1": "33d4a4e232aa6b49d3abbba8190083c7d967052a",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 13506,
+        "sha1": "ff1808020a9776274690d19f6ca0fe281b9db968",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Tooltips.json"
+      },
+      {
+        "bytes": 8549,
+        "sha1": "d8feafbf9d0e3c507da2eec841f497c6dda5683c",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/Towns.json"
+      },
+      {
+        "bytes": 4786,
+        "sha1": "3a66b790372c2f4977d296b16b5ce041c1d48d06",
+        "path": "Solace Crafting_Data/LanguageFiles/sr/WorldSettings.json"
+      },
+      {
+        "bytes": 1686,
+        "sha1": "eb1bed97b15569cb10d630dcd250e003519a665f",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Achievements.json"
+      },
+      {
+        "bytes": 5130,
+        "sha1": "ad71d2a38bf33b1a5d1eebdf5449b67907f2f9f3",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4041,
+        "sha1": "ca6a7bc1a6e091b918c72595150b0e68d766453f",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Buildings.json"
+      },
+      {
+        "bytes": 2529,
+        "sha1": "6ea4100a98eb3284a4665f0e5d39d3bac2dfc115",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Crafting.json"
+      },
+      {
+        "bytes": 1322,
+        "sha1": "409e8db9d01d5301aadc72e77d5e2f7b161a8e05",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Enchants.json"
+      },
+      {
+        "bytes": 1392,
+        "sha1": "4c3795d5d2ef9cb62f5beb1b42d2a0d203ddd34e",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Entities.json"
+      },
+      {
+        "bytes": 836,
+        "sha1": "6993d3c77bd88fcfc2184eb847dd7e1c57b5d0ed",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Facilities.json"
+      },
+      {
+        "bytes": 6097,
+        "sha1": "26b11f55f413f2db4f2d08ceff2317da2356008b",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Help.json"
+      },
+      {
+        "bytes": 2328,
+        "sha1": "f21ef55d7ec06cf99931878fc54eb3c5856c0274",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Interface.json"
+      },
+      {
+        "bytes": 13949,
+        "sha1": "3c8ae9bfc572ddd715870b75d8e0e095f9c60229",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Items.json"
+      },
+      {
+        "bytes": 19858,
+        "sha1": "cec8b4e8157202fabb6bf080aa7afb4b00afcbe6",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 703,
+        "sha1": "49cc9312f571fa0da10cc71be502f98f5591aff9",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Map.json"
+      },
+      {
+        "bytes": 2646,
+        "sha1": "b1e95db2c89bee3d4dcef3022795774c548c1a71",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Menus.json"
+      },
+      {
+        "bytes": 12634,
+        "sha1": "2772998d13c8bcaefabe8f3ba0bef92ee2107c52",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Messages.json"
+      },
+      {
+        "bytes": 28883,
+        "sha1": "695b76e93046f85eb58305f42a07d4918ab3c105",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Quests.json"
+      },
+      {
+        "bytes": 4671,
+        "sha1": "11189ada031987d758b745979af8335a3d09c7b1",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Settings.json"
+      },
+      {
+        "bytes": 709,
+        "sha1": "d3281ecdaf3a420bb57850035d3d9472f89cb550",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/SkillTrees.json"
+      },
+      {
+        "bytes": 691,
+        "sha1": "09f1a34f877eec2836aedb00dffd1ed6a5f2b529",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Skills.json"
+      },
+      {
+        "bytes": 1376,
+        "sha1": "69776ce13964d8c00e66c1a6db39a207b4694d5e",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1004,
+        "sha1": "87a61fce3c7266bf21067c431a0ce6027c52a310",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Solaces.json"
+      },
+      {
+        "bytes": 7215,
+        "sha1": "4fa2ba9bf2110e41df5164b0e9162224c37ed500",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Start.json"
+      },
+      {
+        "bytes": 1100,
+        "sha1": "15798cf627d13337346c1affe7c88ffc7f226a33",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7667,
+        "sha1": "a0fc6735235e0af7c524b35ec70bc14944743f6e",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Templates.json"
+      },
+      {
+        "bytes": 14411,
+        "sha1": "a563d74701b2301bc383ef647defef23ee9892be",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 8942,
+        "sha1": "a1184f0285f64c07debe5ed459f7e3ba409a7e00",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Tooltips.json"
+      },
+      {
+        "bytes": 6227,
+        "sha1": "1a3989d1ea69d873c8e6b1188d78ef91006a8bbf",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/Towns.json"
+      },
+      {
+        "bytes": 3364,
+        "sha1": "8f5ddf3a2d5b5d0e6e27df733ed89d1767bae1be",
+        "path": "Solace Crafting_Data/LanguageFiles/sv-SE/WorldSettings.json"
+      },
+      {
+        "bytes": 1760,
+        "sha1": "59c3a6a676daed2fba750c313a34bf3b84671893",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Achievements.json"
+      },
+      {
+        "bytes": 5342,
+        "sha1": "b033786cc205dac527a69fc53b37f0ed31e107a6",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4555,
+        "sha1": "34b351796c9c7c6f91a9cc709450da2bb5028293",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Buildings.json"
+      },
+      {
+        "bytes": 2516,
+        "sha1": "4ab1969b9511fcd9ee800d96acdf5e7c48872c76",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Crafting.json"
+      },
+      {
+        "bytes": 1362,
+        "sha1": "c8b188cfb7e9e8399fbe8dc2e074a3148071fcc3",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Enchants.json"
+      },
+      {
+        "bytes": 1444,
+        "sha1": "eadfb81adf3da68e2e5203a3036e867f14c4ce46",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Entities.json"
+      },
+      {
+        "bytes": 888,
+        "sha1": "2053332af07e7b3cbc4b96115b72521dad7da4f8",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Facilities.json"
+      },
+      {
+        "bytes": 6584,
+        "sha1": "a67c93161ddc8dd204c2548109543af89be7e354",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Help.json"
+      },
+      {
+        "bytes": 2306,
+        "sha1": "c37ecbce82f6a9cad108e4f559afd6ca96fceecd",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Interface.json"
+      },
+      {
+        "bytes": 14494,
+        "sha1": "1e8d4b2bfb8f3441f474af31680f228620461cfe",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Items.json"
+      },
+      {
+        "bytes": 21002,
+        "sha1": "0b7570299325f9a61f76228555b20e6350ecd270",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 807,
+        "sha1": "809819ff38b7180e7d906d10399ffe695f408580",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Map.json"
+      },
+      {
+        "bytes": 2661,
+        "sha1": "41743d37d2c5be37939a527f0adb4eda14f4ae07",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Menus.json"
+      },
+      {
+        "bytes": 12828,
+        "sha1": "24181b5406c259ea0d9d6cd855cf6826e653e640",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Messages.json"
+      },
+      {
+        "bytes": 29771,
+        "sha1": "c39103993d1fc90659ef2f9a469811c9c622b471",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Quests.json"
+      },
+      {
+        "bytes": 4851,
+        "sha1": "bb2983da17ad98809a6582999e45b80681db51ce",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Settings.json"
+      },
+      {
+        "bytes": 730,
+        "sha1": "28b95337ecac5515a79c7d28ef2df5e5fc514e88",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/SkillTrees.json"
+      },
+      {
+        "bytes": 689,
+        "sha1": "ce41939aaa59aaa2d20b26f2d016455419ad16e3",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Skills.json"
+      },
+      {
+        "bytes": 1508,
+        "sha1": "17c479dbd6316ced078501db5026d6e387c19f92",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1045,
+        "sha1": "db75c0e04b063b46193c1399cc0b3d255bb48d42",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Solaces.json"
+      },
+      {
+        "bytes": 7544,
+        "sha1": "629c91fdab258e755d6bcc0fdf0d86e6ae5ca5e2",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Start.json"
+      },
+      {
+        "bytes": 1137,
+        "sha1": "4e2aeebc72809a15f581aedbe8fa8189eaad669f",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8054,
+        "sha1": "e99839841697b4102a128d5351f75afd22896541",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Templates.json"
+      },
+      {
+        "bytes": 15594,
+        "sha1": "24bb6476e49e2f2f74a543464cbeec3c697010f5",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 9085,
+        "sha1": "c4828eaf15470082ba0d3f9655abcc042df20308",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Tooltips.json"
+      },
+      {
+        "bytes": 6314,
+        "sha1": "73acbcc45af6da0549c3c74681f833414f19f6ad",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/Towns.json"
+      },
+      {
+        "bytes": 3365,
+        "sha1": "c4ba3845545d91c3044adf1667096d58ecd14f34",
+        "path": "Solace Crafting_Data/LanguageFiles/tr/WorldSettings.json"
+      },
+      {
+        "bytes": 2225,
+        "sha1": "ae7e4c639947ffb72e5c827950db3db61b66e96e",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Achievements.json"
+      },
+      {
+        "bytes": 8162,
+        "sha1": "3fde20f502c5c32a6f61f2ded94425832b23edd2",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 7465,
+        "sha1": "4c3d90ea691a7b6985776b5555167eac7b22e3de",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Buildings.json"
+      },
+      {
+        "bytes": 3596,
+        "sha1": "36c9e1222581eef86ce3422fd0c4461d793bc354",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Crafting.json"
+      },
+      {
+        "bytes": 1710,
+        "sha1": "ce9646b2ff24f4e2b8a12481810cd4b6f8dced61",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Enchants.json"
+      },
+      {
+        "bytes": 1867,
+        "sha1": "c391b911cb900547144a85296782a0d79a2cb2e7",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Entities.json"
+      },
+      {
+        "bytes": 1329,
+        "sha1": "b6facef345ab38dd3b49b6c1508c1b779364d3e9",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Facilities.json"
+      },
+      {
+        "bytes": 10894,
+        "sha1": "807c71e47d7f541aa601abc1b2363b6d23028d26",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Help.json"
+      },
+      {
+        "bytes": 3369,
+        "sha1": "a64ed92f80700a23979ac7f0a5ff0836f9725b82",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Interface.json"
+      },
+      {
+        "bytes": 19075,
+        "sha1": "96b8e225bdd83733218ccf34eda6269cf59b9041",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Items.json"
+      },
+      {
+        "bytes": 31862,
+        "sha1": "f0214528f4f676f4a2db09f46cb761fa542ebeb0",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 1058,
+        "sha1": "775ca96ad2e29d06fe0f243e1a3c57130ba756f4",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Map.json"
+      },
+      {
+        "bytes": 3478,
+        "sha1": "360d38f661446ecf9c5657a09320c7eddb4ffa30",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Menus.json"
+      },
+      {
+        "bytes": 17446,
+        "sha1": "68e9c82619b810b8876434371b011413273ee6b8",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Messages.json"
+      },
+      {
+        "bytes": 48687,
+        "sha1": "4f1c977ae7c71d98b134a7d4ae4437a5e1ad36f9",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Quests.json"
+      },
+      {
+        "bytes": 6998,
+        "sha1": "12a47a0c9542367e6a9ab84550f0b6fcbf302b2f",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Settings.json"
+      },
+      {
+        "bytes": 838,
+        "sha1": "30a7e56d0dba364c2ee25eab12ed1dca5c2bb795",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/SkillTrees.json"
+      },
+      {
+        "bytes": 857,
+        "sha1": "254d7e2445d600945cc7b3a238e2bc2bf137056b",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Skills.json"
+      },
+      {
+        "bytes": 2028,
+        "sha1": "6dc28c6b27081d45780ae806c006ee6928a99020",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1375,
+        "sha1": "7fab26766b40c5e0d88b9a0dfe0ffbbb614e82fa",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Solaces.json"
+      },
+      {
+        "bytes": 10899,
+        "sha1": "2259ebcd79bbe32819fa2b2f4865367c53b58d0b",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Start.json"
+      },
+      {
+        "bytes": 1548,
+        "sha1": "c4dc61d2cd5f43b2b8d388caead2e363872aeef0",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/SteamStorePage.txt"
+      },
+      {
+        "bytes": 10865,
+        "sha1": "eafbe0afe7094dea074a6f86a6e096b5591bd9cb",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Templates.json"
+      },
+      {
+        "bytes": 22716,
+        "sha1": "80c87542bea5fcb4065c0720e9a45c411abcc074",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 14810,
+        "sha1": "31aecf502ca1ad7b7a4dea53b4994fe7838208b4",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Tooltips.json"
+      },
+      {
+        "bytes": 9211,
+        "sha1": "e99c5405bc12136b618110b5703a381cef6ddeb9",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/Towns.json"
+      },
+      {
+        "bytes": 4951,
+        "sha1": "75e3735b959ac3992a1d1d141423b8b30ea7a4e4",
+        "path": "Solace Crafting_Data/LanguageFiles/uk/WorldSettings.json"
+      },
+      {
+        "bytes": 1880,
+        "sha1": "c2a970f1e5eb4e9c2fef60041685f6c74c40874f",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Achievements.json"
+      },
+      {
+        "bytes": 6259,
+        "sha1": "38b4f95ed5f4599d3ec529eb3214d750f2cff757",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 4603,
+        "sha1": "d2567960e7dd4e04856a2d84b966d0188446888b",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Buildings.json"
+      },
+      {
+        "bytes": 2811,
+        "sha1": "d65b093537277d197b7f10420ce9e2114e9925d8",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Crafting.json"
+      },
+      {
+        "bytes": 1539,
+        "sha1": "5cd996d9b3cce6f0ca3202aac25058777ab0c8ff",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Enchants.json"
+      },
+      {
+        "bytes": 1508,
+        "sha1": "c5dc08ad48310d97c1fc4560d23a8be00eef3051",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Entities.json"
+      },
+      {
+        "bytes": 916,
+        "sha1": "ae93c61d472fb0c9db457e4e89229438e1caccbf",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Facilities.json"
+      },
+      {
+        "bytes": 5728,
+        "sha1": "3750b7efff1b1ebdf0f11bd0de59291a60f0d94d",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Help.json"
+      },
+      {
+        "bytes": 2616,
+        "sha1": "5399e481783d18776ffb5158b71539b4d4f63d50",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Interface.json"
+      },
+      {
+        "bytes": 15387,
+        "sha1": "67181f6c3bf8c7c71dc3d4f781b95f3b34814ab5",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Items.json"
+      },
+      {
+        "bytes": 23206,
+        "sha1": "62435561bb4c54cb531d77217aeb29c93de23145",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 862,
+        "sha1": "f0ea33f2a02f2a6d3454634e489cb058325b033e",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Map.json"
+      },
+      {
+        "bytes": 2820,
+        "sha1": "dcfe706eb4f9924222e14f087cc5b46a02ff0410",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Menus.json"
+      },
+      {
+        "bytes": 14597,
+        "sha1": "f812fb703e259b2a982cfa929f7272c8b04a9ab5",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Messages.json"
+      },
+      {
+        "bytes": 36680,
+        "sha1": "b3c175c0fe1372caf9a1cbfa46aaa6609e1e0c58",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Quests.json"
+      },
+      {
+        "bytes": 5343,
+        "sha1": "17fa07d5d73739acfc549a4fc468f5b18680940a",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Settings.json"
+      },
+      {
+        "bytes": 806,
+        "sha1": "42bdc4b44e4bc1b70b86fd2a6b2766ef5880cd44",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/SkillTrees.json"
+      },
+      {
+        "bytes": 759,
+        "sha1": "596518157453a9b827fdaff7116462caaf7e1385",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Skills.json"
+      },
+      {
+        "bytes": 1603,
+        "sha1": "1b55e867f482d4ce88a24faade013021f993a170",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/SolaceBuilder.json"
+      },
+      {
+        "bytes": 1180,
+        "sha1": "e98e30fa4c8e18b2f417e1154dbf49696ef0685e",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Solaces.json"
+      },
+      {
+        "bytes": 8924,
+        "sha1": "860ad032aed87cb57ea776d60332848350c718ec",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Start.json"
+      },
+      {
+        "bytes": 1281,
+        "sha1": "f92baafcdaa7a2ffdf588d19eab357a1a5371387",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/SteamStorePage.txt"
+      },
+      {
+        "bytes": 8657,
+        "sha1": "2923a11b56f17927b1ac7421e5ad6e6f3723cd6e",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Templates.json"
+      },
+      {
+        "bytes": 17680,
+        "sha1": "22964c9a28fa8082688f999ca6149949307d20aa",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 11244,
+        "sha1": "b9c20e924ba5c9f48eac413fb73aa75eeaffcf69",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Tooltips.json"
+      },
+      {
+        "bytes": 7651,
+        "sha1": "5bf2f1980f0138ca0b60c4df89a884fada4875e2",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/Towns.json"
+      },
+      {
+        "bytes": 3902,
+        "sha1": "3d245e173a4496f4292bdc32b742dae7f9ade472",
+        "path": "Solace Crafting_Data/LanguageFiles/vi/WorldSettings.json"
+      },
+      {
+        "bytes": 1613,
+        "sha1": "d352350f31b29f4355809b866864287cfc8a81ea",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Achievements.json"
+      },
+      {
+        "bytes": 4551,
+        "sha1": "d8574dd40f4478eb1feab0facdc884e46813293d",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 3880,
+        "sha1": "da3e640344fa8876367b24af66cc70793783eca1",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Buildings.json"
+      },
+      {
+        "bytes": 2243,
+        "sha1": "a2557e7ba7c0e6bfab481490fdc1c7cba4eaa2d0",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Crafting.json"
+      },
+      {
+        "bytes": 1268,
+        "sha1": "37a4de16c53ef5230b0be7b8553c00b60f2b01f4",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Enchants.json"
+      },
+      {
+        "bytes": 1370,
+        "sha1": "f1c84e87346aed466b709f264c598ef90f1959f3",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Entities.json"
+      },
+      {
+        "bytes": 700,
+        "sha1": "a9d432c066896884744f1bd64d569e51bc3b474d",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Facilities.json"
+      },
+      {
+        "bytes": 4966,
+        "sha1": "1de93664183da19cb04ec07e0b14fe7403de40d0",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Help.json"
+      },
+      {
+        "bytes": 2084,
+        "sha1": "9aeb31c910ea6c85d2e11f1b4b248d5829311789",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Interface.json"
+      },
+      {
+        "bytes": 13204,
+        "sha1": "8a133d77bfcacc71ac8b8f6244e57d4461e186ba",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Items.json"
+      },
+      {
+        "bytes": 16965,
+        "sha1": "78e64437b4992fea60ea3b30c849ff3be3163fdd",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 708,
+        "sha1": "37b237967c2589711c10c750e547d0be2855d7f5",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Map.json"
+      },
+      {
+        "bytes": 2506,
+        "sha1": "4fc0fed67f0245aef84e4f5f09f748168b83edec",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Menus.json"
+      },
+      {
+        "bytes": 11392,
+        "sha1": "58e56dcc9c07a20a69d15079fccde3cc4a2b4fb7",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Messages.json"
+      },
+      {
+        "bytes": 24779,
+        "sha1": "5e21928ae22dfafe61798cb720d30ef56fa5b352",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Quests.json"
+      },
+      {
+        "bytes": 4232,
+        "sha1": "a08c5079d36fdb4cdd4e7ae0f2743735490695ba",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Settings.json"
+      },
+      {
+        "bytes": 695,
+        "sha1": "0cd46667e6e76b431212acb00db8098b0fa4fca3",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/SkillTrees.json"
+      },
+      {
+        "bytes": 660,
+        "sha1": "86779a29b44c4bfb133d5c46da15331d5665e0df",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Skills.json"
+      },
+      {
+        "bytes": 1351,
+        "sha1": "05f6b03dfcd8ff4891efa601fba0c1f483e59884",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/SolaceBuilder.json"
+      },
+      {
+        "bytes": 941,
+        "sha1": "be4f5db21aa6841b09edb770c91a9864e07d9b5e",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Solaces.json"
+      },
+      {
+        "bytes": 6800,
+        "sha1": "0bd27eacc3b63e32c1b730e1771e79b69e83d572",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Start.json"
+      },
+      {
+        "bytes": 1035,
+        "sha1": "3d9e289ed198c3a432713dd3a17c1230bf1cc0a2",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7080,
+        "sha1": "dc9261654abe44d560b04efb0a177d4cf0ab8a0a",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Templates.json"
+      },
+      {
+        "bytes": 12565,
+        "sha1": "825eb351ec7377b03254de6cbe3f35ab46b8d14a",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 7882,
+        "sha1": "f3590c11fcffb82c80e34d19790a9d43f9970a06",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Tooltips.json"
+      },
+      {
+        "bytes": 5457,
+        "sha1": "a0e38b208365d53b481398598959f73529571b53",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/Towns.json"
+      },
+      {
+        "bytes": 3063,
+        "sha1": "0bf44640c3bd356ad04eae33dedb6fb7b4b33d48",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-CN/WorldSettings.json"
+      },
+      {
+        "bytes": 1673,
+        "sha1": "dae7d0c5b1e41aa83d2a868b8ff16308220a2360",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Achievements.json"
+      },
+      {
+        "bytes": 4556,
+        "sha1": "ec6e13aa828dbdedcf6202a2ee2bc3a4c04598b9",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/BuildingTerraforming.json"
+      },
+      {
+        "bytes": 6,
+        "sha1": "11ae40f7cd1a922c6e3f529b803e43bd74bcf676",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/BuildingUpgrades.json"
+      },
+      {
+        "bytes": 3822,
+        "sha1": "4793162719d901eef10958367c90f6b76c517f33",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Buildings.json"
+      },
+      {
+        "bytes": 2244,
+        "sha1": "2db32c2ec47d5dd1bc2baee02e0b6b346a8a5d3d",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Crafting.json"
+      },
+      {
+        "bytes": 1268,
+        "sha1": "a7ca9ea947e84f5921cfce66d8cf74c134f7796f",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Enchants.json"
+      },
+      {
+        "bytes": 1370,
+        "sha1": "2a1f85192da91f56b71d47bc38fcef91b76d4834",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Entities.json"
+      },
+      {
+        "bytes": 700,
+        "sha1": "c1f8d37733b63499c396f96116d2ffdd48946185",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Facilities.json"
+      },
+      {
+        "bytes": 5065,
+        "sha1": "80ccb1d9ddaa1dc2685213cf9a367749aa6d087f",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Help.json"
+      },
+      {
+        "bytes": 2088,
+        "sha1": "9f78687311dc1ce7953095813db414760db503cb",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Interface.json"
+      },
+      {
+        "bytes": 13149,
+        "sha1": "dee7adf5617f8f82a98cf12af3b1f3042bc187d6",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Items.json"
+      },
+      {
+        "bytes": 16978,
+        "sha1": "9c976ad2e093e6f62fe596529586d3aec87cddae",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/ItemsDescriptions.json"
+      },
+      {
+        "bytes": 711,
+        "sha1": "94dd2f7007aa1eb9de7e4da0c3bd0c3f6a2c689f",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Map.json"
+      },
+      {
+        "bytes": 2520,
+        "sha1": "a683e3036d8aed487f901b951ea0b2973124e6c7",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Menus.json"
+      },
+      {
+        "bytes": 11203,
+        "sha1": "8e8bcea58b756e1ff36a60da261e7648b5009951",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Messages.json"
+      },
+      {
+        "bytes": 24914,
+        "sha1": "eb8dfdaee12a8e17d17567c5612b37fe0a9da2db",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Quests.json"
+      },
+      {
+        "bytes": 4247,
+        "sha1": "9d51c1f6d2544fc037fc50a40bbab5bbba3ba9b6",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Settings.json"
+      },
+      {
+        "bytes": 691,
+        "sha1": "15f25fd0d9daea7c1222205ec125b6c43493026a",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/SkillTrees.json"
+      },
+      {
+        "bytes": 660,
+        "sha1": "010bb619c2649321be54787f0dad454e63698d3a",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Skills.json"
+      },
+      {
+        "bytes": 1351,
+        "sha1": "11a5f80ed4fb443a2e972c01df5808a25feda546",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/SolaceBuilder.json"
+      },
+      {
+        "bytes": 932,
+        "sha1": "3728d7ab685023528e6cf338444b809b3377456b",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Solaces.json"
+      },
+      {
+        "bytes": 6819,
+        "sha1": "1df85147adee0a04f83f18728f3f3dc9e13ca2f9",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Start.json"
+      },
+      {
+        "bytes": 1035,
+        "sha1": "133c9ea573dd2ee968653433007737feaa05a8bb",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Stats.json"
+      },
+      {
+        "bytes": 5784,
+        "sha1": "2ba897b0a19ac61e54a2fed2b87f2f528efd3c86",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/SteamStorePage.txt"
+      },
+      {
+        "bytes": 7116,
+        "sha1": "31c2260a76f6aba83fbbe20bd8d1eae49c73cb99",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Templates.json"
+      },
+      {
+        "bytes": 12564,
+        "sha1": "241a39d030648a0bf62e12a154b9d6fea8568d96",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/TemplatesDescriptions.json"
+      },
+      {
+        "bytes": 7875,
+        "sha1": "b228b1486b444f34873728ee09adc10b6ec71079",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Tooltips.json"
+      },
+      {
+        "bytes": 5386,
+        "sha1": "a5732ed90a6ba2ed2db335c1bd0e7e0b323ee4f4",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/Towns.json"
+      },
+      {
+        "bytes": 3067,
+        "sha1": "3f7d88e7ea252f5ff10b59ed3206e2afe9d73b8a",
+        "path": "Solace Crafting_Data/LanguageFiles/zh-TW/WorldSettings.json"
+      },
+      {
+        "bytes": 33280,
+        "sha1": "b286bafcbe5553f2599c9459879b6908afcadcc6",
+        "path": "Solace Crafting_Data/Managed/AmplifyImpostors.Runtime.dll"
+      },
+      {
+        "bytes": 209920,
+        "sha1": "54c17474ebb6b69c52004c9158df002b82d9ceaf",
+        "path": "Solace Crafting_Data/Managed/Assembly-CSharp-firstpass.dll"
+      },
+      {
+        "bytes": 4777984,
+        "sha1": "c55342402391b6b988233d4fcda4c2acfaf8b644",
+        "path": "Solace Crafting_Data/Managed/Assembly-CSharp.dll"
+      },
+      {
+        "bytes": 4608,
+        "sha1": "0cf5350f14fe4580df439756186a8360efe5cc7b",
+        "path": "Solace Crafting_Data/Managed/Autodesk.Fbx.BuildTestAssets.dll"
+      },
+      {
+        "bytes": 4096,
+        "sha1": "7c9299497f86fe4cb10a8536333f36a66728c046",
+        "path": "Solace Crafting_Data/Managed/Autodesk.Fbx.dll"
+      },
+      {
+        "bytes": 315392,
+        "sha1": "b25ae0a3972939fddbf5ecc0a1b74023f5d7ff80",
+        "path": "Solace Crafting_Data/Managed/Cinemachine.dll"
+      },
+      {
+        "bytes": 162304,
+        "sha1": "1389b9c2c30a4cf013e3109a670af53f1b292dd3",
+        "path": "Solace Crafting_Data/Managed/DOTween.dll"
+      },
+      {
+        "bytes": 158208,
+        "sha1": "f1905f7df066c7643b143d2fefe0d58952563fa9",
+        "path": "Solace Crafting_Data/Managed/Enviro3.Runtime.dll"
+      },
+      {
+        "bytes": 36352,
+        "sha1": "21a3596a8bb63beb69e56fd413e76869a6420022",
+        "path": "Solace Crafting_Data/Managed/FizzySteamworks.dll"
+      },
+      {
+        "bytes": 27136,
+        "sha1": "112e216d0a4e7d429306910f73661d2911473825",
+        "path": "Solace Crafting_Data/Managed/JBooth.MicroSplat.Core.dll"
+      },
+      {
+        "bytes": 32768,
+        "sha1": "c353f22bcb9a0b0700ad0a8336b1b8f1dfef0311",
+        "path": "Solace Crafting_Data/Managed/MCPForUnity.Runtime.dll"
+      },
+      {
+        "bytes": 31744,
+        "sha1": "a4bf15ce91d2d70280de9d2be997abff144cbf0e",
+        "path": "Solace Crafting_Data/Managed/Mirror.Authenticators.dll"
+      },
+      {
+        "bytes": 6856192,
+        "sha1": "a4401906cbcffc5c7e49bdd912075db9635ef448",
+        "path": "Solace Crafting_Data/Managed/Mirror.BouncyCastle.Cryptography.dll"
+      },
+      {
+        "bytes": 176128,
+        "sha1": "7fd30a90395eb28ed353b4c3592f1ee370b63d82",
+        "path": "Solace Crafting_Data/Managed/Mirror.Components.dll"
+      },
+      {
+        "bytes": 258048,
+        "sha1": "ecc282f5fdbcfbf26d217762d007d3195ede60ec",
+        "path": "Solace Crafting_Data/Managed/Mirror.Examples.dll"
+      },
+      {
+        "bytes": 95232,
+        "sha1": "591fe5251b319d1503c1697897b14307c7bc36d1",
+        "path": "Solace Crafting_Data/Managed/Mirror.Transports.dll"
+      },
+      {
+        "bytes": 226816,
+        "sha1": "42ee2f2b2e5c338e33af73ae33335ec6620326a7",
+        "path": "Solace Crafting_Data/Managed/Mirror.dll"
+      },
+      {
+        "bytes": 241152,
+        "sha1": "1abc7c09525db9a6c9c50ebc2e102627528e7dc4",
+        "path": "Solace Crafting_Data/Managed/Mono.Security.dll"
+      },
+      {
+        "bytes": 17920,
+        "sha1": "d1ce65a6833c7f0e9a807a1baede7810d986585e",
+        "path": "Solace Crafting_Data/Managed/NavMeshComponents.dll"
+      },
+      {
+        "bytes": 691712,
+        "sha1": "c1707b17df636cd6d4a804361fc6ead4ef9db5cf",
+        "path": "Solace Crafting_Data/Managed/Newtonsoft.Json.dll"
+      },
+      {
+        "bytes": 48128,
+        "sha1": "382afad52b8eb7d31b9e6acfae4c19fd721af1e1",
+        "path": "Solace Crafting_Data/Managed/SimpleWebTransport.dll"
+      },
+      {
+        "bytes": 257024,
+        "sha1": "a6883d89779666933022ab86945ca2b446cc8e14",
+        "path": "Solace Crafting_Data/Managed/System.ComponentModel.Composition.dll"
+      },
+      {
+        "bytes": 124928,
+        "sha1": "edb446f0acb5798347992819025dc6d12bb89497",
+        "path": "Solace Crafting_Data/Managed/System.Configuration.dll"
+      },
+      {
+        "bytes": 1115136,
+        "sha1": "12a691c97dc7839bcf4aa95f7429761ae04b8854",
+        "path": "Solace Crafting_Data/Managed/System.Core.dll"
+      },
+      {
+        "bytes": 29696,
+        "sha1": "82f647bd5e6e5c71c0afb9a07e1e92b314b6829e",
+        "path": "Solace Crafting_Data/Managed/System.Data.DataSetExtensions.dll"
+      },
+      {
+        "bytes": 2104320,
+        "sha1": "f6ce8c45da10276f9a703c0a9146cede46cb731b",
+        "path": "Solace Crafting_Data/Managed/System.Data.dll"
+      },
+      {
+        "bytes": 489984,
+        "sha1": "2d0c99382dac333b6c97b1691d0cbb099dd58302",
+        "path": "Solace Crafting_Data/Managed/System.Drawing.dll"
+      },
+      {
+        "bytes": 44544,
+        "sha1": "1a04d8bf74229be70dfbaaaca93a1eac9c678a1d",
+        "path": "Solace Crafting_Data/Managed/System.EnterpriseServices.dll"
+      },
+      {
+        "bytes": 18432,
+        "sha1": "9b25015da9ea3d16a57884b187a7ce43a82ccf33",
+        "path": "Solace Crafting_Data/Managed/System.IO.Compression.FileSystem.dll"
+      },
+      {
+        "bytes": 114688,
+        "sha1": "febbb2130f53aed79e22530587fea9fd11eba922",
+        "path": "Solace Crafting_Data/Managed/System.IO.Compression.dll"
+      },
+      {
+        "bytes": 50488,
+        "sha1": "1d080de9c4471a931218c8ce345d72693b01b862",
+        "path": "Solace Crafting_Data/Managed/System.IO.Hashing.dll"
+      },
+      {
+        "bytes": 4608,
+        "sha1": "b95f369bddfa1064c82caab82579373e5f2d93c8",
+        "path": "Solace Crafting_Data/Managed/System.Memory.dll"
+      },
+      {
+        "bytes": 281600,
+        "sha1": "cc8e66134292dbdf530c52da6c9e253fa61cb838",
+        "path": "Solace Crafting_Data/Managed/System.Net.Http.dll"
+      },
+      {
+        "bytes": 119296,
+        "sha1": "f6ae9457fe2caee10c90a8da3f4ad8da9b1d7b3d",
+        "path": "Solace Crafting_Data/Managed/System.Numerics.dll"
+      },
+      {
+        "bytes": 18024,
+        "sha1": "802bce64836f3efd2f74ebd0e767ce341cb021a8",
+        "path": "Solace Crafting_Data/Managed/System.Runtime.CompilerServices.Unsafe.dll"
+      },
+      {
+        "bytes": 934400,
+        "sha1": "de0ee2b5236887c2696dfb69949557eaa740592f",
+        "path": "Solace Crafting_Data/Managed/System.Runtime.Serialization.dll"
+      },
+      {
+        "bytes": 12288,
+        "sha1": "9df40a27952e09c3ecf9ec632b27e17f0a24b94f",
+        "path": "Solace Crafting_Data/Managed/System.Runtime.dll"
+      },
+      {
+        "bytes": 314880,
+        "sha1": "7b7aa8a8671f5a5692072743043c6591a5d1ebfa",
+        "path": "Solace Crafting_Data/Managed/System.Security.dll"
+      },
+      {
+        "bytes": 215040,
+        "sha1": "e1afd3b9247e1a85f198bd38dbff124d9599866b",
+        "path": "Solace Crafting_Data/Managed/System.ServiceModel.Internals.dll"
+      },
+      {
+        "bytes": 35328,
+        "sha1": "031d4734186feb1ae41be022ef8cdcf1003177fe",
+        "path": "Solace Crafting_Data/Managed/System.Transactions.dll"
+      },
+      {
+        "bytes": 136704,
+        "sha1": "e4eb13ad57df0bb4859d2c682d4211586440d068",
+        "path": "Solace Crafting_Data/Managed/System.Xml.Linq.dll"
+      },
+      {
+        "bytes": 3160064,
+        "sha1": "9cbc99761dbbcd622761ee81f793918244fc1151",
+        "path": "Solace Crafting_Data/Managed/System.Xml.dll"
+      },
+      {
+        "bytes": 2655744,
+        "sha1": "05a533c8dbfdbc8f43d2c8707e01ed6225aee58b",
+        "path": "Solace Crafting_Data/Managed/System.dll"
+      },
+      {
+        "bytes": 20992,
+        "sha1": "ac4b8f08cbe5f2fe5c5d5d68c49038b100a54672",
+        "path": "Solace Crafting_Data/Managed/Telepathy.dll"
+      },
+      {
+        "bytes": 35840,
+        "sha1": "26387b238244c3b4ab954f712cde82cefec48830",
+        "path": "Solace Crafting_Data/Managed/UMA_Content.dll"
+      },
+      {
+        "bytes": 598528,
+        "sha1": "72fea1aec76938aab08f2c26f42d077f4b432928",
+        "path": "Solace Crafting_Data/Managed/UMA_Core.dll"
+      },
+      {
+        "bytes": 182784,
+        "sha1": "f03e5dec4d3daaf06a1fecbd1ae90fbb6de37108",
+        "path": "Solace Crafting_Data/Managed/UMA_Examples.dll"
+      },
+      {
+        "bytes": 24576,
+        "sha1": "f732f8b966ced0151ae79a61ea285ca34d75a0f1",
+        "path": "Solace Crafting_Data/Managed/Unity.AI.Navigation.dll"
+      },
+      {
+        "bytes": 8704,
+        "sha1": "fa0a0551f6fd6e40086b9b1bfdeb5ecb9406096b",
+        "path": "Solace Crafting_Data/Managed/Unity.Analytics.DataPrivacy.dll"
+      },
+      {
+        "bytes": 5632,
+        "sha1": "3b34cbb3f76a73e2f14571c105202dc5f147d83b",
+        "path": "Solace Crafting_Data/Managed/Unity.Burst.Unsafe.dll"
+      },
+      {
+        "bytes": 304640,
+        "sha1": "a3aafb6756f9c14cb2348ed78dcf447d9b1c0cd4",
+        "path": "Solace Crafting_Data/Managed/Unity.Burst.dll"
+      },
+      {
+        "bytes": 5120,
+        "sha1": "c3bbbeda396b1deeac2742d3486f866380729e11",
+        "path": "Solace Crafting_Data/Managed/Unity.Collections.LowLevel.ILSupport.dll"
+      },
+      {
+        "bytes": 454656,
+        "sha1": "d671810087c43b28cc606d7697e8afac002f9e95",
+        "path": "Solace Crafting_Data/Managed/Unity.Collections.dll"
+      },
+      {
+        "bytes": 6656,
+        "sha1": "45146b52700cfd3432f8da46ae8b3e8374289a11",
+        "path": "Solace Crafting_Data/Managed/Unity.Formats.Fbx.Runtime.dll"
+      },
+      {
+        "bytes": 16384,
+        "sha1": "49fcca26b5d5ebecda1e34f81af4c1a511fe5c4e",
+        "path": "Solace Crafting_Data/Managed/Unity.InputSystem.ForUI.dll"
+      },
+      {
+        "bytes": 1140736,
+        "sha1": "5e0207bfa396078ee73c58354a5e13fa308594d2",
+        "path": "Solace Crafting_Data/Managed/Unity.InputSystem.dll"
+      },
+      {
+        "bytes": 5120,
+        "sha1": "4d470f60925ac592c26cd454187fd3be9b9defa4",
+        "path": "Solace Crafting_Data/Managed/Unity.InternalAPIEngineBridge.004.dll"
+      },
+      {
+        "bytes": 4096,
+        "sha1": "79bcea3df8d7aba6d2bd5cccf793f8679bcfbccc",
+        "path": "Solace Crafting_Data/Managed/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll"
+      },
+      {
+        "bytes": 4096,
+        "sha1": "7c35464ed0347d9c6acd173566e738477fcac495",
+        "path": "Solace Crafting_Data/Managed/Unity.Jobs.dll"
+      },
+      {
+        "bytes": 752640,
+        "sha1": "9ca85cd1edb7f5270d3f0f2f5c9df56e06d4c245",
+        "path": "Solace Crafting_Data/Managed/Unity.Mathematics.dll"
+      },
+      {
+        "bytes": 7168,
+        "sha1": "3eca8f0400344a3cfecb012d8138f8d66e5a5b45",
+        "path": "Solace Crafting_Data/Managed/Unity.MemoryProfiler.dll"
+      },
+      {
+        "bytes": 10752,
+        "sha1": "4ae5bda4e00db23c83567a2fdad2831ba27be1c6",
+        "path": "Solace Crafting_Data/Managed/Unity.Multiplayer.Center.Common.dll"
+      },
+      {
+        "bytes": 152064,
+        "sha1": "3429a1001d9d16a6634af4e025f9a93a017361d6",
+        "path": "Solace Crafting_Data/Managed/Unity.PathTracing.Runtime.dll"
+      },
+      {
+        "bytes": 163328,
+        "sha1": "0c9025b7480a08c3f02ebb8532657c388b63eec9",
+        "path": "Solace Crafting_Data/Managed/Unity.Postprocessing.Runtime.dll"
+      },
+      {
+        "bytes": 10240,
+        "sha1": "d6b0e3377f62786f8eab7e38af9688819d87eaad",
+        "path": "Solace Crafting_Data/Managed/Unity.Profiling.Core.dll"
+      },
+      {
+        "bytes": 5632,
+        "sha1": "b65e250d00cea7aded8bda735938093456a28930",
+        "path": "Solace Crafting_Data/Managed/Unity.Recorder.Base.dll"
+      },
+      {
+        "bytes": 6656,
+        "sha1": "3b5f0e9ccc4213ef8249121dab3a6ddeb3cd6db9",
+        "path": "Solace Crafting_Data/Managed/Unity.Recorder.dll"
+      },
+      {
+        "bytes": 9216,
+        "sha1": "8fb247e7e74cad829a2cdf589e7755cd865b0e69",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipeline.Universal.ShaderLibrary.dll"
+      },
+      {
+        "bytes": 5632,
+        "sha1": "789c9645761f0f654790de70c2af3a99b97b0337",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.Core.Runtime.Shared.dll"
+      },
+      {
+        "bytes": 1207808,
+        "sha1": "348782da7d82570ff3c252a2deacce1c3df6004e",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.Core.Runtime.dll"
+      },
+      {
+        "bytes": 4608,
+        "sha1": "38c1e2c0a2b02bdac7aed8a141ddfae3c65f4b1a",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.dll"
+      },
+      {
+        "bytes": 236032,
+        "sha1": "364e467c034349027f36b7ec47adb188aee2791c",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.GPUDriven.Runtime.dll"
+      },
+      {
+        "bytes": 4608,
+        "sha1": "5d56aca824a2e1babe1ca12c8d9a1f03d5f33356",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll"
+      },
+      {
+        "bytes": 235520,
+        "sha1": "23040590dca8c0fc17c012e4d723b86f9ae03f69",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.Universal.2D.Runtime.dll"
+      },
+      {
+        "bytes": 5632,
+        "sha1": "947645ccfb49abc27f18f7721f66326fa56e7faa",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.Universal.Config.Runtime.dll"
+      },
+      {
+        "bytes": 765440,
+        "sha1": "cf7a5742bf34bac2b4ec9b47e24e458bdf056502",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.Universal.Runtime.dll"
+      },
+      {
+        "bytes": 4608,
+        "sha1": "9df9987f670d418702ab2679d3dccba880756e68",
+        "path": "Solace Crafting_Data/Managed/Unity.RenderPipelines.Universal.Shaders.dll"
+      },
+      {
+        "bytes": 64000,
+        "sha1": "3d6202941956062ce888930f985f471f5683b237",
+        "path": "Solace Crafting_Data/Managed/Unity.Scripting.dll"
+      },
+      {
+        "bytes": 79872,
+        "sha1": "8d142621e0ab5ac4b7563b0401d5f91eb0523cc3",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Analytics.dll"
+      },
+      {
+        "bytes": 5632,
+        "sha1": "6b6e990cdf793eb29a5306a43422e928c888a619",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Analytics.dll"
+      },
+      {
+        "bytes": 10752,
+        "sha1": "edf56cf8efa7ec53cca0c0e9f47fdbffb27b7131",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Components.dll"
+      },
+      {
+        "bytes": 14336,
+        "sha1": "250a41d95a15c80d878afbcfb04ac8ce10a1f801",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Configuration.dll"
+      },
+      {
+        "bytes": 7168,
+        "sha1": "e87f4db34597c2be692b00dcf460f41110b7ac40",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Device.dll"
+      },
+      {
+        "bytes": 5120,
+        "sha1": "b5f8782095ada551ed17e11ed04e99195f470673",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Environments.Internal.dll"
+      },
+      {
+        "bytes": 5632,
+        "sha1": "f28546f6364602e274376312584ffd5fe818ffed",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Environments.dll"
+      },
+      {
+        "bytes": 75264,
+        "sha1": "ec03dee059ffa071051cbc71cf67d47e50884630",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Internal.dll"
+      },
+      {
+        "bytes": 8192,
+        "sha1": "90c11f0f6f5da266c79055f1412d01e5e131884a",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Networking.dll"
+      },
+      {
+        "bytes": 18432,
+        "sha1": "d8ddd49afa720b69f1eb372b61f34674ec34bb92",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Registration.dll"
+      },
+      {
+        "bytes": 12800,
+        "sha1": "e4ca300042cf78936bb778367773ecdaeca1fa83",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Scheduler.dll"
+      },
+      {
+        "bytes": 8704,
+        "sha1": "6620ff718a74ef4cb84313205424c17f0822c76b",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Telemetry.dll"
+      },
+      {
+        "bytes": 7168,
+        "sha1": "53ab8baad874ad68092a9b4f7ddad0648c3a03e0",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.Threading.dll"
+      },
+      {
+        "bytes": 17920,
+        "sha1": "117b67d64e1c9f52ab6ddc852a049277be0ec56f",
+        "path": "Solace Crafting_Data/Managed/Unity.Services.Core.dll"
+      },
+      {
+        "bytes": 152064,
+        "sha1": "97d089d5abac03143f2e0fe66db5e4db58af9933",
+        "path": "Solace Crafting_Data/Managed/Unity.Splines.dll"
+      },
+      {
+        "bytes": 4096,
+        "sha1": "4659e643f59096be87f6736c47cf956d28607b61",
+        "path": "Solace Crafting_Data/Managed/Unity.SurfaceCache.Runtime.dll"
+      },
+      {
+        "bytes": 448000,
+        "sha1": "f7077e0b7a4649e935f6a9c75d02205143531d86",
+        "path": "Solace Crafting_Data/Managed/Unity.TextMeshPro.dll"
+      },
+      {
+        "bytes": 134656,
+        "sha1": "4b3896bfbc6d4f9732369783fe7dd5628ca926ae",
+        "path": "Solace Crafting_Data/Managed/Unity.Timeline.dll"
+      },
+      {
+        "bytes": 6656,
+        "sha1": "abcb5d90a10d483c2001b6c8e2ac4de38d8a1ce4",
+        "path": "Solace Crafting_Data/Managed/Unity.Tutorials.Core.dll"
+      },
+      {
+        "bytes": 101376,
+        "sha1": "48c025f672dbbbbd9255fab94f43fb9d01626dde",
+        "path": "Solace Crafting_Data/Managed/Unity.UnifiedRayTracing.Runtime.dll"
+      },
+      {
+        "bytes": 8192,
+        "sha1": "4bbfe3f8e56eafefadec686196ddff52470819bf",
+        "path": "Solace Crafting_Data/Managed/Unity.VectorGraphics.dll"
+      },
+      {
+        "bytes": 86016,
+        "sha1": "7007a0b1b0774a57a790c17e0f27ea0a7f4843f9",
+        "path": "Solace Crafting_Data/Managed/Unity.VisualScripting.Antlr3.Runtime.dll"
+      },
+      {
+        "bytes": 629760,
+        "sha1": "ad74c7f560dc871b48a261ad3448f5538af61869",
+        "path": "Solace Crafting_Data/Managed/Unity.VisualScripting.Core.dll"
+      },
+      {
+        "bytes": 7168,
+        "sha1": "838e9f7b7b912276260b58d7d5d21abb74ada52e",
+        "path": "Solace Crafting_Data/Managed/Unity.VisualScripting.DocCodeExamples.dll"
+      },
+      {
+        "bytes": 407552,
+        "sha1": "7bfbc3ad49acb0bf78961b52e1ffb3619d853523",
+        "path": "Solace Crafting_Data/Managed/Unity.VisualScripting.Flow.dll"
+      },
+      {
+        "bytes": 32256,
+        "sha1": "9da88209c199fbb2cc1bce4b740a8b4a14bf4940",
+        "path": "Solace Crafting_Data/Managed/Unity.VisualScripting.State.dll"
+      },
+      {
+        "bytes": 65024,
+        "sha1": "5dcaaf72142127d59af07d0a4de951a8f076655b",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.AIModule.dll"
+      },
+      {
+        "bytes": 37888,
+        "sha1": "d6030f8532188a1cb927f484dc14e730247f3f10",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.AccessibilityModule.dll"
+      },
+      {
+        "bytes": 105472,
+        "sha1": "4ecc16805db88a3f58ba9af1f6dd548702c7269f",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.AdaptivePerformanceModule.dll"
+      },
+      {
+        "bytes": 103936,
+        "sha1": "2cd8f72b96af4e33b6e68219e5841f21a1466e1e",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.AndroidJNIModule.dll"
+      },
+      {
+        "bytes": 205824,
+        "sha1": "996500a8798c64b7edc5b923e306cc176a8e10e3",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.AnimationModule.dll"
+      },
+      {
+        "bytes": 30720,
+        "sha1": "78c5fcafc9dbcb7bdc673a3a189857060dec06ba",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.AssetBundleModule.dll"
+      },
+      {
+        "bytes": 128000,
+        "sha1": "98a2fb51c618009962411e82066155dcbbd32f6e",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.AudioModule.dll"
+      },
+      {
+        "bytes": 25600,
+        "sha1": "17146b1152834bf3c1ca91f57511a0e2ceee2ca8",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ClothModule.dll"
+      },
+      {
+        "bytes": 17408,
+        "sha1": "fcc00dc007332154144e8a53f5a4e6545732a026",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ClusterInputModule.dll"
+      },
+      {
+        "bytes": 16384,
+        "sha1": "0afb66e7f6be0c7efdfa0f52101c90a0c45eaed8",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ClusterRendererModule.dll"
+      },
+      {
+        "bytes": 23040,
+        "sha1": "dab26204ee249393b1b86207f30b31b6f6b62092",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ContentLoadModule.dll"
+      },
+      {
+        "bytes": 1985536,
+        "sha1": "d7f04a439705bf4e0a28aea071b5924aef4a33a3",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.CoreModule.dll"
+      },
+      {
+        "bytes": 16384,
+        "sha1": "89ad1600e1298ed7a03baf93651cd243067b63dd",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.CrashReportingModule.dll"
+      },
+      {
+        "bytes": 21504,
+        "sha1": "68819dee1fca5c9d113df0d2660c2be76add1a88",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.DSPGraphModule.dll"
+      },
+      {
+        "bytes": 30720,
+        "sha1": "802ace794379d08b16aaa0888d3f20d36f445665",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.DirectorModule.dll"
+      },
+      {
+        "bytes": 13824,
+        "sha1": "7b5563659645137e0de5deb7b7c735dbd22acdbe",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.GIModule.dll"
+      },
+      {
+        "bytes": 33792,
+        "sha1": "7455c30740ad5ec8cdb52d6c5dcf155dfcd733a5",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.GameCenterModule.dll"
+      },
+      {
+        "bytes": 3584,
+        "sha1": "f52f662ecf08644ddde7db08f54bd1c7c163d86a",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll"
+      },
+      {
+        "bytes": 19968,
+        "sha1": "d9173c3a2f4e1644b06637eea95a8f0188dd6313",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.GridModule.dll"
+      },
+      {
+        "bytes": 95744,
+        "sha1": "7665b2b039ab78baf3b070db94babbd8db756e7b",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.HierarchyCoreModule.dll"
+      },
+      {
+        "bytes": 87040,
+        "sha1": "9276ef32bf55d3148ba169ed17f9dbe42ec81735",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.HierarchyModule.dll"
+      },
+      {
+        "bytes": 13824,
+        "sha1": "c0def5ed50d6e209fabcce9649f01e0ae1f5ffb9",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.HotReloadModule.dll"
+      },
+      {
+        "bytes": 168960,
+        "sha1": "2430ea3808134e008f9e0795181b08bd36214d16",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.IMGUIModule.dll"
+      },
+      {
+        "bytes": 4608,
+        "sha1": "8d8fa4158becc300374c2661deab782260a011b4",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.IdentifiersModule.dll"
+      },
+      {
+        "bytes": 20992,
+        "sha1": "84814c40c5ac0a22f863b6289b08896237a15f2d",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ImageConversionModule.dll"
+      },
+      {
+        "bytes": 45056,
+        "sha1": "1cf810f8482b3c868c22af916157cde6796990b4",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.InputForUIModule.dll"
+      },
+      {
+        "bytes": 30208,
+        "sha1": "7806f7fd10bc10b2c3b2729675e70bdc66049ebe",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.InputLegacyModule.dll"
+      },
+      {
+        "bytes": 18432,
+        "sha1": "23474449c30345f0f3bb4e61fd5a74e00d31866a",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.InputModule.dll"
+      },
+      {
+        "bytes": 16384,
+        "sha1": "0d2fc859efb01880f42c78d8af137911e9ec4c89",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.JSONSerializeModule.dll"
+      },
+      {
+        "bytes": 16384,
+        "sha1": "69b7ea5c884e42167e52cf43f3559beee3fedbfb",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.LocalizationModule.dll"
+      },
+      {
+        "bytes": 72704,
+        "sha1": "ae466d9ae4562c4bf4d92303c666dbeff4b50d5c",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.MarshallingModule.dll"
+      },
+      {
+        "bytes": 7680,
+        "sha1": "604673b0464f24848e24265dc9134a5b3fd0318f",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.MultiplayerModule.dll"
+      },
+      {
+        "bytes": 157184,
+        "sha1": "89b61c5f165a5f1124b9966d4150b6e39ca5ec20",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ParticleSystemModule.dll"
+      },
+      {
+        "bytes": 14848,
+        "sha1": "1109344f53aec8e8f94f3ebbd579d3dd6c68c358",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.PerformanceReportingModule.dll"
+      },
+      {
+        "bytes": 576000,
+        "sha1": "f7fe63e4dc6fbdae0c5243d74c62735ff9ce83ce",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.Physics2DModule.dll"
+      },
+      {
+        "bytes": 3584,
+        "sha1": "b2ebb1caaa059003053e392bba84b26c6cff5e03",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll"
+      },
+      {
+        "bytes": 166400,
+        "sha1": "a639b92a8af00ae4d397ac703f6a871776f8033a",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.PhysicsModule.dll"
+      },
+      {
+        "bytes": 113664,
+        "sha1": "630c69b972c9032261f45681066a1b6b2a6e8d10",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.PropertiesModule.dll"
+      },
+      {
+        "bytes": 15360,
+        "sha1": "16a902d172a0f505d1bf35da023c290ff002b48a",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.RenderAs2DModule.dll"
+      },
+      {
+        "bytes": 13824,
+        "sha1": "dfed3a7e795c339500a3f9bf013c1d866e6a1708",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll"
+      },
+      {
+        "bytes": 15872,
+        "sha1": "99221df65e80be171d89a298c047ef93ac37991b",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ScreenCaptureModule.dll"
+      },
+      {
+        "bytes": 15872,
+        "sha1": "d97222401009270a9b999c0221e23f2122b2f3a2",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ScriptingModule.dll"
+      },
+      {
+        "bytes": 13824,
+        "sha1": "859e3fc4b884004eb82b833e86fe1832ab257ac9",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll"
+      },
+      {
+        "bytes": 25600,
+        "sha1": "f348697fcf26f594fab309104ae3eb214182a4fe",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.SharedInternalsModule.dll"
+      },
+      {
+        "bytes": 18432,
+        "sha1": "2abd91e24bfbb2e4f3df6a838bfd32493082b5fe",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.SpriteMaskModule.dll"
+      },
+      {
+        "bytes": 21504,
+        "sha1": "694d15242eae162a82d854d4145cbef45930ec46",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.SpriteShapeModule.dll"
+      },
+      {
+        "bytes": 15360,
+        "sha1": "53416af98f3f4ddd8727651fe2894a60c8f382f0",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.StreamingModule.dll"
+      },
+      {
+        "bytes": 18944,
+        "sha1": "ed9f1339f7c59139557722ad5ec6441481ae192c",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.SubstanceModule.dll"
+      },
+      {
+        "bytes": 30720,
+        "sha1": "30ba4b0d321f8346bc6e55782765fe6f9fe20e7e",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.SubsystemsModule.dll"
+      },
+      {
+        "bytes": 20992,
+        "sha1": "1c343bac1684b99324577a91ccb56a10605c9d5f",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.TLSModule.dll"
+      },
+      {
+        "bytes": 118272,
+        "sha1": "ec7a351f65b125ce7b583a46d631f1d39d7068a2",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.TerrainModule.dll"
+      },
+      {
+        "bytes": 15360,
+        "sha1": "ad2adc040a8d8f8e368d8dcdc648098f3aa5e244",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.TerrainPhysicsModule.dll"
+      },
+      {
+        "bytes": 67072,
+        "sha1": "6e9df972e2741635afcf0b94c90d2df07aa1935a",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll"
+      },
+      {
+        "bytes": 313344,
+        "sha1": "fece0ab492846156282d38469e354a3e4cf9ddf6",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll"
+      },
+      {
+        "bytes": 27648,
+        "sha1": "0b354811437c08ecec370d68e06b4087af8c1581",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.TextRenderingModule.dll"
+      },
+      {
+        "bytes": 58368,
+        "sha1": "d092a0e2b2fe615f5bbff9e26fa2f735f0379ec5",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.TilemapModule.dll"
+      },
+      {
+        "bytes": 277504,
+        "sha1": "f1b74e58ab74e2d43fd16836f4bd05c7886a6f77",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UI.dll"
+      },
+      {
+        "bytes": 2250752,
+        "sha1": "4983ae7c3eb2214020808bd46cfdd0e662811a3d",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UIElementsModule.dll"
+      },
+      {
+        "bytes": 39424,
+        "sha1": "111ca40a96e378ae64c6ef84dca628c786d1e092",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UIModule.dll"
+      },
+      {
+        "bytes": 13824,
+        "sha1": "ffbc3fe826bcc27f0aebddfd0f756ad8f024b832",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UmbraModule.dll"
+      },
+      {
+        "bytes": 24064,
+        "sha1": "e816fb9b3886e3e3337d352cf1cf15e1389f0cb4",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll"
+      },
+      {
+        "bytes": 48640,
+        "sha1": "b2d07f0698f546dd19c47ce709ac74d17fe9ebb1",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityAnalyticsModule.dll"
+      },
+      {
+        "bytes": 16896,
+        "sha1": "c57589609a25194aba5a275a060529299e455796",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityConnectModule.dll"
+      },
+      {
+        "bytes": 5632,
+        "sha1": "be64bc79065bffa98a035d9123337b9c2fd0dcf4",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityConsentModule.dll"
+      },
+      {
+        "bytes": 15872,
+        "sha1": "656914b9cacbd252f310dd0c767266fd9dd79a73",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityCurlModule.dll"
+      },
+      {
+        "bytes": 18432,
+        "sha1": "2067c9890a413ab021bcd6b0b15e9cad1a0750e4",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll"
+      },
+      {
+        "bytes": 17920,
+        "sha1": "787c5735421034575e6a2d25dfc51e9b5f423033",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll"
+      },
+      {
+        "bytes": 55808,
+        "sha1": "5315ac4af4421ba3fdc841edaf2bb36e80b376c5",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityWebRequestModule.dll"
+      },
+      {
+        "bytes": 16896,
+        "sha1": "16c60a2b3722d359c84c7022d5181fe6236083b7",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll"
+      },
+      {
+        "bytes": 25088,
+        "sha1": "d10f55ee5d34a19e467d0693ee1c3ca8e890993c",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll"
+      },
+      {
+        "bytes": 69120,
+        "sha1": "33f418439978d2b79c24ee0262ff9072b9d0c02d",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.VFXModule.dll"
+      },
+      {
+        "bytes": 20992,
+        "sha1": "31f7e05c72b40260df51400ef9da37bbf1db4839",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.VRModule.dll"
+      },
+      {
+        "bytes": 217088,
+        "sha1": "a1321d566ee19735335dd50be311fc44f33f4c1b",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.VectorGraphicsModule.dll"
+      },
+      {
+        "bytes": 20992,
+        "sha1": "4243a47132f561cc137e637e2fc90438fe396848",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.VehiclesModule.dll"
+      },
+      {
+        "bytes": 37888,
+        "sha1": "34e3dd1f3188f953809a9481deadc0700a365782",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.VideoModule.dll"
+      },
+      {
+        "bytes": 31744,
+        "sha1": "d680fa095c4584450b096cfb3511afc1eaab23a8",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.VirtualTexturingModule.dll"
+      },
+      {
+        "bytes": 16384,
+        "sha1": "040b9b0265e9e8078d53d2c92cc2de75e3a158e6",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.WindModule.dll"
+      },
+      {
+        "bytes": 75264,
+        "sha1": "573d514812e617883de73d2a7048e859733627dc",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.XRModule.dll"
+      },
+      {
+        "bytes": 189440,
+        "sha1": "ae5de1d7312b4765b073b9c2cbd2b161d3fd0b7b",
+        "path": "Solace Crafting_Data/Managed/UnityEngine.dll"
+      },
+      {
+        "bytes": 421888,
+        "sha1": "f1fcd8afbfc42fc6a2629fe32654977ed0bf0982",
+        "path": "Solace Crafting_Data/Managed/com.rlabrecque.steamworks.net.dll"
+      },
+      {
+        "bytes": 38400,
+        "sha1": "ff400ee6b3cbc47152966f27b4eed6e74a290d1f",
+        "path": "Solace Crafting_Data/Managed/kcp2k.dll"
+      },
+      {
+        "bytes": 4623360,
+        "sha1": "fbe0b1c46d71f796db952e32feb3b60f9ddf144c",
+        "path": "Solace Crafting_Data/Managed/mscorlib.dll"
+      },
+      {
+        "bytes": 90624,
+        "sha1": "6667544d0bbb6419744473aeb820a8cb6f8a4b9f",
+        "path": "Solace Crafting_Data/Managed/netstandard.dll"
+      },
+      {
+        "bytes": 195072,
+        "sha1": "ceaf53a22450731d3ca0aa51e24b6cbc3027b953",
+        "path": "Solace Crafting_Data/Managed/sc.stylizedwater3.runtime.dll"
+      },
+      {
+        "path": "Solace Crafting_Data/MonoBleedingEdge/etc/mono/config",
+        "bytes": 3764,
+        "sha1": "6cfba6ecbd893830d031a90e1dfdfe8a08549c26"
+      },
+      {
+        "path": "Solace Crafting_Data/MonoBleedingEdge/x86_64/libMonoPosixHelper.so",
+        "bytes": 264160,
+        "sha1": "88eee2f1b1993fe5a6568d6329bf320d3f8e9ddf"
+      },
+      {
+        "path": "Solace Crafting_Data/MonoBleedingEdge/x86_64/libmono-native.so",
+        "bytes": 2303400,
+        "sha1": "b7900c50cd95c263a4bf339d15522c5a1d69ba76"
+      },
+      {
+        "path": "Solace Crafting_Data/MonoBleedingEdge/x86_64/libmonobdwgc-2.0.so",
+        "bytes": 3856176,
+        "sha1": "9900c9772e74130c19dc38266abb94a50443a1b7"
+      },
+      {
+        "bytes": 1191232,
+        "sha1": "06b710583c30471fdcd7c492d599287c6d70a155",
+        "path": "Solace Crafting_Data/Plugins/libFastNoiseSIMD_CLib.so"
+      },
+      {
+        "bytes": 26912,
+        "sha1": "30d677efbf4e5ba4a5ed2afde17a816a5e412765",
+        "path": "Solace Crafting_Data/Plugins/libFileBrowser.so"
+      },
+      {
+        "bytes": 8128,
+        "sha1": "cfe375abf0ff0991f36db8d31079fc2aaf8feab2",
+        "path": "Solace Crafting_Data/Plugins/libProcessStart.so"
+      },
+      {
+        "bytes": 1133480,
+        "sha1": "699e3f0835bdbe3f2dd300a02da7d9aa027ca0bb",
+        "path": "Solace Crafting_Data/Plugins/lib_burst_generated.so"
+      },
+      {
+        "bytes": 381976,
+        "sha1": "c88160f70fcf8a37dfc3225d6c18c2a50f239cd9",
+        "path": "Solace Crafting_Data/Plugins/libsteam_api.so"
+      },
+      {
+        "bytes": 301984,
+        "sha1": "208790f800e14332641da5dea9f5427e37584cad",
+        "path": "Solace Crafting_Data/Plugins/libzipw.so"
+      },
+      {
+        "bytes": 5922288,
+        "sha1": "86d8db8d1f4e78e15f92eae63c28882570f86e64",
+        "path": "Solace Crafting_Data/Resources/unity default resources"
+      },
+      {
+        "bytes": 30572,
+        "sha1": "50cd535855e2df2a9e97dd9096774c5f324bc57a",
+        "path": "Solace Crafting_Data/Resources/unity_builtin_extra"
+      },
+      {
+        "path": "Solace Crafting_Data/RuntimeInitializeOnLoads.json",
+        "bytes": 10152,
+        "sha1": "4b2162c0cf19ddd3d090ca9179f6d07963b42ecc"
+      },
+      {
+        "path": "Solace Crafting_Data/ScriptingAssemblies.json",
+        "bytes": 6005,
+        "sha1": "85d887ef7b9c34c36f2f1387107b26d5c96da3a5"
+      },
+      {
+        "path": "Solace Crafting_Data/StreamingAssets/UnityServicesProjectConfiguration.json",
+        "bytes": 1113,
+        "sha1": "3d8e75b32cda5751dfc4815fdc3c0c4f8d49f424"
+      },
+      {
+        "bytes": 31,
+        "sha1": "00df6abd0f94af6b72f39682ee0b95354291f0b8",
+        "path": "Solace Crafting_Data/app.info"
+      },
+      {
+        "bytes": 134,
+        "sha1": "d5ee2e8dbbc303c73ef42b7aa8b153c938859d54",
+        "path": "Solace Crafting_Data/boot.config"
+      },
+      {
+        "bytes": 2046036,
+        "sha1": "45e8f20ff7894dfd056a5262d46bf01cf77b261a",
+        "path": "Solace Crafting_Data/globalgamemanagers"
+      },
+      {
+        "bytes": 727264,
+        "sha1": "1ebd3d738a3511986d2bc9806f611793f1c8541a",
+        "path": "Solace Crafting_Data/globalgamemanagers.assets"
+      },
+      {
+        "bytes": 3884,
+        "sha1": "c1e2dd5778c6b59ccfd339d301474f8df5faeb08",
+        "path": "Solace Crafting_Data/level0"
+      },
+      {
+        "bytes": 3880,
+        "sha1": "d6d3b0cd923872525d6b46f7a26fff3e138d66a7",
+        "path": "Solace Crafting_Data/level1"
+      },
+      {
+        "bytes": 1354032,
+        "sha1": "1bddde37e722148641d97bb3ee5f6817b67ea81b",
+        "path": "Solace Crafting_Data/level2"
+      },
+      {
+        "bytes": 5556,
+        "sha1": "eb180aecfff662ab585c0c07251dfad0059c962d",
+        "path": "Solace Crafting_Data/level3"
+      },
+      {
+        "bytes": 2556576,
+        "sha1": "5e67e6e10234bfb143232dcc07f77154bf72c317",
+        "path": "Solace Crafting_Data/level4"
+      },
+      {
+        "bytes": 344203172,
+        "sha1": "30ffeffcceaa9e170a535d78f9bb27b5ef1b1285",
+        "path": "Solace Crafting_Data/resources.assets"
+      },
+      {
+        "bytes": 9980,
+        "sha1": "59361e79f1302f160454df9c6bc660f5661760a3",
+        "path": "Solace Crafting_Data/sharedassets0.assets"
+      },
+      {
+        "bytes": 1200,
+        "sha1": "56913b594114a01d3a3a9f8aaf218120abc6ac9c",
+        "path": "Solace Crafting_Data/sharedassets1.assets"
+      },
+      {
+        "bytes": 167564768,
+        "sha1": "dff47679e99b4c2f90bc9d731cffc48cb31a282f",
+        "path": "Solace Crafting_Data/sharedassets2.assets"
+      },
+      {
+        "bytes": 684,
+        "sha1": "9ba279985ffbe26ffc1cc1f8f148c538eaf59a2f",
+        "path": "Solace Crafting_Data/sharedassets3.assets"
+      },
+      {
+        "bytes": 34367580,
+        "sha1": "d13ca9a83b5cc7de533c52a402c3cf254b03663a",
+        "path": "Solace Crafting_Data/sharedassets4.assets"
+      },
+      {
+        "bytes": 39370824,
+        "sha1": "f778da9749a50889fce686b446b072bdc2e31c59",
+        "path": "UnityPlayer.so"
+      },
+      {
+        "bytes": 45536,
+        "sha1": "18350ba219c030003e2846969599fc3b7cf22830",
+        "path": "libdecor-0.so.0"
+      },
+      {
+        "bytes": 69664,
+        "sha1": "ef55690d94bac790a83eea4ee0d5cf14c4b4fb6b",
+        "path": "libdecor-cairo.so"
+      }
+    ]
+  }
+]
