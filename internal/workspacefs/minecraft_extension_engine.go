@@ -34,6 +34,12 @@ func minecraftArchiveEngine(archive *zip.Reader) string {
 			return "arclight"
 		}
 	}
+	// Sponge bundles bootstrap namespaces that must not be mistaken for Forge/Bukkit.
+	for _, entry := range archive.File {
+		if entry.Name == "org/spongepowered/vanilla/installer/InstallerMain.class" {
+			return "spongevanilla"
+		}
+	}
 	if isQuiltLauncher(archive) {
 		return "quilt"
 	}

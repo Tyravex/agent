@@ -1,0 +1,14 @@
+{
+  "javaMajor": 25,
+  "memoryMb": 2048,
+  "artifact": {
+    "engine": "spongevanilla",
+    "gameVersion": "26.4.1",
+    "version": "22.0.0-RC3130",
+    "url": "https://repo.spongepowered.org/repository/maven-releases/org/spongepowered/spongevanilla/26.4.1-22.0.0-RC3130/spongevanilla-26.4.1-22.0.0-RC3130-universal.jar",
+    "sha256": "6816f88155bed1e70d703200a979653f2571c645a099d2ee709bef4838c5f486",
+    "bytes": 8617018
+  },
+  "upstreamCommit": "431c80bc37297c754b7508de902fa29b98c3c010",
+  "plainConsoleRequired": true
+}

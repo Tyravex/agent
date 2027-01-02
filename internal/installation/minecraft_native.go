@@ -7,6 +7,10 @@ func minecraftProjectArguments(project protocol.ServiceGitProject) []string {
 	if project.SoftwareArtifact != nil && project.SoftwareArtifact.Engine == "canvas" {
 		args = append([]string{"--add-modules=jdk.incubator.vector"}, args...)
 	}
+	if project.SoftwareArtifact != nil && project.SoftwareArtifact.Engine == "spongevanilla" {
+		// Use the upstream plain stdin console; do not construct JLine history readers.
+		args = append([]string{"-Dterminal.jline=false", "-Dterminal.ansi=false", "--enable-native-access=io.netty.common"}, args...)
+	}
 	if project.Kind == "minecraft-proxy" {
 		return args[:len(args)-1]
 	}

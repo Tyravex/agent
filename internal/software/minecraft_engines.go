@@ -21,6 +21,8 @@ func (a Artifact) validateAdditionalEngine() error {
 		expected = fmt.Sprintf("https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-installer/%s/quilt-installer-%s.jar", a.Installer, a.Installer)
 	case "arclight":
 		return validateArclightArtifact(a)
+	case "spongevanilla":
+		return validateSpongeVanillaArtifact(a)
 	case "canvas":
 		if !regexp.MustCompile(`^26\.[1-9]\d*(?:\.\d+)?$`).MatchString(a.GameVersion) || !regexp.MustCompile(`^[1-9]\d{0,8}$`).MatchString(a.Version) {
 			return errors.New("SOFTWARE_ARTIFACT_INVALID")
