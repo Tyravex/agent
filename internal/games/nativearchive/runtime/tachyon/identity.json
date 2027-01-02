@@ -1,0 +1,4916 @@
+{
+  "sourceCommit": "7e1ecdc04dcdd117112d2cb2b89fbba69e72d9b2",
+  "noAudioPayload": true,
+  "clientExcluded": true,
+  "files": [
+    {
+      "path": "WorldGen/Dialogues/A03.xml",
+      "bytes": 2062,
+      "sha256": "3255aa4bc08e52eb274795ccb178928c7f66505f8e5b4da9fd069f860472e84b"
+    },
+    {
+      "path": "WorldGen/Dialogues/D31.xml",
+      "bytes": 39231,
+      "sha256": "aa3b84cd82f41710e1a23e99b8ca56b45b69ebdba04bea3bd01e582304586bbc"
+    },
+    {
+      "path": "WorldGen/Dialogues/Empire.xml",
+      "bytes": 11122,
+      "sha256": "685dc176cb2ea3327f4fd8002582b60ac1cef8e154b52da64c2b9ea9425ce69e"
+    },
+    {
+      "path": "WorldGen/Dialogues/HR.xml",
+      "bytes": 2472,
+      "sha256": "5c15ea1ca8aa3e7df6b72fb446f9fb8810c88b2c962fb1b5c4a4b7e0cc285e3e"
+    },
+    {
+      "path": "WorldGen/Dialogues/KEK.xml",
+      "bytes": 11105,
+      "sha256": "5e0501ab56fae37933b35f6b277df9107e76c73e942d86e1a2267dee7de4ea2a"
+    },
+    {
+      "path": "WorldGen/Dialogues/MMO.xml",
+      "bytes": 29728,
+      "sha256": "63933a09858fe65e319f3f25d794dc14c8b1ebeecc9299bfc247e8375d4fb8fd"
+    },
+    {
+      "path": "WorldGen/Dialogues/Pris.xml",
+      "bytes": 21712,
+      "sha256": "f71067ec5bdfdf0f71ad3eb0c11ed92197933a3bb47298cc100b71b11a0f3c14"
+    },
+    {
+      "path": "WorldGen/Dialogues/Slaver.xml",
+      "bytes": 3455,
+      "sha256": "815965c50edb529c099ff903854864ff615fa85775eb23c64b080387e5324f99"
+    },
+    {
+      "path": "WorldGen/Dialogues/USC.xml",
+      "bytes": 24737,
+      "sha256": "e630914d657f3bb51edee9cebaec8ecd9f99b4d4880a4cc83635a6cb5a1443d5"
+    },
+    {
+      "path": "WorldGen/Dialogues/Workers.xml",
+      "bytes": 423,
+      "sha256": "6927726b05c48fa5ae34381c248d20dc6dcd3d9c49145beab721ef4bf78546ee"
+    },
+    {
+      "path": "WorldGen/Dialogues/example.xml2",
+      "bytes": 19338,
+      "sha256": "6cb535035970842a85a52a5b74151c56f5d080be52953b08284a35b77ca2b856"
+    },
+    {
+      "path": "WorldGen/Events/A03 events.xml",
+      "bytes": 7355,
+      "sha256": "9d01723862f639f9d973b57e76198861c66344e2e3efdfb1070a7cc84136195b"
+    },
+    {
+      "path": "WorldGen/Events/BHQ events.xml",
+      "bytes": 8763,
+      "sha256": "d7f51af0c93cd2a3855dbc47b1d8943b9c43f3135fd2bd64081e674464be6c89"
+    },
+    {
+      "path": "WorldGen/Events/Boarders.xml",
+      "bytes": 3485,
+      "sha256": "736d369c2be59d554f029adb31beb1773ce505c57c48e942255b6ce7b65f1fba"
+    },
+    {
+      "path": "WorldGen/Events/CE Global Events.xml",
+      "bytes": 3481,
+      "sha256": "b14f3c8f11d7bfbe5169acd42508f5718aa4152b4dd3af940efcf34d0b80810c"
+    },
+    {
+      "path": "WorldGen/Events/D31 events.xml",
+      "bytes": 23543,
+      "sha256": "694043a1c5c2aee287b7f9bf07517e2bbe725fdd7c81b28c75ae2a951e7962b3"
+    },
+    {
+      "path": "WorldGen/Events/DF events.xml",
+      "bytes": 13431,
+      "sha256": "a1cf208e649027a8bd01125df85341912d90a6f5b339eb376a7f49463ccf3224"
+    },
+    {
+      "path": "WorldGen/Events/Empire events.xml",
+      "bytes": 24785,
+      "sha256": "62178d16ebe49cef52b895c791149b229d0986a93d3d8e72bb82044174c23797"
+    },
+    {
+      "path": "WorldGen/Events/KEK events.xml",
+      "bytes": 23036,
+      "sha256": "e17a82d280f74f74077dde2b423cf7b2c11885d8c16f31f2f1a108fe825b94ef"
+    },
+    {
+      "path": "WorldGen/Events/MMO.xml",
+      "bytes": 16200,
+      "sha256": "00afdb2660b27b6ec7df35a3861545cbc8cc0bd63a836d510599bcc42b0182fa"
+    },
+    {
+      "path": "WorldGen/Events/Modify events.xml",
+      "bytes": 15006,
+      "sha256": "eb1e310f8dc99d77034f1f8e2d95f119f1244dfa74e70c56180fcb3225d69516"
+    },
+    {
+      "path": "WorldGen/Events/Pris.xml",
+      "bytes": 27564,
+      "sha256": "0b187ee81e57517773d6287bb1d9149cfd4231d14b869ef3373f8506776f4c48"
+    },
+    {
+      "path": "WorldGen/Events/Random events.xml",
+      "bytes": 88587,
+      "sha256": "d1cdc320c8000b9dd8ca3c2c65b86e09377a9f80d033ee19603989df62e277b8"
+    },
+    {
+      "path": "WorldGen/Events/SHQ events.xml",
+      "bytes": 5991,
+      "sha256": "f12e5cbda4a466bf01710f6b26f84dc4037200bf3817935197c8d96334da7842"
+    },
+    {
+      "path": "WorldGen/Events/Slaver events.xml",
+      "bytes": 6540,
+      "sha256": "f62f07ef9e94f724505d4eddb63e3aa42741ec2c70d720a3d1eca6e4ed6d06f7"
+    },
+    {
+      "path": "WorldGen/Events/Spawn asteroids.xml",
+      "bytes": 13812,
+      "sha256": "a2f2a19e28f802b49585b986c23128569a1a47ef81c2c60bcef0e810e58e86bd"
+    },
+    {
+      "path": "WorldGen/Events/Spawn debris.xml",
+      "bytes": 19471,
+      "sha256": "69c14b959fda6af977e25b96918a6fd39e1e04adb7d966fd5e2a54db5b815d86"
+    },
+    {
+      "path": "WorldGen/Events/Spawn pirates.xml",
+      "bytes": 53609,
+      "sha256": "e6da9e9be4969a0004bbbb2e264e781f414a6b9aec8c4243620b1f7267077cf6"
+    },
+    {
+      "path": "WorldGen/Events/Spawn traders.xml",
+      "bytes": 30583,
+      "sha256": "1887fc898769a25064f7d90477a7db7f5553652e98760f5d6d77a81627f7cd1d"
+    },
+    {
+      "path": "WorldGen/Events/SpawnSingularity.xml",
+      "bytes": 2286,
+      "sha256": "7af90beb78358bf365f38376296b965bcd13355d44aa963b3ff8ed3f46ac0b5e"
+    },
+    {
+      "path": "WorldGen/Events/Test.xml",
+      "bytes": 18709,
+      "sha256": "3fd992b2e18925e1044e86cdee7c7aeb35ffeb8196e7d6dd2e65571b81466f1c"
+    },
+    {
+      "path": "WorldGen/Events/USC events.xml",
+      "bytes": 9982,
+      "sha256": "522a79f1bec88b846c0a8492fef2084a1c05edcad3087cd7b1c243b835f2f5f7"
+    },
+    {
+      "path": "WorldGen/Events/Whales.xml",
+      "bytes": 8777,
+      "sha256": "32b2011ad2623b466c98096271c4efed2cf564096276482c22b1f135a964fe1f"
+    },
+    {
+      "path": "WorldGen/Events/WorldGen.xml",
+      "bytes": 2933,
+      "sha256": "bc8df4b4eb84585375f3f9ee558888965f88d6de817e20ed9f5e462b290b2ef1"
+    },
+    {
+      "path": "WorldGen/Events/example.xml2",
+      "bytes": 33446,
+      "sha256": "edb6f4f2e20dab66778a45393bdc502ce0150b3cc29f99da7aeefd044d381a56"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S1/data.dat",
+      "bytes": 1232,
+      "sha256": "4008517e007b768752c011f9664177ca2f5cedde0808a066fa9aa2a3312f4ca6"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S1/systems.dat",
+      "bytes": 707,
+      "sha256": "af1c0c20b1f99b78351e24399b835f8ef06ff5fcd138181b31d30a61b1600873"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S2/data.dat",
+      "bytes": 1232,
+      "sha256": "cc9fa784f8137997cc1e38cb7342c4565867ea5eeb25fdd0b2028cba2525aaf7"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S2/systems.dat",
+      "bytes": 686,
+      "sha256": "1259ad35ad54cf1a28e9e0702f19a4bfb9024babf48e6eefaa5f60f022a18238"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S3/data.dat",
+      "bytes": 1246,
+      "sha256": "50820ae091229e14f2b309573431ffc0746272a6eb44cd47ae87ebb80db67ed3"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S3/systems.dat",
+      "bytes": 779,
+      "sha256": "54762dd1c22452d733df4de28c45ad169e5de4d09634c35c61a75ce686d06470"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S4/data.dat",
+      "bytes": 1401,
+      "sha256": "558826ea85aeb9fdb3cd6c6972b2f76fd3180f0a613d93354a5a014d3dd94d7d"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S4/systems.dat",
+      "bytes": 691,
+      "sha256": "5d73aee13f79a923820c1561ab37cd7533774f2163ceab1afb06b0b1d9c5182d"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S5/data.dat",
+      "bytes": 1400,
+      "sha256": "0d61bc030d71bd1cfcaadd23f74a2aad085de00398a518bfa008caadc5edd3e3"
+    },
+    {
+      "path": "WorldGen/GenShips/ABAND_S5/systems.dat",
+      "bytes": 689,
+      "sha256": "1c49356e53762b916e3ab9b1ca7c77a3f09359bff701e393a44cbc8386310fd7"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID1/data.dat",
+      "bytes": 43,
+      "sha256": "4bcd9d8c4708e57298f4fe0d07a140001afd5455dba38f5951fe34d0b1d6127b"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID10/data.dat",
+      "bytes": 46,
+      "sha256": "9a699e481aa9cfebf5e0644facffd4b126f96ecd9340b121b109c5d6db4d6687"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID11/data.dat",
+      "bytes": 46,
+      "sha256": "988ffd1d87acfc42d08a66976da6cba0dabee4a3a7c6152a5f600bb1dd12daa6"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID12/data.dat",
+      "bytes": 46,
+      "sha256": "05f2927a2cfddaa722209fa24404ec6d984c138596c82e0f210477bad7126b94"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID13/data.dat",
+      "bytes": 46,
+      "sha256": "8bf1d86af55c3e4de45f453e7f49310babb418b9294388c20d74bd812a5be567"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID14/data.dat",
+      "bytes": 46,
+      "sha256": "30f69330935306f7370bed3c280c35bd3956a72f1b833747350210cc2da6eab2"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID15/data.dat",
+      "bytes": 46,
+      "sha256": "2cd2bd4965789f973df04140cf21005512bbe9a6ef65a652a45780c1c770a302"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID16/data.dat",
+      "bytes": 46,
+      "sha256": "6d341b177e9f97edae280759b95200dc72d364c17de0b4c604a6ff237f311207"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID17/data.dat",
+      "bytes": 46,
+      "sha256": "41858d0c65cb218075b27f2b26d42d045bf6ef5c9f66ca4eb144150706b51db9"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID18/data.dat",
+      "bytes": 46,
+      "sha256": "bd08e9eff43368b75eae7fa5c5aa0108428f68dda24d3be5e773a85c18f8fcd9"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID19/data.dat",
+      "bytes": 46,
+      "sha256": "2d3f91d80cafeb5f57c6b82b4e470509ef1a79c5944ce69888ca90b04aa5afdc"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID2/data.dat",
+      "bytes": 45,
+      "sha256": "df8680ceb5fa281188b901623caa9147f8218282805fd88fa09edbb4000c2146"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID20/data.dat",
+      "bytes": 46,
+      "sha256": "61e72831f02e369ecdeb9706fecb9956c1cb852323da388202f4d2a4c92d7f98"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID3/data.dat",
+      "bytes": 45,
+      "sha256": "32a10e379f61b602917f07964a78b33d6a172526ad7d1706a8c1034cabc787f0"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID4/data.dat",
+      "bytes": 45,
+      "sha256": "c1ad3809d264ec7856d55576ccdf2b492b678dce3b400e156e4eb437323c0001"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID5/data.dat",
+      "bytes": 45,
+      "sha256": "4200830874e354c5166ac1ed0e203c1402139bd99df069ce09287a17cdcdbe23"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID6/data.dat",
+      "bytes": 45,
+      "sha256": "b18da8484fd4d62653102fb4a874df46200b7e93dc4f8225356a8a985c7899ed"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID7/data.dat",
+      "bytes": 45,
+      "sha256": "115a089321dee68c8365eb58ac4ba1d5ba19234177f38e8dad9fe0cae198c53d"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID8/data.dat",
+      "bytes": 45,
+      "sha256": "1976a4485c78ceb8a75e03032ca030fac55b80b76da85ed21f8b9183d532edb1"
+    },
+    {
+      "path": "WorldGen/GenShips/ASTEROID9/data.dat",
+      "bytes": 45,
+      "sha256": "7728c66f7cddc936e40a3e5e8f0108982ad55f4406dbd5eab1e636001b2f6455"
+    },
+    {
+      "path": "WorldGen/GenShips/BEARS_HQ/data.dat",
+      "bytes": 1396,
+      "sha256": "25d0d3d8883b80567fee0f11434a2b1cd69ab38d2488532b43c2e4d16ec57693"
+    },
+    {
+      "path": "WorldGen/GenShips/BEARS_HQ/systems.dat",
+      "bytes": 1177,
+      "sha256": "3fc9feb718e8d5a3f8621d0c424e87b4fcd178ce9c603bce6f47ee01e267d76d"
+    },
+    {
+      "path": "WorldGen/GenShips/DF/data.dat",
+      "bytes": 387,
+      "sha256": "4fcc7ea21e01ef1542ef0d4d9fa900c9f5bdfa8a9fd80a18e32789d1cc3839c1"
+    },
+    {
+      "path": "WorldGen/GenShips/DF/systems.dat",
+      "bytes": 1287,
+      "sha256": "bd73a1f64d3de4f3ab5819c53c6b0cce4a52e80799ebff61dc177af38dd95fe8"
+    },
+    {
+      "path": "WorldGen/GenShips/EMPIRE_HQ/data.dat",
+      "bytes": 1214,
+      "sha256": "68e79ca8c173c3cea0cea0360e2f4dfbeabbb16779452ec5f22c3979f339bc9c"
+    },
+    {
+      "path": "WorldGen/GenShips/EMPIRE_HQ/systems.dat",
+      "bytes": 1723,
+      "sha256": "75728bc1ad5898ad423a367b6f350a2d8decef2570b6486c6ec644774a0362ec"
+    },
+    {
+      "path": "WorldGen/GenShips/EMPTY_S1/data.dat",
+      "bytes": 1238,
+      "sha256": "e01085d70c8448710dd44605a4a7fd4e0afaa35f7e9e46cfcd2c698609c87545"
+    },
+    {
+      "path": "WorldGen/GenShips/EMPTY_S1/systems.dat",
+      "bytes": 304,
+      "sha256": "c4329c2bf6d75e5a6a0c73a2c48c1ec591d26f9d702429e70f2cc1ccee2905e1"
+    },
+    {
+      "path": "WorldGen/GenShips/EMPTY_S2/data.dat",
+      "bytes": 1225,
+      "sha256": "073a5c1498be1372920b67e0e9b16106149f7eb42c50ec881b8610c7cce5a3d3"
+    },
+    {
+      "path": "WorldGen/GenShips/EMPTY_S2/systems.dat",
+      "bytes": 225,
+      "sha256": "08344672f917a4d71005298e7dd413d87b1a710cbe0002ea927d55cabd9d5fbd"
+    },
+    {
+      "path": "WorldGen/GenShips/FALCON/data.dat",
+      "bytes": 860,
+      "sha256": "e4339d22c371312507305ae1a0be4002fbf920dadafefa1002248e9c6360ab33"
+    },
+    {
+      "path": "WorldGen/GenShips/FALCON/systems.dat",
+      "bytes": 774,
+      "sha256": "4053abe7c6424be807606e8b7e0f12850d08fe3bcee44935ef1892c80c90e4bd"
+    },
+    {
+      "path": "WorldGen/GenShips/H_CARGO_D1/data.dat",
+      "bytes": 45,
+      "sha256": "4528d1a8431f6b8084e866b409f06ee20fabcdd1b6f00fe61417b74fe0151dbf"
+    },
+    {
+      "path": "WorldGen/GenShips/H_CARGO_D2/data.dat",
+      "bytes": 45,
+      "sha256": "9496271ade70cb3b9fc0ba77d57808b0ab3699121a62d0b57314c0c22e6a62f3"
+    },
+    {
+      "path": "WorldGen/GenShips/H_CARGO_D3/data.dat",
+      "bytes": 45,
+      "sha256": "6d20ae970bd6ef2163cc2fb614d8cd2cebff76d1589750d06dc13d30f46dbac6"
+    },
+    {
+      "path": "WorldGen/GenShips/H_CARGO_D4/data.dat",
+      "bytes": 45,
+      "sha256": "85f35314374e9064865d27af9ac146b8d358ebbf9919da0371ddfef7800f81aa"
+    },
+    {
+      "path": "WorldGen/GenShips/H_CRUS_D1/data.dat",
+      "bytes": 44,
+      "sha256": "94746f87e35672c5d5b8e0b3dfde7cb04323482ebba31310ace4e478aad2ee7e"
+    },
+    {
+      "path": "WorldGen/GenShips/H_CRUS_D2/data.dat",
+      "bytes": 44,
+      "sha256": "4d31f979689c70237110f51d147e05f384a0296bb42fc10a790df82bc221bcc3"
+    },
+    {
+      "path": "WorldGen/GenShips/H_CRUS_D3/data.dat",
+      "bytes": 44,
+      "sha256": "5d57c3e44a41f8b70ff2e31e3e52cbb494dde768d40492724e33be74ad643d28"
+    },
+    {
+      "path": "WorldGen/GenShips/H_CRUS_D4/data.dat",
+      "bytes": 44,
+      "sha256": "370be294ef4bb01612881f55774414b0e0d36fd6450bbf411352b8cfef49ab4e"
+    },
+    {
+      "path": "WorldGen/GenShips/KEK_HQ/data.dat",
+      "bytes": 1239,
+      "sha256": "bdee5c299b36edad1ac33b5b0d17be9212fe015993b3fd2f7505595a92a78b5b"
+    },
+    {
+      "path": "WorldGen/GenShips/KEK_HQ/systems.dat",
+      "bytes": 1572,
+      "sha256": "a631a5ecaf6c2b4b22c55cc1295575bdd29751108885f60002734ab8ce4ffbc2"
+    },
+    {
+      "path": "WorldGen/GenShips/SCOR_HQ/data.dat",
+      "bytes": 1245,
+      "sha256": "130f688b9c7ce4f7af7175c79e04316a183e4bad6c4f1faf08453c9ecac10c05"
+    },
+    {
+      "path": "WorldGen/GenShips/SCOR_HQ/systems.dat",
+      "bytes": 1322,
+      "sha256": "b02b58e9bfebc9d30e2f4ee4595f27ba6a1a66e08456323619b9bdc751335f1b"
+    },
+    {
+      "path": "WorldGen/GenShips/SINGULARITY_STATION/data.dat",
+      "bytes": 84,
+      "sha256": "501d5228a8890ba83d156f5f6654df9fc4132194a05705f1f94a664d8dabc46c"
+    },
+    {
+      "path": "WorldGen/GenShips/SINGULARITY_STATION/systems.dat",
+      "bytes": 451,
+      "sha256": "790e3fe661c1609f568b1fcc94e0924281ac5954457c2aaa4685836051ca568a"
+    },
+    {
+      "path": "WorldGen/GenShips/SLAVER/data.dat",
+      "bytes": 289,
+      "sha256": "e2cd53abea3197654e3a731d78e9c9dee2c19f93267a211a3777bc12b022b4bd"
+    },
+    {
+      "path": "WorldGen/GenShips/SLAVER/systems.dat",
+      "bytes": 1091,
+      "sha256": "398eb100ec9403546b00c58c70e6588258fe47b2097e1f8c81c954fd6b06744d"
+    },
+    {
+      "path": "WorldGen/GenShips/SS_A03/data.dat",
+      "bytes": 1377,
+      "sha256": "a868fc1f14d45512b1d899d3b1e60a455d9d7634ea04d3093a0e907a4b9f0ca8"
+    },
+    {
+      "path": "WorldGen/GenShips/SS_A03/systems.dat",
+      "bytes": 1097,
+      "sha256": "abadf98c03affcdbc711e5b8de4bb915c410ab8d9ebe91659ce5070401ec3f60"
+    },
+    {
+      "path": "WorldGen/GenShips/SS_D31/data.dat",
+      "bytes": 1434,
+      "sha256": "5d4ba1a8668b6beb82c229fdfe8b5af39e2be5613d9a0d18d4a2fae19209a2b0"
+    },
+    {
+      "path": "WorldGen/GenShips/SS_D31/systems.dat",
+      "bytes": 1278,
+      "sha256": "fddd9db2d6c7c3569e818fc2392ba000e59248d49093212e94c050196e1c5024"
+    },
+    {
+      "path": "WorldGen/GenShips/TRADE_STATION1/data.dat",
+      "bytes": 1527,
+      "sha256": "14d5a579b809dad8f7f52dafa748b7ffbc4e10aeeacff9014b4bcaeca9c2f1ae"
+    },
+    {
+      "path": "WorldGen/GenShips/TRADE_STATION1/systems.dat",
+      "bytes": 1494,
+      "sha256": "adc782f1184d8388ca956289a389c12c1789ce242fd6d3f33556e36ba6634208"
+    },
+    {
+      "path": "WorldGen/GenShips/TRADE_STATION2/data.dat",
+      "bytes": 1623,
+      "sha256": "3d10d96ece7d455eac233b19378d9e662af230fdcca68417a28764eeea4bcd13"
+    },
+    {
+      "path": "WorldGen/GenShips/TRADE_STATION2/systems.dat",
+      "bytes": 1852,
+      "sha256": "421937841e6d91597bcecbd39d348e87f61dac17d36d41b6167647bb6444168e"
+    },
+    {
+      "path": "WorldGen/GenShips/TRADE_STATION3/data.dat",
+      "bytes": 1439,
+      "sha256": "c658cb42cbd7d1c07cbef818f7d8af659297596b70abc31ea856ceb8a2178f7e"
+    },
+    {
+      "path": "WorldGen/GenShips/TRADE_STATION3/systems.dat",
+      "bytes": 2245,
+      "sha256": "ad059f63fe9d299d03ab359a771dd522a80263f1f0ac06ee4a02ccea0239748a"
+    },
+    {
+      "path": "WorldGen/GenShips/TUT_PIRATE/data.dat",
+      "bytes": 653,
+      "sha256": "53d34c7c87670adce25afb8d7820484060c55138a368aaf6fe358c42ccd810a3"
+    },
+    {
+      "path": "WorldGen/GenShips/TUT_PIRATE/systems.dat",
+      "bytes": 689,
+      "sha256": "33843ba967f58b62980c083d7cf4adb6ce16af90ce6ec71cc9d88dbfd514116f"
+    },
+    {
+      "path": "WorldGen/GenShips/USC/data.dat",
+      "bytes": 293,
+      "sha256": "835bdd69349aaca824f85eac87ae6ddccde69767a1954aeb9b28797b5585b854"
+    },
+    {
+      "path": "WorldGen/GenShips/USC/systems.dat",
+      "bytes": 1718,
+      "sha256": "c58bdb4be1ac721ce5e6101a2c08df7c5141f08b95f2da6cc21cfccf3ca3afac"
+    },
+    {
+      "path": "WorldGen/info.txt",
+      "bytes": 1069,
+      "sha256": "00b35bd5fd189face51e8f46d4b7df8c1ac44e090e0b1da95dcbf81afa3f24d6"
+    },
+    {
+      "path": "WorldGen/random_npc_names_p1.dat",
+      "bytes": 23821,
+      "sha256": "d892c6c6783968a5b1526031a0afeadfd0e0c13c312d66f79cc87c4ffa0f7f14"
+    },
+    {
+      "path": "WorldGen/random_npc_names_p2.dat",
+      "bytes": 16186,
+      "sha256": "f62b20cb728ee0eeb0a521ffc557c2b83508afe5127a0fe58258d199f9183809"
+    },
+    {
+      "path": "WorldGen/random_ship_names_p1.dat",
+      "bytes": 13631,
+      "sha256": "fe3e6cd06e7f6a5e5ee4c2bc32610c6185295eb84b1ffbbcd53d3cb64a797b8b"
+    },
+    {
+      "path": "WorldGen/random_ship_names_p2.dat",
+      "bytes": 19390,
+      "sha256": "3d031c808687c9f9f208b9aa0efc60606051da626ba70df4a60793fa9d6df88e"
+    },
+    {
+      "path": "config.cfg",
+      "bytes": 9097,
+      "sha256": "1b7d1c48ed2cf57d5a32df2f425ed90c83a5507582434987f2cc8b5a27e3256c"
+    },
+    {
+      "path": "hazards.cfg",
+      "bytes": 85,
+      "sha256": "e9baf0c4590a56f039fe90393a943af082a446116174ee8f31946ae0232819ca"
+    },
+    {
+      "path": "launch4j.xml",
+      "bytes": 1874,
+      "sha256": "00b7f335b7c3284016ab5f2951b217394cfc6d7fa6318e6b79578edba5af9411"
+    },
+    {
+      "path": "models/projectiles/Mob/PISTOL_CHARGE.mprj",
+      "bytes": 8,
+      "sha256": "a216d04e68299bebefa2f6f78ca2485361a68459b01f001449d7e71b192f4158"
+    },
+    {
+      "path": "models/projectiles/Ship/AMISSILE.sprj",
+      "bytes": 8,
+      "sha256": "ec1634d526cf1944d4d3bd85a0cf063b27feb442e760135de697405d7afc6fcd"
+    },
+    {
+      "path": "models/projectiles/Ship/BEAM.sprj",
+      "bytes": 7,
+      "sha256": "aff539908bfccc92b915098879917aada5c81f84f89126f658c801e2fbf46df9"
+    },
+    {
+      "path": "models/projectiles/Ship/BMISSILE.sprj",
+      "bytes": 8,
+      "sha256": "ec1634d526cf1944d4d3bd85a0cf063b27feb442e760135de697405d7afc6fcd"
+    },
+    {
+      "path": "models/projectiles/Ship/CMISSILE.sprj",
+      "bytes": 8,
+      "sha256": "26e6d7e217754485a66606a7743b3e8d99eb8a8ace882fb657dd8c7b18a1c357"
+    },
+    {
+      "path": "models/projectiles/Ship/CMISSILE2.sprj",
+      "bytes": 8,
+      "sha256": "a216d04e68299bebefa2f6f78ca2485361a68459b01f001449d7e71b192f4158"
+    },
+    {
+      "path": "models/projectiles/Ship/EMISSILE.sprj",
+      "bytes": 8,
+      "sha256": "ec1634d526cf1944d4d3bd85a0cf063b27feb442e760135de697405d7afc6fcd"
+    },
+    {
+      "path": "models/projectiles/Ship/EMP_BALL.sprj",
+      "bytes": 8,
+      "sha256": "ec1634d526cf1944d4d3bd85a0cf063b27feb442e760135de697405d7afc6fcd"
+    },
+    {
+      "path": "models/projectiles/Ship/EMP_BEAM.sprj",
+      "bytes": 7,
+      "sha256": "aff539908bfccc92b915098879917aada5c81f84f89126f658c801e2fbf46df9"
+    },
+    {
+      "path": "models/projectiles/Ship/EMP_CHARGE.sprj",
+      "bytes": 8,
+      "sha256": "dd167d6dd89b2c9a554d6595493428779faf7abd100761a2717ec80f3a0f9e85"
+    },
+    {
+      "path": "models/projectiles/Ship/FIRE_BEAM.sprj",
+      "bytes": 7,
+      "sha256": "aff539908bfccc92b915098879917aada5c81f84f89126f658c801e2fbf46df9"
+    },
+    {
+      "path": "models/projectiles/Ship/GAT_LASER.sprj",
+      "bytes": 7,
+      "sha256": "aff539908bfccc92b915098879917aada5c81f84f89126f658c801e2fbf46df9"
+    },
+    {
+      "path": "models/projectiles/Ship/HMISSILE.sprj",
+      "bytes": 8,
+      "sha256": "ec1634d526cf1944d4d3bd85a0cf063b27feb442e760135de697405d7afc6fcd"
+    },
+    {
+      "path": "models/projectiles/Ship/LASER_CHARGE.sprj",
+      "bytes": 8,
+      "sha256": "63cd51deba960b4add5aae583f353d5b0aaa47fd3d1506ae2a9ea9b5f0bcf1c2"
+    },
+    {
+      "path": "models/projectiles/Ship/LASER_CHARGE2.sprj",
+      "bytes": 8,
+      "sha256": "63cd51deba960b4add5aae583f353d5b0aaa47fd3d1506ae2a9ea9b5f0bcf1c2"
+    },
+    {
+      "path": "models/projectiles/Ship/MET.sprj",
+      "bytes": 8,
+      "sha256": "f04315297c5b2477852b21a3d6fb2d80101b712eb61ac3984c118d9d707cef30"
+    },
+    {
+      "path": "models/projectiles/Ship/MET2.sprj",
+      "bytes": 9,
+      "sha256": "3ae9e4deb18de228cb7e34438e007325c29e433a54cc3aba14d858894d4cf465"
+    },
+    {
+      "path": "models/projectiles/Ship/MISSILE.sprj",
+      "bytes": 8,
+      "sha256": "ec1634d526cf1944d4d3bd85a0cf063b27feb442e760135de697405d7afc6fcd"
+    },
+    {
+      "path": "models/projectiles/Ship/NMISSILE.sprj",
+      "bytes": 8,
+      "sha256": "ec1634d526cf1944d4d3bd85a0cf063b27feb442e760135de697405d7afc6fcd"
+    },
+    {
+      "path": "models/projectiles/Ship/PLASMA_CHARGE.sprj",
+      "bytes": 8,
+      "sha256": "63cd51deba960b4add5aae583f353d5b0aaa47fd3d1506ae2a9ea9b5f0bcf1c2"
+    },
+    {
+      "path": "models/projectiles/Ship/PLASMA_CHARGE2.sprj",
+      "bytes": 8,
+      "sha256": "63cd51deba960b4add5aae583f353d5b0aaa47fd3d1506ae2a9ea9b5f0bcf1c2"
+    },
+    {
+      "path": "models/projectiles/Ship/RAD_BEAM.sprj",
+      "bytes": 7,
+      "sha256": "aff539908bfccc92b915098879917aada5c81f84f89126f658c801e2fbf46df9"
+    },
+    {
+      "path": "models/projectiles/Ship/RAIL_CHARGE.sprj",
+      "bytes": 9,
+      "sha256": "2bd1cc3d2807e5cdcc11f8b6b9a320fcf954719e28f752fc765fcabb87ae3077"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID1.shp",
+      "bytes": 197,
+      "sha256": "90e29563cb27ee309d8e590de0a1079833db9127576d1754d71d7be35e3d8b58"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID10.shp",
+      "bytes": 132,
+      "sha256": "5e23bd719571ef47dc115a8ddb9e57199b37b88277b25fbb97274d3b1f9737d9"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID11.shp",
+      "bytes": 132,
+      "sha256": "7cf130e56a8a8b13e54f2948625692c54e1b505e9c9469477a9b59e0a5fd848a"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID12.shp",
+      "bytes": 122,
+      "sha256": "6f6d638e4cec759f9830a626e221afe50a3546916f7a30df79fe329d46c72ef9"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID13.shp",
+      "bytes": 122,
+      "sha256": "00f776ecff119fed59a62b50509fa58ccb58b92ee2339b359fe213be70a72434"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID14.shp",
+      "bytes": 122,
+      "sha256": "b4de3c155c5ce05990dc8f806bc8642c0c61ad140389c94144399f615288192d"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID15.shp",
+      "bytes": 122,
+      "sha256": "2a304ba54bea7d012c03d5e881ebf0e9d950e08fc5863410ce019746badd1387"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID16.shp",
+      "bytes": 155,
+      "sha256": "feff93df35279bd21de5e4a625795ed90573c0e4063fa8fb690712ee47d9f032"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID17.shp",
+      "bytes": 132,
+      "sha256": "205028272d433bd8cbe26b592d90b415f2aeb8da16e8b9a1f9cbb326022335b2"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID18.shp",
+      "bytes": 132,
+      "sha256": "1ce68d8ff72d8596c7586cd0196f6511b7feaeba810bf1673dd1f033f4a65a60"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID19.shp",
+      "bytes": 132,
+      "sha256": "6cb3142b77727cb55692c589cacee018b1e8bc8894a6d60741f3cc40f7c25cc1"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID2.shp",
+      "bytes": 169,
+      "sha256": "2145e7dd8d0d4833c395b73bfb3ee04706cbb3048d0bc080f7a33f5d4234bfe8"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID20.shp",
+      "bytes": 132,
+      "sha256": "835b60d5246c6791c25b0718f6721f107c47ff9a1f6b51c1c73654cb20622cd9"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID3.shp",
+      "bytes": 169,
+      "sha256": "f32d0423febd518f4ae9c7f8a19ae804ad97b95c2854ac594f4711184fc52344"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID4.shp",
+      "bytes": 169,
+      "sha256": "4beca5f477c46f0531a1ef0e72fc9898c5a14af0f28c0162f34b27d8fad60be8"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID5.shp",
+      "bytes": 177,
+      "sha256": "6e4f3dad43b08b32ea8e21af2918df2ed94e1a39a3b2f0c6de6eb6fbf6815fb6"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID6.shp",
+      "bytes": 169,
+      "sha256": "2dc95b837b45898382230f49aea8dba27e81d91d0aa5129e8f11853a97a85816"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID7.shp",
+      "bytes": 250,
+      "sha256": "4d698e0b972656dc4c01b5c954aa5458b6d9ab93a62fefa79559cd98352eb54c"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID8.shp",
+      "bytes": 169,
+      "sha256": "13b182dff9915c4a49a719db6f1090f39db423b7c2b41ac6722a079e145ef2b9"
+    },
+    {
+      "path": "models/ships/Asteroids/ASTEROID9.shp",
+      "bytes": 217,
+      "sha256": "e9f2ab25053622b1aa936785841c092533ac5cc875effd2d6ccc0860438c4527"
+    },
+    {
+      "path": "models/ships/B_CARGO.shp",
+      "bytes": 838,
+      "sha256": "eb30fd548366ccf8a49c234a7d068ee79ffbed5b06558e044496bafabce71658"
+    },
+    {
+      "path": "models/ships/B_CRUS1.shp",
+      "bytes": 1493,
+      "sha256": "6a305dce34bddd4bc4673799f5189ca00a0c2e2846f96c4de375100f52f41b6f"
+    },
+    {
+      "path": "models/ships/B_CRUS2.shp",
+      "bytes": 1493,
+      "sha256": "8a97c0a6b973b297b3839eb9aa06a15e63010f500cb2dc77d155c1dff8b41d53"
+    },
+    {
+      "path": "models/ships/B_HS1.shp",
+      "bytes": 1168,
+      "sha256": "b4162d1ed6cad9c8831122b6381ccdb85b5143f77c9dfe7c58e86280d8fc947f"
+    },
+    {
+      "path": "models/ships/B_HS2.shp",
+      "bytes": 1168,
+      "sha256": "0bcc95e5fe5ebdcacd38173609da1944688c260c069936457d46300778b41e0a"
+    },
+    {
+      "path": "models/ships/B_HS3.shp",
+      "bytes": 1169,
+      "sha256": "01b16101204e86b022c0f2b81a86bef362df252bd50ee1014132c9eaabfe4fd2"
+    },
+    {
+      "path": "models/ships/B_INT.shp",
+      "bytes": 836,
+      "sha256": "720c7e4936fc6dcdef095c4c869e23304e648f777700974e963cbe535903cbae"
+    },
+    {
+      "path": "models/ships/B_LS.shp",
+      "bytes": 921,
+      "sha256": "545bbe81fd07cbd64a4640742a33981f2a3e25f3414570408213f6ae343a5f90"
+    },
+    {
+      "path": "models/ships/Creatures/WHALE1.shp",
+      "bytes": 840,
+      "sha256": "f993fa7c732243d370908302e2143bd77092520c67452c52b56566efea96a8b3"
+    },
+    {
+      "path": "models/ships/Creatures/WHALE2.shp",
+      "bytes": 1281,
+      "sha256": "f92c8c21de44f29d3fe452c4af84f5d7868a44ef9090a8e02c7f727a202b4207"
+    },
+    {
+      "path": "models/ships/D31.shp",
+      "bytes": 2215,
+      "sha256": "0a8447eae578144de31c7337e92f7d0c495cacbd0d373eca961a9e7c7a7e7094"
+    },
+    {
+      "path": "models/ships/DF.shp",
+      "bytes": 1666,
+      "sha256": "437090e0fd4da4b31486e9147c3aebaac53501144a7cef2330f6e136d2472ce8"
+    },
+    {
+      "path": "models/ships/Dead/H_CARGO_D1.shp",
+      "bytes": 301,
+      "sha256": "2190268b54530027fc9fb341e3aba81e1ef0b3440c3872a53158f71b2e2fff5e"
+    },
+    {
+      "path": "models/ships/Dead/H_CARGO_D2.shp",
+      "bytes": 301,
+      "sha256": "8f0d4c02c2a51ff00078b39e3c42a0234f46c2ca90835c50520803485085a007"
+    },
+    {
+      "path": "models/ships/Dead/H_CARGO_D3.shp",
+      "bytes": 326,
+      "sha256": "dff9dca91b412098c1dc2dc0f6a7888479f2b7cb16d28b60397c903028f2b094"
+    },
+    {
+      "path": "models/ships/Dead/H_CARGO_D4.shp",
+      "bytes": 350,
+      "sha256": "5b441dada8308990c9ac2bff8eea2a4bc912375269b5e2236bccb2a7051b15a5"
+    },
+    {
+      "path": "models/ships/Dead/H_CRUS_D1.shp",
+      "bytes": 509,
+      "sha256": "c2affc27b298d73ea4d461263ce1712fc2ba466562dc6555b5ea5c50f749d0bb"
+    },
+    {
+      "path": "models/ships/Dead/H_CRUS_D2.shp",
+      "bytes": 313,
+      "sha256": "49d257c064a2f5e890b19d1ac4b916b32856f930c307bb40aa5b28080bd75ad7"
+    },
+    {
+      "path": "models/ships/Dead/H_CRUS_D3.shp",
+      "bytes": 517,
+      "sha256": "ed2a1046b3b28c439e68dd5b8769e559a59dcd17c0ed774882204ad1e27e1261"
+    },
+    {
+      "path": "models/ships/Dead/H_CRUS_D4.shp",
+      "bytes": 313,
+      "sha256": "be107f1319d0714b8f01cb9046fb1c25419fd85160f8a55cad3da052a66283a2"
+    },
+    {
+      "path": "models/ships/EMPTY.shp",
+      "bytes": 116,
+      "sha256": "db4ad5e1d9294ee988a09fc162ca338b54745e617860bb3e64122097fba9f758"
+    },
+    {
+      "path": "models/ships/FALCON.shp",
+      "bytes": 2019,
+      "sha256": "50e520f7d557b9dacd47b9ceca6313bba814ff7ef4620e8e6dc62ad7954fac6d"
+    },
+    {
+      "path": "models/ships/H_CARGO.shp",
+      "bytes": 837,
+      "sha256": "9f2a7505dcc97188317966432ac3494f35f17c171cf94bf2a88b613d496ffed8"
+    },
+    {
+      "path": "models/ships/H_CRUS1.shp",
+      "bytes": 1492,
+      "sha256": "f39c19e021a173e9b7799e849fe294da857db478e8497c62508355ef3c7d4955"
+    },
+    {
+      "path": "models/ships/H_CRUS2.shp",
+      "bytes": 1492,
+      "sha256": "eabe72c3be8a1245b7843c86b9338b42c5aa901c3c9abe875e48af3f9fa63795"
+    },
+    {
+      "path": "models/ships/I_CARGO.shp",
+      "bytes": 838,
+      "sha256": "badad6cfe91c92b9c2b82a713cc2ebddfa7483fa16e9e00bb7435b5e7e9f5e44"
+    },
+    {
+      "path": "models/ships/I_CRUS1.shp",
+      "bytes": 1493,
+      "sha256": "077f215c729976d755c8e27f1bade94a59389dccf5975874b560504545775163"
+    },
+    {
+      "path": "models/ships/I_CRUS2.shp",
+      "bytes": 1493,
+      "sha256": "0789ef8df4c14dae778a9109a806385fab19e76906bccddb1e226f61369f06c8"
+    },
+    {
+      "path": "models/ships/I_HS1.shp",
+      "bytes": 1168,
+      "sha256": "2f42e6adff4dfa8ec46835674bfa8f532bf456f274664dc797d523a4533368e4"
+    },
+    {
+      "path": "models/ships/I_HS2.shp",
+      "bytes": 1168,
+      "sha256": "83b2d187bf958faa346c72c564ca728433c6e5b49ed5875d130f1a27b84f970e"
+    },
+    {
+      "path": "models/ships/I_HS3.shp",
+      "bytes": 1169,
+      "sha256": "5f64ef2f65aacff1f69a8a0f3650e59d1eda22a157cff1600e6f1bed92046bc7"
+    },
+    {
+      "path": "models/ships/I_INT.shp",
+      "bytes": 836,
+      "sha256": "9642d764e99960756f1649939e0ab1b9293ea061163069b70c068234c1083a0b"
+    },
+    {
+      "path": "models/ships/I_LS.shp",
+      "bytes": 921,
+      "sha256": "8cfff40fe564221203352b9bd3787d01d7a50cf6e58d7d66bbd29a6a7a2ea713"
+    },
+    {
+      "path": "models/ships/K_CARGO.shp",
+      "bytes": 837,
+      "sha256": "a8a4fd656a7c750538be5434ef02692a378ca3de93f88b6e0007a177128f90f3"
+    },
+    {
+      "path": "models/ships/K_CRUS1.shp",
+      "bytes": 1492,
+      "sha256": "22fd16ac6dbd02a6e597549a355256600c4e57f4f67dc3f6a6e19964e6af6701"
+    },
+    {
+      "path": "models/ships/K_CRUS2.shp",
+      "bytes": 1492,
+      "sha256": "aaf7c8d369e438ccfb669aad085f3db601fcdd28a190d8fe4af6ea5c02d21705"
+    },
+    {
+      "path": "models/ships/K_HS1.shp",
+      "bytes": 1167,
+      "sha256": "af1936e48c45c5956131889138af978835321116c8ee015b9f4e71492724e964"
+    },
+    {
+      "path": "models/ships/K_HS2.shp",
+      "bytes": 1167,
+      "sha256": "0f4f6446e8dda8186ab35cbd7283758cc135b879b9749df614f510e34e5589ee"
+    },
+    {
+      "path": "models/ships/K_HS3.shp",
+      "bytes": 1168,
+      "sha256": "3d44438a8f1aa613a987ca6d71d2552c26eaf1ec21f6522e8931d70260a8e915"
+    },
+    {
+      "path": "models/ships/K_INT.shp",
+      "bytes": 835,
+      "sha256": "743edf96838f1dc12647577655dc6639df599c11afd5c6e874a34fe223a11338"
+    },
+    {
+      "path": "models/ships/K_LS.shp",
+      "bytes": 920,
+      "sha256": "812e7435d35b6c2b126fbb28b1b84473cf628f45faf36d31c762c86a0fa5ff29"
+    },
+    {
+      "path": "models/ships/PIRATE_LS1.shp",
+      "bytes": 682,
+      "sha256": "645227dadf98f7d865ae5d99dcd8e01b9d0900f8da426755caba9663f20354f0"
+    },
+    {
+      "path": "models/ships/POD.shp",
+      "bytes": 165,
+      "sha256": "215195e1ad2db2b802a7afc2b93d762d910438c5358b19626e7af7899a758cb4"
+    },
+    {
+      "path": "models/ships/STATION01.shp",
+      "bytes": 2234,
+      "sha256": "d435759c80e6e1f1b707191de0d32828140f4c2aa2579a1517c2c5d8649756f6"
+    },
+    {
+      "path": "models/ships/STATION02.shp",
+      "bytes": 2345,
+      "sha256": "47b7088811acd7ecadd6b97a262bcde096a82354b9d6cca5a04b751ec5e110ac"
+    },
+    {
+      "path": "models/ships/STATION03.shp",
+      "bytes": 2215,
+      "sha256": "d8959680cac0b750fb153b78fbc0a0a7d8d65bd8480a2a510a87f1c8d1d22fca"
+    },
+    {
+      "path": "models/ships/STATION04.shp",
+      "bytes": 2215,
+      "sha256": "9f5af3ab00db69458d1e15cacc1de2afd4cad3b74a7e71b77290cfeee831b94b"
+    },
+    {
+      "path": "models/ships/STATION05.shp",
+      "bytes": 2345,
+      "sha256": "3dd05350635ac8c5a49995adc9b776744ce4abae258f45525b0e4fbc16af30fa"
+    },
+    {
+      "path": "models/ships/STATION06.shp",
+      "bytes": 2215,
+      "sha256": "a08753dd58b93502f917fcd3645aa80be1490ff3405b34a6e61e696085e945ad"
+    },
+    {
+      "path": "models/ships/STATION07.shp",
+      "bytes": 2345,
+      "sha256": "38b9cfa2b9490b6d643c822df746937001e8ca20664535bdb563d15ae706dba5"
+    },
+    {
+      "path": "models/ships/STATION08.shp",
+      "bytes": 2345,
+      "sha256": "f60ad5b0a3f8ec9d3082b179d9ee548df16305cd496221ee2c15f4552655c178"
+    },
+    {
+      "path": "models/ships/STATION09.shp",
+      "bytes": 2234,
+      "sha256": "523ad82956c5c7a37281a7dc530ac757fad6941b5bf819ac49bc091faeaad5d6"
+    },
+    {
+      "path": "models/ships/S_CARGO.shp",
+      "bytes": 838,
+      "sha256": "3ef90ac56bb4a9808478de704a91c636315c79be993ddd7a123a70cd5e49a584"
+    },
+    {
+      "path": "models/ships/S_CRUS1.shp",
+      "bytes": 1493,
+      "sha256": "a56b6064129635b8b44735b6f9bc43467e59f39441389d205d1da40427485416"
+    },
+    {
+      "path": "models/ships/S_CRUS2.shp",
+      "bytes": 1493,
+      "sha256": "04c247444d5e31b5af1352bc23bacc48099681be5fbebe9be0d989866daf0ae2"
+    },
+    {
+      "path": "models/ships/S_HS1.shp",
+      "bytes": 1168,
+      "sha256": "014576bd77624f0af548bd29d6f4698cf88138d21ced783d2796b6eaf6288ab2"
+    },
+    {
+      "path": "models/ships/S_HS2.shp",
+      "bytes": 1168,
+      "sha256": "e942faa945d35c1f203bafd42d5be3066b393e0d7ec062769aa72cdcbe5b7aa0"
+    },
+    {
+      "path": "models/ships/S_HS3.shp",
+      "bytes": 1169,
+      "sha256": "c378b619f408c5a4578f0e7d2d0f98403c9519ea9584be4ad5c8de3d72f25ff2"
+    },
+    {
+      "path": "models/ships/S_INT.shp",
+      "bytes": 836,
+      "sha256": "74d3e5a13d4785343fe9785e43d85f34575b73569f60b27420227dafd1af95ad"
+    },
+    {
+      "path": "models/ships/S_LS.shp",
+      "bytes": 921,
+      "sha256": "78e2cf61fa6e3caab03a448c653a43d3ab997988227190245a8510020ab14661"
+    },
+    {
+      "path": "models/ships/Stations/PRIS.shp",
+      "bytes": 2483,
+      "sha256": "68552542dac56f26b52f6a387452aaaa379275438477887df3fd3a80315b40c1"
+    },
+    {
+      "path": "models/ships/Stations/PRIS2.shp",
+      "bytes": 1496,
+      "sha256": "bd72253cfc10aaec5d75689b1bcbf9749f416b47f466ac81f0c741bf625a72c9"
+    },
+    {
+      "path": "models/ships/Stations/STATION1.shp",
+      "bytes": 2094,
+      "sha256": "9d67f14590cb85f29f1715f1d16e796c27b22d13cabc79c5365adf20e7c65d52"
+    },
+    {
+      "path": "models/ships/Stations/STATION2.shp",
+      "bytes": 2483,
+      "sha256": "29d22649cb07b04dbbf01584613da6a45d7aff8b0b7b74759299f76b2a5dd135"
+    },
+    {
+      "path": "models/ships/Stations/STATION3.shp",
+      "bytes": 1496,
+      "sha256": "5593150fe155f5587ba6c9f717a8d195a19268c9c8c9d11b5e167ad8ae85a0ab"
+    },
+    {
+      "path": "models/ships/gate/gb.shp",
+      "bytes": 830,
+      "sha256": "ccfd37a0a9719302051fbdf146db43557dc180d0e7551ba01ce0f1b0f4c133e7"
+    },
+    {
+      "path": "models/ships/gate/gbl.shp",
+      "bytes": 1177,
+      "sha256": "e42993aee1e3d1fcf9298d4a360ab78ab6cc1c546b37a9e709d3d14d70264351"
+    },
+    {
+      "path": "models/ships/gate/gbr.shp",
+      "bytes": 1177,
+      "sha256": "7ad19e6153ddb147d13e2b5f2d33fbbda652f92008fc1ba4c59e729a550f3202"
+    },
+    {
+      "path": "models/ships/gate/gl.shp",
+      "bytes": 878,
+      "sha256": "175ec7111d67ee0f1ac4447f5204536352bb4554a26ef632584fbe3a5cb04b92"
+    },
+    {
+      "path": "models/ships/gate/gr.shp",
+      "bytes": 878,
+      "sha256": "7bcaa0e6237523b215d8d7f2757a735ac83fb6f6795b39e60924991cd717e243"
+    },
+    {
+      "path": "models/ships/gate/gt.shp",
+      "bytes": 830,
+      "sha256": "b292f4ba5337d5b95786ac4fd74de06c5d4f27a43733038a03f9d28c3e0d5f55"
+    },
+    {
+      "path": "models/ships/gate/gtl.shp",
+      "bytes": 1177,
+      "sha256": "558a180945ed5bde0c107e20c5ef5325c98ed3e6c57daada87019ed666d46bf4"
+    },
+    {
+      "path": "models/ships/gate/gtr.shp",
+      "bytes": 1177,
+      "sha256": "3db573a0ef16ced68ea3dab273fe30d9c4d474cbbc1b3abaf62c2e4c8de04a5d"
+    },
+    {
+      "path": "models/systems/QUEST/CRYSTAL.sys",
+      "bytes": 145,
+      "sha256": "250ea9a46d7d863bb1c9434089947d0973229a30f34d8322407fb2982ef800bf"
+    },
+    {
+      "path": "models/systems/QUEST/S_EMBLEM.sys",
+      "bytes": 142,
+      "sha256": "aee8d503be9d0b81f3ecf4c443b41a918b586d69c6e05504d119e19756a273e5"
+    },
+    {
+      "path": "models/systems/SHIPYARD.sys",
+      "bytes": 118,
+      "sha256": "dd6bcb4af901b50d10018e938dc04f23cab6f61aae016a3ab73d1559c9210e08"
+    },
+    {
+      "path": "models/systems/SS/capacitor/SS_C.sys",
+      "bytes": 115,
+      "sha256": "07a7eb7ca720fc5fddfb424cc0c6d5fc130c071b7ec74882a46b334c2939b7ed"
+    },
+    {
+      "path": "models/systems/SS/capacitor/SS_QC.sys",
+      "bytes": 114,
+      "sha256": "71db440c498b509e44fcc2190cb2a2076cbea84872bbc98e866d0e755ced7da6"
+    },
+    {
+      "path": "models/systems/SS/doorcontrol/SS_DC.sys",
+      "bytes": 143,
+      "sha256": "b93be900a592216440c66655993777d1f488eb60eb702a2c20e60a257182da4e"
+    },
+    {
+      "path": "models/systems/SS/medical/SS_MED.sys",
+      "bytes": 122,
+      "sha256": "6c76a63fbdaf67e516ff21b84e6e6d2093213029e8573c1e5c2afa18bc825280"
+    },
+    {
+      "path": "models/systems/SS/oxygen/SS_O2.sys",
+      "bytes": 163,
+      "sha256": "955b07ca9268dc1cc1f12f131dec78f862558e14ba610d6067b0ff899cff5e80"
+    },
+    {
+      "path": "models/systems/SS/reactor/SS_R.sys",
+      "bytes": 140,
+      "sha256": "b35fa1e25741ee1074ac3b715fd85cff3dc6ae6a3effedd744643bb8b28b56ce"
+    },
+    {
+      "path": "models/systems/SS/sensors/SS_S.sys",
+      "bytes": 137,
+      "sha256": "254e8f0577a074446c446bad01140c279bf4de7e9c1ffa37cf326255edc1e5f8"
+    },
+    {
+      "path": "models/systems/SS/weap/MET.sys",
+      "bytes": 243,
+      "sha256": "675bc85a3521dc299091a14d635107bd22faa94396f1afe1ac27c43d9f3c2e4f"
+    },
+    {
+      "path": "models/systems/SS/weap/MET2.sys",
+      "bytes": 244,
+      "sha256": "fe19d6f5734876061841f2d29eb995a99f81037760e8eb29d743d3764bb0eefb"
+    },
+    {
+      "path": "models/systems/SS/weap/MET3.sys",
+      "bytes": 243,
+      "sha256": "2bd98eaea208a1ae076c24af5653b1315ce0181f6366fdf1b44771a6eede3924"
+    },
+    {
+      "path": "models/systems/capacitor/CAPACITOR1.sys",
+      "bytes": 127,
+      "sha256": "d36dd7b84381a5e0ee94bbfa511a02908b7bdb4aa490e7e77b4417101fc75b6c"
+    },
+    {
+      "path": "models/systems/capacitor/CAPACITOR2.sys",
+      "bytes": 127,
+      "sha256": "5bb0ec21418b2c3571cd36067fb9328b3961ae343b031e76136045a41d0e19ca"
+    },
+    {
+      "path": "models/systems/capacitor/CAPACITOR3.sys",
+      "bytes": 128,
+      "sha256": "2dd14e13c7429303c1b7f0fdf1156f7c43242942b71c290f0680163a048c5424"
+    },
+    {
+      "path": "models/systems/capacitor/CAPACITOR4.sys",
+      "bytes": 128,
+      "sha256": "7cca590708ea7f9c97097945d78975f59e0cce74434e36ccd3e89b44045fe6ee"
+    },
+    {
+      "path": "models/systems/capacitor/CAPACITOR5.sys",
+      "bytes": 130,
+      "sha256": "1b4482017c2185437119c20f65e740677224a51a4ae2b6e8f55590cbb050789c"
+    },
+    {
+      "path": "models/systems/cloaking/CLOAK1.sys",
+      "bytes": 392,
+      "sha256": "9087abc71f18b65ba0ea46ca2abb9d3348c2be8794dc6dcc25f6b670f61a162b"
+    },
+    {
+      "path": "models/systems/cloaking/CLOAK2.sys",
+      "bytes": 199,
+      "sha256": "b9b9388a0d1c0719bfbeaaf2e94be6c86f88706e71702def63ece3a66b2c6656"
+    },
+    {
+      "path": "models/systems/doorcontrol/DOOR_CONTROL1.sys",
+      "bytes": 192,
+      "sha256": "1e2e2f0ff6ed18dc15807c9ce4136ecc3daebf8ae6a10a43f2ba883f1502490a"
+    },
+    {
+      "path": "models/systems/doorcontrol/DOOR_CONTROL2.sys",
+      "bytes": 199,
+      "sha256": "978f528368779c6039f2b6995c89ce3c87a008a66e04fa5f6aa36cd457291f0e"
+    },
+    {
+      "path": "models/systems/doorcontrol/DOOR_CONTROL3.sys",
+      "bytes": 193,
+      "sha256": "f9390b02c6de7a7588e436820e5afbe4112b9a3509a42a61ccd34a8243b8b6dd"
+    },
+    {
+      "path": "models/systems/doorcontrol/DOOR_CONTROL4.sys",
+      "bytes": 204,
+      "sha256": "ed26f00fd4ec29b280b677c7b6557e58e7ac37773d613fe6abac92c6c1628c49"
+    },
+    {
+      "path": "models/systems/doorcontrol/DOOR_CONTROL5.sys",
+      "bytes": 196,
+      "sha256": "3978172de58f9ec9d33ee46c83f271da1ad7ee5ae693cf147359e39f4cd23e93"
+    },
+    {
+      "path": "models/systems/doorcontrol/FALCON_DC.sys",
+      "bytes": 387,
+      "sha256": "360a831cc6b9ad616f01c20044d78beba79cb066f296a1f4a45880a46188fc97"
+    },
+    {
+      "path": "models/systems/engines/ENGINES1.sys",
+      "bytes": 248,
+      "sha256": "3cfdaff2c1ba5a958a8840d50c67c2a4bacf777c6edf47287495cf450d31b26e"
+    },
+    {
+      "path": "models/systems/engines/ENGINES2.sys",
+      "bytes": 248,
+      "sha256": "879ca883eb791b4ee62a71b75406f355869db7651908e78ce5877409c83cdc5e"
+    },
+    {
+      "path": "models/systems/engines/ENGINES3.sys",
+      "bytes": 248,
+      "sha256": "7dc8d25e6cd54ba7f13fffc7559ffd35515d32f3ab3c09793897966d179c361e"
+    },
+    {
+      "path": "models/systems/engines/ENGINES4.sys",
+      "bytes": 249,
+      "sha256": "b6da3647e5d33b26e641148469c67d4d60e4af82a150549cc66d644a0338ea2d"
+    },
+    {
+      "path": "models/systems/engines/ENGINES5.sys",
+      "bytes": 249,
+      "sha256": "bd1451f4e1f545e72cd25f832e838b6455e77fc81018f5d786a948b9e9f2384a"
+    },
+    {
+      "path": "models/systems/engines/ENGINES6.sys",
+      "bytes": 249,
+      "sha256": "cbf392c5f4b4a29e6ffeb077198d55b7157f15c0b28b7fc11079a02a5c68fa92"
+    },
+    {
+      "path": "models/systems/engines/ENGINES7.sys",
+      "bytes": 249,
+      "sha256": "2f2037d3c16d5ca37974947561f52241adf30ea4efc5ec66a69590e5dcf42dbe"
+    },
+    {
+      "path": "models/systems/engines/ENGINES8.sys",
+      "bytes": 235,
+      "sha256": "2a5aaeb006541543ad75293e394952375305909df96012e95c8f273eef0c0b92"
+    },
+    {
+      "path": "models/systems/engines/FALCON_ENGINES.sys",
+      "bytes": 345,
+      "sha256": "8cf3ddad71dcf89935bfbee384cdb5bfbe2ce1c2a6e418af3bc420fcbb16ca1c"
+    },
+    {
+      "path": "models/systems/hyperdrive/DAMAGED_HD.sys",
+      "bytes": 311,
+      "sha256": "2389c33dba57204e157ffdde58881979c0f99c40d8ad1bf54000a7c8620cc78f"
+    },
+    {
+      "path": "models/systems/hyperdrive/DF_HD.sys",
+      "bytes": 156,
+      "sha256": "c8de9c1cfedc3aa60d75507ee8a4fddb3a6e462decf8de788f43b09dd4075f79"
+    },
+    {
+      "path": "models/systems/hyperdrive/FALCON_HD.sys",
+      "bytes": 325,
+      "sha256": "330c406b8879777615a83dfbf55cd213ee9ad69ebe6d2848f22264e5a52b1c71"
+    },
+    {
+      "path": "models/systems/hyperdrive/HYPERDRIVE1.sys",
+      "bytes": 309,
+      "sha256": "ebbd3463ac843d7d5a603491465b01dac9181397753b2b02d133bdd2b622a3f8"
+    },
+    {
+      "path": "models/systems/hyperdrive/HYPERDRIVE2.sys",
+      "bytes": 311,
+      "sha256": "d962cc1c6c69bd4e1f691a48d0df2a1ed1a9c6acac6a2b2a4c2ac7b22c8360da"
+    },
+    {
+      "path": "models/systems/hyperdrive/HYPERDRIVE3.sys",
+      "bytes": 310,
+      "sha256": "0be5a69e4e9aece07d3ac2c49ab14cefc4566367148fd910a3cd4f82d0523a6d"
+    },
+    {
+      "path": "models/systems/hyperdrive/HYPERDRIVE4.sys",
+      "bytes": 333,
+      "sha256": "bf21e458da0efda8a245e6ad806368249af90edc723a706f57ed452e50357029"
+    },
+    {
+      "path": "models/systems/medical/MEDICAL1.sys",
+      "bytes": 113,
+      "sha256": "2a39c25e00df9ba5c1da1ddf19e9cfd9ff8d4121783bcf9d41acafdf73c85e87"
+    },
+    {
+      "path": "models/systems/medical/MEDICAL2.sys",
+      "bytes": 113,
+      "sha256": "d956e475784ad880eb57d1beb296592c92c53b107e23e7eeef0b7fa72dc1c5f6"
+    },
+    {
+      "path": "models/systems/medical/MEDICAL3.sys",
+      "bytes": 114,
+      "sha256": "f14c5ec73f967c73aacb534bf14a5db3db01209d10e2e1fa9c520d610d185115"
+    },
+    {
+      "path": "models/systems/met/MET.sys",
+      "bytes": 291,
+      "sha256": "64bb4eca0841f21606f0ca7d626177a75bf91db8b48a6bc2d556739f085c0da7"
+    },
+    {
+      "path": "models/systems/met/MET2.sys",
+      "bytes": 292,
+      "sha256": "cfcf6630d0ca62cc61dbde37a55d05505e78201d9114ec8e01255860c7eb0bc5"
+    },
+    {
+      "path": "models/systems/met/MET3.sys",
+      "bytes": 292,
+      "sha256": "305fbf62133a584f5ffc3c68b3109045573a5caa15e9e45b50601e69bf2ecd89"
+    },
+    {
+      "path": "models/systems/met/MET_REACTOR.sys",
+      "bytes": 140,
+      "sha256": "50c3e912841c9e0debfa7b75a37f58c6e9234dc07c47795496729ebe22de243b"
+    },
+    {
+      "path": "models/systems/oxygen/FALCON_O2.sys",
+      "bytes": 373,
+      "sha256": "be870ad9cce4493e030cd30f45dac138c2b379904bb70ae1fffd1732f2ff7b04"
+    },
+    {
+      "path": "models/systems/oxygen/OXYGEN1.sys",
+      "bytes": 172,
+      "sha256": "6e38b8b344fc2c9eb787f6029f0698c715ec3fbd1a0362042855b5eb1bc06e6f"
+    },
+    {
+      "path": "models/systems/oxygen/OXYGEN2.sys",
+      "bytes": 175,
+      "sha256": "517840067478abee93ed3fe6cc4bdb6aba613de09e561189a401c2dba31f9b69"
+    },
+    {
+      "path": "models/systems/oxygen/OXYGEN3.sys",
+      "bytes": 178,
+      "sha256": "2fbaf30583a05c2d11960b5a7efc3e04ed2fb1885266d37f3ec64f7ee0eb0730"
+    },
+    {
+      "path": "models/systems/piloting/PILOTING1.sys",
+      "bytes": 166,
+      "sha256": "1c243524a99bb7cee3909eee0b1be5ccd522aa19bfcfa19d1f263ba5b39e76f1"
+    },
+    {
+      "path": "models/systems/piloting/PILOTING2.sys",
+      "bytes": 162,
+      "sha256": "fa24d490767c179f789768b00e678731c4d791b61524786846c9ca8c2b03b710"
+    },
+    {
+      "path": "models/systems/piloting/PILOTING3.sys",
+      "bytes": 169,
+      "sha256": "13bb0a7735dac226a9386ee5c0fe037be4688a9d17587e4b85d9413f139134c4"
+    },
+    {
+      "path": "models/systems/piloting/PILOTING4.sys",
+      "bytes": 167,
+      "sha256": "db0c5984a575212e5ae87ffc61fc93e56294422ec776fbb88dc5037450bae435"
+    },
+    {
+      "path": "models/systems/pris/GETAWAY_CLOAK.sys",
+      "bytes": 192,
+      "sha256": "6a0230456ec4bbe395930b44e51ab3386297f29a596b3b10b3e87cac5cd46a65"
+    },
+    {
+      "path": "models/systems/pris/GETAWAY_ENGINES.sys",
+      "bytes": 133,
+      "sha256": "756c3fa934bc347d778de075e4936532f509a0cb37c7583cd4177bddf08aa9e8"
+    },
+    {
+      "path": "models/systems/pris/PRISONCELL.sys",
+      "bytes": 126,
+      "sha256": "42c20cd71189d03e3aa7c9bc19ac0d253b3ed2568397971639e6a2a0cfb6fc4d"
+    },
+    {
+      "path": "models/systems/pris/PRISON_CONTROL.sys",
+      "bytes": 167,
+      "sha256": "dd9da1284e65848acfdb54bccf125a8e99d039ce9bee338d6cf136ff521dfddd"
+    },
+    {
+      "path": "models/systems/reactor/AM_REACTOR.sys",
+      "bytes": 302,
+      "sha256": "a6a93ebff0902e4a211e6eb3e87f05d43159734b5072b6e92395eec4800d8e27"
+    },
+    {
+      "path": "models/systems/reactor/DM_REACTOR.sys",
+      "bytes": 301,
+      "sha256": "96b925375d5dd2c3dea020f1aaac8b5f1c69413b57b191229fe42d70f7ec5d8b"
+    },
+    {
+      "path": "models/systems/reactor/FALCON_REACTOR.sys",
+      "bytes": 333,
+      "sha256": "95ffdd508890ca568beb04d05a69c52ee18acc491f9e6b39fa6e9a9592e32557"
+    },
+    {
+      "path": "models/systems/reactor/FISSION_REACTOR.sys",
+      "bytes": 265,
+      "sha256": "9b4c8d1e71b3781a16503657e2d2e7c931086001b0dc591bef68ace7f7d162f6"
+    },
+    {
+      "path": "models/systems/reactor/FUSION_REACTOR.sys",
+      "bytes": 265,
+      "sha256": "41bc569bc02a11e94457f131987c5d292f859e78070a4e5691d257b9cfb1f8e0"
+    },
+    {
+      "path": "models/systems/reactor/QUANTUM_REACTOR.sys",
+      "bytes": 266,
+      "sha256": "bd9d59ac71b5776f88b146b036b2c49b0f6c2eca9245b594131e1bd18a1c07bc"
+    },
+    {
+      "path": "models/systems/reactor/REACTOR1.sys",
+      "bytes": 151,
+      "sha256": "ce90c06102ea8c5cb1d917e33122c99b7f0bc12f28bd494d4a9f22d025747379"
+    },
+    {
+      "path": "models/systems/reactor/REACTOR2.sys",
+      "bytes": 262,
+      "sha256": "c44feeca5b385a1ef0268b8e41ecccc45ebf880573e8e1264564f0ec7539e2d7"
+    },
+    {
+      "path": "models/systems/reactor/REACTOR3.sys",
+      "bytes": 263,
+      "sha256": "c57ddf7e9fdf3a9412306c45e6a93c94bea57902f89585ef5a7b5b1a0322ecef"
+    },
+    {
+      "path": "models/systems/reactor/REACTOR4.sys",
+      "bytes": 297,
+      "sha256": "ee06fdeebdc7b8be176bb524f754334cc3ff6610dfa9cee1edde157018d8ca84"
+    },
+    {
+      "path": "models/systems/reactor/REACTOR5.sys",
+      "bytes": 298,
+      "sha256": "924322924e44176eb656bc3fb147768bd569c554fb4c5cbc0998f8e8d4fdb5a4"
+    },
+    {
+      "path": "models/systems/reactor/REACTOR6.sys",
+      "bytes": 200,
+      "sha256": "72b8f43fec26781c15a98a5594c62bc8d5638128513807a4261631d463ca7419"
+    },
+    {
+      "path": "models/systems/repair/REPAIR1.sys",
+      "bytes": 121,
+      "sha256": "37cbbca6810169b97cf380d4040ce7ff084349021222b26f064755e05ff15b51"
+    },
+    {
+      "path": "models/systems/repair/REPAIR2.sys",
+      "bytes": 121,
+      "sha256": "0cf11d12c67aa94c467afd108a1e6515c21a67735ecd7fae7921a43904cfad08"
+    },
+    {
+      "path": "models/systems/sensors/FALCON_SENSORS.sys",
+      "bytes": 354,
+      "sha256": "0a26757ba42d0a7667d9945ba3c6907f30f1e1e9ed0f7f4e575608acd476a97b"
+    },
+    {
+      "path": "models/systems/sensors/SENSORS1.sys",
+      "bytes": 161,
+      "sha256": "98e692e54455ced69aac01ae6f96c211393f4cf08e383f9e5ea64867440d6955"
+    },
+    {
+      "path": "models/systems/sensors/SENSORS2.sys",
+      "bytes": 163,
+      "sha256": "6ece00ff69df1e8b2269eb8015361ad8960c8fcd243896ed77b8b6be6c847f86"
+    },
+    {
+      "path": "models/systems/sensors/SENSORS3.sys",
+      "bytes": 169,
+      "sha256": "1153892d4fd644c2553b5a6c9121a772c159e2dcbeafb286c556fbf23f02b2b6"
+    },
+    {
+      "path": "models/systems/sensors/SENSORS4.sys",
+      "bytes": 171,
+      "sha256": "3af0fcedbc78267f2353631554fb169e76268b9584f6f0d4b496693629dcbed3"
+    },
+    {
+      "path": "models/systems/sensors/SUPER_SENSORS.sys",
+      "bytes": 163,
+      "sha256": "9b74319e7984ce23b0e04d424bf9971e5a58aa1fe7c0cee78456aaad5c94fd02"
+    },
+    {
+      "path": "models/systems/shields/BASIC_SHIELDS.sys",
+      "bytes": 509,
+      "sha256": "d070e3b07a2d24a50eed95efae6e0c266c2f02282847a9585ab5545d3ab30943"
+    },
+    {
+      "path": "models/systems/shields/DOUBLE_SHIELDS.sys",
+      "bytes": 510,
+      "sha256": "530acc4c22fdd95e5dfcabbb3c8a7287feac14b578bb46c9c616653b6c774265"
+    },
+    {
+      "path": "models/systems/shields/FALCON_SHIELDS.sys",
+      "bytes": 475,
+      "sha256": "cc85aef55559c98a856dc90389a137d6d6d1fdd0bb243235fd850b737807d533"
+    },
+    {
+      "path": "models/systems/shields/MODULAR_ADVANCED_SHIELDS.sys",
+      "bytes": 272,
+      "sha256": "76182a72f727dc3d07b82a96c04cc4b81cadb616344952fea836bbd0a7c690f5"
+    },
+    {
+      "path": "models/systems/shields/MODULAR_BASIC_SHIELDS.sys",
+      "bytes": 269,
+      "sha256": "b645389b52555edc5e737e31376560e0572c50c19e1663c88c961bad18e2f201"
+    },
+    {
+      "path": "models/systems/shields/MODULAR_IMRPOVED_SHIELDS.sys",
+      "bytes": 272,
+      "sha256": "4f41aa3f51191317eb6ec48df15224c368db13ee2bd6bbd4577b1d1b0f194226"
+    },
+    {
+      "path": "models/systems/shields/SHIELDS1.sys",
+      "bytes": 441,
+      "sha256": "a9b649e2593660408a6c40b579d5329e69ce54f2386ff5abc0dd4484a102ca82"
+    },
+    {
+      "path": "models/systems/shields/SHIELDS2.sys",
+      "bytes": 442,
+      "sha256": "88516c19358598aa560edc12157cc49653ded6fad0379a51a6abf5285a0fe797"
+    },
+    {
+      "path": "models/systems/shields/SHIELDS3.sys",
+      "bytes": 442,
+      "sha256": "fe4dd35bb9d8ede9e4be3bd92c39023c6d86a82b60fc068756dc9ab1aaf523d3"
+    },
+    {
+      "path": "models/systems/shields/SHIELDS4.sys",
+      "bytes": 440,
+      "sha256": "bb04212e4a1d1d645341d427e0c0c6db016220aab5cc67789a0d88a769cfb984"
+    },
+    {
+      "path": "models/systems/shields/SHIELDS5.sys",
+      "bytes": 443,
+      "sha256": "c4931ddfaf071e2be20f02056d21d17c568b5c80dfff19ac6ddb3d22af4b5508"
+    },
+    {
+      "path": "models/systems/shields/SUPER_SHIELDS.sys",
+      "bytes": 292,
+      "sha256": "55c3201f569324e1f48baa18b11a0bf7046f79844a5b6de472f8c299ec0aee98"
+    },
+    {
+      "path": "models/systems/shops/DRONE_SHOP.sys",
+      "bytes": 205,
+      "sha256": "e2405f66ec3dd5400b5ad89ca7ae6b70e066496aceabfbe24866efa300709e45"
+    },
+    {
+      "path": "models/systems/shops/DRONE_SHOP2.sys",
+      "bytes": 202,
+      "sha256": "db9243714b2dfcc2e201d2f2e7b924985af371aa82cb1f54a8281e763a59411c"
+    },
+    {
+      "path": "models/systems/shops/MIS_SHOP.sys",
+      "bytes": 205,
+      "sha256": "124b496e6d3058f2946a1af0674eaaf2fa1ea2d0eb7c3683c4546fec691e6c4e"
+    },
+    {
+      "path": "models/systems/shops/MIS_SHOP2.sys",
+      "bytes": 201,
+      "sha256": "873374aeedac8a1df6852015f87b20bf38d3e02a96d4f7f197af171496cf6468"
+    },
+    {
+      "path": "models/systems/shops/SHIPS_SHOP.sys",
+      "bytes": 175,
+      "sha256": "6c123d561398725102991d1ab70bd1d2dd8a9f67d36c82dc7ddec3b17f2ccadd"
+    },
+    {
+      "path": "models/systems/shops/SYS_SHOP.sys",
+      "bytes": 184,
+      "sha256": "69ac1bf03474acab841c05acf4ac2356b10c3f5ed6a56861df07004ea3fa7dd5"
+    },
+    {
+      "path": "models/systems/shops/SYS_SHOP2.sys",
+      "bytes": 181,
+      "sha256": "5c7ffe8b90b156f5c31ffd61617767d30ce80b88f627bf25cd546ba1dff04621"
+    },
+    {
+      "path": "models/systems/teleport/TELEPORT1.sys",
+      "bytes": 387,
+      "sha256": "d1287b484dec20eb6130464f9a3aa67072f6a650670715461870ccb9c3ba7409"
+    },
+    {
+      "path": "models/systems/teleport/TELEPORT2.sys",
+      "bytes": 401,
+      "sha256": "419fc00fa6a0dc1435c0211b6c0b2a6afeee29f161dd52ce8d91886adb7fa5ed"
+    },
+    {
+      "path": "models/systems/tutorial/ENG_LAB.sys",
+      "bytes": 122,
+      "sha256": "75c229fa9e73252aaf149e109ff932c3fcb4e48007b4e7f68236c283c7f710cd"
+    },
+    {
+      "path": "models/systems/tutorial/PARTS_LAB.sys",
+      "bytes": 121,
+      "sha256": "d82f640f0be8d09e612d5a88cb51859edae6e9e915798968446703c74794faeb"
+    },
+    {
+      "path": "models/systems/tutorial/SHIP_ASSEMB.sys",
+      "bytes": 182,
+      "sha256": "c806a9964aad75bd256d6a85a774958dccf0b3f8a24b60a8616452807d234dc1"
+    },
+    {
+      "path": "models/systems/tutorial/TACACC.sys",
+      "bytes": 146,
+      "sha256": "24c6d6eee776c20832b1d720796f14b64f912e9d604b38355fe12c4832628321"
+    },
+    {
+      "path": "models/systems/tutorial/TACCHAMB.sys",
+      "bytes": 140,
+      "sha256": "137035881d8c9f1c3a597279f90ea6ec3cd67cd12dc3c8e57588d5099370f5e4"
+    },
+    {
+      "path": "models/systems/tutorial/TACSTAB.sys",
+      "bytes": 145,
+      "sha256": "f4e18af3304df15ae87f7d761e901f0f260893ede10998da9fc995f12cb6982b"
+    },
+    {
+      "path": "models/systems/tutorial/TEST_LAB.sys",
+      "bytes": 181,
+      "sha256": "88549fac554e8ed96980fbb3535bb18fd8c5efe2e73094189144644b1fa12d8e"
+    },
+    {
+      "path": "models/systems/tutorial/TP_DOOR_CONTROL.sys",
+      "bytes": 131,
+      "sha256": "e41d012b1eedfcc77e2a964731a8313e13d4ef913ec0d3cd4c83ae01658f81d3"
+    },
+    {
+      "path": "models/systems/tutorial/TP_ENGINES.sys",
+      "bytes": 123,
+      "sha256": "aa9213b78b4924367033e3c5a9c2df9cc383731d00c87ac70b390a69e90713fd"
+    },
+    {
+      "path": "models/systems/tutorial/TP_HD.sys",
+      "bytes": 143,
+      "sha256": "c49e43974e76c6bdc3c7bbe83a94cde60d8b2e9f0f8252b688a278ef717183b7"
+    },
+    {
+      "path": "models/systems/tutorial/TP_LASER.sys",
+      "bytes": 281,
+      "sha256": "39cc8b4723602f720fb167068814503955d0cc19608fd7e9c5e782ff8dd4bbd1"
+    },
+    {
+      "path": "models/systems/tutorial/TP_MEDICAL.sys",
+      "bytes": 130,
+      "sha256": "7434616b2aa12ce12c3095e14565532df28493604e1c463de2ecb9ad4842a48c"
+    },
+    {
+      "path": "models/systems/tutorial/TP_OXYGEN.sys",
+      "bytes": 139,
+      "sha256": "1fc1473c969d8c08ef2705f8f8fced001366768d37f73a17ea001b0484cc2654"
+    },
+    {
+      "path": "models/systems/tutorial/TP_PILOTING.sys",
+      "bytes": 113,
+      "sha256": "41ba2cd1c8c750153a9079558b06dde6b683a7fe36482dce2e934c2f1598d2ad"
+    },
+    {
+      "path": "models/systems/tutorial/TP_REACTOR.sys",
+      "bytes": 125,
+      "sha256": "b318f9a9cf2e69f555bbedd39e0561c7901531276efe30324573fcf0b672ed6d"
+    },
+    {
+      "path": "models/systems/tutorial/TP_SHIELD.sys",
+      "bytes": 131,
+      "sha256": "c378bed8937dca849da6d72593ea82f7ed0377ce58f3e652712da9eb811d5e38"
+    },
+    {
+      "path": "models/systems/weapons/ap/Ejector.sys",
+      "bytes": 331,
+      "sha256": "b50f1fec66f44e3c03c81edde6547b6d3c450c7889b649b0bc1a442d56cf27ba"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_Dual_flamer1.sys",
+      "bytes": 355,
+      "sha256": "510ec1bcc7820ebad65d4268c91102ae2d7dc71973f11857409c724657645122"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_Dual_flamer2.sys",
+      "bytes": 357,
+      "sha256": "b1303b8e8533515d9849f767d97da02b904057fecdaf0b6011d311fc9f5b2c1d"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_Dual_flamer3.sys",
+      "bytes": 359,
+      "sha256": "723018f8664b376620f30babfb119d517af342b984e7dc24f03e23da18a3d7cf"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_Dual_flamer4.sys",
+      "bytes": 357,
+      "sha256": "a064e35913c935fcb656c56cc5f3f97d27cd37ba4dce96810b450c1b7cebddb9"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_Dual_flamer5.sys",
+      "bytes": 355,
+      "sha256": "89ce07b8fe31b048424c4b1a9c6029b1e40dc01098233bcd5789376d37ba6a61"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_flamer1.sys",
+      "bytes": 338,
+      "sha256": "1d4cbeb392411331462e78139e10cfc024a735313c4abefbdbef07043be2d9d5"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_flamer2.sys",
+      "bytes": 341,
+      "sha256": "c9a1e8f1790c2c671622c412f54259da75903bec6a5b3e252e550f23ff77c436"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_flamer3.sys",
+      "bytes": 343,
+      "sha256": "dfbba1a56b04b9ceb8dc0fcee333f04adea6eac3189bf74d1ad91f75844e1e57"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_flamer4.sys",
+      "bytes": 341,
+      "sha256": "dcb6341f7fbfcf2f8da498289882716fa1b8d7144d361f9723748eaf028f7a21"
+    },
+    {
+      "path": "models/systems/weapons/ap/Heavy_flamer5.sys",
+      "bytes": 339,
+      "sha256": "e2b72ee1466f07c09aea5d4c36f4bc8889cd5d92e82536b808a88ad82d4209c3"
+    },
+    {
+      "path": "models/systems/weapons/beams/CAN_OPENER1.sys",
+      "bytes": 330,
+      "sha256": "452cf16a238db1fb56705eb45086c8797fda1dd0dee1d1b8adf48a8cd9dc98d7"
+    },
+    {
+      "path": "models/systems/weapons/beams/CAN_OPENER2.sys",
+      "bytes": 333,
+      "sha256": "ba9dd8c81f61b2eade9d5bf3ec650bef4ffc6d49f4372e7a0a7321b587924a7d"
+    },
+    {
+      "path": "models/systems/weapons/beams/CAN_OPENER3.sys",
+      "bytes": 335,
+      "sha256": "3b9aa5917f69f4389e650c817dcb775da75f709897675a52e2e62cc8e872081f"
+    },
+    {
+      "path": "models/systems/weapons/beams/CAN_OPENER4.sys",
+      "bytes": 333,
+      "sha256": "4b213196c0b80f804ad63c4dda40d2da70a0a625df902f4fcb2416e74af94eb9"
+    },
+    {
+      "path": "models/systems/weapons/beams/CAN_OPENER5.sys",
+      "bytes": 331,
+      "sha256": "e6ba0fe7134f0292082f7d98d374aa3c1d64f175ee7b6762584c3bcd580b28ac"
+    },
+    {
+      "path": "models/systems/weapons/beams/EMP_BEAM1.sys",
+      "bytes": 340,
+      "sha256": "b3a821e700f550a094652d44e26136f61ee50073050b727f79d41ca2c736ff57"
+    },
+    {
+      "path": "models/systems/weapons/beams/EMP_BEAM2.sys",
+      "bytes": 343,
+      "sha256": "156d304c091a18bc93ba417d20d929a34063bcf3432792a54065c75d52eb4dba"
+    },
+    {
+      "path": "models/systems/weapons/beams/EMP_BEAM3.sys",
+      "bytes": 345,
+      "sha256": "5acba429113173f6ea50166656097f4526d5c3ba0fc76189ac39b8543a51f7a0"
+    },
+    {
+      "path": "models/systems/weapons/beams/EMP_BEAM4.sys",
+      "bytes": 343,
+      "sha256": "fa89155ff4728f8689306a250d5115fe5470fb4268f6983849d51dfa3c3fd246"
+    },
+    {
+      "path": "models/systems/weapons/beams/EMP_BEAM5.sys",
+      "bytes": 343,
+      "sha256": "038711525a403bfd73c15156eaea308843d99fd13fa4ef781755d23d84bf8e5e"
+    },
+    {
+      "path": "models/systems/weapons/beams/FIRE_BEAM1.sys",
+      "bytes": 334,
+      "sha256": "e02f1c43564615020bc35da5fc2da31e46647e830da5c6218eb4746cb728dae3"
+    },
+    {
+      "path": "models/systems/weapons/beams/FIRE_BEAM2.sys",
+      "bytes": 337,
+      "sha256": "369eb8d14d1e053928f02d430d62a3605ad0f2ee32205b4ea26f7831f18458ad"
+    },
+    {
+      "path": "models/systems/weapons/beams/FIRE_BEAM3.sys",
+      "bytes": 339,
+      "sha256": "c0706ff5ddc7c7eee62ec511a3e352f7734a5d53bef2d819af29f136724deb56"
+    },
+    {
+      "path": "models/systems/weapons/beams/FIRE_BEAM4.sys",
+      "bytes": 337,
+      "sha256": "596af1c72f378c189608561ec991c346ee5fe842ab2def6f642d5933519c3779"
+    },
+    {
+      "path": "models/systems/weapons/beams/FIRE_BEAM5.sys",
+      "bytes": 335,
+      "sha256": "aedc821e8b768d4c1bf1d3abccd86e09fb8b54af4d45487c16c0734fa8f62e3d"
+    },
+    {
+      "path": "models/systems/weapons/beams/GAT_LASER1.sys",
+      "bytes": 351,
+      "sha256": "336905be2f3e0a1ac6fc7aa58b1fe6b257ac74eed71f8a85227f68fc322ca865"
+    },
+    {
+      "path": "models/systems/weapons/beams/GAT_LASER2.sys",
+      "bytes": 354,
+      "sha256": "541f37ce0b5047686c6753d73d57a01c32ec3231976c029f8c356eb71f2f6326"
+    },
+    {
+      "path": "models/systems/weapons/beams/GAT_LASER3.sys",
+      "bytes": 356,
+      "sha256": "149455268c4c87ab192b3de631e468cd869360860b5ef02b5e270a835a1c5fc6"
+    },
+    {
+      "path": "models/systems/weapons/beams/GAT_LASER4.sys",
+      "bytes": 354,
+      "sha256": "030161f8d4887bcc375b144665d7fbccc7988998d7e5a33c108912ddb521ae82"
+    },
+    {
+      "path": "models/systems/weapons/beams/GAT_LASER5.sys",
+      "bytes": 352,
+      "sha256": "ba04343efdd1ec6e116d52863696836838102c734bcfbf78ac7a58854e198a53"
+    },
+    {
+      "path": "models/systems/weapons/beams/HULL_BEAM1.sys",
+      "bytes": 323,
+      "sha256": "b78bc04fbc6f12c32acd4c03e0da240c7d8b801142d03f081647cc9ae40362bc"
+    },
+    {
+      "path": "models/systems/weapons/beams/HULL_BEAM2.sys",
+      "bytes": 326,
+      "sha256": "04e2a892f78d1f9af9001041fd7a4c38c9cf46aef9537753a4054b66bcbdf2cc"
+    },
+    {
+      "path": "models/systems/weapons/beams/HULL_BEAM3.sys",
+      "bytes": 328,
+      "sha256": "7b07d438981b6d8127380ea3411714fa359937bac41aa2cb7bcf4753c5250529"
+    },
+    {
+      "path": "models/systems/weapons/beams/HULL_BEAM4.sys",
+      "bytes": 326,
+      "sha256": "f89f913f9460c01b77f3d4524a44eb9126b1832d56cdd1db16ee1b1ab42c7edc"
+    },
+    {
+      "path": "models/systems/weapons/beams/HULL_BEAM5.sys",
+      "bytes": 324,
+      "sha256": "96e814477026293544aa7e8f64165e3cd76c1fa0fd7f11b071d6d0fecadc9766"
+    },
+    {
+      "path": "models/systems/weapons/beams/PLASMA_CUTTER1.sys",
+      "bytes": 343,
+      "sha256": "9bd47b3670b59f64e2a9c532268c478575e404826fe3ddddb125187217cd0884"
+    },
+    {
+      "path": "models/systems/weapons/beams/PLASMA_CUTTER2.sys",
+      "bytes": 346,
+      "sha256": "cea465e6d159dacf47fb61590db3d5239800720a2e5f139fb5be677223a72fab"
+    },
+    {
+      "path": "models/systems/weapons/beams/PLASMA_CUTTER3.sys",
+      "bytes": 348,
+      "sha256": "7fb35b8c808c760388bc87b0d42c376e271c73f42416f5540da62309e9b205f4"
+    },
+    {
+      "path": "models/systems/weapons/beams/PLASMA_CUTTER4.sys",
+      "bytes": 346,
+      "sha256": "a122773eed36785fff45409b5e2471e800143fce15d6bc7e8aa421edc9b4d8c4"
+    },
+    {
+      "path": "models/systems/weapons/beams/PLASMA_CUTTER5.sys",
+      "bytes": 344,
+      "sha256": "c2ace0b2dcbd9d2e088863e65d00899bfc4ec0bd8246765bcc606061eaa54a8f"
+    },
+    {
+      "path": "models/systems/weapons/beams/RAD_BEAM1.sys",
+      "bytes": 335,
+      "sha256": "ef17c0b06f64d9eb1ade31f0e5bed2efc2017d012fd976b064a4ff27f321b01f"
+    },
+    {
+      "path": "models/systems/weapons/beams/RAD_BEAM2.sys",
+      "bytes": 337,
+      "sha256": "00ddeb6dba0a66bb92ed3b84049b60014e27b57e148407f3f755a9b6c5964d81"
+    },
+    {
+      "path": "models/systems/weapons/beams/RAD_BEAM3.sys",
+      "bytes": 339,
+      "sha256": "9588e76d75e53ecc966223250d7716a27621ac27b3e107f005c6830106be3347"
+    },
+    {
+      "path": "models/systems/weapons/beams/RAD_BEAM4.sys",
+      "bytes": 337,
+      "sha256": "fdf5040185d8355c5cc230eb17d02bcf0f36ac92b5b7112c024911f4cea5363a"
+    },
+    {
+      "path": "models/systems/weapons/beams/RAD_BEAM5.sys",
+      "bytes": 335,
+      "sha256": "247a7f2c4a55aed3fbc165a363c1e83e0bb49deafc8300bd8700db31e26e6967"
+    },
+    {
+      "path": "models/systems/weapons/emp/Dual_emp1.sys",
+      "bytes": 309,
+      "sha256": "2dab91470e6936febc781217b9a16b26f2aa0ea9992fe390ceec635d668984ba"
+    },
+    {
+      "path": "models/systems/weapons/emp/Dual_emp2.sys",
+      "bytes": 312,
+      "sha256": "1ca39a8f9b849eeaf061a38ae6c83c9eeabab2b3307540a7b4298514c0e20f24"
+    },
+    {
+      "path": "models/systems/weapons/emp/Dual_emp3.sys",
+      "bytes": 314,
+      "sha256": "7207daddf870a924b34c8f63b8d540d1a5c9bc7e090030e7b00ddd92be4441b5"
+    },
+    {
+      "path": "models/systems/weapons/emp/Dual_emp4.sys",
+      "bytes": 310,
+      "sha256": "713d16a40ecdc8efd75582fb903c7f1185f70eb65ae5d9a932bc3b8347f70be6"
+    },
+    {
+      "path": "models/systems/weapons/emp/Dual_emp5.sys",
+      "bytes": 310,
+      "sha256": "fc8bf505f354268513f815d7b8eed19a3d05237dc1fd9dd5c471f12a6201fe7b"
+    },
+    {
+      "path": "models/systems/weapons/emp/EMP_Cannon.sys",
+      "bytes": 316,
+      "sha256": "e3c24f5a8f424a020d16a60b300f0a0bb1884dc429d344e5ab31d294ec66d213"
+    },
+    {
+      "path": "models/systems/weapons/emp/Single_emp1.sys",
+      "bytes": 290,
+      "sha256": "ea3588751f1e781efa8fb8228c0418421a82dd6d8f264d02cb8733cfa00ba7b5"
+    },
+    {
+      "path": "models/systems/weapons/emp/Single_emp2.sys",
+      "bytes": 296,
+      "sha256": "c1f339feb5e79df8f908546f45fc1959ac3bb638d1018ee9d7ca61262df14525"
+    },
+    {
+      "path": "models/systems/weapons/emp/Single_emp3.sys",
+      "bytes": 298,
+      "sha256": "f76d72326f192540e660f1d3a53b582fa3403d6fff7e027dd51ef3df042f1d87"
+    },
+    {
+      "path": "models/systems/weapons/emp/Single_emp4.sys",
+      "bytes": 296,
+      "sha256": "67019b9f771f8451719fcede6e64a4a11a372eb2787fb34cc04081e89a7f0d64"
+    },
+    {
+      "path": "models/systems/weapons/emp/Single_emp5.sys",
+      "bytes": 294,
+      "sha256": "dda234d9ec0855945560db74f4b60d0fcb512ff0161f651317161d38becf2086"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Basic_laser1.sys",
+      "bytes": 320,
+      "sha256": "ed92d842d23119691831ab581cf25fb1b416a759c699cbda5c91ef65f760f0b5"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Basic_laser2.sys",
+      "bytes": 323,
+      "sha256": "9044f1bbfd7db63c90edf1259a64708f7f11b4c7944a1e198f671eb1bc9979ff"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Basic_laser3.sys",
+      "bytes": 324,
+      "sha256": "4cf10bc1b0c7794e6461ff09c39040462c33673fe50b89200c28dc9672f78c4f"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Basic_laser4.sys",
+      "bytes": 324,
+      "sha256": "bdae3037f47eddd2c844237e1a3c32dfbf64fb45b4e3eebab4c95f59c060cd6c"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Basic_laser5.sys",
+      "bytes": 322,
+      "sha256": "ea6922d13e7d41a5ab413a29e8b2ce96d7396f718cdf90e76b10cf927ac9eb63"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Dual_laser1.sys",
+      "bytes": 326,
+      "sha256": "2a8e10eb891283882ff074986e73a1b33d34208d1ceac943371e7d29de6a761c"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Dual_laser2.sys",
+      "bytes": 330,
+      "sha256": "6d9e10471ba59729ea67f7afd79b815663c37c73648f0de8a6ce97c1731fbe77"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Dual_laser3.sys",
+      "bytes": 332,
+      "sha256": "a3073cab998390341e1b7113bf98826ca915b37871cbc1f9b4dad5c1469ac77a"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Dual_laser4.sys",
+      "bytes": 330,
+      "sha256": "d205db894b34b5a680f6e94fd74c16e27d38cfbaf2bda845b34849d44e7ba02c"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Dual_laser5.sys",
+      "bytes": 328,
+      "sha256": "673207db9e6d1b85a9512f17bf5c3bb16647a37828bec219da41e47ef85169dc"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_Dual_laser1.sys",
+      "bytes": 353,
+      "sha256": "af07fc3d55ed8f83ed0c1ddccbbee14980d473ad24c1fced52cea9e4d81636c5"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_Dual_laser2.sys",
+      "bytes": 355,
+      "sha256": "6e1d86be991da865b7c663189361d39e4e262723f18a9994c7fa797356586fb4"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_Dual_laser3.sys",
+      "bytes": 357,
+      "sha256": "e27646e60ddb010b3268a81747472ad2f49d01db724ef7879a9d057dd9f4f0d4"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_Dual_laser4.sys",
+      "bytes": 355,
+      "sha256": "d9d0e9a15732c51bba15473851fc2a57167f4ebab903a3025960d775bf4549d5"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_Dual_laser5.sys",
+      "bytes": 353,
+      "sha256": "981ae791bd706835c665b53bad176395c456c36cf176898cdbaf24780bf58da7"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_laser1.sys",
+      "bytes": 336,
+      "sha256": "b90deedd629522eec7347bf04cabc1120e18a11533610544040307960ae044cd"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_laser2.sys",
+      "bytes": 339,
+      "sha256": "5fb81f66828ff480d86b350bf7c1658c14d740ba42d85f2f6f2f93d855f103c2"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_laser3.sys",
+      "bytes": 341,
+      "sha256": "3bf894e0027880c5f9a28a27622afde6e95209ebdfb7b9708b3283aa879b0aee"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_laser4.sys",
+      "bytes": 339,
+      "sha256": "92dd067b0ad5f7ed920bc0dce69f0a389f45b48666abecbb812caa8874517c3e"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Heavy_laser5.sys",
+      "bytes": 337,
+      "sha256": "577163aeffb25e5d17245fc7695f52255c2223d2eaa65323c6d39b97d4fd9e37"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Pierce_laser1.sys",
+      "bytes": 336,
+      "sha256": "06c4e040caaffaa750dd7ce7ac00f0f1a028febd36c1d590e44c1729de4ad0fd"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Pierce_laser2.sys",
+      "bytes": 338,
+      "sha256": "84b83cba79371c115bf64cdcb5eede90dfdf8f8a45682ba49657e5bebd3f8c88"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Pierce_laser3.sys",
+      "bytes": 340,
+      "sha256": "e9e9a939963e98113ba12b2264576bd22de1bc8396464d3014f6a4e19e702eba"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Pierce_laser4.sys",
+      "bytes": 339,
+      "sha256": "02393ed5652cf124b36cdd252cfd1c25c31a527b3db35be8431b4d415d5326d9"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Pierce_laser5.sys",
+      "bytes": 336,
+      "sha256": "bb24354d8f5f038ff772581369f734f5fe2aa19b4dd2c6d7b0f5eb6d5e099e71"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Quad_laser1.sys",
+      "bytes": 320,
+      "sha256": "316c2066ff47f1111c24326771f0a26e057bc792443b85c789ddda13dfeba69b"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Quad_laser2.sys",
+      "bytes": 322,
+      "sha256": "b0c9d08574c473c520ee9db37f1d1a39eed94b38d5901fae1438461f5e4c2e57"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Quad_laser3.sys",
+      "bytes": 324,
+      "sha256": "4ad565ef6c4b41d85552bb9b03fa6baa127a430182c772c6b16abc1e8cf8b385"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Quad_laser4.sys",
+      "bytes": 322,
+      "sha256": "639e1c1d13f8a5191f8407f0582288e155a50e473e46e0555c9bd13a4e342d22"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Quad_laser5.sys",
+      "bytes": 320,
+      "sha256": "58936f769ddd7a6b5e1088966dc202dbeb678a157aef721de5a72e86db57741f"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Triple_laser1.sys",
+      "bytes": 332,
+      "sha256": "321e996a6df1f3e151542b304b3621bf1479164fdbc26f9c48f1b24275cf0cc3"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Triple_laser2.sys",
+      "bytes": 334,
+      "sha256": "7bdfe27b87a2a0533e595b9353826e762fd923b094ecd6467e5d3b3073eefdc9"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Triple_laser3.sys",
+      "bytes": 336,
+      "sha256": "246f2f560d70dc3e6f6d88be1eb3a0988cf3d3e5321db7e3c5eb96aea86e584e"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Triple_laser4.sys",
+      "bytes": 334,
+      "sha256": "a30a788a476ff75426d1c307d8ff88146eb888c462a9697bcd44301c6f4d4178"
+    },
+    {
+      "path": "models/systems/weapons/lasers/Triple_laser5.sys",
+      "bytes": 332,
+      "sha256": "d49a6b7c8416b6bf75b8b758c26d6a1f913c218c8e7d2b1da81b7476cfc0af8f"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Advanced_ML1.sys",
+      "bytes": 324,
+      "sha256": "17426c98478f750c2d2cfdaff8e9e947cec1d292832725f9d5c60eaba8c4c28e"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Advanced_ML2.sys",
+      "bytes": 326,
+      "sha256": "c302109e80ad3ba58a22c1fa8f6ffac473ed622358b3f104bd4bd5300ebaf1f9"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Advanced_ML3.sys",
+      "bytes": 328,
+      "sha256": "4c52a49504640f7b3fc2dd01f6b303c108db9c38b0bce5ce0d26123b9eba9195"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Advanced_ML4.sys",
+      "bytes": 326,
+      "sha256": "bb66fd255a8a36e91df7dc0182503464be8cc9d4ea145003aa9f52b8fe1e5d30"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Advanced_ML5.sys",
+      "bytes": 324,
+      "sha256": "6e2e88c824c679b60cffbcd66d897386f716aeafb1ec05532afe5d69c8c845f7"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Basic_ML1.sys",
+      "bytes": 312,
+      "sha256": "cffb714a1ccf94aa2fd3f9870bcd951510bcb6314af22523097453b74da61ab5"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Basic_ML2.sys",
+      "bytes": 316,
+      "sha256": "7a812a8e02726ddbe5d384b3a3338fb37df74ce3a98b71020661ecbca0210e3b"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Basic_ML3.sys",
+      "bytes": 318,
+      "sha256": "0c8297d5a3b31af0e30454dc26a0876d86370e696d35fbe4163f2f989e04f92c"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Basic_ML4.sys",
+      "bytes": 316,
+      "sha256": "0f734d2000d9e70abb578bf3d59f06f71f39763652b8372c7ef42eb2f9c478f8"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Basic_ML5.sys",
+      "bytes": 314,
+      "sha256": "d498f6ff2a4edc556cfb1254aa080ca94b06eb53684091ffb1aabf9dbb57f494"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Breacher1.sys",
+      "bytes": 313,
+      "sha256": "c203d61a570ff616817634c473988775d1d93459390f1522599a2519ba14ab62"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Breacher2.sys",
+      "bytes": 315,
+      "sha256": "c2b54a53426512d8cd336d9018edc5aee926c978fe77106e02c7bec3cf3cd391"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Breacher3.sys",
+      "bytes": 317,
+      "sha256": "8cea3dbb8462a3b1180125e52b0ce12c3e5c12fe8d6ccd727f003ce96ad56f38"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Breacher4.sys",
+      "bytes": 315,
+      "sha256": "ecf6da1a15d8f35f003f2682be99d3b44bc4857dc512e5bfd0ea0a7f353a0ee2"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Breacher5.sys",
+      "bytes": 313,
+      "sha256": "4226694bba4479d919768fd7267fd45f40c9775aed97a8655ad01ddd3bcbe223"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Cluster_ML1.sys",
+      "bytes": 359,
+      "sha256": "aa32920497342e922210f29a7aeb2d3cd98b6bb402fddb908bcf956fa3a3b846"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Cluster_ML2.sys",
+      "bytes": 361,
+      "sha256": "09966a829238ee5b491d95863176cb4afb0f5e28fc457d525b2b5217efdab9c1"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Cluster_ML3.sys",
+      "bytes": 363,
+      "sha256": "b90c76d26ffb0ce1f3f0cd6af3686dc36d1706ff90e0901f20b9e967bd75ed99"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Cluster_ML4.sys",
+      "bytes": 361,
+      "sha256": "a2588038539c57160779fb254339153c78246da952a00c9e5cedaf71e18ca732"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Cluster_ML5.sys",
+      "bytes": 360,
+      "sha256": "c08708665832e82a44574a7ae49d318c3ef71ea68241d910b8d34272c10b0d9d"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Dual_Launcher1.sys",
+      "bytes": 331,
+      "sha256": "4cb9cb3b8fb353858ea0b9d00c79995d0ff7baf38708e8c6ef8b5ef267760514"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Dual_Launcher2.sys",
+      "bytes": 333,
+      "sha256": "d4a2541b50b4489e742a5a8cf729bceec3189c1096b9325c91bebb12c48e2907"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Dual_Launcher3.sys",
+      "bytes": 335,
+      "sha256": "cbd34df95882b4d4e9bab3b86d8eb6dc860373b4911885652d50cdf129dc9e6f"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Dual_Launcher4.sys",
+      "bytes": 333,
+      "sha256": "2340d8347de08fdad2f72f34fb648f8ae53005a24bc9ad4180ed458f1a0fec80"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Dual_Launcher5.sys",
+      "bytes": 331,
+      "sha256": "303115d00bd4285cbb2003b752cf4b4ed7068ef98be1ff39b4b8d90b17e880df"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Emp1.sys",
+      "bytes": 317,
+      "sha256": "159587aa0979f3d3e48dd747924276bfbaee38d18f04e46981bfbeb857293b2c"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Emp2.sys",
+      "bytes": 319,
+      "sha256": "49605ce2e3da9736f702aae2438d88bf3ed20e35d33c2ec87f98ca910105311c"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Emp3.sys",
+      "bytes": 321,
+      "sha256": "5a78af9887a88745a37a3569fa17051eab1603c141a317b0f7e8debb733072de"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Emp4.sys",
+      "bytes": 319,
+      "sha256": "714800ca47cf32aa3306cc8963cec75f3cd6257fcddbfaa022e6945434b98be7"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Emp5.sys",
+      "bytes": 317,
+      "sha256": "d6d6ef029a975a21b6786642b592b99e19ec5f8acb4a200200f628885c2a7312"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Hull_Breaker1.sys",
+      "bytes": 308,
+      "sha256": "d108604607e46c1b60634ea08781a70c7c5be4147d66536d7ba52e7f5d3c473f"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Hull_Breaker2.sys",
+      "bytes": 310,
+      "sha256": "a2dcae443c6fb9a45366ef55867c5a54e7e622eea7cb06100ee39e5d8fece118"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Hull_Breaker3.sys",
+      "bytes": 312,
+      "sha256": "1b722b3643b1b82f95c150da2d57627bdc34367476258c7da9b3387111e4d0df"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Hull_Breaker4.sys",
+      "bytes": 310,
+      "sha256": "82e479dbd715a192734eb313e620d4bf26d61bade0d5f20eafaf66b7d5c930dd"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Hull_Breaker5.sys",
+      "bytes": 308,
+      "sha256": "616dfa2e5fc6dc5df5519c81a6e7f0097b35f8b3430b0c2ccf17b8d8b23c8d08"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Napalm1.sys",
+      "bytes": 310,
+      "sha256": "737a7c3b5f3fb01374a2c22a451b0b4c2e39671c3e8e491e0cfb3cd07b2a1520"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Napalm2.sys",
+      "bytes": 312,
+      "sha256": "1ecdd74702bfad21292d7611ba925465e13427d3233b3ebed510284a7dbd2ba3"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Napalm3.sys",
+      "bytes": 314,
+      "sha256": "ad12c1df0f8f6fb4dabfef5c4e500a46a6a91935abe4c0b31cda501090877ef1"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Napalm4.sys",
+      "bytes": 312,
+      "sha256": "fce25686c93fb6a54446523bbd6da35233217f3a1deea8b76d1616a6bf6bd2df"
+    },
+    {
+      "path": "models/systems/weapons/missiles/Napalm5.sys",
+      "bytes": 310,
+      "sha256": "e2f066888d9b86eb058ed1b0a2a8658ae19641b1731936e4b9318d4334a51e6f"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Burst1.sys",
+      "bytes": 350,
+      "sha256": "88a00a520a3b6120292bfde4b6f28cfdd78bf4caec774d26699931bc449096da"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Burst2.sys",
+      "bytes": 352,
+      "sha256": "1300b4478c3444667e85cf629ab6f4e4e346247ad4f81860a5c6b778515e40db"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Burst3.sys",
+      "bytes": 354,
+      "sha256": "8f44115b0368478eff04f6c4ceebc3fbbfbc11d81f48e7f09b6f367c4cff1b6b"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Burst4.sys",
+      "bytes": 352,
+      "sha256": "06b523c34105297d0e50c113468fb9044aadabdbc7ed44f1b8d282aa40124a98"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Burst5.sys",
+      "bytes": 350,
+      "sha256": "84612e861c69ebb783f3f78ce2484450eeaaf628e03ba8ae12ce2c4d338a5b1d"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Cannon1.sys",
+      "bytes": 350,
+      "sha256": "e09e7bb013676ffbf22cd2af8cd110aac052ad50251782d5c2ccd3ab64e43c94"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Cannon2.sys",
+      "bytes": 352,
+      "sha256": "c15091ef139a6b4dd20f0dc3ed5d07a4498f1bb6178854a4cb7e48561988d97e"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Cannon3.sys",
+      "bytes": 354,
+      "sha256": "d47d95faf85cff465daea6318e7b15452e595df108ccb8f8a4b4c13e1e41af55"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Cannon4.sys",
+      "bytes": 352,
+      "sha256": "4bedb7c79726d7c45437cd0bf3c9c46f1f91fb42fb6169f55ab54cce5ec43c7f"
+    },
+    {
+      "path": "models/systems/weapons/plasma/Plasma_Cannon5.sys",
+      "bytes": 350,
+      "sha256": "3993fb400faa78048bedba4697e31136ea41d9db60692ae077446eaa79ae7f13"
+    },
+    {
+      "path": "models/systems/weapons/rail/EMPRailgun.sys",
+      "bytes": 348,
+      "sha256": "af09f91ade4551e2709ad59e8465369609872d70a15582bb9044eedfa48c5ab3"
+    },
+    {
+      "path": "models/systems/weapons/rail/Railgun1.sys",
+      "bytes": 329,
+      "sha256": "8e2c2ace828e349b7394ff8c69f98eedcc0bb781e1c3727162d5b27c92befdc0"
+    },
+    {
+      "path": "models/systems/weapons/rail/Railgun2.sys",
+      "bytes": 329,
+      "sha256": "b494c8a68836668befc0068d5990a11403307f1565c42c83deaa336461d497a3"
+    },
+    {
+      "path": "models/systems/weapons/rail/Railgun3.sys",
+      "bytes": 333,
+      "sha256": "a0486b21143bb46624e19c0bddbc6e1f6f0f33a0833ec1097e3e3e5fcce8c66a"
+    },
+    {
+      "path": "models/systems/weapons/rail/Railgun4.sys",
+      "bytes": 329,
+      "sha256": "a7d3ebaccbc9a1436110ca02f63e07fc0f135f58ce7d87f5e3037cc45394c63f"
+    },
+    {
+      "path": "models/systems/weapons/rail/Railgun5.sys",
+      "bytes": 329,
+      "sha256": "098b72346d02213f2ad0d54af7952ea4fa46cf7928479a5bea7a2c063236fa3f"
+    },
+    {
+      "path": "models/systems/weaponscontrol/WEAPONS_CONTROL1.sys",
+      "bytes": 117,
+      "sha256": "093625f67431cd9d75614d7d8735db1ccf862190c3eb709761f1258ea39d4cf9"
+    },
+    {
+      "path": "models/systems/weaponscontrol/WEAPONS_CONTROL2.sys",
+      "bytes": 118,
+      "sha256": "cf7d555b205707c525d0be4205a8ce56b80567b41936e4a69257b90040df5a5b"
+    },
+    {
+      "path": "npc_races.cfg",
+      "bytes": 45,
+      "sha256": "1c8019867e15434afe6d5669639bb4938872c56ea5c3c2362ff312ae595c81f1"
+    },
+    {
+      "path": "player_races.cfg",
+      "bytes": 45,
+      "sha256": "530826b33eea34d93d97375d4061d5c2e21a61ed36d7a135c0eaefa8b8482ce7"
+    },
+    {
+      "path": "subversion.dat",
+      "bytes": 9,
+      "sha256": "0074056a0fc0e4d8dca7fe8fc83857cc9cbb8a040200cacf4b977e52c0b1d4d9"
+    },
+    {
+      "path": "TachyonsCEServer.jar",
+      "bytes": 677280,
+      "sha256": "37a9ba0349ec7f300449c18aa277e9747bd8c580c1567d79b50058a07fcacc70"
+    }
+  ],
+  "jarEntries": [
+    {
+      "name": "META-INF/MANIFEST.MF",
+      "bytes": 85
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/l.class",
+      "bytes": 5270
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/o.class",
+      "bytes": 1325
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/m.class",
+      "bytes": 512
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/d.class",
+      "bytes": 325
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/q.class",
+      "bytes": 1160
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/n.class",
+      "bytes": 673
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/p.class",
+      "bytes": 1557
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/i.class",
+      "bytes": 614
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/f.class",
+      "bytes": 583
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/g.class",
+      "bytes": 553
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/e.class",
+      "bytes": 119574
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/Main.class",
+      "bytes": 250
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/j.class",
+      "bytes": 5463
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/r.class",
+      "bytes": 358
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/b.class",
+      "bytes": 2175
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/h.class",
+      "bytes": 3279
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/k.class",
+      "bytes": 509
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/c.class",
+      "bytes": 374
+    },
+    {
+      "name": "tk/spgames/spaceteamserver/a.class",
+      "bytes": 2115
+    },
+    {
+      "name": "moo/Q.class",
+      "bytes": 325
+    },
+    {
+      "name": "moo/j.class",
+      "bytes": 993
+    },
+    {
+      "name": "moo/h.class",
+      "bytes": 1218
+    },
+    {
+      "name": "moo/R.class",
+      "bytes": 277
+    },
+    {
+      "name": "moo/b.class",
+      "bytes": 2018
+    },
+    {
+      "name": "moo/u.class",
+      "bytes": 1006
+    },
+    {
+      "name": "moo/D.class",
+      "bytes": 1564
+    },
+    {
+      "name": "moo/af.class",
+      "bytes": 1514
+    },
+    {
+      "name": "moo/al.class",
+      "bytes": 973
+    },
+    {
+      "name": "moo/l.class",
+      "bytes": 1004
+    },
+    {
+      "name": "moo/i.class",
+      "bytes": 993
+    },
+    {
+      "name": "moo/ac.class",
+      "bytes": 994
+    },
+    {
+      "name": "moo/Z.class",
+      "bytes": 991
+    },
+    {
+      "name": "moo/d.class",
+      "bytes": 1113
+    },
+    {
+      "name": "moo/A.class",
+      "bytes": 3137
+    },
+    {
+      "name": "moo/w.class",
+      "bytes": 1572
+    },
+    {
+      "name": "moo/U.class",
+      "bytes": 1118
+    },
+    {
+      "name": "moo/T.class",
+      "bytes": 1118
+    },
+    {
+      "name": "moo/g.class",
+      "bytes": 1218
+    },
+    {
+      "name": "moo/ah.class",
+      "bytes": 1004
+    },
+    {
+      "name": "moo/ak.class",
+      "bytes": 994
+    },
+    {
+      "name": "moo/M.class",
+      "bytes": 482
+    },
+    {
+      "name": "moo/ab.class",
+      "bytes": 974
+    },
+    {
+      "name": "moo/x.class",
+      "bytes": 1512
+    },
+    {
+      "name": "moo/t.class",
+      "bytes": 986
+    },
+    {
+      "name": "moo/am.class",
+      "bytes": 993
+    },
+    {
+      "name": "moo/ad.class",
+      "bytes": 947
+    },
+    {
+      "name": "moo/m.class",
+      "bytes": 993
+    },
+    {
+      "name": "moo/v.class",
+      "bytes": 1524
+    },
+    {
+      "name": "moo/H.class",
+      "bytes": 1648
+    },
+    {
+      "name": "moo/I.class",
+      "bytes": 1446
+    },
+    {
+      "name": "moo/W.class",
+      "bytes": 993
+    },
+    {
+      "name": "moo/V.class",
+      "bytes": 993
+    },
+    {
+      "name": "moo/O.class",
+      "bytes": 1015
+    },
+    {
+      "name": "moo/f.class",
+      "bytes": 993
+    },
+    {
+      "name": "moo/ai.class",
+      "bytes": 1004
+    },
+    {
+      "name": "moo/N.class",
+      "bytes": 1930
+    },
+    {
+      "name": "moo/ag.class",
+      "bytes": 1493
+    },
+    {
+      "name": "moo/G.class",
+      "bytes": 323
+    },
+    {
+      "name": "moo/k.class",
+      "bytes": 1004
+    },
+    {
+      "name": "moo/J.class",
+      "bytes": 1648
+    },
+    {
+      "name": "moo/L.class",
+      "bytes": 2018
+    },
+    {
+      "name": "moo/S.class",
+      "bytes": 2135
+    },
+    {
+      "name": "moo/ao.class",
+      "bytes": 1812
+    },
+    {
+      "name": "moo/c.class",
+      "bytes": 2018
+    },
+    {
+      "name": "moo/o.class",
+      "bytes": 283
+    },
+    {
+      "name": "moo/s.class",
+      "bytes": 1918
+    },
+    {
+      "name": "moo/C.class",
+      "bytes": 1214
+    },
+    {
+      "name": "moo/aj.class",
+      "bytes": 974
+    },
+    {
+      "name": "moo/z.class",
+      "bytes": 3117
+    },
+    {
+      "name": "moo/r.class",
+      "bytes": 283
+    },
+    {
+      "name": "moo/y.class",
+      "bytes": 1532
+    },
+    {
+      "name": "moo/P.class",
+      "bytes": 1015
+    },
+    {
+      "name": "moo/Y.class",
+      "bytes": 992
+    },
+    {
+      "name": "moo/e.class",
+      "bytes": 993
+    },
+    {
+      "name": "moo/a.class",
+      "bytes": 1945
+    },
+    {
+      "name": "moo/E.class",
+      "bytes": 1553
+    },
+    {
+      "name": "moo/B.class",
+      "bytes": 284
+    },
+    {
+      "name": "moo/an.class",
+      "bytes": 1805
+    },
+    {
+      "name": "moo/F.class",
+      "bytes": 776
+    },
+    {
+      "name": "moo/q.class",
+      "bytes": 490
+    },
+    {
+      "name": "moo/K.class",
+      "bytes": 2018
+    },
+    {
+      "name": "moo/X.class",
+      "bytes": 992
+    },
+    {
+      "name": "moo/n.class",
+      "bytes": 989
+    },
+    {
+      "name": "moo/p.class",
+      "bytes": 1417
+    },
+    {
+      "name": "moo/ae.class",
+      "bytes": 947
+    },
+    {
+      "name": "moo/aa.class",
+      "bytes": 1012
+    },
+    {
+      "name": "moo/ap.class",
+      "bytes": 660
+    },
+    {
+      "name": "moo/as.class",
+      "bytes": 1895
+    },
+    {
+      "name": "moo/aq.class",
+      "bytes": 3622
+    },
+    {
+      "name": "moo/ar.class",
+      "bytes": 4083
+    },
+    {
+      "name": "moo/aC.class",
+      "bytes": 2131
+    },
+    {
+      "name": "moo/aA.class",
+      "bytes": 4076
+    },
+    {
+      "name": "moo/az.class",
+      "bytes": 1455
+    },
+    {
+      "name": "moo/av.class",
+      "bytes": 9610
+    },
+    {
+      "name": "moo/aw.class",
+      "bytes": 10748
+    },
+    {
+      "name": "moo/ay.class",
+      "bytes": 4915
+    },
+    {
+      "name": "moo/at.class",
+      "bytes": 3836
+    },
+    {
+      "name": "moo/au.class",
+      "bytes": 710
+    },
+    {
+      "name": "moo/aB.class",
+      "bytes": 1773
+    },
+    {
+      "name": "moo/ax.class",
+      "bytes": 20881
+    },
+    {
+      "name": "moo/aN.class",
+      "bytes": 870
+    },
+    {
+      "name": "moo/aK.class",
+      "bytes": 651
+    },
+    {
+      "name": "moo/aL.class",
+      "bytes": 978
+    },
+    {
+      "name": "moo/aO.class",
+      "bytes": 1885
+    },
+    {
+      "name": "moo/aE.class",
+      "bytes": 1283
+    },
+    {
+      "name": "moo/aP.class",
+      "bytes": 2217
+    },
+    {
+      "name": "moo/aM.class",
+      "bytes": 1221
+    },
+    {
+      "name": "moo/aG.class",
+      "bytes": 699
+    },
+    {
+      "name": "moo/aD.class",
+      "bytes": 2581
+    },
+    {
+      "name": "moo/aF.class",
+      "bytes": 4891
+    },
+    {
+      "name": "moo/aI.class",
+      "bytes": 1488
+    },
+    {
+      "name": "moo/aJ.class",
+      "bytes": 1222
+    },
+    {
+      "name": "moo/aH.class",
+      "bytes": 862
+    },
+    {
+      "name": "moo/aR.class",
+      "bytes": 3034
+    },
+    {
+      "name": "moo/bk.class",
+      "bytes": 2657
+    },
+    {
+      "name": "moo/bj.class",
+      "bytes": 2953
+    },
+    {
+      "name": "moo/bc.class",
+      "bytes": 1601
+    },
+    {
+      "name": "moo/ba.class",
+      "bytes": 2726
+    },
+    {
+      "name": "moo/bb.class",
+      "bytes": 169
+    },
+    {
+      "name": "moo/be.class",
+      "bytes": 3995
+    },
+    {
+      "name": "moo/aU.class",
+      "bytes": 5957
+    },
+    {
+      "name": "moo/aV.class",
+      "bytes": 838
+    },
+    {
+      "name": "moo/aQ.class",
+      "bytes": 8768
+    },
+    {
+      "name": "moo/bf.class",
+      "bytes": 5037
+    },
+    {
+      "name": "moo/aX.class",
+      "bytes": 2975
+    },
+    {
+      "name": "moo/aY.class",
+      "bytes": 18346
+    },
+    {
+      "name": "moo/bl.class",
+      "bytes": 782
+    },
+    {
+      "name": "moo/aS.class",
+      "bytes": 6456
+    },
+    {
+      "name": "moo/bd.class",
+      "bytes": 169
+    },
+    {
+      "name": "moo/aZ.class",
+      "bytes": 3397
+    },
+    {
+      "name": "moo/aW.class",
+      "bytes": 2918
+    },
+    {
+      "name": "moo/bg.class",
+      "bytes": 3189
+    },
+    {
+      "name": "moo/aT.class",
+      "bytes": 3705
+    },
+    {
+      "name": "moo/bi.class",
+      "bytes": 4473
+    },
+    {
+      "name": "moo/bh.class",
+      "bytes": 4055
+    },
+    {
+      "name": "moo/bp.class",
+      "bytes": 849
+    },
+    {
+      "name": "moo/bo.class",
+      "bytes": 755
+    },
+    {
+      "name": "moo/bn.class",
+      "bytes": 941
+    },
+    {
+      "name": "moo/bq.class",
+      "bytes": 1334
+    },
+    {
+      "name": "moo/bm.class",
+      "bytes": 1028
+    },
+    {
+      "name": "moo/bt.class",
+      "bytes": 9176
+    },
+    {
+      "name": "moo/bs.class",
+      "bytes": 31731
+    },
+    {
+      "name": "moo/bw.class",
+      "bytes": 152
+    },
+    {
+      "name": "moo/bv.class",
+      "bytes": 6094
+    },
+    {
+      "name": "moo/br.class",
+      "bytes": 392
+    },
+    {
+      "name": "moo/bu.class",
+      "bytes": 1412
+    },
+    {
+      "name": "moo/bF.class",
+      "bytes": 3109
+    },
+    {
+      "name": "moo/bA.class",
+      "bytes": 4947
+    },
+    {
+      "name": "moo/bI.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/bD.class",
+      "bytes": 2752
+    },
+    {
+      "name": "moo/bC.class",
+      "bytes": 2488
+    },
+    {
+      "name": "moo/bB.class",
+      "bytes": 2564
+    },
+    {
+      "name": "moo/bE.class",
+      "bytes": 3581
+    },
+    {
+      "name": "moo/bx.class",
+      "bytes": 2245
+    },
+    {
+      "name": "moo/by.class",
+      "bytes": 2468
+    },
+    {
+      "name": "moo/bH.class",
+      "bytes": 3775
+    },
+    {
+      "name": "moo/bG.class",
+      "bytes": 2893
+    },
+    {
+      "name": "moo/bz.class",
+      "bytes": 2436
+    },
+    {
+      "name": "moo/bJ.class",
+      "bytes": 594
+    },
+    {
+      "name": "moo/bL.class",
+      "bytes": 12566
+    },
+    {
+      "name": "moo/bK.class",
+      "bytes": 1346
+    },
+    {
+      "name": "moo/bN.class",
+      "bytes": 9725
+    },
+    {
+      "name": "moo/bM.class",
+      "bytes": 2080
+    },
+    {
+      "name": "moo/em.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/dL.class",
+      "bytes": 233
+    },
+    {
+      "name": "moo/cy.class",
+      "bytes": 408
+    },
+    {
+      "name": "moo/cQ.class",
+      "bytes": 236
+    },
+    {
+      "name": "moo/ep.class",
+      "bytes": 408
+    },
+    {
+      "name": "moo/dC.class",
+      "bytes": 286
+    },
+    {
+      "name": "moo/eo.class",
+      "bytes": 259
+    },
+    {
+      "name": "moo/cZ.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/cT.class",
+      "bytes": 332
+    },
+    {
+      "name": "moo/cO.class",
+      "bytes": 368
+    },
+    {
+      "name": "moo/bZ.class",
+      "bytes": 584
+    },
+    {
+      "name": "moo/dq.class",
+      "bytes": 236
+    },
+    {
+      "name": "moo/dr.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/df.class",
+      "bytes": 777
+    },
+    {
+      "name": "moo/cV.class",
+      "bytes": 320
+    },
+    {
+      "name": "moo/dx.class",
+      "bytes": 233
+    },
+    {
+      "name": "moo/cK.class",
+      "bytes": 233
+    },
+    {
+      "name": "moo/cB.class",
+      "bytes": 318
+    },
+    {
+      "name": "moo/dH.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/do.class",
+      "bytes": 247
+    },
+    {
+      "name": "moo/dl.class",
+      "bytes": 259
+    },
+    {
+      "name": "moo/dv.class",
+      "bytes": 395
+    },
+    {
+      "name": "moo/dh.class",
+      "bytes": 320
+    },
+    {
+      "name": "moo/cw.class",
+      "bytes": 180
+    },
+    {
+      "name": "moo/cP.class",
+      "bytes": 2468
+    },
+    {
+      "name": "moo/du.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/dE.class",
+      "bytes": 180
+    },
+    {
+      "name": "moo/cl.class",
+      "bytes": 269
+    },
+    {
+      "name": "moo/cN.class",
+      "bytes": 1329
+    },
+    {
+      "name": "moo/ek.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/ca.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/ea.class",
+      "bytes": 380
+    },
+    {
+      "name": "moo/cp.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/dM.class",
+      "bytes": 437
+    },
+    {
+      "name": "moo/el.class",
+      "bytes": 236
+    },
+    {
+      "name": "moo/cL.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/cq.class",
+      "bytes": 872
+    },
+    {
+      "name": "moo/dS.class",
+      "bytes": 265
+    },
+    {
+      "name": "moo/cm.class",
+      "bytes": 332
+    },
+    {
+      "name": "moo/dy.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/eg.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/bQ.class",
+      "bytes": 274
+    },
+    {
+      "name": "moo/cI.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/ef.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/bY.class",
+      "bytes": 167
+    },
+    {
+      "name": "moo/cD.class",
+      "bytes": 246
+    },
+    {
+      "name": "moo/db.class",
+      "bytes": 180
+    },
+    {
+      "name": "moo/cJ.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/ej.class",
+      "bytes": 246
+    },
+    {
+      "name": "moo/ds.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/di.class",
+      "bytes": 233
+    },
+    {
+      "name": "moo/ce.class",
+      "bytes": 306
+    },
+    {
+      "name": "moo/ei.class",
+      "bytes": 322
+    },
+    {
+      "name": "moo/bU.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/dU.class",
+      "bytes": 416
+    },
+    {
+      "name": "moo/dX.class",
+      "bytes": 416
+    },
+    {
+      "name": "moo/dc.class",
+      "bytes": 180
+    },
+    {
+      "name": "moo/dp.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/eq.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/cj.class",
+      "bytes": 278
+    },
+    {
+      "name": "moo/dJ.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/dA.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/bX.class",
+      "bytes": 414
+    },
+    {
+      "name": "moo/ee.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/dz.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/cF.class",
+      "bytes": 240
+    },
+    {
+      "name": "moo/bO.class",
+      "bytes": 121
+    },
+    {
+      "name": "moo/dI.class",
+      "bytes": 233
+    },
+    {
+      "name": "moo/dO.class",
+      "bytes": 293
+    },
+    {
+      "name": "moo/cb.class",
+      "bytes": 265
+    },
+    {
+      "name": "moo/dN.class",
+      "bytes": 329
+    },
+    {
+      "name": "moo/dZ.class",
+      "bytes": 259
+    },
+    {
+      "name": "moo/ed.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/ck.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/dj.class",
+      "bytes": 288
+    },
+    {
+      "name": "moo/cu.class",
+      "bytes": 1024
+    },
+    {
+      "name": "moo/cM.class",
+      "bytes": 259
+    },
+    {
+      "name": "moo/bP.class",
+      "bytes": 304
+    },
+    {
+      "name": "moo/cs.class",
+      "bytes": 278
+    },
+    {
+      "name": "moo/cH.class",
+      "bytes": 240
+    },
+    {
+      "name": "moo/ci.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/cG.class",
+      "bytes": 274
+    },
+    {
+      "name": "moo/co.class",
+      "bytes": 248
+    },
+    {
+      "name": "moo/eb.class",
+      "bytes": 337
+    },
+    {
+      "name": "moo/cf.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/bR.class",
+      "bytes": 259
+    },
+    {
+      "name": "moo/cC.class",
+      "bytes": 222
+    },
+    {
+      "name": "moo/cX.class",
+      "bytes": 180
+    },
+    {
+      "name": "moo/cr.class",
+      "bytes": 355
+    },
+    {
+      "name": "moo/cx.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/dg.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/bT.class",
+      "bytes": 223
+    },
+    {
+      "name": "moo/bW.class",
+      "bytes": 464
+    },
+    {
+      "name": "moo/en.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/cv.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/da.class",
+      "bytes": 2324
+    },
+    {
+      "name": "moo/er.class",
+      "bytes": 233
+    },
+    {
+      "name": "moo/dw.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/eh.class",
+      "bytes": 332
+    },
+    {
+      "name": "moo/ch.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/dY.class",
+      "bytes": 291
+    },
+    {
+      "name": "moo/es.class",
+      "bytes": 671
+    },
+    {
+      "name": "moo/dT.class",
+      "bytes": 265
+    },
+    {
+      "name": "moo/cU.class",
+      "bytes": 259
+    },
+    {
+      "name": "moo/ec.class",
+      "bytes": 420
+    },
+    {
+      "name": "moo/bS.class",
+      "bytes": 399
+    },
+    {
+      "name": "moo/dV.class",
+      "bytes": 416
+    },
+    {
+      "name": "moo/dF.class",
+      "bytes": 208
+    },
+    {
+      "name": "moo/dd.class",
+      "bytes": 320
+    },
+    {
+      "name": "moo/dt.class",
+      "bytes": 1213
+    },
+    {
+      "name": "moo/dk.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/ct.class",
+      "bytes": 323
+    },
+    {
+      "name": "moo/cS.class",
+      "bytes": 111
+    },
+    {
+      "name": "moo/dK.class",
+      "bytes": 416
+    },
+    {
+      "name": "moo/de.class",
+      "bytes": 288
+    },
+    {
+      "name": "moo/cn.class",
+      "bytes": 1303
+    },
+    {
+      "name": "moo/cA.class",
+      "bytes": 278
+    },
+    {
+      "name": "moo/cE.class",
+      "bytes": 240
+    },
+    {
+      "name": "moo/cz.class",
+      "bytes": 274
+    },
+    {
+      "name": "moo/dn.class",
+      "bytes": 181
+    },
+    {
+      "name": "moo/dW.class",
+      "bytes": 416
+    },
+    {
+      "name": "moo/bV.class",
+      "bytes": 236
+    },
+    {
+      "name": "moo/cg.class",
+      "bytes": 756
+    },
+    {
+      "name": "moo/dB.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/dR.class",
+      "bytes": 288
+    },
+    {
+      "name": "moo/dD.class",
+      "bytes": 214
+    },
+    {
+      "name": "moo/dP.class",
+      "bytes": 329
+    },
+    {
+      "name": "moo/cR.class",
+      "bytes": 274
+    },
+    {
+      "name": "moo/dG.class",
+      "bytes": 224
+    },
+    {
+      "name": "moo/dQ.class",
+      "bytes": 376
+    },
+    {
+      "name": "moo/cY.class",
+      "bytes": 246
+    },
+    {
+      "name": "moo/dm.class",
+      "bytes": 167
+    },
+    {
+      "name": "moo/cW.class",
+      "bytes": 250
+    },
+    {
+      "name": "moo/cc.class",
+      "bytes": 1266
+    },
+    {
+      "name": "moo/cd.class",
+      "bytes": 208
+    },
+    {
+      "name": "moo/ev.class",
+      "bytes": 1089
+    },
+    {
+      "name": "moo/eA.class",
+      "bytes": 774
+    },
+    {
+      "name": "moo/et.class",
+      "bytes": 4253
+    },
+    {
+      "name": "moo/ey.class",
+      "bytes": 426
+    },
+    {
+      "name": "moo/ew.class",
+      "bytes": 3409
+    },
+    {
+      "name": "moo/ex.class",
+      "bytes": 1552
+    },
+    {
+      "name": "moo/eu.class",
+      "bytes": 2213
+    },
+    {
+      "name": "moo/ez.class",
+      "bytes": 3187
+    },
+    {
+      "name": "moo/eF.class",
+      "bytes": 1454
+    },
+    {
+      "name": "moo/eW.class",
+      "bytes": 2536
+    },
+    {
+      "name": "moo/eL.class",
+      "bytes": 1192
+    },
+    {
+      "name": "moo/eQ.class",
+      "bytes": 1110
+    },
+    {
+      "name": "moo/eE.class",
+      "bytes": 1874
+    },
+    {
+      "name": "moo/eS.class",
+      "bytes": 11117
+    },
+    {
+      "name": "moo/eK.class",
+      "bytes": 974
+    },
+    {
+      "name": "moo/eB.class",
+      "bytes": 5097
+    },
+    {
+      "name": "moo/eC.class",
+      "bytes": 260
+    },
+    {
+      "name": "moo/eI.class",
+      "bytes": 529
+    },
+    {
+      "name": "moo/eY.class",
+      "bytes": 2972
+    },
+    {
+      "name": "moo/fa.class",
+      "bytes": 6656
+    },
+    {
+      "name": "moo/eG.class",
+      "bytes": 260
+    },
+    {
+      "name": "moo/eO.class",
+      "bytes": 479
+    },
+    {
+      "name": "moo/eZ.class",
+      "bytes": 363
+    },
+    {
+      "name": "moo/eM.class",
+      "bytes": 1326
+    },
+    {
+      "name": "moo/eR.class",
+      "bytes": 1847
+    },
+    {
+      "name": "moo/eJ.class",
+      "bytes": 345
+    },
+    {
+      "name": "moo/eT.class",
+      "bytes": 3305
+    },
+    {
+      "name": "moo/eP.class",
+      "bytes": 489
+    },
+    {
+      "name": "moo/eD.class",
+      "bytes": 1445
+    },
+    {
+      "name": "moo/eH.class",
+      "bytes": 533
+    },
+    {
+      "name": "moo/eU.class",
+      "bytes": 260
+    },
+    {
+      "name": "moo/eN.class",
+      "bytes": 976
+    },
+    {
+      "name": "moo/eX.class",
+      "bytes": 1436
+    },
+    {
+      "name": "moo/eV.class",
+      "bytes": 2067
+    },
+    {
+      "name": "moo/fc.class",
+      "bytes": 728
+    },
+    {
+      "name": "moo/fd.class",
+      "bytes": 4336
+    },
+    {
+      "name": "moo/fj.class",
+      "bytes": 1044
+    },
+    {
+      "name": "moo/fy.class",
+      "bytes": 4102
+    },
+    {
+      "name": "moo/ft.class",
+      "bytes": 2221
+    },
+    {
+      "name": "moo/fl.class",
+      "bytes": 709
+    },
+    {
+      "name": "moo/fg.class",
+      "bytes": 2674
+    },
+    {
+      "name": "moo/fp.class",
+      "bytes": 515
+    },
+    {
+      "name": "moo/fv.class",
+      "bytes": 3466
+    },
+    {
+      "name": "moo/fk.class",
+      "bytes": 1558
+    },
+    {
+      "name": "moo/ff.class",
+      "bytes": 1111
+    },
+    {
+      "name": "moo/fi.class",
+      "bytes": 207
+    },
+    {
+      "name": "moo/fA.class",
+      "bytes": 553
+    },
+    {
+      "name": "moo/fs.class",
+      "bytes": 635
+    },
+    {
+      "name": "moo/fr.class",
+      "bytes": 2500
+    },
+    {
+      "name": "moo/fx.class",
+      "bytes": 5447
+    },
+    {
+      "name": "moo/fm.class",
+      "bytes": 513
+    },
+    {
+      "name": "moo/fw.class",
+      "bytes": 1471
+    },
+    {
+      "name": "moo/fb.class",
+      "bytes": 943
+    },
+    {
+      "name": "moo/fe.class",
+      "bytes": 1248
+    },
+    {
+      "name": "moo/fh.class",
+      "bytes": 2404
+    },
+    {
+      "name": "moo/fu.class",
+      "bytes": 1373
+    },
+    {
+      "name": "moo/fz.class",
+      "bytes": 1940
+    },
+    {
+      "name": "moo/fo.class",
+      "bytes": 1733
+    },
+    {
+      "name": "moo/fq.class",
+      "bytes": 1283
+    },
+    {
+      "name": "moo/fn.class",
+      "bytes": 2103
+    },
+    {
+      "name": "moo/fB.class",
+      "bytes": 7611
+    },
+    {
+      "name": "moo/fC.class",
+      "bytes": 44469
+    },
+    {
+      "name": "moo/fD.class",
+      "bytes": 1189
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IdentityMap$Values.class",
+      "bytes": 1496
+    },
+    {
+      "name": "org/objenesis/instantiator/sun/Sun13Instantiator.class",
+      "bytes": 1175
+    },
+    {
+      "name": "META-INF/LICENSE",
+      "bytes": 11358
+    },
+    {
+      "name": "org/objenesis/instantiator/sun/SunReflectionFactorySerializationInstantiator.class",
+      "bytes": 1617
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$QueuedListener.class",
+      "bytes": 1324
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$ThreadedListener.class",
+      "bytes": 896
+    },
+    {
+      "name": "org/objenesis/instantiator/SerializationInstantiatorHelper.class",
+      "bytes": 899
+    },
+    {
+      "name": "org/objenesis/instantiator/perc/PercSerializationInstantiator.class",
+      "bytes": 2224
+    },
+    {
+      "name": "com/esotericsoftware/reflectasm/FieldAccess.class",
+      "bytes": 9630
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/BeanSerializer$CachedProperty.class",
+      "bytes": 1397
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$CachedMethod.class",
+      "bytes": 282
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$TimeZoneSerializer.class",
+      "bytes": 1335
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/FrameworkMessage$Ping.class",
+      "bytes": 257
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/FrameworkMessage$DiscoverHost.class",
+      "bytes": 226
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/ListReferenceResolver.class",
+      "bytes": 1287
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$FloatArraySerializer.class",
+      "bytes": 1583
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/BeanSerializer$1.class",
+      "bytes": 795
+    },
+    {
+      "name": "org/objenesis/instantiator/basic/NewInstanceInstantiator.class",
+      "bytes": 517
+    },
+    {
+      "name": "com/esotericsoftware/kryo/Kryo$2.class",
+      "bytes": 1104
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$ShortArraySerializer.class",
+      "bytes": 1583
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$LagListener.class",
+      "bytes": 1474
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/ObjectMap$Keys.class",
+      "bytes": 1400
+    },
+    {
+      "name": "org/objectweb/asm/Opcodes.class",
+      "bytes": 6677
+    },
+    {
+      "name": "org/objectweb/asm/signature/SignatureWriter.class",
+      "bytes": 1870
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/ObjectMap$MapIterator.class",
+      "bytes": 1259
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$BooleanArraySerializer.class",
+      "bytes": 1582
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$StringBuilderSerializer.class",
+      "bytes": 1559
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonWriter.class",
+      "bytes": 3074
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$DoubleSerializer.class",
+      "bytes": 1270
+    },
+    {
+      "name": "com/esotericsoftware/kryo/io/OutputChunked.class",
+      "bytes": 933
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$BooleanField.class",
+      "bytes": 1085
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$ShortField.class",
+      "bytes": 1075
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$ClassSerializer.class",
+      "bytes": 1433
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$QueuedListener$2.class",
+      "bytes": 752
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IdentityMap$MapIterator.class",
+      "bytes": 1229
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$DoubleField.class",
+      "bytes": 1080
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/Util.class",
+      "bytes": 2349
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/ObjectMap$Entry.class",
+      "bytes": 609
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$LagListener$1.class",
+      "bytes": 683
+    },
+    {
+      "name": "org/objenesis/ObjenesisHelper.class",
+      "bytes": 859
+    },
+    {
+      "name": "com/esotericsoftware/kryo/io/ByteBufferOutputStream.class",
+      "bytes": 816
+    },
+    {
+      "name": "org/objectweb/asm/FieldVisitor.class",
+      "bytes": 630
+    },
+    {
+      "name": "org/objenesis/instantiator/jrockit/JRockit131Instantiator.class",
+      "bytes": 2114
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace.class",
+      "bytes": 8565
+    },
+    {
+      "name": "org/objectweb/asm/MethodWriter.class",
+      "bytes": 19269
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonValue$ValueType.class",
+      "bytes": 1181
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IdentityObjectIntMap.class",
+      "bytes": 5473
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonSerializable.class",
+      "bytes": 258
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/FrameworkMessage$RegisterTCP.class",
+      "bytes": 252
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/CompatibleFieldSerializer.class",
+      "bytes": 2625
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/ObjectMap$Entries.class",
+      "bytes": 1812
+    },
+    {
+      "name": "org/objectweb/asm/signature/SignatureReader.class",
+      "bytes": 1892
+    },
+    {
+      "name": "org/objenesis/instantiator/gcj/GCJInstantiatorBase$DummyStream.class",
+      "bytes": 186
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$BigDecimalSerializer.class",
+      "bytes": 1914
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IntMap.class",
+      "bytes": 5686
+    },
+    {
+      "name": "org/objectweb/asm/FieldWriter.class",
+      "bytes": 2607
+    },
+    {
+      "name": "com/esotericsoftware/kryo/ClassResolver.class",
+      "bytes": 663
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$StringArraySerializer.class",
+      "bytes": 1780
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/TimeoutException.class",
+      "bytes": 397
+    },
+    {
+      "name": "org/objenesis/instantiator/gcj/GCJInstantiator.class",
+      "bytes": 1219
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$FloatSerializer.class",
+      "bytes": 1259
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$ReflectionListener.class",
+      "bytes": 1899
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Client.class",
+      "bytes": 10468
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$InvokeMethodResult.class",
+      "bytes": 317
+    },
+    {
+      "name": "org/objectweb/asm/signature/SignatureVisitor.class",
+      "bytes": 1173
+    },
+    {
+      "name": "com/esotericsoftware/kryo/Kryo$1.class",
+      "bytes": 1113
+    },
+    {
+      "name": "org/objenesis/instantiator/basic/ObjectInputStreamInstantiator.class",
+      "bytes": 1645
+    },
+    {
+      "name": "com/esotericsoftware/kryo/ReferenceResolver.class",
+      "bytes": 452
+    },
+    {
+      "name": "com/esotericsoftware/kryo/io/InputChunked.class",
+      "bytes": 1295
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/DefaultClassResolver.class",
+      "bytes": 4693
+    },
+    {
+      "name": "org/objenesis/instantiator/perc/PercInstantiator.class",
+      "bytes": 1550
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Json$Serializable.class",
+      "bytes": 259
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$ByteField.class",
+      "bytes": 1070
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/JsonSerialization.class",
+      "bytes": 2886
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$RemoteInvocationHandler$1.class",
+      "bytes": 1631
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Json.class",
+      "bytes": 24936
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$LongField.class",
+      "bytes": 1075
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Test$1.class",
+      "bytes": 1459
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/UdpConnection.class",
+      "bytes": 4561
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/RemoteObject.class",
+      "bytes": 459
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$StringSerializer.class",
+      "bytes": 1262
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$BigIntegerSerializer.class",
+      "bytes": 1444
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Test$PhoneNumber.class",
+      "bytes": 535
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$QueuedListener$1.class",
+      "bytes": 749
+    },
+    {
+      "name": "org/objenesis/strategy/InstantiatorStrategy.class",
+      "bytes": 192
+    },
+    {
+      "name": "com/esotericsoftware/kryo/NotNull.class",
+      "bytes": 356
+    },
+    {
+      "name": "com/esotericsoftware/kryo/KryoException.class",
+      "bytes": 1028
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CollectionsSingletonSetSerializer.class",
+      "bytes": 1355
+    },
+    {
+      "name": "org/objectweb/asm/Item.class",
+      "bytes": 1799
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$CharField.class",
+      "bytes": 1070
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Test$Person.class",
+      "bytes": 832
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/EndPoint.class",
+      "bytes": 478
+    },
+    {
+      "name": "org/objectweb/asm/ClassWriter.class",
+      "bytes": 12672
+    },
+    {
+      "name": "org/objectweb/asm/Label.class",
+      "bytes": 2525
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CharSerializer.class",
+      "bytes": 1283
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Json$Serializer.class",
+      "bytes": 572
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CollectionsSingletonListSerializer.class",
+      "bytes": 1291
+    },
+    {
+      "name": "com/esotericsoftware/kryo/DefaultSerializer.class",
+      "bytes": 478
+    },
+    {
+      "name": "org/objectweb/asm/ClassVisitor.class",
+      "bytes": 1524
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$DoubleArraySerializer.class",
+      "bytes": 1586
+    },
+    {
+      "name": "org/objenesis/strategy/SerializingInstantiatorStrategy.class",
+      "bytes": 1728
+    },
+    {
+      "name": "org/objectweb/asm/Handle.class",
+      "bytes": 1062
+    },
+    {
+      "name": "com/esotericsoftware/kryo/io/Output.class",
+      "bytes": 7728
+    },
+    {
+      "name": "com/esotericsoftware/kryo/io/ByteBufferInputStream.class",
+      "bytes": 914
+    },
+    {
+      "name": "org/objenesis/ObjenesisBase.class",
+      "bytes": 1573
+    },
+    {
+      "name": "org/objectweb/asm/Type.class",
+      "bytes": 6233
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$BooleanSerializer.class",
+      "bytes": 1274
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CollectionsSingletonMapSerializer.class",
+      "bytes": 1543
+    },
+    {
+      "name": "com/esotericsoftware/minlog/Log$Logger.class",
+      "bytes": 1392
+    },
+    {
+      "name": "com/esotericsoftware/minlog/Log.class",
+      "bytes": 1776
+    },
+    {
+      "name": "org/objenesis/ObjenesisSerializer.class",
+      "bytes": 395
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Json$FieldMetadata.class",
+      "bytes": 694
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$DateSerializer.class",
+      "bytes": 1432
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$StringField.class",
+      "bytes": 1142
+    },
+    {
+      "name": "org/objectweb/asm/ByteVector.class",
+      "bytes": 1841
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonValue$1.class",
+      "bytes": 768
+    },
+    {
+      "name": "com/esotericsoftware/kryo/Kryo.class",
+      "bytes": 22831
+    },
+    {
+      "name": "META-INF/INDEX.LIST",
+      "bytes": 295
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/ObjectMap.class",
+      "bytes": 8454
+    },
+    {
+      "name": "org/objenesis/instantiator/NullInstantiator.class",
+      "bytes": 276
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/OutputType$1.class",
+      "bytes": 575
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Connection.class",
+      "bytes": 5409
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/MapSerializer.class",
+      "bytes": 4010
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/ObjectMap$Entries.class",
+      "bytes": 1837
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$IntField.class",
+      "bytes": 1070
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Server$1.class",
+      "bytes": 1085
+    },
+    {
+      "name": "org/objectweb/asm/Frame.class",
+      "bytes": 7025
+    },
+    {
+      "name": "org/objectweb/asm/ClassReader.class",
+      "bytes": 17934
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/OutputType.class",
+      "bytes": 2548
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/JavaSerializer.class",
+      "bytes": 1171
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$InvokeMethod.class",
+      "bytes": 3096
+    },
+    {
+      "name": "org/objenesis/instantiator/gcj/GCJSerializationInstantiator.class",
+      "bytes": 896
+    },
+    {
+      "name": "org/objectweb/asm/AnnotationWriter.class",
+      "bytes": 3685
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CollectionsEmptySetSerializer.class",
+      "bytes": 598
+    },
+    {
+      "name": "com/esotericsoftware/reflectasm/MethodAccess.class",
+      "bytes": 6024
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$KryoSerializableSerializer.class",
+      "bytes": 1525
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$QueuedListener$3.class",
+      "bytes": 845
+    },
+    {
+      "name": "org/objenesis/strategy/StdInstantiatorStrategy.class",
+      "bytes": 1174
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonSerializer.class",
+      "bytes": 571
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener.class",
+      "bytes": 417
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers.class",
+      "bytes": 176
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/KryoNetException.class",
+      "bytes": 393
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/BeanSerializer.class",
+      "bytes": 5782
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Json$ReadOnlySerializer.class",
+      "bytes": 769
+    },
+    {
+      "name": "org/objenesis/instantiator/basic/AccessibleInstantiator.class",
+      "bytes": 369
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$ByteArraySerializer.class",
+      "bytes": 1534
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$ObjectArraySerializer.class",
+      "bytes": 3055
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/ObjectMap$MapIterator.class",
+      "bytes": 1211
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$1.class",
+      "bytes": 1684
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/MapReferenceResolver.class",
+      "bytes": 1525
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IdentityMap$Keys.class",
+      "bytes": 1379
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/ObjectMap.class",
+      "bytes": 7250
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$IntSerializer.class",
+      "bytes": 1276
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/Test.class",
+      "bytes": 1287
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CurrencySerializer.class",
+      "bytes": 1396
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$4.class",
+      "bytes": 1278
+    },
+    {
+      "name": "org/objectweb/asm/AnnotationVisitor.class",
+      "bytes": 914
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$RemoteInvocationHandler.class",
+      "bytes": 6151
+    },
+    {
+      "name": "org/objenesis/instantiator/basic/ObjectStreamClassInstantiator.class",
+      "bytes": 1546
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$StringBufferSerializer.class",
+      "bytes": 1588
+    },
+    {
+      "name": "com/esotericsoftware/kryo/io/Input.class",
+      "bytes": 7870
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$FloatField.class",
+      "bytes": 1075
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$EnumSetSerializer.class",
+      "bytes": 2477
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonException.class",
+      "bytes": 1493
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers.class",
+      "bytes": 171
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/util/TcpIdleSender.class",
+      "bytes": 653
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonReader.class",
+      "bytes": 25225
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$ShortSerializer.class",
+      "bytes": 1259
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/ObjectMap$Values.class",
+      "bytes": 1529
+    },
+    {
+      "name": "org/objenesis/ObjenesisException.class",
+      "bytes": 844
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$TreeMapSerializer.class",
+      "bytes": 1376
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/FrameworkMessage$KeepAlive.class",
+      "bytes": 223
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer.class",
+      "bytes": 7983
+    },
+    {
+      "name": "org/objenesis/instantiator/sun/Sun13InstantiatorBase.class",
+      "bytes": 1418
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CalendarSerializer.class",
+      "bytes": 2849
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/ObjectMap$Entry.class",
+      "bytes": 609
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CollectionsEmptyListSerializer.class",
+      "bytes": 601
+    },
+    {
+      "name": "com/esotericsoftware/kryo/Kryo$DefaultSerializerEntry.class",
+      "bytes": 372
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Server.class",
+      "bytes": 10726
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$IntArraySerializer.class",
+      "bytes": 1526
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonWriter$JsonObject.class",
+      "bytes": 632
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Serialization.class",
+      "bytes": 426
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$LongArraySerializer.class",
+      "bytes": 1585
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$LongSerializer.class",
+      "bytes": 1259
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$Optional.class",
+      "bytes": 416
+    },
+    {
+      "name": "org/objenesis/Objenesis.class",
+      "bytes": 234
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$EnumSerializer.class",
+      "bytes": 2072
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$ByteSerializer.class",
+      "bytes": 1248
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/BlowfishSerializer.class",
+      "bytes": 2169
+    },
+    {
+      "name": "com/esotericsoftware/kryo/KryoCopyable.class",
+      "bytes": 271
+    },
+    {
+      "name": "org/objectweb/asm/Handler.class",
+      "bytes": 736
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$1$1.class",
+      "bytes": 1058
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IntArray.class",
+      "bytes": 3251
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/FrameworkMessage$RegisterUDP.class",
+      "bytes": 252
+    },
+    {
+      "name": "org/objectweb/asm/Attribute.class",
+      "bytes": 1545
+    },
+    {
+      "name": "org/objectweb/asm/MethodVisitor.class",
+      "bytes": 2997
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/BlowfishSerializer$1.class",
+      "bytes": 438
+    },
+    {
+      "name": "org/objenesis/instantiator/ObjectInstantiator.class",
+      "bytes": 142
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/TcpConnection.class",
+      "bytes": 5748
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/TaggedFieldSerializer.class",
+      "bytes": 2606
+    },
+    {
+      "name": "org/objenesis/instantiator/basic/ObjectInputStreamInstantiator$MockStream.class",
+      "bytes": 1999
+    },
+    {
+      "name": "com/esotericsoftware/kryo/KryoSerializable.class",
+      "bytes": 274
+    },
+    {
+      "name": "com/esotericsoftware/kryo/Serializer.class",
+      "bytes": 1635
+    },
+    {
+      "name": "org/objenesis/ObjenesisStd.class",
+      "bytes": 380
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultArraySerializers$CharArraySerializer.class",
+      "bytes": 1580
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IdentityMap$Entry.class",
+      "bytes": 611
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/KryoSerialization.class",
+      "bytes": 2799
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IdentityMap.class",
+      "bytes": 6847
+    },
+    {
+      "name": "org/objenesis/instantiator/sun/Sun13SerializationInstantiator.class",
+      "bytes": 852
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$2.class",
+      "bytes": 986
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/FrameworkMessage.class",
+      "bytes": 328
+    },
+    {
+      "name": "moo/Moo.class",
+      "bytes": 317
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DeflateSerializer.class",
+      "bytes": 1924
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/CollectionSerializer.class",
+      "bytes": 3758
+    },
+    {
+      "name": "org/objectweb/asm/Edge.class",
+      "bytes": 232
+    },
+    {
+      "name": "org/objenesis/instantiator/sun/SunReflectionFactoryInstantiator.class",
+      "bytes": 1579
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/ObjectMap$Keys.class",
+      "bytes": 1359
+    },
+    {
+      "name": "com/esotericsoftware/kryo/Registration.class",
+      "bytes": 1553
+    },
+    {
+      "name": "com/esotericsoftware/reflectasm/AccessClassLoader.class",
+      "bytes": 1977
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$CachedField.class",
+      "bytes": 1359
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/TaggedFieldSerializer$Tag.class",
+      "bytes": 400
+    },
+    {
+      "name": "META-INF/NOTICE",
+      "bytes": 332
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/IdentityMap$Entries.class",
+      "bytes": 1848
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$ObjectField.class",
+      "bytes": 4045
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/FieldSerializer$AsmCachedField.class",
+      "bytes": 606
+    },
+    {
+      "name": "com/esotericsoftware/kryo/util/ObjectMap$Values.class",
+      "bytes": 1476
+    },
+    {
+      "name": "com/esotericsoftware/kryo/serializers/DefaultSerializers$CollectionsEmptyMapSerializer.class",
+      "bytes": 598
+    },
+    {
+      "name": "org/objenesis/instantiator/gcj/GCJInstantiatorBase.class",
+      "bytes": 1588
+    },
+    {
+      "name": "com/esotericsoftware/jsonbeans/JsonValue.class",
+      "bytes": 10211
+    },
+    {
+      "name": "org/objenesis/instantiator/jrockit/JRockitLegacyInstantiator.class",
+      "bytes": 1504
+    },
+    {
+      "name": "com/esotericsoftware/reflectasm/ConstructorAccess.class",
+      "bytes": 3816
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/Listener$QueuedListener$4.class",
+      "bytes": 744
+    },
+    {
+      "name": "org/objenesis/instantiator/basic/ConstructorInstantiator.class",
+      "bytes": 785
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/util/InputStreamSender.class",
+      "bytes": 838
+    },
+    {
+      "name": "org/objenesis/strategy/BaseInstantiatorStrategy.class",
+      "bytes": 807
+    },
+    {
+      "name": "com/esotericsoftware/kryonet/rmi/ObjectSpace$3.class",
+      "bytes": 1215
+    }
+  ]
+}

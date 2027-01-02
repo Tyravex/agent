@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	rageRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/ragecoop"
+	tachRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/tachyon"
 	"github.com/Tyravex/agent/internal/games/nativeruntime"
 	"regexp"
 	"strconv"
@@ -167,6 +168,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = nzpConfiguration
 	case "soldat":
 		configuration = soldatConfiguration
+	case "tachyon":
+		return tachRuntime.Launcher
 	case "ragecoop":
 		// A fixed delegated entry keeps every other game's Windows process
 		// arguments unchanged as the catalog grows.
@@ -306,17 +309,17 @@ func load() map[string]Recipe {
 			panic("invalid compiled native install budget")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown", "nzp": "quit", "srb2": "quit", "supertuxkart": "quit", "teeworlds": "shutdown", "ragecoop": "shutdown"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown", "nzp": "quit", "srb2": "quit", "supertuxkart": "quit", "teeworlds": "shutdown", "ragecoop": "shutdown", "tachyon": "/exit"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
 		if recipe.ConfigurationArtifact != nil && recipe.ID != "multi-theft-auto" {
 			panic("unreviewed configuration artifact")
 		}
-		if recipe.JavaMajor != 0 && ((recipe.ID != "mindustry" && recipe.ID != "limbo" && recipe.ID != "nanolimbo" && recipe.ID != "powernukkitx") || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
+		if recipe.JavaMajor != 0 && ((recipe.ID != "mindustry" && recipe.ID != "limbo" && recipe.ID != "nanolimbo" && recipe.ID != "powernukkitx" && recipe.ID != "tachyon") || recipe.JavaMajor != 21 || recipe.Artifact.Format != "jar") {
 			panic("unreviewed Java runtime")
 		}
-		mainClasses := map[string]string{"limbo": "com.loohp.limbo.Limbo", "nanolimbo": "ua.nanit.limbo.NanoLimbo", "powernukkitx": "org.powernukkitx.JarStart"}
+		mainClasses := map[string]string{"limbo": "com.loohp.limbo.Limbo", "nanolimbo": "ua.nanit.limbo.NanoLimbo", "powernukkitx": "org.powernukkitx.JarStart", "tachyon": "tk.spgames.spaceteamserver.Main"}
 		if recipe.Artifact.MainClass != "" && mainClasses[recipe.ID] != recipe.Artifact.MainClass {
 			panic("unreviewed Java entrypoint")
 		}
@@ -460,6 +463,13 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		}
 		for _, key := range []string{"ADMIN_PASSWORD", "JOIN_PASSWORD"} {
 			if (key == "ADMIN_PASSWORD" || result[key] != "") && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{16,64}$`).MatchString(result[key]) {
+				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+			}
+		}
+	}
+	if r.ID == "tachyon" {
+		for _, key := range []string{"AUTOSAVE_SECONDS", "LEVEL_TIMEOUT_SECONDS"} {
+			if !regexp.MustCompile(`^[1-9][0-9]{1,3}$`).MatchString(result[key]) {
 				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 			}
 		}

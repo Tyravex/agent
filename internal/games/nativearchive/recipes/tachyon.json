@@ -1,0 +1,62 @@
+{
+  "id": "tachyon",
+  "eggKey": "tyravex.tachyon.server",
+  "name": "Tachyons CE",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "bin/TachyonsCEServer.jar",
+  "directory": ".",
+  "args": [],
+  "terminal": false,
+  "init": true,
+  "consoleInput": true,
+  "javaMajor": 21,
+  "ports": [
+    {
+      "name": "game-tcp",
+      "protocol": "tcp",
+      "containerPort": 30303,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "game-udp",
+      "protocol": "udp",
+      "containerPort": 30303,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "AUTOSAVE_SECONDS",
+      "default": "300",
+      "secret": false,
+      "maxBytes": 4,
+      "min": 30,
+      "max": 3600
+    },
+    {
+      "name": "LEVEL_TIMEOUT_SECONDS",
+      "default": "120",
+      "secret": false,
+      "maxBytes": 4,
+      "min": 10,
+      "max": 3600
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopCommand": "/exit",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "TYRAVEX_TACHYON_READY",
+  "upstream": "https://github.com/Davwyn/TachyonsCE",
+  "artifact": {
+    "url": "https://raw.githubusercontent.com/Davwyn/TachyonsCE/7e1ecdc04dcdd117112d2cb2b89fbba69e72d9b2/server/TachyonsCEServer.jar",
+    "bytes": 677280,
+    "sha256": "37a9ba0349ec7f300449c18aa277e9747bd8c580c1567d79b50058a07fcacc70",
+    "format": "jar",
+    "mainClass": "tk.spgames.spaceteamserver.Main",
+    "maxEntries": 598,
+    "maxUnpackedBytes": 1292955
+  }
+}

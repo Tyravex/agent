@@ -20,6 +20,7 @@ import (
 	rageRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/ragecoop"
 	srb2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/srb2"
 	stkRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/supertuxkart"
+	tachRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/tachyon"
 	teeRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/teeworlds"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
@@ -167,6 +168,9 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = assettoRuntime.Image, assettoRuntime.Label, assettoRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "tachyon" {
+		image, label, dockerfile = tachRuntime.Image, tachRuntime.Label, tachRuntime.Dockerfile
+	}
 	if archive && recipe.ID == "ragecoop" {
 		image, label, dockerfile = rageRuntime.Image, rageRuntime.Label, rageRuntime.Dockerfile
 	}
@@ -272,6 +276,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 			}
 		}
 	}
+	if label == tachRuntime.Label {
+		if err := tachRuntime.WriteBuildContext(directory); err != nil {
+			return err
+		}
+	}
 	if label == rageRuntime.Label {
 		if err := rageRuntime.WriteBuildContext(directory); err != nil {
 			return err
@@ -370,6 +379,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
 		if recipe.ID == "assetto-server" {
 			image, script = assettoRuntime.Image, assettoRuntime.Installer
+		}
+		if recipe.ID == "tachyon" {
+			image, script = tachRuntime.Image, tachRuntime.Installer
 		}
 		if recipe.ID == "ragecoop" {
 			image, script = rageRuntime.Image, rageRuntime.Installer

@@ -18,6 +18,7 @@ import (
 	rageRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/ragecoop"
 	srb2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/srb2"
 	stkRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/supertuxkart"
+	tachRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/tachyon"
 	teeRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/teeworlds"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
@@ -89,6 +90,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		}
 		if recipe.ID == "assetto-server" {
 			return assettoRuntime.Image
+		}
+		if recipe.ID == "tachyon" {
+			return tachRuntime.Image
 		}
 		if recipe.ID == "ragecoop" {
 			return rageRuntime.Image
