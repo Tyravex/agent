@@ -110,6 +110,8 @@ def launch(recipe):
     if recipe["id"] == "neverwinter-nights-ee":
         arguments = configure_nwn(base, replacements, port)
     os.chdir(directory)
+    if recipe["id"] == "supertuxkart":
+        launch_supertuxkart(base, replacements, port)
     if recipe["id"] == "srb2":
         launch_srb2(base, replacements, port)
     if recipe["id"] == "nzp":

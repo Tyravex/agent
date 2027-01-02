@@ -16,6 +16,7 @@ import (
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	srb2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/srb2"
+	stkRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/supertuxkart"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
@@ -86,6 +87,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		}
 		if recipe.ID == "assetto-server" {
 			return assettoRuntime.Image
+		}
+		if recipe.ID == "supertuxkart" {
+			return stkRuntime.Image
 		}
 		if recipe.ID == "srb2" {
 			return srb2Runtime.Image

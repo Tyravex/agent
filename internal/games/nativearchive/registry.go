@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 )
 
 //go:embed recipes/*.json
@@ -139,6 +140,9 @@ var nzpConfiguration string
 //go:embed configuration/soldat.py
 var soldatConfiguration string
 
+//go:embed configuration/supertuxkart.py
+var supertuxkartConfiguration string
+
 //go:embed configuration/srb2.py
 var srb2Configuration string
 
@@ -159,6 +163,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = nzpConfiguration
 	case "soldat":
 		configuration = soldatConfiguration
+	case "supertuxkart":
+		configuration = supertuxkartConfiguration
 	case "srb2":
 		configuration = srb2Configuration
 	case "kissmp":
@@ -259,6 +265,7 @@ type Recipe struct {
 	Variables             []Variable `json:"variables"`
 	StopCommand           string     `json:"stopCommand,omitempty"`
 	StopSignal            string     `json:"stopSignal"`
+	InstallTimeoutSeconds int        `json:"installTimeoutSeconds,omitempty"`
 	StopTimeoutSeconds    int        `json:"stopTimeoutSeconds"`
 	ReadySaveDirectory    string     `json:"readySaveDirectory,omitempty"`
 	ReadyPattern          string     `json:"readyPattern"`
@@ -285,8 +292,11 @@ func load() map[string]Recipe {
 		if json.Unmarshal(data, &recipe) != nil || recipe.ID == "" || recipe.EggKey == "" || (recipe.Artifact.Format != "tar.bz2" && recipe.Artifact.Format != "tar.xz" && recipe.Artifact.Format != "zip" && recipe.Artifact.Format != "tar.gz" && recipe.Artifact.Format != "elf" && recipe.Artifact.Format != "jar" && !(recipe.ID == "srb2" && recipe.Artifact.Format == "embedded-source")) || len(recipe.Ports) == 0 || len(recipe.Ports) > 8 || recipe.Artifact.Bytes < 1 || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(recipe.Artifact.SHA256) {
 			panic("invalid compiled native archive recipe")
 		}
+		if recipe.InstallTimeoutSeconds != 0 && (recipe.InstallTimeoutSeconds < 900 || recipe.InstallTimeoutSeconds > 7200) {
+			panic("invalid compiled native install budget")
+		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown", "nzp": "quit", "srb2": "quit"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown", "nzp": "quit", "srb2": "quit", "supertuxkart": "quit"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
@@ -309,6 +319,14 @@ func load() map[string]Recipe {
 		result[recipe.EggKey] = recipe
 	}
 	return result
+}
+
+// InstallTimeout is compiled recipe policy; an incoming payload cannot extend it.
+func (r Recipe) InstallTimeout() time.Duration {
+	if r.InstallTimeoutSeconds != 0 {
+		return time.Duration(r.InstallTimeoutSeconds) * time.Second
+	}
+	return 15 * time.Minute
 }
 func Lookup(key string) (Recipe, bool) { recipe, ok := recipes[key]; return recipe, ok }
 func All() []Recipe {
@@ -435,6 +453,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 			}
 		}
+	}
+	if r.ID == "supertuxkart" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,64}$`).MatchString(result["JOIN_PASSWORD"])) {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "srb2" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || !regexp.MustCompile(`^map[0-9a-z]{2}$`).MatchString(result["MAP_NAME"])) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")

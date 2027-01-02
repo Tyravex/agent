@@ -18,6 +18,7 @@ import (
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	srb2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/srb2"
+	stkRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/supertuxkart"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
@@ -164,6 +165,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = assettoRuntime.Image, assettoRuntime.Label, assettoRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "supertuxkart" {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = stkRuntime.Image, stkRuntime.Label, stkRuntime.Dockerfile
+	}
 	if archive && recipe.ID == "srb2" {
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
 			return err
@@ -254,6 +261,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 			}
 		}
 	}
+	if label == stkRuntime.Label {
+		if err := stkRuntime.WriteBuildContext(directory); err != nil {
+			return err
+		}
+	}
 	if label == srb2Runtime.Label {
 		if err := srb2Runtime.WriteBuildContext(directory); err != nil {
 			return err
@@ -337,6 +349,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
 		if recipe.ID == "assetto-server" {
 			image, script = assettoRuntime.Image, assettoRuntime.Installer
+		}
+		if recipe.ID == "supertuxkart" {
+			image, script = stkRuntime.Image, stkRuntime.Installer
 		}
 		if recipe.ID == "srb2" {
 			image, script = srb2Runtime.Image, srb2Runtime.Installer

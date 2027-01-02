@@ -312,6 +312,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	payload.Runtime.Image = steamgames.BaseImage
 	values := map[string]string{}
+	if archive && recipe.ID == "supertuxkart" {
+		values["JOIN_PASSWORD"] = "IsolatedStkJoin1234"
+	}
 	if archive && recipe.ID == "soldat" {
 		values["ADMIN_PASSWORD"] = "isolated-soldat-admin-password"
 	}
@@ -463,6 +466,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	}
 	if archive && recipe.ID == "soldat" {
 		prepareSoldatTestContent(t, ctx, id)
+	}
+	if archive && recipe.ID == "supertuxkart" {
+		prepareSuperTuxKartTestContent(t, ctx, id)
 	}
 	if archive && recipe.ID == "srb2" {
 		prepareSRB2TestContent(t, ctx, id)
@@ -706,6 +712,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "soldat" {
 		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
 	}
+	if archive && recipe.ID == "supertuxkart" {
+		verifySuperTuxKartApplication(t, ctx, manager, id, payload.Project.HostPort)
+	}
 	if archive && recipe.ID == "srb2" {
 		verifySRB2Application(t, ctx, manager, id, payload.Project.HostPort)
 	}
@@ -863,6 +872,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "soldat" {
 		verifySoldatNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "supertuxkart" {
+		verifySuperTuxKartNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "srb2" {
 		verifySRB2NormalExit(t, ctx, id)
 	}
@@ -928,6 +940,12 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteSavedWorld(t, ctx, id)
+	}
+	if archive && recipe.ID == "supertuxkart" {
+		if err := manager.Install(ctx, payload, values); err != nil {
+			t.Fatalf("STK identified reinstall failed: %v", err)
+		}
+		t.Log("SUPERTUXKART_IDENTIFIED_REINSTALL_OK")
 	}
 	if recipe.ID == "svencoop" {
 		// Reinstall the real compiled fixture after a normal stop, then prove owner data survives.
@@ -1012,6 +1030,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "soldat" {
 		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
+	}
+	if archive && recipe.ID == "supertuxkart" {
+		verifySuperTuxKartApplication(t, ctx, manager, id, payload.Project.HostPort)
 	}
 	if archive && recipe.ID == "srb2" {
 		verifySRB2Application(t, ctx, manager, id, payload.Project.HostPort)
@@ -1156,6 +1177,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "soldat" {
 		verifySoldatNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "supertuxkart" {
+		verifySuperTuxKartNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "srb2" {
 		verifySRB2NormalExit(t, ctx, id)

@@ -1,0 +1,87 @@
+{
+  "id": "supertuxkart",
+  "eggKey": "tyravex.supertuxkart.server",
+  "name": "SuperTuxKart",
+  "memoryMb": 1024,
+  "diskMb": 2048,
+  "binary": "bin/supertuxkart",
+  "directory": ".",
+  "args": [],
+  "terminal": false,
+  "init": true,
+  "consoleInput": true,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 2759,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "discovery",
+      "protocol": "udp",
+      "containerPort": 2760,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex SuperTuxKart",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "name": "GAME_MODE",
+      "default": "3",
+      "secret": false,
+      "maxBytes": 1,
+      "choices": ["3", "4", "6", "7", "8"]
+    },
+    {
+      "name": "DIFFICULTY",
+      "default": "1",
+      "secret": false,
+      "maxBytes": 1,
+      "choices": ["0", "1", "2", "3"]
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopCommand": "quit",
+  "stopTimeoutSeconds": 45,
+  "readyPattern": "TYRAVEX_SUPERTUXKART_READY",
+  "upstream": "https://supertuxkart.net/",
+  "artifact": {
+    "url": "https://codeload.github.com/supertuxkart/stk-code/tar.gz/1fb491f507216c5d181ccd85f29ff08eca003827",
+    "sha256": "370270c7dcbecbc46b0e8fe8796ba5a64f63e4a54f1a20bca4bffd640293a596",
+    "bytes": 36166774,
+    "format": "tar.gz",
+    "maxEntries": 4486,
+    "maxUnpackedBytes": 97841311
+  },
+  "installTimeoutSeconds": 2700,
+  "supportArtifact": {
+    "url": "https://github.com/Tyravex/tyravex-eggs/releases/download/tyravex.supertuxkart.server-v1.0.0/supertuxkart-1.5-server-assets.zip",
+    "sha256": "e18737a15bf54f68ec30f88924ace3d6eaff2832e5ca2afd455ec867800a43c9",
+    "bytes": 587967681,
+    "format": "zip",
+    "maxEntries": 4101,
+    "maxUnpackedBytes": 635403449
+  }
+}
