@@ -1,0 +1,71 @@
+{
+  "id": "teeworlds",
+  "eggKey": "tyravex.teeworlds.server",
+  "name": "Teeworlds",
+  "memoryMb": 256,
+  "diskMb": 512,
+  "binary": "bin/teeworlds_srv",
+  "directory": ".",
+  "args": [],
+  "terminal": false,
+  "init": true,
+  "consoleInput": true,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 8303,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex Teeworlds",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "GAME_MODE",
+      "default": "dm",
+      "secret": false,
+      "maxBytes": 3,
+      "choices": ["dm", "tdm", "ctf", "lms", "lts"]
+    },
+    {
+      "name": "MAP_NAME",
+      "default": "auto",
+      "secret": false,
+      "maxBytes": 4,
+      "choices": ["auto", "dm1", "ctf1"]
+    },
+    {
+      "name": "JOIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 31
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopCommand": "shutdown",
+  "stopTimeoutSeconds": 45,
+  "readyPattern": "TYRAVEX_TEEWORLDS_READY",
+  "upstream": "https://www.teeworlds.com/",
+  "artifact": {
+    "url": "https://github.com/Tyravex/tyravex-eggs/releases/download/tyravex.teeworlds.server-v1.0.0/teeworlds-0.7.5-server-source.zip",
+    "format": "zip",
+    "bytes": 919346,
+    "sha256": "585f5888faad7f38290008e5ce487f970787b94ac417afa39f1de5ae9ffcddb9",
+    "maxEntries": 362,
+    "maxUnpackedBytes": 3220739
+  }
+}

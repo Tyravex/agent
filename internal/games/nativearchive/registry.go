@@ -140,6 +140,9 @@ var nzpConfiguration string
 //go:embed configuration/soldat.py
 var soldatConfiguration string
 
+//go:embed configuration/teeworlds.py
+var teeworldsConfiguration string
+
 //go:embed configuration/supertuxkart.py
 var supertuxkartConfiguration string
 
@@ -163,6 +166,8 @@ func LauncherFor(recipe Recipe) string {
 		configuration = nzpConfiguration
 	case "soldat":
 		configuration = soldatConfiguration
+	case "teeworlds":
+		configuration = teeworldsConfiguration
 	case "supertuxkart":
 		configuration = supertuxkartConfiguration
 	case "srb2":
@@ -296,7 +301,7 @@ func load() map[string]Recipe {
 			panic("invalid compiled native install budget")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown", "nzp": "quit", "srb2": "quit", "supertuxkart": "quit"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown", "nzp": "quit", "srb2": "quit", "supertuxkart": "quit", "teeworlds": "shutdown"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
@@ -453,6 +458,9 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 			}
 		}
+	}
+	if r.ID == "teeworlds" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || !regexp.MustCompile(`^(?:[1-9]|1[0-6])$`).MatchString(result["MAX_PLAYERS"]) || result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,31}$`).MatchString(result["JOIN_PASSWORD"]) || result["GAME_MODE"] == "ctf" && result["MAP_NAME"] == "dm1") {
+		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 	}
 	if r.ID == "supertuxkart" && (!regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || result["JOIN_PASSWORD"] != "" && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{12,64}$`).MatchString(result["JOIN_PASSWORD"])) {
 		return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")

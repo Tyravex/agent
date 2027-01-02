@@ -19,6 +19,7 @@ import (
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
 	srb2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/srb2"
 	stkRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/supertuxkart"
+	teeRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/teeworlds"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
@@ -165,6 +166,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = assettoRuntime.Image, assettoRuntime.Label, assettoRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "teeworlds" {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = teeRuntime.Image, teeRuntime.Label, teeRuntime.Dockerfile
+	}
 	if archive && recipe.ID == "supertuxkart" {
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
 			return err
@@ -261,6 +268,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 			}
 		}
 	}
+	if label == teeRuntime.Label {
+		if err := teeRuntime.WriteBuildContext(directory); err != nil {
+			return err
+		}
+	}
 	if label == stkRuntime.Label {
 		if err := stkRuntime.WriteBuildContext(directory); err != nil {
 			return err
@@ -349,6 +361,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
 		if recipe.ID == "assetto-server" {
 			image, script = assettoRuntime.Image, assettoRuntime.Installer
+		}
+		if recipe.ID == "teeworlds" {
+			image, script = teeRuntime.Image, teeRuntime.Installer
 		}
 		if recipe.ID == "supertuxkart" {
 			image, script = stkRuntime.Image, stkRuntime.Installer

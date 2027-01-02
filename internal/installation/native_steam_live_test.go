@@ -467,6 +467,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if archive && recipe.ID == "soldat" {
 		prepareSoldatTestContent(t, ctx, id)
 	}
+	if archive && recipe.ID == "teeworlds" {
+		prepareTeeworldsTestContent(t, ctx, id)
+	}
 	if archive && recipe.ID == "supertuxkart" {
 		prepareSuperTuxKartTestContent(t, ctx, id)
 	}
@@ -712,6 +715,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "soldat" {
 		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
 	}
+	if archive && recipe.ID == "teeworlds" {
+		verifyTeeworldsApplication(t, ctx, manager, id, payload.Project.HostPort)
+	}
 	if archive && recipe.ID == "supertuxkart" {
 		verifySuperTuxKartApplication(t, ctx, manager, id, payload.Project.HostPort)
 	}
@@ -872,6 +878,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "soldat" {
 		verifySoldatNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "teeworlds" {
+		verifyTeeworldsNormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "supertuxkart" {
 		verifySuperTuxKartNormalExit(t, ctx, id)
 	}
@@ -940,6 +949,12 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteSavedWorld(t, ctx, id)
+	}
+	if archive && recipe.ID == "teeworlds" {
+		if err := manager.Install(ctx, payload, values); err != nil {
+			t.Fatalf("Teeworlds identified reinstall failed: %v", err)
+		}
+		t.Log("TEEWORLDS_IDENTIFIED_REINSTALL_OK")
 	}
 	if archive && recipe.ID == "supertuxkart" {
 		if err := manager.Install(ctx, payload, values); err != nil {
@@ -1030,6 +1045,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "soldat" {
 		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
+	}
+	if archive && recipe.ID == "teeworlds" {
+		verifyTeeworldsApplication(t, ctx, manager, id, payload.Project.HostPort)
 	}
 	if archive && recipe.ID == "supertuxkart" {
 		verifySuperTuxKartApplication(t, ctx, manager, id, payload.Project.HostPort)
@@ -1177,6 +1195,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "soldat" {
 		verifySoldatNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "teeworlds" {
+		verifyTeeworldsNormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "supertuxkart" {
 		verifySuperTuxKartNormalExit(t, ctx, id)
