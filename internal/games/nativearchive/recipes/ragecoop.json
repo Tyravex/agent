@@ -1,0 +1,71 @@
+{
+  "id": "ragecoop",
+  "eggKey": "tyravex.ragecoop.server",
+  "name": "RAGECOOP",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "bin/RageCoop.Server.dll",
+  "directory": ".",
+  "args": [],
+  "terminal": false,
+  "init": true,
+  "consoleInput": true,
+  "dotnetMajor": 10,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 4499,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex RAGECOOP",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "16",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "name": "DESCRIPTION",
+      "default": "",
+      "secret": false,
+      "maxBytes": 256
+    },
+    {
+      "name": "WELCOME_MESSAGE",
+      "default": "Welcome to this server!",
+      "secret": false,
+      "maxBytes": 512
+    },
+    {
+      "name": "SERVER_LANGUAGE",
+      "default": "English",
+      "secret": false,
+      "maxBytes": 32,
+      "choices": ["English", "Polski", "Deutsch"]
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopCommand": "shutdown",
+  "stopTimeoutSeconds": 45,
+  "readyPattern": "TYRAVEX_RAGECOOP_READY",
+  "upstream": "https://github.com/RAGECOOP/RAGECOOP-V",
+  "artifact": {
+    "url": "https://github.com/Tyravex/tyravex-eggs/releases/download/tyravex.ragecoop.server-v1.0.0/ragecoop-1.5.4.7-server-source.zip",
+    "format": "zip",
+    "bytes": 521585,
+    "sha256": "02316d6f02ac2ac501aa4df3940780c8f841ba744f51b2e529dc0445d56aaa1e",
+    "maxEntries": 58,
+    "maxUnpackedBytes": 1417532
+  }
+}

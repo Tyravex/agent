@@ -1,0 +1,397 @@
+{
+  "sourceCommit": "564d1467f63183aecb90c935233eda071916b846",
+  "upstreamTag": "1.5.4.7",
+  "upstreamAssemblyVersion": "1.5.4.5",
+  "noAudioPayload": true,
+  "clientExcluded": true,
+  "package": {
+    "url": "https://github.com/Tyravex/tyravex-eggs/releases/download/tyravex.ragecoop.server-v1.0.0/ragecoop-1.5.4.7-server-source.zip",
+    "format": "zip",
+    "bytes": 521585,
+    "sha256": "02316d6f02ac2ac501aa4df3940780c8f841ba744f51b2e529dc0445d56aaa1e",
+    "maxEntries": 58,
+    "maxUnpackedBytes": 1417532
+  },
+  "files": [
+    {
+      "path": "source/LICENSE",
+      "bytes": 1076,
+      "sha256": "371fd5f1dc6192fa06792ec5af649fc3c1d4a325e06e94529878daafae7a81e7",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/BitReader.cs",
+      "bytes": 1227,
+      "sha256": "d50a9213707c7a4968f586edea115fc74470ad90cbdc8eed0ac43a9d371f7982",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/CoreUtils.cs",
+      "bytes": 16095,
+      "sha256": "00d92e3848fd93c8cbfde41e73ec2f0c461f94980f776774b9754518a15b030d",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Logger.cs",
+      "bytes": 6602,
+      "sha256": "56a1e2e5d3ca9f69c75d6254f3fc110b88be49b395244eadbab57dbdef975fe6",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/MathExtensions.cs",
+      "bytes": 5147,
+      "sha256": "1267e067950b9bc9bf728204fa59b2562c09eefcb78cfe8b50ca49d4c74271ee",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Networking/CoopPeer.cs",
+      "bytes": 2283,
+      "sha256": "cac1a8ecd092e8969089c05387dddbafdb628889448a8b72b65e5ce018354531",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Networking/HttpHelper.cs",
+      "bytes": 1610,
+      "sha256": "efc9a9da5970402c272c8d4602ad39ad562fae9b2f38f5be628fd7669cf4205e",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Networking/PublicKey.cs",
+      "bytes": 492,
+      "sha256": "84fb4b5de55032b3b367d1aedcd52eb6752e2bdf1d02222178f86626d31a6641",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Networking/ServerInfo.cs",
+      "bytes": 992,
+      "sha256": "505aafbfa7cc14c93173ce741ced8c438b167142f312424860e788e21c58d30e",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Networking/ZeroTierHelper.cs",
+      "bytes": 4453,
+      "sha256": "7b7f4663c71f66d68f463cf63661d1df3b4e628a72984fdfb0ae7ffc23991f33",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/PacketExtensions.cs",
+      "bytes": 1856,
+      "sha256": "9eb22fb18c8c28109c2a29a984fcd4143423dae8cb74ca034bf9cc4a928763b4",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/ChatMessage.cs",
+      "bytes": 1293,
+      "sha256": "c7c0441c4cfa574f881c0e8854f0a9da5f3ec6e94f9b05350962e5245a154e2d",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/CustomEvent.cs",
+      "bytes": 3347,
+      "sha256": "5b54f5907370622895d0fb5e3b4efc5c591d4002be21a4f72650b3f2b9928af8",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/FilePackets.cs",
+      "bytes": 3039,
+      "sha256": "f07186440b264f3e4451aa8ff37fe823e9ae63031d1fb783e41a32645b7f8193",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/HolePunch.cs",
+      "bytes": 1805,
+      "sha256": "474ba9b0e617660d2c116212a3c6d0bcff13d06f24109b3a572ff542f49cac72",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/Misc.cs",
+      "bytes": 1346,
+      "sha256": "9ae4e102f29b2070ccb7c7714c42dd3278b872a84b1d24e626610f367e9ed51b",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/Packets.cs",
+      "bytes": 3800,
+      "sha256": "8b99ace0addd0647c1d65df2e728fe5111794162969ee5e5796379cc4368e603",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/PedSync.cs",
+      "bytes": 6332,
+      "sha256": "d0696795bf6a9597fd8b68a5e78d326c0ca02ce8d631f33c4b1b8088a7a44136",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/PlayerPackets.cs",
+      "bytes": 6567,
+      "sha256": "fb3841624669ff9162be33b4b94062f962643a8028cf3b3dea53f261872e4ca8",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/ProjectileSync.cs",
+      "bytes": 1788,
+      "sha256": "19ed2bddf8f3a24506fe868e015f83b80a9d773f42c3e2493ecf5fa2875a5e34",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/SyncEvents/BulletShot.cs",
+      "bytes": 1364,
+      "sha256": "6485df93e81edb7b60660f03a6bd4ade41d9f7f8a53dac3c428f3afc484517ec",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/SyncEvents/NozzleTransform.cs",
+      "bytes": 773,
+      "sha256": "6cc6214dfc96bcb8bdfbdfdf36bdfe254e6db35678f5a35707ff13aab2ff0633",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/SyncEvents/OwnerChanged.cs",
+      "bytes": 754,
+      "sha256": "4347145a3cf7e53932c10613524a61448573eff3dc910a1a2c9c8a25e2a89ac3",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/SyncEvents/PedKilled.cs",
+      "bytes": 641,
+      "sha256": "d5e9ba987ca4d7631f8a145c8919cb114e058ec8246d76359d9beb148f902531",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/SyncEvents/VehicleBulletShot.cs",
+      "bytes": 1198,
+      "sha256": "e05b109144c86306e48934a6fec547437c4d0aff2aa8a844d44bc7fd74e3e8aa",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/VehicleSync.cs",
+      "bytes": 7577,
+      "sha256": "e4b4a0eba011df1bdfd2ad28ca6111c4b9b3e45bc841377e901e29c05e777f57",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Packets/Voice.cs",
+      "bytes": 770,
+      "sha256": "b2aa77e44f68598f51004db25db2a45432361237a23cf8dcc560f30c8b158979",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Scripting/CustomEvents.cs",
+      "bytes": 2954,
+      "sha256": "f1120bccd7810bd2b2e05361bb105fd4fb5051c1c07ec59069934910697ab370",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Scripting/ResourceFile.cs",
+      "bytes": 620,
+      "sha256": "822df4e3c701795f9537fade80cd308b5bb13354f6f4bad79c641d6374759957",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Core/Worker.cs",
+      "bytes": 2712,
+      "sha256": "3fb5e539958aec46c01c1aed2aed8c51e0a9c69bc6d5d3b0f0aa4e303294a3a7",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Client.cs",
+      "bytes": 7920,
+      "sha256": "e45c635c0351a1aa04a09c35207fc7bb3d01aefe0719f01134dc3931203db748",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/FileTransfer.cs",
+      "bytes": 248,
+      "sha256": "b0d815b5a63d307cfa8faad8cfcf714f565bf2f1c01139e964d1b3df07e5edd5",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/HolePunch.cs",
+      "bytes": 75,
+      "sha256": "74d0830e6b0287608d668ac6c53d5ae2d17b5f0a021c2a4aa220186ed0440a7f",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Networking/Server.Background.cs",
+      "bytes": 8736,
+      "sha256": "258afb1dc96496f02df714e0f6030cf4da8338cdbbb34b4f117fc6c98e14edb1",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Networking/Server.Connections.cs",
+      "bytes": 7786,
+      "sha256": "ac3360d5a858c7068c9484ba912886ef46d247029ff4d4655be8c92fe755ac13",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Networking/Server.EntitySync.cs",
+      "bytes": 3036,
+      "sha256": "fba2fdafc5cb8cf880d0a01e912f875ecd11b21db6104f10ea4a5217ea34e25f",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Networking/Server.HolePunch.cs",
+      "bytes": 951,
+      "sha256": "7c313d33a9496167afcb6edf7ef23097834f947f44f31cbafcad58b1ec6dc2da",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Networking/Server.Listener.cs",
+      "bytes": 11398,
+      "sha256": "5adbf29b843a6b2e17c995366659ec7d1ac0d686515fa75ee5e090ba62752bee",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Networking/Server.cs",
+      "bytes": 16215,
+      "sha256": "2de398c580c120803be3dd8d77254ecbf01ccb4b22b1cbad844d6a7e9f9088dd",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Program.cs",
+      "bytes": 3891,
+      "sha256": "8c8fa875ade0dcb00182b73c47fc352cf6586dafcf3b8557debeecf3bed17a16",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Properties/AssemblyInfo.cs",
+      "bytes": 665,
+      "sha256": "046e40da83ed7b44fd230f28195f9dd98efbc51108bda3c1f1d2188ccf9d0699",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Scripting/API.cs",
+      "bytes": 19108,
+      "sha256": "817be226057921005f4e2a3751b784abc0f2cbde6aea7516a791220c784a21dd",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Scripting/BaseScript.cs",
+      "bytes": 3658,
+      "sha256": "c2338c127e1a114720c58b9b17bbdfa3008f24af7d0a3a2578f0fb5897d92124",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Scripting/EventArgs/EventArgs.cs",
+      "bytes": 3159,
+      "sha256": "f958e9fada3fe028c86e65676a00ab74de1638ffccd3a55939987bd700b6229f",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Scripting/Resources.cs",
+      "bytes": 11231,
+      "sha256": "9d9b42d0517bfa116ff35145c41405760f54f9a18f91c676dd1d8a76b977e280",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Scripting/ServerEntities.cs",
+      "bytes": 8627,
+      "sha256": "a98018464d2eadb9cd83ba8176524370e7f3c822932506464874d69f59238f9f",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Scripting/ServerObject.cs",
+      "bytes": 11373,
+      "sha256": "c5f6827770f350be220ca4b6d17107c904a58d40e356b3a2508c29a0f9e55a55",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Scripting/ServerResource.cs",
+      "bytes": 10057,
+      "sha256": "825d1cb9fec0f224765b2943aa2745fddd37e1dc03b3640449891e13ff3304f2",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Scripting/ServerScript.cs",
+      "bytes": 3109,
+      "sha256": "9b043a91c955338b04294dd8035782669491aba82b64dcb64c9941b9a62cb390",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Security.cs",
+      "bytes": 2382,
+      "sha256": "0308ec0bc3b51bac1d41fea93cb62ed60fe28683175898f7fcb9e9ccd6ecc1a2",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Settings.cs",
+      "bytes": 4690,
+      "sha256": "36c6ef21f0f7eb116eddc88faf85bc69da744a13c88386062d4e24e36b9b3262",
+      "kind": "source"
+    },
+    {
+      "path": "source/RageCoop.Server/Util.cs",
+      "bytes": 5006,
+      "sha256": "becb94cbebd2689d38717bebe3884c64d28dff05c75cb50ef42ac078fabd5680",
+      "kind": "source"
+    },
+    {
+      "path": "source/libs/Lidgren.Network.dll",
+      "bytes": 120320,
+      "sha256": "0cf348189180207818848fe669b60b03d9176596fa5b4bb02533ffcb04e599c3",
+      "kind": "library"
+    },
+    {
+      "path": "source/libs/ScriptHookVDotNet3.dll",
+      "bytes": 1055744,
+      "sha256": "f328a36445c1d3e282e70b2791efc0d516ae3009d0d1461bf076893805a01cd9",
+      "kind": "library"
+    },
+    {
+      "path": "notices/scripthookvdotnet/LICENSE.txt",
+      "bytes": 884,
+      "sha256": "9f28b448ad8518c702f6222da394b573dfbe87f06b54b8173e65dc6b848928de",
+      "kind": "notice"
+    },
+    {
+      "path": "notices/scripthookvdotnet/COPYRIGHT.md",
+      "bytes": 3155,
+      "sha256": "65aa82f1d362f2534048b4675bd0d6c9f12db1983503ce9ff21cf8aeaee0d3f9",
+      "kind": "notice"
+    },
+    {
+      "path": "notices/scripthookvdotnet/THIRD-PARTY-NOTICES.md",
+      "bytes": 2521,
+      "sha256": "cc6ad3e1934a88443aa2476a14b926d507c2a50abd5a890e26c1e01237d2f502",
+      "kind": "notice"
+    },
+    {
+      "path": "notices/lidgren/LICENSE",
+      "bytes": 1074,
+      "sha256": "b55a627bf4ca57d88abf963f194b99fceebf2b10c21790aa8d07306bbf7cb53a",
+      "kind": "notice"
+    }
+  ],
+  "noticeOrigins": [
+    {
+      "repo": "scripthookvdotnet/scripthookvdotnet",
+      "commit": "2627b0ed87a18f35dbe216e890eafcd178e74642",
+      "path": "LICENSE.txt",
+      "sha256": "9f28b448ad8518c702f6222da394b573dfbe87f06b54b8173e65dc6b848928de"
+    },
+    {
+      "repo": "scripthookvdotnet/scripthookvdotnet",
+      "commit": "2627b0ed87a18f35dbe216e890eafcd178e74642",
+      "path": "COPYRIGHT.md",
+      "sha256": "65aa82f1d362f2534048b4675bd0d6c9f12db1983503ce9ff21cf8aeaee0d3f9"
+    },
+    {
+      "repo": "scripthookvdotnet/scripthookvdotnet",
+      "commit": "2627b0ed87a18f35dbe216e890eafcd178e74642",
+      "path": "THIRD-PARTY-NOTICES.md",
+      "sha256": "cc6ad3e1934a88443aa2476a14b926d507c2a50abd5a890e26c1e01237d2f502"
+    },
+    {
+      "repo": "lidgren/lidgren-network-gen3",
+      "commit": "f99b006d9af8a9a230ba7c5ce0320fc727ebae0c",
+      "path": "LICENSE",
+      "sha256": "b55a627bf4ca57d88abf963f194b99fceebf2b10c21790aa8d07306bbf7cb53a"
+    }
+  ],
+  "packages": {
+    "microsoft.extensions.objectpool": "10.0.16",
+    "newtonsoft.json": "13.0.4",
+    "sharpziplib": "1.4.2",
+    "mcmaster.netcore.plugins": "2.0.0"
+  }
+}

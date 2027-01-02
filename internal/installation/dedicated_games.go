@@ -17,6 +17,7 @@ import (
 	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
+	rageRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/ragecoop"
 	srb2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/srb2"
 	stkRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/supertuxkart"
 	teeRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/teeworlds"
@@ -146,7 +147,7 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = dotnet10.Image, dotnet10.Label, dotnet10.Dockerfile
 	}
-	if archive && (recipe.ID == "openra" || recipe.ID == "mcgalaxy" || recipe.ID == "dmp") {
+	if archive && (recipe.ID == "openra" || recipe.ID == "mcgalaxy" || recipe.ID == "dmp" || recipe.ID == "ragecoop") {
 		if err := m.prepareReviewedGameImage(ctx, p, dotnet10.Image, dotnet10.Label, dotnet10.Dockerfile); err != nil {
 			return err
 		}
@@ -165,6 +166,9 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 			return err
 		}
 		image, label, dockerfile = assettoRuntime.Image, assettoRuntime.Label, assettoRuntime.Dockerfile
+	}
+	if archive && recipe.ID == "ragecoop" {
+		image, label, dockerfile = rageRuntime.Image, rageRuntime.Label, rageRuntime.Dockerfile
 	}
 	if archive && recipe.ID == "teeworlds" {
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
@@ -268,6 +272,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 			}
 		}
 	}
+	if label == rageRuntime.Label {
+		if err := rageRuntime.WriteBuildContext(directory); err != nil {
+			return err
+		}
+	}
 	if label == teeRuntime.Label {
 		if err := teeRuntime.WriteBuildContext(directory); err != nil {
 			return err
@@ -361,6 +370,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
 		if recipe.ID == "assetto-server" {
 			image, script = assettoRuntime.Image, assettoRuntime.Installer
+		}
+		if recipe.ID == "ragecoop" {
+			image, script = rageRuntime.Image, rageRuntime.Installer
 		}
 		if recipe.ID == "teeworlds" {
 			image, script = teeRuntime.Image, teeRuntime.Installer

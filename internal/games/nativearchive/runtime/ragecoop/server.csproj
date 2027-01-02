@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net10.0</TargetFramework>
+<ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+<GenerateAssemblyInfo>false</GenerateAssemblyInfo><UseAppHost>false</UseAppHost><GenerateDocumentationFile>false</GenerateDocumentationFile>
+<NuGetAudit>true</NuGetAudit><NuGetAuditMode>all</NuGetAuditMode><NuGetAuditLevel>low</NuGetAuditLevel>
+<OutputType>Exe</OutputType><StartupObject>Tyravex.RageCoopHost</StartupObject>
+<WarningsAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsAsErrors>
+<RestorePackagesWithLockFile>true</RestorePackagesWithLockFile></PropertyGroup>
+<ItemGroup>
+<PackageReference Include="microsoft.extensions.objectpool" Version="10.0.16" />
+<PackageReference Include="newtonsoft.json" Version="13.0.4" />
+<PackageReference Include="sharpziplib" Version="1.4.2" />
+<PackageReference Include="mcmaster.netcore.plugins" Version="2.0.0" />
+<Reference Include="Lidgren.Network"><HintPath>../libs/Lidgren.Network.dll</HintPath></Reference>
+<Reference Include="ScriptHookVDotNet3"><HintPath>../libs/ScriptHookVDotNet3.dll</HintPath></Reference>
+<ProjectReference Include="../RageCoop.Core/RageCoop.Core.csproj" />
+</ItemGroup>
+</Project>

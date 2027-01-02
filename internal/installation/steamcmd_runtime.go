@@ -15,6 +15,7 @@ import (
 	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
+	rageRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/ragecoop"
 	srb2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/srb2"
 	stkRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/supertuxkart"
 	teeRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/teeworlds"
@@ -88,6 +89,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		}
 		if recipe.ID == "assetto-server" {
 			return assettoRuntime.Image
+		}
+		if recipe.ID == "ragecoop" {
+			return rageRuntime.Image
 		}
 		if recipe.ID == "teeworlds" {
 			return teeRuntime.Image

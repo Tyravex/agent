@@ -5,6 +5,7 @@ import (
 	"embed"
 	"encoding/json"
 	"errors"
+	rageRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/ragecoop"
 	"github.com/Tyravex/agent/internal/games/nativeruntime"
 	"regexp"
 	"strconv"
@@ -166,6 +167,10 @@ func LauncherFor(recipe Recipe) string {
 		configuration = nzpConfiguration
 	case "soldat":
 		configuration = soldatConfiguration
+	case "ragecoop":
+		// A fixed delegated entry keeps every other game's Windows process
+		// arguments unchanged as the catalog grows.
+		return rageRuntime.Launcher
 	case "teeworlds":
 		configuration = teeworldsConfiguration
 	case "supertuxkart":
@@ -301,7 +306,7 @@ func load() map[string]Recipe {
 			panic("invalid compiled native install budget")
 		}
 		// Shutdown commands are selected only by compiled application identity.
-		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown", "nzp": "quit", "srb2": "quit", "supertuxkart": "quit", "teeworlds": "shutdown"}
+		stopCommands := map[string]string{"limbo": "stop", "nanolimbo": "stop", "openmp": "exit", "beammp": "exit", "mindustry": "exit", "rimworld-together": "quit", "multi-theft-auto": "shutdown", "powernukkitx": "stop", "openrct2": "quit", "neverwinter-nights-ee": "quit", "mcgalaxy": "/shutdown 1", "dmp": "/shutdown", "nzp": "quit", "srb2": "quit", "supertuxkart": "quit", "teeworlds": "shutdown", "ragecoop": "shutdown"}
 		if recipe.StopCommand != "" && (!recipe.ConsoleInput || stopCommands[recipe.ID] != recipe.StopCommand) {
 			panic("unreviewed native shutdown command")
 		}
@@ -315,7 +320,7 @@ func load() map[string]Recipe {
 		if recipe.Artifact.MainClass != "" && mainClasses[recipe.ID] != recipe.Artifact.MainClass {
 			panic("unreviewed Java entrypoint")
 		}
-		if recipe.DotnetMajor != 0 && ((recipe.ID != "impostor" && recipe.ID != "openra" && recipe.ID != "mcgalaxy" && recipe.ID != "dmp") || recipe.DotnetMajor != 10 || (recipe.ID == "impostor" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "openra" && recipe.Artifact.Format != "tar.bz2") || (recipe.ID == "mcgalaxy" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "dmp" && recipe.Artifact.Format != "zip") || recipe.JavaMajor != 0) {
+		if recipe.DotnetMajor != 0 && ((recipe.ID != "impostor" && recipe.ID != "openra" && recipe.ID != "mcgalaxy" && recipe.ID != "dmp" && recipe.ID != "ragecoop") || recipe.DotnetMajor != 10 || (recipe.ID == "impostor" && recipe.Artifact.Format != "tar.gz") || (recipe.ID == "openra" && recipe.Artifact.Format != "tar.bz2") || (recipe.ID == "mcgalaxy" && recipe.Artifact.Format != "tar.gz") || ((recipe.ID == "dmp" || recipe.ID == "ragecoop") && recipe.Artifact.Format != "zip") || recipe.JavaMajor != 0) {
 			panic("unreviewed .NET runtime")
 		}
 		if _, duplicate := result[recipe.EggKey]; duplicate {
@@ -455,6 +460,16 @@ func (r Recipe) Environment(values map[string]string) (map[string]string, error)
 		}
 		for _, key := range []string{"ADMIN_PASSWORD", "JOIN_PASSWORD"} {
 			if (key == "ADMIN_PASSWORD" || result[key] != "") && !regexp.MustCompile(`^[A-Za-z0-9._~+/-]{16,64}$`).MatchString(result[key]) {
+				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+			}
+		}
+	}
+	if r.ID == "ragecoop" {
+		if !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,63}$`).MatchString(result["SERVER_NAME"]) || !regexp.MustCompile(`^(?:[1-9]|[1-5][0-9]|6[0-4])$`).MatchString(result["MAX_PLAYERS"]) {
+			return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
+		}
+		for _, key := range []string{"DESCRIPTION", "WELCOME_MESSAGE"} {
+			if strings.TrimSpace(result[key]) != result[key] || regexp.MustCompile(`[\x00-\x1f\x7f]`).MatchString(result[key]) {
 				return nil, errors.New("NATIVE_GAME_CONFIGURATION_INVALID")
 			}
 		}
