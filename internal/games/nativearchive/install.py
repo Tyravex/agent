@@ -42,6 +42,8 @@ class VendorRedirect(HTTPRedirectHandler):
 
 
 def download(artifact, destination):
+    if artifact.get("format") == "embedded-source":
+        raise ValueError("NATIVE_SOURCE_RUNTIME_REQUIRED")
     opener = build_opener(VendorRedirect())
     resolver = globals().get("resolve_cs2d_download")
     if resolver is None:

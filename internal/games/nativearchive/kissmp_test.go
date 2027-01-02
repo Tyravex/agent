@@ -59,7 +59,7 @@ func TestKissMPCompiledRuntimeBoundary(t *testing.T) {
 		}
 	}
 	for _, other := range All() {
-		if other.ID != "kissmp" && other.ID != "beammp" && other.ID != "cs2d" && other.ID != "gtac" && other.ID != "mindustry" && other.ID != "limbo" && other.ID != "impostor" && other.ID != "nanolimbo" && other.ID != "openmp" && other.ID != "luanti" && other.ID != "sauerbraten" && other.ID != "rimworld-together" && other.ID != "multi-theft-auto" && other.ID != "clone-hero" && other.ID != "powernukkitx" && other.ID != "openra" && other.ID != "openrct2" && other.ID != "mcgalaxy" && other.ID != "neverwinter-nights-ee" && other.ID != "clusterio" && other.ID != "dmp" && other.ID != "assetto-server" && other.ID != "nzp" && other.ID != "soldat" && other.Init {
+		if other.ID != "kissmp" && other.ID != "beammp" && other.ID != "cs2d" && other.ID != "gtac" && other.ID != "mindustry" && other.ID != "limbo" && other.ID != "impostor" && other.ID != "nanolimbo" && other.ID != "openmp" && other.ID != "luanti" && other.ID != "sauerbraten" && other.ID != "rimworld-together" && other.ID != "multi-theft-auto" && other.ID != "clone-hero" && other.ID != "powernukkitx" && other.ID != "openra" && other.ID != "openrct2" && other.ID != "mcgalaxy" && other.ID != "neverwinter-nights-ee" && other.ID != "clusterio" && other.ID != "dmp" && other.ID != "assetto-server" && other.ID != "nzp" && other.ID != "soldat" && other.ID != "srb2" && other.Init {
 			t.Fatal("KissMP must not change earlier native runtime options")
 		}
 	}

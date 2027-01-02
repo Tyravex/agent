@@ -1,0 +1,57 @@
+{
+  "id": "srb2",
+  "eggKey": "tyravex.srb2.server",
+  "name": "Sonic Robo Blast 2",
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "bin/srb2",
+  "directory": ".",
+  "args": [],
+  "terminal": true,
+  "init": true,
+  "consoleInput": true,
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 5029,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex SRB2",
+      "secret": false,
+      "maxBytes": 64
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "4",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 2,
+      "max": 32
+    },
+    {
+      "name": "MAP_NAME",
+      "default": "map01",
+      "secret": false,
+      "maxBytes": 5
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopCommand": "quit",
+  "stopTimeoutSeconds": 45,
+  "readyPattern": "Entering main game loop...",
+  "upstream": "https://github.com/STJr/SRB2",
+  "artifact": {
+    "url": "https://github.com/STJr/SRB2/tree/8701ef41f617c06e23a7b8ccd2199c160c5d1dd1",
+    "sha256": "ae26eeb4baad7d1d74b78bb789c8ea51d7fc42ff982c1b74e243a7ae2304dade",
+    "bytes": 3575867,
+    "format": "embedded-source",
+    "maxEntries": 447,
+    "maxUnpackedBytes": 16777216
+  }
+}

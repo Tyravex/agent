@@ -461,6 +461,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if archive && recipe.ID == "soldat" {
 		prepareSoldatTestContent(t, ctx, id)
 	}
+	if archive && recipe.ID == "srb2" {
+		prepareSRB2TestContent(t, ctx, id)
+	}
 	// A server that immediately exceeds its advertised disk minimum is not installable support.
 	if err := manager.checkDisk(ctx, id); err != nil {
 		t.Fatalf("installed volume exceeds the reviewed minimum or cannot be measured: %v", err)
@@ -700,6 +703,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "soldat" {
 		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
 	}
+	if archive && recipe.ID == "srb2" {
+		verifySRB2Application(t, ctx, manager, id, payload.Project.HostPort)
+	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -851,6 +857,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if archive && recipe.ID == "soldat" {
 		verifySoldatNormalExit(t, ctx, id)
 	}
+	if archive && recipe.ID == "srb2" {
+		verifySRB2NormalExit(t, ctx, id)
+	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoNormalExit(t, ctx, id)
 	}
@@ -987,6 +996,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "soldat" {
 		verifySoldatApplication(t, ctx, id, payload.Project.HostPort)
+	}
+	if archive && recipe.ID == "srb2" {
+		verifySRB2Application(t, ctx, manager, id, payload.Project.HostPort)
 	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1125,6 +1137,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "soldat" {
 		verifySoldatNormalExit(t, ctx, id)
+	}
+	if archive && recipe.ID == "srb2" {
+		verifySRB2NormalExit(t, ctx, id)
 	}
 	if archive && recipe.ID == "assetto-server" {
 		verifyAssettoNormalExit(t, ctx, id)

@@ -17,6 +17,7 @@ import (
 	openraRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openra"
 	openrct2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/openrct2"
 	pnxRuntime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/powernukkitx"
+	srb2Runtime "github.com/Tyravex/agent/internal/games/nativearchive/runtime/srb2"
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
@@ -156,6 +157,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 		}
 		image, label, dockerfile = assettoRuntime.Image, assettoRuntime.Label, assettoRuntime.Dockerfile
 	}
+	if archive && recipe.ID == "srb2" {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = srb2Runtime.Image, srb2Runtime.Label, srb2Runtime.Dockerfile
+	}
 	if archive && recipe.ID == "nzp" {
 		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
 			return err
@@ -223,6 +230,11 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 			if e = os.WriteFile(filepath.Join(directory, entry.Name()), data, 0600); e != nil {
 				return e
 			}
+		}
+	}
+	if label == srb2Runtime.Label {
+		if err := srb2Runtime.WriteBuildContext(directory); err != nil {
+			return err
 		}
 	}
 	if label == nzpRuntime.Label {
@@ -303,6 +315,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 		image, script := nativearchive.RuntimeImage, nativearchive.InstallScript
 		if recipe.ID == "assetto-server" {
 			image, script = assettoRuntime.Image, assettoRuntime.Installer
+		}
+		if recipe.ID == "srb2" {
+			image, script = srb2Runtime.Image, srb2Runtime.Installer
 		}
 		if recipe.ID == "nzp" {
 			image, script = nzpRuntime.Image, nzpRuntime.Installer
