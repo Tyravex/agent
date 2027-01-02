@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/Tyravex/agent/internal/games/nativeruntime"
+	svenRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/svencoop"
 	"regexp"
 	"strconv"
 	"strings"
@@ -401,6 +402,10 @@ func LauncherFor(recipe Recipe) string {
 }
 
 func (r Recipe) InstallScript() string {
+	// This game uses exact server-only depot files. Never fall back to a full app_update download.
+	if r.ID == "svencoop" && r.AppID == 276060 {
+		return "python3 -B -c '" + strings.ReplaceAll(svenRuntime.Installer, "'", "'\"'\"'") + "'\n"
+	}
 	// The app ID is a compiled integer. No catalog or user text is interpolated into shell code.
 	if !validCompiledInstallBranch(r) {
 		panic("unreviewed Steam branch")

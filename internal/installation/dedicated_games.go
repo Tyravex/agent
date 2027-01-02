@@ -21,6 +21,7 @@ import (
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
+	svenRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/svencoop"
 	"maps"
 	"os"
 	"path/filepath"
@@ -108,6 +109,12 @@ func (m *Manager) prepareDedicatedRuntime(ctx context.Context, p protocol.Servic
 			return err
 		}
 		image, label, dockerfile = ecoRuntime.Image, ecoRuntime.Label, ecoRuntime.Dockerfile
+	}
+	if steam, ok := steamgames.Lookup(p.Egg.Key); ok && steam.ID == "svencoop" && steam.AppID == 276060 {
+		if err := m.prepareReviewedGameImage(ctx, p, steamgames.RuntimeImage, "native-steam-v6", steamgames.Dockerfile); err != nil {
+			return err
+		}
+		image, label, dockerfile = svenRuntime.Image, svenRuntime.Label, svenRuntime.Dockerfile
 	}
 	if p.Project.Kind == "hytale" {
 		image, label, dockerfile = hytale.RuntimeImage, "hytale-v1", hytale.Dockerfile
@@ -201,6 +208,21 @@ func (m *Manager) prepareReviewedGameImage(ctx context.Context, p protocol.Servi
 	defer os.RemoveAll(directory)
 	if err = os.WriteFile(filepath.Join(directory, "Dockerfile"), dockerfile, 0600); err != nil {
 		return err
+	}
+	if label == svenRuntime.Label {
+		entries, e := svenRuntime.BuildFiles.ReadDir(".")
+		if e != nil {
+			return e
+		}
+		for _, entry := range entries {
+			data, e := svenRuntime.BuildFiles.ReadFile(entry.Name())
+			if e != nil {
+				return e
+			}
+			if e = os.WriteFile(filepath.Join(directory, entry.Name()), data, 0600); e != nil {
+				return e
+			}
+		}
 	}
 	if label == rehldsRuntime.Label {
 		entries, e := rehldsRuntime.BuildFiles.ReadDir(".")
@@ -348,6 +370,9 @@ func (m *Manager) installDedicatedGame(ctx context.Context, p protocol.ServiceIn
 			return err
 		}
 		image = steamgames.RuntimeImage
+		if recipe.ID == "svencoop" && recipe.AppID == 276060 {
+			image = svenRuntime.Image
+		}
 		if steamgames.UsesReHLDS(recipe, p.Catalog.ProfileID) {
 			image = rehldsRuntime.Image
 		}

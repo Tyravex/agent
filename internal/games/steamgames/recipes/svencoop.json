@@ -1,0 +1,57 @@
+{
+  "id": "svencoop",
+  "eggKey": "tyravex.svencoop.server",
+  "name": "Sven Co-op",
+  "appId": 276060,
+  "memoryMb": 2048,
+  "diskMb": 8192,
+  "binary": "svends_i686",
+  "directory": ".",
+  "args": [
+    "-console",
+    "-game",
+    "svencoop",
+    "-strictportbind",
+    "-ip",
+    "0.0.0.0",
+    "-port",
+    "{{port:game}}",
+    "+maxplayers",
+    "{{env:MAX_PLAYERS}}",
+    "+map",
+    "stadium4",
+    "+log",
+    "on",
+    "+sv_allowdownload",
+    "0",
+    "+sv_allowupload",
+    "0"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "MAX_PLAYERS",
+      "default": "8",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 2,
+      "max": 32
+    }
+  ],
+  "terminal": true,
+  "consoleInput": true,
+  "stopCommand": "quit",
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 60,
+  "readyPattern": "Connection to Steam servers successful.",
+  "readyProbe": "a2s",
+  "upstream": "https://wiki.svencoop.com/Running_a_server/Installation"
+}

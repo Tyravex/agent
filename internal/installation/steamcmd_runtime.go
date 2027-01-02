@@ -19,6 +19,7 @@ import (
 	"github.com/Tyravex/agent/internal/games/steamgames"
 	ecoRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/eco"
 	rehldsRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/rehlds"
+	svenRuntime "github.com/Tyravex/agent/internal/games/steamgames/runtime/svencoop"
 	"github.com/Tyravex/agent/internal/steamcmd"
 	"github.com/Tyravex/agent/internal/transport/protocol"
 	"os"
@@ -110,6 +111,9 @@ func steamRuntimeImage(payload protocol.ServiceInstallPayloadV2) string {
 		return nativearchive.RuntimeImage
 	}
 	if recipe, ok := steamgames.Lookup(payload.Egg.Key); ok {
+		if recipe.ID == "svencoop" && recipe.AppID == 276060 {
+			return svenRuntime.Image
+		}
 		if steamgames.UsesReHLDS(recipe, payload.Catalog.ProfileID) {
 			return rehldsRuntime.Image
 		}

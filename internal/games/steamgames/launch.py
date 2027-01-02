@@ -61,6 +61,11 @@ if recipe.get('libraryDirectories'):
     if any(not directory.is_relative_to(base) for directory in libraries):
         raise SystemExit('STEAM_GAME_BINARY_INVALID')
     os.environ['LD_LIBRARY_PATH'] = ':'.join([str(directory) for directory in libraries] + [str(base), '/app/.steam-home/.steam/sdk64', '/app/.steam-home/.steam/sdk32'])
+elif recipe['id'] == 'svencoop' and recipe['appId'] == 276060:
+    # The matching vendor Steam ABI is retained; maintained OS cURL has explicit lookup precedence.
+    os.environ['SteamAppId'] = '225840'
+    os.environ['SteamGameId'] = '225840'
+    os.environ['LD_LIBRARY_PATH'] = '/usr/lib/i386-linux-gnu:/lib/i386-linux-gnu:' + str(base)
 elif recipe.get('steamMod') == 'cstrike':
     os.environ['LD_LIBRARY_PATH'] = str(base) + ':/app/.steam-home/.steam/sdk32'
 else:

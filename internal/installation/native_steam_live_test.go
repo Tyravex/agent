@@ -455,6 +455,9 @@ func testNativeLiveRecipe(t *testing.T, key string, archive bool) {
 	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
 		prepareReHLDSTestContent(t, ctx, id)
 	}
+	if recipe.ID == "svencoop" {
+		prepareSvenCoopTestContent(t, ctx, id)
+	}
 	if archive && recipe.ID == "nzp" {
 		prepareNZPTestContent(t, ctx, id)
 	}
@@ -712,6 +715,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
 		verifyReHLDSApplication(t, ctx, manager, id, payload.Project.HostPort, false)
 	}
+	if recipe.ID == "svencoop" {
+		verifySvenCoopApplication(t, ctx, manager, id, payload.Project.HostPort, false)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, false)
 	}
@@ -866,6 +872,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
 		verifyReHLDSNormalExit(t, ctx, id)
 	}
+	if recipe.ID == "svencoop" {
+		verifySvenCoopNormalExit(t, ctx, id)
+	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)
 	}
@@ -919,6 +928,13 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if archive && recipe.ID == "cuberite" {
 		verifyCuberiteSavedWorld(t, ctx, id)
+	}
+	if recipe.ID == "svencoop" {
+		// Reinstall the real compiled fixture after a normal stop, then prove owner data survives.
+		if err := manager.Install(ctx, payload, values); err != nil {
+			t.Fatalf("Sven Co-op identified reinstall failed: %v", err)
+		}
+		t.Log("SVENCOOP_IDENTIFIED_REINSTALL_OK")
 	}
 	if err := manager.observeStart(ctx, id); err != nil {
 		output, _ := run(ctx, "logs", "--tail", "100", containerName(id))
@@ -1005,6 +1021,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
 		verifyReHLDSApplication(t, ctx, manager, id, payload.Project.HostPort, true)
+	}
+	if recipe.ID == "svencoop" {
+		verifySvenCoopApplication(t, ctx, manager, id, payload.Project.HostPort, true)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionApplication(t, ctx, id, payload.Project.HostPort, true)
@@ -1146,6 +1165,9 @@ print('GAME_READY' if targets and all(bound(target) for target in targets) else 
 	}
 	if recipe.ID == "counter-strike-1-6-vanilla" && os.Getenv("TYRAVEX_REHLDS_LIVE") == "1" {
 		verifyReHLDSNormalExit(t, ctx, id)
+	}
+	if recipe.ID == "svencoop" {
+		verifySvenCoopNormalExit(t, ctx, id)
 	}
 	if !archive && recipe.ID == "nuclear-option" {
 		verifyNuclearOptionNormalExit(t, ctx, id)
