@@ -11,6 +11,10 @@ func minecraftProjectArguments(project protocol.ServiceGitProject) []string {
 		// Use the upstream plain stdin console; do not construct JLine history readers.
 		args = append([]string{"-Dterminal.jline=false", "-Dterminal.ansi=false", "--enable-native-access=io.netty.common"}, args...)
 	}
+	if project.SoftwareArtifact != nil && project.SoftwareArtifact.Engine == "spongeforge" {
+		// Keep JLine disabled and reject native Guava collection deserialization.
+		args = append([]string{"-Dterminal.jline=false", "-Dterminal.ansi=false", "-Djdk.serialFilter=!com.google.common.collect.**;*"}, args...)
+	}
 	if project.Kind == "minecraft-proxy" {
 		return args[:len(args)-1]
 	}

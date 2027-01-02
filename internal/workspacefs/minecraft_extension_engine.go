@@ -40,6 +40,11 @@ func minecraftArchiveEngine(archive *zip.Reader) string {
 			return "spongevanilla"
 		}
 	}
+	for _, entry := range archive.File {
+		if entry.Name == "org/spongepowered/forge/applaunch/transformation/ForgeTransformationService.class" {
+			return "spongeforge"
+		}
+	}
 	if isQuiltLauncher(archive) {
 		return "quilt"
 	}

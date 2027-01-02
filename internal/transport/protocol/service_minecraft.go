@@ -24,6 +24,9 @@ func ValidateMinecraftProject(value ServiceInstallPayloadV2) error {
 		if project.SoftwareArtifact.Engine == "arclight" && (value.Egg.Key != "tyravex.minecraft.java.arclight" || project.JavaMajor != 21 || value.Resources.MemoryMB < 4096 || value.Catalog.ProfileID == nil) {
 			return errors.New("invalid Arclight Java, profile or resource allocation")
 		}
+		if project.SoftwareArtifact.Engine == "spongeforge" && (value.Egg.Key != "tyravex.minecraft.java.spongeforge" || project.JavaMajor != 25 || value.Resources.MemoryMB < 4096) {
+			return errors.New("invalid SpongeForge Java, Egg or resource allocation")
+		}
 		if project.SoftwareArtifact.Engine == "spongevanilla" && (value.Egg.Key != "tyravex.minecraft.java.spongevanilla" || project.JavaMajor != 25 || value.Resources.MemoryMB < 2048) {
 			return errors.New("invalid SpongeVanilla Java, Egg or resource allocation")
 		}

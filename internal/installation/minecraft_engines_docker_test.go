@@ -53,6 +53,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			listener.Close()
 			run := func(ctx context.Context, args ...string) (string, error) {
 				out, err := exec.CommandContext(ctx, "docker", args...).CombinedOutput()
+				if artifact.Engine == "spongeforge" && strings.Contains(strings.Join(args, " "), "--entrypoint /tyravex-helper") && (err != nil || strings.Contains(string(out), `"ok":false`)) {
+					t.Log("isolated public-fixture helper diagnostic", string(out))
+				}
 				return string(out), err
 			}
 			t.Cleanup(func() {
@@ -103,6 +106,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "spigot" {
 				prepareSpigotAcceptance(t, ctx, node)
 			}
+			if artifact.Engine == "spongeforge" {
+				prepareSpongeForgeAcceptance(t, ctx, node)
+			}
 			if artifact.Engine == "spongevanilla" {
 				prepareSpongeVanillaAcceptance(t, ctx, node)
 			}
@@ -139,6 +145,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "spigot" {
 				verifySpigotAcceptance(t, ctx, node, p.Project.HostPort, false)
 			}
+			if artifact.Engine == "spongeforge" {
+				verifySpongeForgeAcceptance(t, ctx, node, p.Project.HostPort, false)
+			}
 			if artifact.Engine == "spongevanilla" {
 				verifySpongeVanillaAcceptance(t, ctx, node, p.Project.HostPort, false)
 			}
@@ -159,6 +168,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			}
 			if artifact.Engine == "spigot" {
 				verifySpigotNormalExit(t, ctx, node, "unless-stopped")
+			}
+			if artifact.Engine == "spongeforge" {
+				verifySpongeForgeNormalExit(t, ctx, node)
 			}
 			if artifact.Engine == "spongevanilla" {
 				verifySpongeVanillaNormalExit(t, ctx, node)
@@ -182,6 +194,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			if artifact.Engine == "spigot" {
 				verifySpigotAcceptance(t, ctx, node, p.Project.HostPort, true)
 			}
+			if artifact.Engine == "spongeforge" {
+				verifySpongeForgeAcceptance(t, ctx, node, p.Project.HostPort, true)
+			}
 			if artifact.Engine == "spongevanilla" {
 				verifySpongeVanillaAcceptance(t, ctx, node, p.Project.HostPort, true)
 			}
@@ -202,6 +217,9 @@ func TestMinecraftEngineInstallersDocker(t *testing.T) {
 			}
 			if artifact.Engine == "spigot" {
 				verifySpigotNormalExit(t, ctx, node, "no")
+			}
+			if artifact.Engine == "spongeforge" {
+				verifySpongeForgeNormalExit(t, ctx, node)
 			}
 			if artifact.Engine == "spongevanilla" {
 				verifySpongeVanillaNormalExit(t, ctx, node)

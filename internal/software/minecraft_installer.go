@@ -16,6 +16,9 @@ func Prepare(root *os.Root, artifact Artifact) error {
 	if err := artifact.Validate(); err != nil {
 		return err
 	}
+	if artifact.Engine == "spongeforge" {
+		return prepareSpongeForge(root, artifact)
+	}
 	if artifact.Engine == "arclight" {
 		return prepareArclight(root, artifact)
 	}

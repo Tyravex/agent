@@ -1,0 +1,25 @@
+{
+  "javaMajor": 25,
+  "memoryMb": 4096,
+  "artifact": {
+    "engine": "spongeforge",
+    "gameVersion": "26.4.1",
+    "version": "22.0.0-RC3130",
+    "loader": "68.0.0",
+    "url": "https://repo.spongepowered.org/repository/maven-releases/org/spongepowered/spongeforge/26.4.1-68.0.0-22.0.0-RC3130/spongeforge-26.4.1-68.0.0-22.0.0-RC3130-universal.jar",
+    "sha256": "32abef5493e7799c7cd7fd8ee8b85a510706116ec4a3476a6dd462f33eeffc62",
+    "bytes": 7346557
+  },
+  "forgeInstaller": {
+    "engine": "forge",
+    "gameVersion": "26.4.1",
+    "version": "68.0.0",
+    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/26.4.1-68.0.0/forge-26.4.1-68.0.0-installer.jar",
+    "sha256": "629b346a4636465dd9943797461d402d79a8409daf0719618bc63577813f9b0e",
+    "bytes": 7928656
+  },
+  "upstreamCommit": "431c80bc37297c754b7508de902fa29b98c3c010",
+  "plainConsoleRequired": true,
+  "serializationFilter": "!com.google.common.collect.**;*",
+  "managedMod": "mods/.tyravex-spongeforge.jar"
+}

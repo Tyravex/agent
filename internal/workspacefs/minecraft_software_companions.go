@@ -49,13 +49,20 @@ func publishMinecraftCompanions(root *os.Root, stageID string) error {
 	if json.Unmarshal(body, &artifact) != nil || artifact.Validate() != nil {
 		return ErrPath
 	}
+	if err = publishSpongeForgeCompanion(root, directory, artifact); err != nil {
+		return err
+	}
 	if artifact.Engine == "quilt" {
 		return publishQuiltCompanion(root, directory)
 	}
-	if artifact.Engine != "forge" {
+	if artifact.Engine != "forge" && artifact.Engine != "spongeforge" {
 		return nil
 	}
-	name := "forge-" + artifact.GameVersion + "-" + artifact.Version + "-shim.jar"
+	loaderVersion := artifact.Version
+	if artifact.Engine == "spongeforge" {
+		loaderVersion = artifact.Loader
+	}
+	name := "forge-" + artifact.GameVersion + "-" + loaderVersion + "-shim.jar"
 	source := path.Join(directory, name)
 	info, err := root.Lstat(source)
 	if os.IsNotExist(err) {

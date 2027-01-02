@@ -21,6 +21,8 @@ func (a Artifact) validateAdditionalEngine() error {
 		expected = fmt.Sprintf("https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-installer/%s/quilt-installer-%s.jar", a.Installer, a.Installer)
 	case "arclight":
 		return validateArclightArtifact(a)
+	case "spongeforge":
+		return validateSpongeForgeArtifact(a)
 	case "spongevanilla":
 		return validateSpongeVanillaArtifact(a)
 	case "canvas":
@@ -56,6 +58,8 @@ func (a Artifact) validateAdditionalEngine() error {
 
 func (a Artifact) ArgumentsFile() string {
 	switch a.Engine {
+	case "spongeforge":
+		return fmt.Sprintf("libraries/net/minecraftforge/forge/%s-%s/unix_args.txt", a.GameVersion, a.Loader)
 	case "forge":
 		return fmt.Sprintf("libraries/net/minecraftforge/forge/%s-%s/unix_args.txt", a.GameVersion, a.Version)
 	case "neoforge":

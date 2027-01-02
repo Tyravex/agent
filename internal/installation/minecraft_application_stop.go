@@ -11,7 +11,7 @@ import (
 
 // These reviewed engines require application stop and complete world saving before Docker transitions.
 func usesMinecraftApplicationStop(payload protocol.ServiceInstallPayloadV2) bool {
-	return payload.Project.Kind == "minecraft" && payload.Project.SoftwareArtifact != nil && (payload.Project.SoftwareArtifact.Engine == "spigot" || payload.Project.SoftwareArtifact.Engine == "quilt" || payload.Project.SoftwareArtifact.Engine == "folia" || payload.Project.SoftwareArtifact.Engine == "spongevanilla" || payload.Project.SoftwareArtifact.Engine == "canvas" || payload.Project.SoftwareArtifact.Engine == "arclight")
+	return payload.Project.Kind == "minecraft" && payload.Project.SoftwareArtifact != nil && (payload.Project.SoftwareArtifact.Engine == "spigot" || payload.Project.SoftwareArtifact.Engine == "quilt" || payload.Project.SoftwareArtifact.Engine == "folia" || payload.Project.SoftwareArtifact.Engine == "spongeforge" || payload.Project.SoftwareArtifact.Engine == "spongevanilla" || payload.Project.SoftwareArtifact.Engine == "canvas" || payload.Project.SoftwareArtifact.Engine == "arclight")
 }
 
 // Old installations may retain Docker's automatic restart policy. Suspend it
